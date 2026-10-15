@@ -1,0 +1,25 @@
+state = {
+	id = 1086
+	name = "STATE_1086"
+	manpower = 42000
+	state_category = rural
+
+	history = {
+
+		owner = DEJ
+		add_core_of = DEJ
+		set_demilitarized_zone = yes
+
+		
+		buildings = {
+			infrastructure = 3
+		}
+		
+	}
+
+	provinces={
+		348 395 281 13427 13428
+	}
+
+	local_supplies=12.0 
+}

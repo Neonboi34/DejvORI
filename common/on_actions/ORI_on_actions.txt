@@ -1,0 +1,15 @@
+on_actions = {
+    on_startup = {
+        effect = {
+            ORI = {
+                set_country_flag = ori_bop_started
+                country_event = { id = ORI_bop.1 }
+                
+            country_event = {
+                id = ORI_belarus.3
+                days = 180
+                }
+            }
+        }
+    }
+}

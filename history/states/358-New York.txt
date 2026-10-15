@@ -1,0 +1,40 @@
+state={
+	id=358
+	name="STATE_358"
+	resources={
+		steel=5 # was: 24.000
+	}
+	
+	state_category = megalopolis
+history={
+	owner = USA
+	add_core_of = USA
+		buildings = {
+			infrastructure = 4 #was: 8
+			arms_factory = 2
+			industrial_complex = 7
+			dockyard = 3
+			air_base = 10
+			3878 = {
+				naval_base = 6
+                landmark_statue_of_liberty = {
+                    level = 1
+                    allowed = {
+                        has_dlc = "Gotterdammerung"
+                    }
+                }
+			}
+		}
+		victory_points = {
+			3878 30.0
+		}
+	}
+
+	provinces={
+		3878 859
+	}
+	manpower=37888061
+	buildings_max_level_factor=1.000
+
+	local_supplies=0.0 
+}

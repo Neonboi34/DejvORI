@@ -1,0 +1,19 @@
+
+state={
+	id=1124
+	name="STATE_1124"
+	manpower = 165
+	
+	state_category = pastoral
+
+	history={
+		owner = CAN
+		add_core_of = CAN
+	}
+
+	provinces={
+		4877 7820 12578
+	}
+
+	local_supplies=4.0 
+}

@@ -1,0 +1,46 @@
+# ================================================================
+# FILE: common/decisions/categories/TAG_categories.txt
+# ================================================================
+
+DEJ_nsp_war = {
+	icon = GFX_decision_category_border_conflicts
+}
+
+DEJ_stability = {
+	icon = GFX_decision_category_border_conflicts
+}
+
+DEJ_protectorates = {
+	icon = GFX_decision_category_border_conflicts
+	visible = {
+	always = yes
+	}
+}
+
+DEJ_influence = {
+	icon = GFX_decision_category_border_conflicts
+	visible = {
+	always = yes
+	}
+}
+
+DEJ_rebuild = {
+	icon = GFX_decision_category_border_conflicts
+	visible = {
+	always = yes
+	}
+}
+
+DEJ_great_war = {
+	icon = GFX_decision_category_border_conflicts
+	visible = {
+	always = yes
+	}
+}
+
+DEJ_zachod = {
+	icon = GFX_decision_category_border_conflicts
+	visible = {
+	always = yes
+	}
+}

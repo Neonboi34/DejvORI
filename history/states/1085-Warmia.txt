@@ -1,0 +1,24 @@
+state = {
+	id = 1085
+	name = "STATE_1085"
+	manpower = 674000
+	state_category = town
+
+	history = {
+
+		owner = DEJ
+		add_core_of = DEJ
+
+		
+		buildings = {
+			infrastructure = 3
+		}
+		
+	}
+
+	provinces={
+		6402 11245
+	}
+
+	local_supplies=12.0 
+}

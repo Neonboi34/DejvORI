@@ -1,0 +1,38 @@
+# frakcja w pokoju wypowiada wojnę każdej frakcji, która jeszcze istnieje
+# (np. ktoś przez błąd nie został zaanektowany), żeby na końcu został tylko zwycięzca
+POL_cw_declare_on_leftovers = {
+	if = {
+		limit = {
+			has_global_flag = poland_civil_war_weapons_MOD
+			is_POL_civil_war_faction = yes
+			has_war = no
+		}
+		every_country = {
+			limit = {
+				is_POL_civil_war_faction = yes
+				NOT = { tag = ROOT }
+				NOT = { has_war_with = ROOT }
+				NOT = { is_subject_of = ROOT }
+				NOT = { ROOT = { is_subject_of = PREV } }
+			}
+			ROOT = {
+				declare_war_on = {
+					target = PREV
+					type = annex_everything
+				}
+			}
+		}
+		# nikogo już nie ma, a zwycięstwo nie poszło (np. wróg zniknął bez kapitulacji)
+		if = {
+			limit = {
+				NOT = {
+					any_country = {
+						is_POL_civil_war_faction = yes
+						NOT = { tag = ROOT }
+					}
+				}
+			}
+			country_event = { id = POL_cw_victory.1 }
+		}
+	}
+}

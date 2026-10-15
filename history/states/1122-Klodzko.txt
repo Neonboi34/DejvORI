@@ -1,0 +1,37 @@
+state = {
+	id = 1122
+	name = "STATE_1122"
+	manpower = 37226
+
+	resources = {
+		steel = 9 #was 32 #was 50 # was: 110
+		aluminium = 16 # was: 38
+		coal = 21 # initial distribution / 660 total
+	}
+	
+	state_category = rural
+
+	history = {
+
+		owner = EUR
+		add_core_of = EUR
+		add_core_of = SIL
+
+
+		victory_points = {
+			3485 1 # Klodzko
+		}
+
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 1
+			air_base = 1
+		}
+	}
+
+	provinces = {
+		3485
+	}
+
+	local_supplies = 10.0 
+}

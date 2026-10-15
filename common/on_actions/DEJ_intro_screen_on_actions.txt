@@ -1,0 +1,16 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = {
+					is_ai = no
+				}
+				set_variable = { DEJ_intro_screen_variable = 1 }
+				set_variable = { curr_page_country = 0 }
+				set_variable = { country_intro_page_count = 1 }
+				set_variable_to_random = DEJ_intro_screen_refresh
+			}
+		}
+	}
+}
+

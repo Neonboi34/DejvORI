@@ -1,0 +1,37 @@
+on_actions = {
+    on_startup = {
+        effect = {
+            DEJ = {
+            country_event = {
+                 id = DEJ_random.1
+                 days = 10
+                }
+
+            country_event = {
+                 id = DEJ_random.2
+                 days = 40
+                }
+            country_event = {
+                id = DEJ_random.6
+                days = 230
+                }
+            country_event = {
+                id = DEJ_random.7
+                days = 270
+                }
+            country_event = {
+                id = DEJ_random.8
+                days = 320
+                }
+            country_event = {
+                id = DEJ_random.9
+                days = 370
+                }
+            country_event = {
+                id = DEJ_random.10
+                days = 410
+                }
+            }
+        }
+    }
+}

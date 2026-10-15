@@ -1,0 +1,908 @@
+# Tarnów (Borsuk): testowe drzewko
+# Gałęzie: gospodarka (x 0-2), polityka/kultura (x 4-6), wojsko i Onyx (x 8-10), wsparcie Bobsuki (x 12-14)
+focus_tree = {
+	id = TAR_focus_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			original_tag = TAR
+		}
+	}
+
+	continuous_focus_position = { x = 50 y = 2100 } # pod drzewkiem (z wojna z ONY 13 rzedow), zeby nie zaslanialo fokusow
+
+	# ===== Start =====
+	focus = {
+		id = TAR_who_put_me_in_charge
+		icon = GFX_goal_generic_political_pressure
+		x = 7
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# ===== Gospodarka =====
+	focus = {
+		id = TAR_studio_economy
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 1
+		y = 1
+		cost = 7
+		prerequisite = { focus = TAR_who_put_me_in_charge }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			1099 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = TAR_roads_to_the_gallery
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 0
+		y = 2
+		cost = 5
+		prerequisite = { focus = TAR_studio_economy }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			1099 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_political_power = 25
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = TAR_paint_and_powder
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 2
+		y = 2
+		cost = 5
+		prerequisite = { focus = TAR_studio_economy }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			1099 = {
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = TAR_found_the_academy
+		icon = GFX_focus_generic_education
+		x = 1
+		y = 3
+		cost = 7
+		prerequisite = { focus = TAR_roads_to_the_gallery focus = TAR_paint_and_powder }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_ideas = TAR_fine_arts_academy
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# ekonomia, dalsza część (sloty dodawane razem z budynkami, rural ma tylko 2)
+	focus = {
+		id = TAR_print_shop_boom
+		icon = GFX_goal_generic_production
+		x = 0
+		y = 4
+		cost = 5
+		prerequisite = { focus = TAR_found_the_academy }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			1099 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = TAR_azoty_chemical_works
+		icon = GFX_goal_generic_secret_weapon
+		x = 2
+		y = 4
+		cost = 5
+		prerequisite = { focus = TAR_found_the_academy }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			1099 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = TAR_open_the_merch_stand
+		icon = GFX_goal_generic_consumer_goods
+		x = 0
+		y = 5
+		cost = 5
+		prerequisite = { focus = TAR_print_shop_boom }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = TAR_merch_economy
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = TAR_easel_arsenal
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 2
+		y = 5
+		cost = 5
+		prerequisite = { focus = TAR_azoty_chemical_works }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			1099 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = TAR_buy_an_actual_license
+		icon = GFX_goal_generic_scientific_exchange
+		x = 1
+		y = 6
+		cost = 7
+		prerequisite = { focus = TAR_open_the_merch_stand }
+		prerequisite = { focus = TAR_easel_arsenal }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = TAR_fine_arts_academy
+				add_idea = TAR_fine_arts_academy_2
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = TAR_tarnow_renaissance
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 1
+		y = 7
+		cost = 10
+		prerequisite = { focus = TAR_buy_an_actual_license }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			1099 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# ===== Polityka i kultura =====
+	focus = {
+		id = TAR_grand_vernissage
+		icon = GFX_goal_generic_propaganda
+		x = 5
+		y = 1
+		cost = 7
+		prerequisite = { focus = TAR_who_put_me_in_charge }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = TAR_confused_artist
+				add_idea = TAR_confused_artist_2
+			}
+			add_stability = 0.05
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = TAR_tarnow_japan_week
+		icon = GFX_focus_JAP_fund_propaganda_films
+		x = 4
+		y = 2
+		cost = 7
+		prerequisite = { focus = TAR_grand_vernissage }
+		search_filters = { FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_ideas = TAR_japan_week
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = TAR_try_new_things
+		icon = GFX_goal_generic_scientific_exchange
+		x = 6
+		y = 2
+		cost = 7
+		prerequisite = { focus = TAR_grand_vernissage }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = TAR_try_new_things
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+			add_tech_bonus = {
+				name = TAR_try_new_things
+				bonus = 0.5
+				uses = 1
+				category = electronics
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = TAR_ask_someone_with_a_map
+		icon = GFX_focus_JAP_ganbarou
+		x = 5
+		y = 3
+		cost = 7
+		prerequisite = { focus = TAR_tarnow_japan_week focus = TAR_try_new_things }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = TAR_confused_artist_2
+				add_idea = TAR_curator_of_the_state
+			}
+			add_command_power = 25
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# ===== Wojsko =====
+	focus = {
+		id = TAR_hire_a_general
+		icon = GFX_goal_generic_army_doctrines
+		x = 9
+		y = 1
+		cost = 7
+		prerequisite = { focus = TAR_who_put_me_in_charge }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			army_experience = 20
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = TAR_rifles_with_style
+		icon = GFX_goal_generic_small_arms
+		x = 8
+		y = 2
+		cost = 7
+		prerequisite = { focus = TAR_hire_a_general }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = TAR_rifles_with_style
+				bonus = 0.75
+				uses = 1
+				category = infantry_weapons
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 1000
+				producer = TAR
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = TAR_badger_burrows
+		icon = GFX_goal_generic_fortify_city
+		x = 10
+		y = 2
+		cost = 7
+		prerequisite = { focus = TAR_hire_a_general }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			1099 = {
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						all_provinces = yes
+						limit_to_border = yes
+					}
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = TAR_badger_drill
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 9
+		y = 3
+		cost = 7
+		prerequisite = { focus = TAR_rifles_with_style }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_ideas = TAR_badger_infantry
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# ===== Przygotowanie do wojny z Onyxem =====
+	focus = {
+		id = TAR_watch_the_onyx
+		icon = GFX_goal_generic_defence
+		x = 9
+		y = 4
+		cost = 7
+		prerequisite = { focus = TAR_badger_drill }
+		prerequisite = { focus = TAR_badger_burrows }
+		available = {
+			country_exists = ONY
+		}
+		bypass = {
+			NOT = {
+				country_exists = ONY
+			}
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_ideas = TAR_onyx_alert
+			add_state_claim = 88
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = TAR_paint_kielce_black
+		icon = GFX_goal_generic_major_war
+		x = 9
+		y = 5
+		cost = 10
+		prerequisite = { focus = TAR_watch_the_onyx }
+		prerequisite = { focus = TAR_ask_someone_with_a_map }
+		available = {
+			country_exists = ONY
+			NOT = {
+				has_war_with = ONY
+			}
+			88 = {
+				is_owned_by = ONY
+			}
+		}
+		bypass = {
+			NOT = {
+				country_exists = ONY
+			}
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			create_wargoal = {
+				type = take_state_focus
+				target = ONY
+				generator = { 88 }
+			}
+			army_experience = 10
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# ===== Wsparcie Bobsuki w polskiej wojnie domowej =====
+	focus = {
+		id = TAR_badgers_stick_together
+		icon = GFX_focus_generic_support_the_left_right
+		x = 13
+		y = 1
+		cost = 5
+		prerequisite = { focus = TAR_who_put_me_in_charge }
+		available = {
+			TAR_can_aid_BOR = yes
+		}
+		bypass = {
+			has_global_flag = poland_civil_war_weapons_MOD
+			NOT = {
+				country_exists = BOR
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			set_country_flag = TAR_backs_BOR
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 1000
+				target = BOR
+			}
+			add_political_power = 25
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	focus = {
+		id = TAR_crates_of_paint
+		icon = GFX_focus_ARG_help_the_allies
+		x = 12
+		y = 2
+		cost = 5
+		prerequisite = { focus = TAR_badgers_stick_together }
+		available = {
+			TAR_can_aid_BOR = yes
+		}
+		bypass = {
+			has_global_flag = poland_civil_war_weapons_MOD
+			NOT = {
+				country_exists = BOR
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 50
+				producer = TAR
+			}
+			send_equipment = {
+				equipment = artillery_equipment
+				amount = 50
+				target = BOR
+			}
+			send_equipment = {
+				equipment = support_equipment
+				amount = 100
+				target = BOR
+			}
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	focus = {
+		id = TAR_easel_brigade
+		icon = GFX_focus_FIN_a_cry_for_help_2
+		x = 14
+		y = 2
+		cost = 5
+		prerequisite = { focus = TAR_badgers_stick_together }
+		available = {
+			TAR_can_aid_BOR = yes
+		}
+		bypass = {
+			has_global_flag = poland_civil_war_weapons_MOD
+			NOT = {
+				country_exists = BOR
+			}
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			BOR = {
+				add_manpower = 15000
+				army_experience = 15
+			}
+			army_experience = 5
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	focus = {
+		id = TAR_art_of_war_for_bobsuki
+		icon = GFX_goal_generic_military_sphere
+		x = 13
+		y = 3
+		cost = 7
+		prerequisite = { focus = TAR_crates_of_paint }
+		prerequisite = { focus = TAR_easel_brigade }
+		available = {
+			TAR_can_aid_BOR = yes
+		}
+		bypass = {
+			has_global_flag = poland_civil_war_weapons_MOD
+			NOT = {
+				country_exists = BOR
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			BOR = {
+				add_ideas = TAR_badger_aid_BOR
+			}
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	# ===== Osobne drzewko: wojna z Onyxem (pod głównym, tylko w trakcie wojny z ONY) =====
+	focus = {
+		id = TAR_war_with_the_onyx
+		icon = GFX_goal_generic_major_war
+		x = 9
+		y = 9
+		cost = 2
+		available = {
+			has_war_with = ONY
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_war_support = 0.05
+			add_timed_idea = {
+				idea = TAR_badger_offensive
+				days = 90
+			}
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = TAR_artillery_sketches
+		icon = GFX_goal_generic_army_artillery
+		x = 8
+		y = 10
+		cost = 3
+		prerequisite = { focus = TAR_war_with_the_onyx }
+		available = {
+			has_war_with = ONY
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 48
+				producer = TAR
+			}
+			add_tech_bonus = {
+				name = TAR_artillery_sketches
+				bonus = 0.5
+				uses = 1
+				category = artillery
+			}
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = TAR_cosplay_volunteers
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 10
+		y = 10
+		cost = 3
+		prerequisite = { focus = TAR_war_with_the_onyx }
+		available = {
+			has_war_with = ONY
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_manpower = 5000
+			add_war_support = 0.05
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = TAR_operations_room
+		icon = GFX_goal_generic_army_doctrines
+		x = 9
+		y = 11
+		cost = 3
+		prerequisite = { focus = TAR_artillery_sketches focus = TAR_cosplay_volunteers }
+		available = {
+			has_war_with = ONY
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			set_country_flag = TAR_onyx_ops_unlocked
+			unlock_decision_category_tooltip = TAR_onyx_war
+			army_experience = 10
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = TAR_final_brushstroke
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = 9
+		y = 12
+		cost = 3
+		prerequisite = { focus = TAR_operations_room }
+		available = {
+			has_war_with = ONY
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_timed_idea = {
+				idea = TAR_final_brushstroke_idea
+				days = 60
+			}
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	# ===== Osobne drzewko: integracja Bobsuki po wygranej wojnie domowej =====
+	focus = {
+		id = TAR_a_letter_to_bobsuki
+		icon = GFX_goal_generic_trade
+		x = 17
+		y = 1
+		cost = 5
+		available = {
+			TAR_BOR_won_civil_war = yes
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			puppet = BOR
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = TAR_joint_exhibition
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 17
+		y = 2
+		cost = 5
+		prerequisite = { focus = TAR_a_letter_to_bobsuki }
+		available = {
+			TAR_BOR_won_civil_war = yes
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			# przed wojną BOR nie ma stanów, więc zwykły tooltip był pusty
+			custom_effect_tooltip = TAR_joint_exhibition_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						is_owned_by = BOR
+					}
+					add_core_of = ROOT
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = TAR_merge_the_burrows
+		icon = GFX_goal_generic_national_unity
+		x = 17
+		y = 3
+		cost = 5
+		prerequisite = { focus = TAR_joint_exhibition }
+		available = {
+			TAR_BOR_won_civil_war = yes
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			# stały opis aneksji, bo przed wojną BOR nie istnieje
+			custom_effect_tooltip = TAR_merge_the_burrows_tt
+			hidden_effect = {
+				annex_country = {
+					target = BOR
+					transfer_troops = yes
+				}
+			}
+			add_ideas = TAR_bobsuki_integration
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	# po aneksji BOR już nie istnieje, więc bez warunku dostępności
+	focus = {
+		id = TAR_one_big_burrow
+		icon = GFX_goal_generic_neutrality_focus
+		x = 17
+		y = 4
+		cost = 5
+		prerequisite = { focus = TAR_merge_the_burrows }
+		search_filters = { FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			# stały opis zamiast pustego "usuń ideę", gdy idei jeszcze nie ma
+			custom_effect_tooltip = TAR_one_big_burrow_tt
+			hidden_effect = {
+				remove_ideas = TAR_bobsuki_integration
+			}
+			add_stability = 0.10
+			add_political_power = 50
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	# stary fokus testowy, zastąpiony drzewkiem Borsuk
+	# focus = {
+	#     id = TAR_test_focus
+	#     icon = GFX_goal_generic_political_pressure
+	#     x = 0
+	#     y = 0
+	#     cost = 1
+	#     completion_reward = {
+	#         add_political_power = 50
+	#     }
+	# }
+}

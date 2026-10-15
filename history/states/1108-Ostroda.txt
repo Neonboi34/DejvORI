@@ -1,0 +1,23 @@
+state = {
+	id = 1108
+	name = "STATE_1108"
+	manpower = 368108
+	state_category = rural
+
+	history = {
+
+		owner = NSE
+		add_core_of = NSE
+		
+		buildings = {
+			infrastructure = 3
+		}
+		
+	}
+
+	provinces={
+		13430 13432
+	}
+
+	local_supplies=12.0 
+}

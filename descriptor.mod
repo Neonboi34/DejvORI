@@ -1,0 +1,16 @@
+version="0.1"
+picture="thumbnail.png"
+tags={
+	"Alternative History"
+}
+replace_path="common/national_focus"
+replace_path="gfx/loadingscreens"
+replace_path="common/decisions"
+replace_path="common/bookmarks"
+replace_path="common/on_actions"
+replace_path="music"
+replace_path="common/ai_areas"
+replace_path="events"
+name="DejvORI"
+supported_version="1.19.3.0"
+remote_file_id="3816082401"

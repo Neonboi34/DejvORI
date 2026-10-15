@@ -1,0 +1,1010 @@
+NE_civil_war_hunt_NWE = {
+	enable = {
+		original_tag = NWE
+		has_global_flag = usa_civil_war_MOD
+	}
+	abort = {
+		NOT = { has_global_flag = usa_civil_war_MOD }
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "VER"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "VER"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "ALM"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "ALM"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "NEY"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NEY"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "CHV"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "CHV"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "FRG"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "FRG"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "HRD"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "HRD"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "IRF"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "IRF"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "KAP"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "KAP"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "NRU"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NRU"
+		value = 100
+	}
+}
+
+NE_civil_war_hunt_VER = {
+	enable = {
+		original_tag = VER
+		has_global_flag = usa_civil_war_MOD
+	}
+	abort = {
+		NOT = { has_global_flag = usa_civil_war_MOD }
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "NWE"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NWE"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "ALM"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "ALM"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "NEY"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NEY"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "CHV"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "CHV"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "FRG"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "FRG"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "HRD"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "HRD"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "IRF"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "IRF"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "KAP"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "KAP"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "NRU"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NRU"
+		value = 100
+	}
+}
+
+NE_civil_war_hunt_ALM = {
+	enable = {
+		original_tag = ALM
+		has_global_flag = usa_civil_war_MOD
+	}
+	abort = {
+		NOT = { has_global_flag = usa_civil_war_MOD }
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "NWE"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NWE"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "VER"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "VER"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "NEY"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NEY"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "CHV"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "CHV"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "FRG"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "FRG"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "HRD"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "HRD"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "IRF"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "IRF"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "KAP"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "KAP"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "NRU"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NRU"
+		value = 100
+	}
+}
+
+NE_civil_war_hunt_NEY = {
+	enable = {
+		original_tag = NEY
+		has_global_flag = usa_civil_war_MOD
+	}
+	abort = {
+		NOT = { has_global_flag = usa_civil_war_MOD }
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "NWE"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NWE"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "VER"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "VER"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "ALM"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "ALM"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "CHV"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "CHV"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "FRG"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "FRG"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "HRD"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "HRD"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "IRF"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "IRF"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "KAP"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "KAP"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "NRU"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NRU"
+		value = 100
+	}
+}
+
+NE_civil_war_hunt_CHV = {
+	enable = {
+		original_tag = CHV
+		has_global_flag = usa_civil_war_MOD
+	}
+	abort = {
+		NOT = { has_global_flag = usa_civil_war_MOD }
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "NWE"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NWE"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "VER"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "VER"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "ALM"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "ALM"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "NEY"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NEY"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "FRG"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "FRG"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "HRD"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "HRD"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "IRF"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "IRF"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "KAP"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "KAP"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "NRU"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NRU"
+		value = 100
+	}
+}
+
+NE_civil_war_hunt_FRG = {
+	enable = {
+		original_tag = FRG
+		has_global_flag = usa_civil_war_MOD
+	}
+	abort = {
+		NOT = { has_global_flag = usa_civil_war_MOD }
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "NWE"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NWE"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "VER"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "VER"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "ALM"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "ALM"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "NEY"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NEY"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "CHV"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "CHV"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "HRD"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "HRD"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "IRF"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "IRF"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "KAP"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "KAP"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "NRU"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NRU"
+		value = 100
+	}
+}
+
+NE_civil_war_hunt_HRD = {
+	enable = {
+		original_tag = HRD
+		has_global_flag = usa_civil_war_MOD
+	}
+	abort = {
+		NOT = { has_global_flag = usa_civil_war_MOD }
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "NWE"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NWE"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "VER"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "VER"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "ALM"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "ALM"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "NEY"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NEY"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "CHV"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "CHV"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "FRG"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "FRG"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "IRF"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "IRF"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "KAP"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "KAP"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "NRU"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NRU"
+		value = 100
+	}
+}
+
+NE_civil_war_hunt_IRF = {
+	enable = {
+		original_tag = IRF
+		has_global_flag = usa_civil_war_MOD
+	}
+	abort = {
+		NOT = { has_global_flag = usa_civil_war_MOD }
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "NWE"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NWE"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "VER"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "VER"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "ALM"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "ALM"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "NEY"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NEY"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "CHV"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "CHV"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "FRG"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "FRG"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "HRD"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "HRD"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "KAP"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "KAP"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "NRU"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NRU"
+		value = 100
+	}
+}
+
+NE_civil_war_hunt_KAP = {
+	enable = {
+		original_tag = KAP
+		has_global_flag = usa_civil_war_MOD
+	}
+	abort = {
+		NOT = { has_global_flag = usa_civil_war_MOD }
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "NWE"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NWE"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "VER"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "VER"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "ALM"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "ALM"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "NEY"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NEY"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "CHV"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "CHV"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "FRG"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "FRG"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "HRD"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "HRD"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "IRF"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "IRF"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "NRU"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NRU"
+		value = 100
+	}
+}
+
+NE_civil_war_hunt_NRU = {
+	enable = {
+		original_tag = NRU
+		has_global_flag = usa_civil_war_MOD
+	}
+	abort = {
+		NOT = { has_global_flag = usa_civil_war_MOD }
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "NWE"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NWE"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "VER"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "VER"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "ALM"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "ALM"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "NEY"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "NEY"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "CHV"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "CHV"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "FRG"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "FRG"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "HRD"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "HRD"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "IRF"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "IRF"
+		value = 100
+	}
+	ai_strategy = {
+		type = conquer
+		id = "KAP"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "KAP"
+		value = 100
+	}
+}
+

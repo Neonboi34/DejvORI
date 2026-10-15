@@ -1,0 +1,681 @@
+
+ORI_war = {
+
+	ORI_war_decision_1 = {
+
+		icon = GFX_decision_SWI_dismiss_council
+
+		allowed = {
+			tag = ORI
+		}
+
+		cost = 10
+	}
+}
+
+
+ORI_soj = {
+
+	ORI_invoke_the_alliance_of_oritopia = {
+
+		icon = GFX_decision_SWI_dismiss_council
+
+		allowed = {
+			tag = ORI
+		}
+
+		available = {
+			has_government = democratic
+			has_completed_focus = ORI_focus_soj
+			SUW = {
+				OR = {
+					has_government = ROOT
+					has_government = neutrality
+				}
+			}
+			SUW = { is_in_faction = no }
+			RYP = {
+				OR = {
+					has_government = ROOT
+					has_government = neutrality
+				}
+			}
+			RYP = { is_in_faction = no }
+			is_faction_leader = yes
+		}
+
+		cost = 5
+
+		fire_only_once = yes
+
+		visible = {
+			has_war = no
+			NOT = { has_war_with = SUW }
+			SUW = { is_in_faction = no }
+			NOT = { has_war_with = RYP }
+			RYP = { is_in_faction = no }
+		}
+
+		complete_effect = {
+			ORI = {
+				hidden_effect = {
+					save_event_target_as = alliance_inviter
+				}
+			}
+
+			SUW = {
+				country_event = {
+					id = generic.5
+					hours = 6
+				}
+			}
+
+			RYP = {
+				country_event = {
+					id = generic.5
+					hours = 6
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+ORI_annex_BLS = {
+
+    icon = GFX_decision_SWI_dismiss_council
+
+    allowed = {
+        tag = ORI
+    }
+
+    available = {
+    	custom_trigger_tooltip = {
+            tooltip = bls_iflu_ORI_SOJ_50
+            check_variable = {
+		global.ori_belarus_influence > 49
+			}
+        }
+        has_government = democratic
+        has_completed_focus = ORI_focus_soj
+
+        OR = {
+
+            # BLS still exists
+            AND = {
+                country_exists = BLS
+
+                NOT = {
+                    country_exists = BLR
+                }
+
+                any_neighbor_country = {
+                    original_tag = BLS
+                }
+            }
+
+            AND = {
+                NOT = {
+                    country_exists = BLS
+                }
+
+                country_exists = BLR
+
+                any_neighbor_country = {
+                    original_tag = BLR
+                }
+
+                BLR = {
+                    # All BLR-controlled states are BLS cores
+                    all_controlled_state = {
+                        is_core_of = BLS
+                    }
+                }
+            }
+        }
+    }
+
+    cost = 5
+
+    visible = {
+        has_war = no
+    }
+
+    fire_only_once = yes
+
+    complete_effect = {
+
+        if = {
+            limit = {
+                country_exists = BLS
+                NOT = {
+                    country_exists = BLR
+                }
+                any_neighbor_country = { original_tag = BLS }
+            }
+
+            annex_country = {
+                target = BLS
+                transfer_troops = yes
+            }
+
+            add_state_core = 94
+            add_state_core = 95
+            add_state_core = 96
+            add_state_core = 194
+            add_state_core = 204
+            add_state_core = 206
+            add_state_core = 207
+        }
+
+        else_if = {
+            limit = {
+                NOT = {
+                    country_exists = BLS
+                }
+
+                country_exists = BLR
+                any_neighbor_country = { original_tag = BLR }
+            }
+
+            BLR = {
+                every_core_state = {
+                    transfer_state_to = ORI
+                    add_core_of = ORI
+                }
+            }
+
+            annex_country = {
+                target = BLR
+                transfer_troops = yes
+            }
+        }
+    }
+
+    ai_will_do = {
+        base = 1000
+		}
+	}
+}
+
+ORI_bop = {
+
+	ORI_support_left_side = {
+		icon = GFX_decision_eng_trade_unions_support
+		visible = {
+			always = yes
+		}
+		available = {
+			has_country_flag = choosed_ori
+			power_balance_value = {
+				id = ORI_political_balance
+				value > -1
+			}
+		}
+
+		cost = 50
+		days_remove = 14
+		days_re_enable = 7
+
+		complete_effect = {
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+			has_country_flag = choosed_ori
+			factor = 2
+			}
+			modifier = {
+			factor = -10
+			has_country_flag = choosed_haj
+				}
+			}
+		}
+
+	ORI_support_right_side = {
+		icon = GFX_decision_eng_trade_unions_support
+		visible = {
+			always = yes
+		}
+		available = {
+			has_country_flag = choosed_haj
+			power_balance_value = {
+				id = ORI_political_balance
+				value < 1
+			}
+		}
+    cost = 50
+    days_remove = 14
+	days_re_enable = 7
+
+		complete_effect = {
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = 0.05
+			}
+		}
+	}
+
+		ORI_support_right_side_test = {
+		icon = GFX_decision_eng_trade_unions_support
+		visible = {
+			always = yes
+		}
+		available = {
+		is_ai = no
+		}
+    cost = 50
+
+		complete_effect = {
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = 0.5
+			}
+		}
+	}
+
+			ORI_support_left_side_test = {
+		icon = GFX_decision_eng_trade_unions_support
+		visible = {
+			always = yes
+		}
+		available = {
+		is_ai = no
+		}
+    cost = 50
+
+		complete_effect = {
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.5
+			}
+		}
+	}
+
+ORI_left_side_timer = {
+    icon = GFX_decision_eng_trade_unions_support
+
+	activation = {
+	has_country_flag = choosed_ori
+
+	        NOT = {
+            OR = {
+                has_country_flag = win_haj
+                has_country_flag = win_ori
+            }
+        }
+	}
+
+    available = {
+	NOT = {
+        OR = {
+            has_country_flag = choosed_haj
+            has_country_flag = choosed_ori
+        }
+	}
+
+        NOT = {
+            OR = {
+                has_country_flag = win_haj
+                has_country_flag = win_ori
+            }
+        }
+    }
+
+    days_mission_timeout = 45
+
+    timeout_effect = {
+        add_power_balance_value = {
+            id = ORI_political_balance
+            value = 0.05
+        }
+
+	activate_mission = ORI_left_side_timer
+
+		}
+	}
+
+ORI_right_side_timer = {
+    icon = GFX_decision_eng_trade_unions_support
+
+	activation = { has_country_flag = choosed_haj }
+
+    available = {
+	NOT = {
+        OR = {
+            has_country_flag = choosed_haj
+            has_country_flag = choosed_ori
+        }
+	}
+
+        NOT = {
+            OR = {
+                has_country_flag = win_haj
+                has_country_flag = win_ori
+            }
+        }
+    }
+
+    days_mission_timeout = 45
+
+    timeout_effect = {
+        add_power_balance_value = {
+            id = ORI_political_balance
+            value = -0.05
+        }
+
+	activate_mission = ORI_right_side_timer
+
+		}
+	}
+
+ORI_elections_timer = {
+    icon = GFX_decision_SWI_dismiss_council
+
+    activation = {
+        OR = {
+            has_country_flag = choosed_haj
+            has_country_flag = choosed_ori
+        }
+    }
+
+    available = {
+	NOT = {
+        OR = {
+            has_country_flag = choosed_haj
+            has_country_flag = choosed_ori
+        }
+	}
+
+        NOT = {
+            OR = {
+                has_country_flag = win_haj
+                has_country_flag = win_ori
+            }
+        }
+    }
+
+    days_mission_timeout = 240
+	fire_only_once = yes
+
+    timeout_effect = {
+        if = {
+            limit = {
+                is_power_balance_in_range = {
+                    id = ORI_political_balance
+                    range < ORI_centre_range
+                }
+            }
+
+            country_event = ORI_elections.1
+            set_country_flag = win_ori
+        }
+
+        else_if = {
+            limit = {
+                is_power_balance_in_range = {
+                    id = ORI_political_balance
+                    range > ORI_centre_range
+                }
+            }
+
+            country_event = ORI_elections.2
+            set_country_flag = win_haj
+        }
+    }
+}
+
+		ORI_support_left_side_unlock1 = {
+		icon = GFX_decision_eng_trade_unions_support
+		visible = {
+			has_country_flag = choosed_ori
+		}
+		available = {
+			has_country_flag = choosed_ori_mainfocus1
+		}
+
+		cost = 25
+		days_remove = 28
+		days_re_enable = 28
+
+		complete_effect = {
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.10
+			}
+		}
+	}
+}
+
+ORI_shop = {
+
+	ORI_shop_build = {
+
+		icon = GFX_decision_generic_industry
+
+		allowed = {
+			tag = ORI
+		}
+
+		available = {
+			has_government = democratic
+			has_completed_focus = ORI_focus_33
+		}
+
+		cost = 50
+		days_remove = 28
+		days_re_enable = 28
+
+		complete_effect = {
+				every_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				random_select_amount = 1
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = {
+    type = arms_factory
+    level = 1
+    instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 80
+		}
+	}
+
+	ORI_shop_build1 = {
+
+		icon = GFX_decision_SWI_dismiss_council
+
+		allowed = {
+			tag = ORI
+		}
+
+		available = {
+			has_government = democratic
+			has_completed_focus = ORI_focus_33
+		}
+
+		cost = 25
+		days_remove = 28
+		days_re_enable = 28
+
+		complete_effect = {
+		 random_owned_controlled_state = {
+
+            limit = {
+                is_fully_controlled_by = ROOT
+
+                free_building_slots = {
+                    building = arms_factory
+                    size > 0
+                    include_locked = yes
+                }
+            }
+				#random_select_amount = 1 # wyłączone: nie działa w random_
+				add_extra_state_shared_building_slots = 2
+			}
+		}
+
+		ai_will_do = {
+			base = 40
+		}
+	}
+	ORI_shop_build2 = {
+
+		icon = GFX_decision_SWI_dismiss_council
+
+		allowed = {
+			tag = ORI
+		}
+
+		available = {
+			has_government = democratic
+			has_completed_focus = ORI_focus_33
+		}
+
+		cost = 40
+		days_re_enable = 180
+
+		complete_effect = {
+			add_timed_idea = {
+            idea = ORI_ori15
+            days = 90
+			}
+		}
+
+		ai_will_do = {
+			base = 80
+		}
+	}
+	ORI_shop_build3 = {
+
+		icon = GFX_decision_SWI_dismiss_council
+
+		allowed = {
+			tag = ORI
+		}
+
+		available = {
+			has_government = democratic
+			has_completed_focus = ORI_focus_33
+		}
+
+		cost = 65
+		days_re_enable = 120
+
+		complete_effect = {
+			add_timed_idea = {
+            idea = ORI_ori14
+            days = 60
+        }
+	}
+
+			ai_will_do = {
+			base = 100
+			modifier = {
+				any_owned_state = { # sloty sprawdza się w stanie
+	free_building_slots = {
+    building = arms_factory
+    size > 2
+    include_locked = yes
+				}
+				}
+			factor = 2
+			}
+			modifier = {
+				NOT = { # żaden stan bez wolnego slotu
+					any_owned_state = {
+	free_building_slots = {
+    building = arms_factory
+    size > 0
+    include_locked = yes
+				}
+					}
+				}
+			factor = 0 # było -10 (ujemne wagi nie działają)
+			}
+		}
+	}
+}
+
+# przeniesione do POL_civil_war_decisions.txt (POL_cw_ORI_WSC_guns)
+# ORI_poland = {
+# 
+# 	ORI_poland_war_1 = {
+# 
+# 		icon = GFX_decision_SWI_dismiss_council
+# 
+# 		allowed = {
+# 			tag = ORI
+# 		}
+# 
+# 		visible = {
+# 		has_global_flag = poland_civil_war_weapons_MOD
+# 		country_exists = WSC
+# 		WSC = {
+# 		has_war = yes
+# 			}
+# 		}
+# 
+# 		# bez available decyzja zawsze była zielona
+# 		available = {
+# 			has_political_power > 14.99
+# 			has_equipment = {
+# 				infantry_equipment > 499
+# 			}
+# 		}
+# 
+# 		days_remove = 3
+# 		days_re_enable = 35
+# 
+# 		custom_cost_text = has_500_guns_15_political_power
+# 
+# 		custom_cost_trigger = {
+# 			has_political_power > 14.99 # było > 14, przy 14.5 PP schodziło na minus
+# 			has_equipment = {
+# 			infantry_equipment > 499
+# 				}
+# 			}
+# 
+# 		complete_effect = {
+# 		add_political_power = -15 # custom cost nie zabiera PP sam
+# 		ORI = {
+# 		send_equipment = {
+# 		equipment = infantry_equipment
+# 		amount = 500
+# 		target = WSC
+# 			}
+# 		}
+# 	}
+# 
+# 
+# 	ai_will_do = {
+#     base = 100
+# 
+#     modifier = {
+#         factor = 0 # było -100 (ujemne wagi nie działają)
+#         WSC = {
+# 		has_equipment = {
+# 		infantry_equipment > 500
+# 						}
+# 					}
+# 				}
+# 			}
+# 		}
+# 	}

@@ -1,0 +1,20 @@
+# Tarnów może pomagać Bobsuki w polskiej wojnie domowej
+TAR_can_aid_BOR = {
+	has_global_flag = poland_civil_war_weapons_MOD
+	country_exists = BOR
+	BOR = {
+		has_war = yes
+	}
+	NOT = {
+		has_war_with = BOR
+	}
+}
+
+# Bobsuki wygrało polską wojnę domową (po wygranej przegrani są aneksowani, więc zostaje tylko zwycięzca)
+TAR_BOR_won_civil_war = {
+	has_global_flag = POL_civil_war_won_MOD
+	country_exists = BOR
+	NOT = {
+		has_war_with = BOR
+	}
+}

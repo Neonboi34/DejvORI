@@ -1,0 +1,18 @@
+on_actions = {
+    on_startup = {
+        effect = {
+        POL = {
+            country_event = {
+                id = POL_civil_war.1
+                days = 200
+                }
+            }
+        WSC = {
+            country_event = {
+                id = POL_civil_war.2
+                days = 25
+                }
+            }
+        }
+    }
+}

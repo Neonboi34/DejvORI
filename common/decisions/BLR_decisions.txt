@@ -1,0 +1,436 @@
+ORI_BELARUS_INFLUENCE_CATEGORY = {
+
+	# ============================================================
+	# ORITOPIA
+	# ============================================================
+
+	ORI_expand_belarus_influence = {
+
+		icon = generic_political_discourse
+
+		allowed = {
+			tag = ORI
+		}
+
+		visible = {
+			tag = ORI
+		}
+
+		# The variable we TAKE influence from must have at least 5% left,
+		# otherwise it would drop below 0% (and the gainer would exceed 100%).
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BLS_INF_REQ_BLS_TT
+				check_variable = { global.bls_belarus_influence > 4 }
+			}
+		}
+
+		cost = 45
+
+		days_remove = 25
+
+		complete_effect = {
+
+			custom_effect_tooltip = ORI_expand_belarus_influence_TT
+
+			add_to_variable = { global.ori_belarus_influence = 5 }
+			add_to_variable = { global.bls_belarus_influence = -5 }
+
+			# Safety net: keeps every value in 0-100 and the total at 100.
+			hidden_effect = {
+				BLS_repair_belarus_influence = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+
+	ORI_counter_russian_influence_small = {
+
+		icon = generic_political_discourse
+
+		allowed = {
+			tag = ORI
+		}
+
+		visible = {
+			tag = ORI
+		}
+
+		# The variable we TAKE influence from must have at least 10% left,
+		# otherwise it would drop below 0% (and the gainer would exceed 100%).
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BLS_INF_REQ_SOV_small_TT
+				check_variable = { global.sov_belarus_influence > 4 }
+			}
+		}
+
+		cost = 45
+
+		days_remove = 30
+
+		complete_effect = {
+
+			custom_effect_tooltip = ORI_counter_russian_influence_small_TT
+
+			add_to_variable = { global.ori_belarus_influence = 5 }
+			add_to_variable = { global.sov_belarus_influence = -5 }
+
+			# Safety net: keeps every value in 0-100 and the total at 100.
+			hidden_effect = {
+				BLS_repair_belarus_influence = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 50
+			 modifier = {
+ 			   factor = 50
+  			  check_variable = { global.sov_belarus_influence > 24 }
+  			}
+		}
+	}
+
+ORI_counter_russian_influence_big = {
+
+		icon = generic_political_discourse
+
+		allowed = {
+			tag = ORI
+		}
+
+		visible = {
+			tag = ORI
+		}
+
+		# The variable we TAKE influence from must have at least 10% left,
+		# otherwise it would drop below 0% (and the gainer would exceed 100%).
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BLS_INF_REQ_SOV_big_TT
+				check_variable = { global.sov_belarus_influence > 9 }
+			}
+		}
+
+		cost = 60
+
+		days_remove = 55
+
+		complete_effect = {
+
+			custom_effect_tooltip = ORI_counter_russian_influence_big_TT
+
+			add_to_variable = { global.ori_belarus_influence = 10 }
+			add_to_variable = { global.sov_belarus_influence = -10 }
+
+			# Safety net: keeps every value in 0-100 and the total at 100.
+			hidden_effect = {
+				BLS_repair_belarus_influence = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 50
+			 modifier = {
+ 			   factor = 100
+  			  check_variable = { global.sov_belarus_influence > 24 }
+  			}
+		}
+	}
+
+	ORI_invest_influence = {
+
+		icon = generic_political_discourse
+
+		allowed = {
+			tag = ORI
+		}
+
+		visible = {
+			tag = ORI
+		}
+
+		# The variable we TAKE influence from must have at least 10% left,
+		# otherwise it would drop below 0% (and the gainer would exceed 100%).
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BLS_INF_REQ_ORI_TT
+				check_variable = { global.ori_belarus_influence > 4 }
+			}
+		}
+
+		cost = 15
+
+		days_remove = 260
+
+		complete_effect = {
+
+			custom_effect_tooltip = ORI_invest_influence_TT
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			add_offsite_building = { type = industrial_complex level = 1 }
+			add_timed_idea = {
+				idea = ORI_milk
+				days = 60
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+			 modifier = {
+ 			   factor = -100
+  			  check_variable = { global.sov_belarus_influence > 24 }
+  			}
+			modifier = {
+ 			   factor = -100
+  			  check_variable = { global.bls_belarus_influence > 24 }
+  			}
+			modifier = {
+ 			   factor = 5
+  			  check_variable = { global.sov_belarus_influence < 26 }
+			  check_variable = { global.bls_belarus_influence < 26 }
+  			}
+		}
+	}
+
+
+	# ============================================================
+	# RUSSIA
+	# ============================================================
+
+	SOV_expand_belarus_influence = {
+
+		icon = generic_political_discourse
+
+		allowed = {
+			tag = SOV
+		}
+
+		visible = {
+			tag = SOV
+		}
+
+		# The variable we TAKE influence from must have at least 5% left,
+		# otherwise it would drop below 0% (and the gainer would exceed 100%).
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BLS_INF_REQ_BLS_TT
+				check_variable = { global.bls_belarus_influence > 4 }
+			}
+		}
+
+		cost = 65
+
+		days_remove = 30
+
+		complete_effect = {
+
+			custom_effect_tooltip = SOV_expand_belarus_influence_TT
+
+			add_to_variable = { global.sov_belarus_influence = 5 }
+			add_to_variable = { global.bls_belarus_influence = -5 }
+
+			# Safety net: keeps every value in 0-100 and the total at 100.
+			hidden_effect = {
+				BLS_repair_belarus_influence = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+
+	SOV_counter_oritopian_influence = {
+
+		icon = generic_political_discourse
+
+		allowed = {
+			tag = SOV
+		}
+
+		visible = {
+			tag = SOV
+		}
+
+		# The variable we TAKE influence from must have at least 5% left,
+		# otherwise it would drop below 0% (and the gainer would exceed 100%).
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BLS_INF_REQ_ORI_TT
+				check_variable = { global.ori_belarus_influence > 4 }
+			}
+		}
+
+		cost = 100
+
+		days_remove = 65
+
+		complete_effect = {
+
+			custom_effect_tooltip = SOV_counter_oritopian_influence_TT
+
+			add_to_variable = { global.sov_belarus_influence = 5 }
+			add_to_variable = { global.ori_belarus_influence = -5 }
+
+			# Safety net: keeps every value in 0-100 and the total at 100.
+			hidden_effect = {
+				BLS_repair_belarus_influence = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SOV_invade_BLS = {
+
+		icon = generic_political_discourse
+
+		allowed = {
+			tag = SOV
+		}
+
+		visible = {
+			tag = SOV
+		}
+
+		cancel_trigger = {
+		OR = {
+			has_war_with = BLS
+			check_variable = { global.sov_belarus_influence < 50 }
+		}
+	}
+
+		# The variable we TAKE influence from must have at least 5% left,
+		# otherwise it would drop below 0% (and the gainer would exceed 100%).
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BLS_INF_REQ_SOV_2_TT
+				check_variable = { global.sov_belarus_influence > 49 }
+			}
+		}
+
+		cost = 75
+
+		days_remove = 45
+
+		remove_effect  = {
+
+		custom_effect_tooltip = SOV_invade_belarus_TT
+
+		hidden_effect = {
+		declare_war_on = {
+        target = BLS
+        type = annex_everything
+			}
+		news_event = {
+		id = BLR_russian_war.1
+		random_hours = 2
+			}
+		}
+	}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+
+	# ============================================================
+	# BELARUS
+	# ============================================================
+
+	BLS_reassert_belarusian_influence_from_ori = {
+
+		icon = generic_political_discourse
+
+		allowed = {
+			tag = BLS
+		}
+
+		visible = {
+			tag = BLS
+		}
+
+		# The variable we TAKE influence from must have at least 5% left,
+		# otherwise it would drop below 0% (and the gainer would exceed 100%).
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BLS_INF_REQ_ORI_TT
+				check_variable = { global.ori_belarus_influence > 4 }
+			}
+		}
+
+		cost = 120
+
+		days_remove = 65
+
+		complete_effect = {
+
+			custom_effect_tooltip = BLS_reassert_belarusian_influence_from_ori_TT
+
+			add_to_variable = { global.bls_belarus_influence = 5 }
+			add_to_variable = { global.ori_belarus_influence = -5 }
+
+			# Safety net: keeps every value in 0-100 and the total at 100.
+			hidden_effect = {
+				BLS_repair_belarus_influence = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+
+	BLS_reassert_belarusian_influence_from_sov = {
+
+		icon = generic_political_discourse
+
+		allowed = {
+			tag = BLS
+		}
+
+		visible = {
+			tag = BLS
+		}
+
+		# The variable we TAKE influence from must have at least 5% left,
+		# otherwise it would drop below 0% (and the gainer would exceed 100%).
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BLS_INF_REQ_SOV_TT
+				check_variable = { global.sov_belarus_influence > 4 }
+			}
+		}
+
+		cost = 80
+
+		days_remove = 60
+
+		complete_effect = {
+
+			custom_effect_tooltip = BLS_reassert_belarusian_influence_from_sov_TT
+
+			add_to_variable = { global.bls_belarus_influence = 5 }
+			add_to_variable = { global.sov_belarus_influence = -5 }
+
+			# Safety net: keeps every value in 0-100 and the total at 100.
+			hidden_effect = {
+				BLS_repair_belarus_influence = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

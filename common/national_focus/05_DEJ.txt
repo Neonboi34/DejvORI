@@ -1,0 +1,3599 @@
+focus_tree = {
+	id = dejvonia_focus
+
+	country = {
+		base = 0
+		modifier = {
+			add = 100
+			original_tag = DEJ
+		}
+	}
+
+	continuous_focus_position = { x = 0 y = 4000 }
+
+	focus = {
+		id = DEJ_focus_28
+		icon = GFX_goal_generic_demand_territory
+		x = 1
+		y = 1
+		cost = 2
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus DEJ_focus_28"
+			add_political_power = 25
+			army_experience = 50
+			send_embargo = NSP
+		}
+
+		ai_will_do = {
+			base = 1000
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_29
+		icon = GFX_focus_AUS_raid_military_storages
+		x = 0
+		y = 2
+		cost = 1
+		prerequisite = { focus = DEJ_focus_28 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			capital_scope = {
+			create_unit = {
+			division = "name = \"Dejvo\" division_template = \"Dejvoniec\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = ROOT  count = 3
+			}
+					}
+						add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = 1000
+						producer = DEJ
+						}
+				}
+
+		ai_will_do = {
+			base = 1000
+			}
+		}
+
+	focus = {
+		id = DEJ_focus_30
+		icon = GFX_focus_generic_provoke_border_clashes
+		x = 2
+		y = 2
+		cost = 1
+		prerequisite = { focus = DEJ_focus_28 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 100
+				add_popularity = {
+				ideology = neutrality
+				popularity = 0.05
+			}
+			    add_state_claim = 763
+			    add_state_claim = 1085
+			    add_state_claim = 1086
+			    add_state_claim = 1107
+			    add_state_claim = 1108
+			    add_state_claim = 1087
+			    country_event = NSP_invasion.2
+		}
+
+		ai_will_do = {
+			base = 1000
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_31
+		icon = GFX_focus_generic_sympathetic_judges
+		x = 1
+		y = 3
+		cost = 2
+		prerequisite = { focus = DEJ_focus_29 }
+		prerequisite = { focus = DEJ_focus_30 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus DEJ_focus_31"
+			add_manpower = 670000
+			army_experience = 50
+			add_command_power = 50
+		}
+
+		ai_will_do = {
+			base = 1000
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_32
+		icon = GFX_focus_generic_strike_at_democracy2
+
+		available = {
+	OR = {
+		has_war_with = NSP
+		has_war_with = NSE
+		country_exists = NSP
+		country_exists = NSE
+		}
+	}
+
+		x = 1
+		y = 4
+		cost = 2
+		prerequisite = { focus = DEJ_focus_31 }
+		bypass_if_unavailable = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+completion_reward = {
+    add_ideas = DEJ_fas
+
+    custom_effect_tooltip = DEJ_manifest_dejvonia_tt
+    hidden_effect = { # przeniesione do completion_reward — wcześniej było poza nim i nie działało
+    country_event = {
+        id = NSP_invasion.1
+        days = 60
+			}
+		}
+    }
+
+		ai_will_do = {
+			base = 1000
+			modifier = {
+			has_war_with = NSP
+			factor = 4
+				}
+			}
+		}
+
+	focus = {
+		id = DEJ_focus_33
+		icon = GFX_focus_generic_support_the_left_right
+		x = 1
+		y = 5
+		cost = 1
+		prerequisite = { focus = DEJ_focus_32 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+			available = {
+			NOT = {
+			country_exists = NSP
+			country_exists = NSE
+			}
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus DEJ_focus_33"
+			complete_national_focus = NSP_is_no_more
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	focus = {
+		id = Dejv_Idea
+		icon = GFX_focus_generic_reduce_unneccessary_expenditure
+		x = 8
+		y = 2
+		cost = 5
+		prerequisite = { focus = NSP_is_no_more }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			every_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				random_select_amount = 2
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+	}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	focus = {
+		id = Dejv_Methods
+		icon = GFX_focus_focus_fra_maquis
+		x = 19
+		y = 2
+		cost = 5
+		prerequisite = { focus = NSP_is_no_more }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			army_experience = 25
+						add_manpower = 10000
+						division_template = {
+							name = "DejvonicaLegionarre"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+			   		infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+			  		infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					artillery = { x = 0 y = 1 }
+				}
+						}
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	focus = {
+		id = NSP_is_no_more
+		icon = GFX_focus_SWE_neither_death_nor_dishonor
+		x = 14
+		y = 0
+		cost = 700
+		mutually_exclusive = { focus = DEJ_alt1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			always = no
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus NSP_is_no_more"
+			remove_ideas = {
+			DEJ_neg3
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_37
+		icon = GFX_focus_generic_tank_air_support
+		x = 10
+		y = 3
+		cost = 5
+		prerequisite = { focus = Dejv_Idea }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+										limit = {
+											free_building_slots = {
+												building = arms_factory
+												size > 0
+												include_locked = yes
+											}
+											OR = {
+												is_in_home_area = yes
+												NOT = {
+													owner = {
+														any_owned_state = {
+															free_building_slots = {
+																building = arms_factory
+																size > 0
+																include_locked = yes
+															}
+															is_in_home_area = yes
+														}
+													}
+												}
+											}
+										}
+										add_extra_state_shared_building_slots = 3
+										add_building_construction = {
+											type = arms_factory
+											level = 3
+											instant_build = yes
+										}
+	add_resource = {
+    type = tungsten
+    amount = 6
+				}
+									}
+						add_tech_bonus = {
+							name = interwar_artillery
+							bonus = 0.5
+							uses = 1
+							category = artillery
+						}
+						add_tech_bonus = {
+							name = improved_infantry_weapons
+							bonus = 0.5
+							uses = 1
+							category = infantry_weapons
+						}
+		}
+
+		ai_will_do = {
+			base = 70
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_38
+		icon = GFX_focus_generic_stockpile_currency
+		x = 8
+		y = 3
+		cost = 5
+		prerequisite = { focus = Dejv_Idea }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+													limit = {
+														free_building_slots = {
+															building = industrial_complex
+															size > 0
+															include_locked = yes
+														}
+														OR = {
+															is_in_home_area = yes
+															NOT = {
+																owner = {
+																	any_owned_state = {
+																		free_building_slots = {
+																			building = industrial_complex
+																			size > 0
+																			include_locked = yes
+																		}
+																		is_in_home_area = yes
+																	}
+																}
+															}
+														}
+													}
+													add_extra_state_shared_building_slots = 3
+													add_building_construction = {
+														type = industrial_complex
+														level = 3
+														instant_build = yes
+													}
+add_resource = {
+    type = coal
+    amount = 4
+}
+add_resource = {
+    type = steel
+    amount = 3
+}
+	}
+						add_research_slot = 1
+		}
+
+		ai_will_do = {
+			base = 80
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_39
+		icon = GFX_focus_generic_uranium_extraction
+		x = 6
+		y = 3
+		cost = 5
+		prerequisite = { focus = Dejv_Idea }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+add_resource = {
+    type = steel
+    amount = 8
+}
+			add_extra_state_shared_building_slots = 2
+			}
+			random_owned_controlled_state = {
+add_resource = {
+    type = steel
+    amount = 5
+}
+			add_extra_state_shared_building_slots = 2
+			}
+			random_owned_controlled_state = {
+add_resource = {
+    type = steel
+    amount = 2
+}
+add_resource = {
+    type = aluminium
+    amount = 12
+}
+			add_extra_state_shared_building_slots = 2
+			}
+			add_tech_bonus = {
+				name = improved_machine_tools
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+	}
+
+		ai_will_do = {
+			base = 70
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_40
+		icon = GFX_focus_generic_little_entente
+		x = 18
+		y = 3
+		cost = 5
+		prerequisite = { focus = Dejv_Methods }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			capital_scope = {
+			create_unit = {
+			division = "name = \"Dejvo\" division_template = \"Dejvoniec\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = ROOT  count = 6
+			}
+		}
+																					    add_equipment_to_stockpile = {
+																					    type = infantry_equipment
+																					    amount = 500
+																					    producer = DEJ
+																					}
+																					    add_equipment_to_stockpile = {
+																					    type = artillery_equipment
+																					    amount = 50
+																					    producer = DEJ
+																					}
+																					army_experience = 15
+
+		}
+
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_41
+		icon = GFX_focus_generic_little_entente
+		x = 20
+		y = 3
+		cost = 5
+		prerequisite = { focus = Dejv_Methods }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			capital_scope = {
+				create_unit = { 
+				division = "name = \"Dejvo\" division_template = \"Dejvoniec\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = ROOT count = 6
+											}
+										}
+																					    add_equipment_to_stockpile = {
+																					    type = infantry_equipment
+																					    amount = 500
+																					    producer = DEJ
+																					}
+																					    add_equipment_to_stockpile = {
+																					    type = artillery_equipment
+																					    amount = 50
+																					    producer = DEJ
+																					}
+																					army_experience = 15
+																				}
+
+
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_42
+		icon = GFX_goal_fortify_the_westwall
+		x = 18
+		y = 4
+		cost = 5
+		prerequisite = { focus = DEJ_focus_40 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_ai_strategy = {
+		type = building_target
+		id = bunker
+		value = 3
+	}
+			1083 = {
+				add_building_construction = {
+					type = bunker
+					level = 3
+					province = {
+						id = 9327
+					}
+					instant_build = yes
+				}
+			}
+			1082 = {
+				add_building_construction = {
+					type = bunker
+					level = 3
+					province = {
+						id = 11386
+					}
+					instant_build = yes
+				}
+			}
+			1083 = {
+			create_unit = {
+			division = "name = \"Dejvo\" division_template = \"Dejvoniec\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = ROOT  count = 6
+					}
+				}
+																					    add_equipment_to_stockpile = {
+																					    type = infantry_equipment
+																					    amount = 500
+																					    producer = DEJ
+																					}
+																					    add_equipment_to_stockpile = {
+																					    type = artillery_equipment
+																					    amount = 50
+																					    producer = DEJ
+																					}
+																					army_experience = 15
+																	}
+
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_43
+		icon = GFX_goal_demand_sudetenland
+		x = 20
+		y = 4
+		cost = 5
+		prerequisite = { focus = DEJ_focus_41 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_ideas = DEJ_agr
+			1083 = {
+			create_unit = {
+											division = "name = \"Dejvo\" division_template = \"Dejvoniec\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = ROOT  count = 6
+						}
+					}
+																					    add_equipment_to_stockpile = {
+																					    type = infantry_equipment
+																					    amount = 500
+																					    producer = DEJ
+																					}
+																					    add_equipment_to_stockpile = {
+																					    type = artillery_equipment
+																					    amount = 50
+																					    producer = DEJ
+																					}
+																					army_experience = 15
+																				}
+									
+
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = No_more_Szczypiorks
+		icon = GFX_focus_SIA_sideline_disloyal_officers
+		available = { has_country_flag = baltic_pacified }
+		x = 22
+		y = 4
+		cost = 4
+		prerequisite = { focus = DEJ_focus_41 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		remove_ideas = {
+		DEJ_neg2
+			}
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_45
+		icon = GFX_focus_generic_tank_production
+		x = 10
+		y = 4
+		cost = 5
+		prerequisite = { focus = DEJ_focus_37 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+													limit = {
+														free_building_slots = {
+															building = arms_factory
+															size > 0
+															include_locked = yes
+														}
+														OR = {
+															is_in_home_area = yes
+															NOT = {
+																owner = {
+																	any_owned_state = {
+																		free_building_slots = {
+																			building = arms_factory
+																			size > 0
+																			include_locked = yes
+																		}
+																		is_in_home_area = yes
+																	}
+																}
+															}
+														}
+													}
+	add_resource = {
+    type = coal
+    amount = 8
+}
+													add_extra_state_shared_building_slots = 3
+													add_building_construction = {
+														type = arms_factory
+														level = 3
+														instant_build = yes
+													}
+add_resource = {
+    type = steel
+    amount = 4
+}
+												}
+			
+		}
+
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_46
+		icon = GFX_SOV_reverse_the_collectivization_process_ccp_2d_sov_compatibility
+		x = 8
+		y = 4
+		cost = 5
+		prerequisite = { focus = DEJ_focus_38 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			every_core_state = {
+				limit = {
+				NOT = {
+				has_state_flag = choosen_for_dejvelompment
+				}
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				random_select_amount = 2
+				set_state_flag = choosen_for_dejvelompment
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 80
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_47
+		icon = GFX_focus_generic_public_works
+		x = 6
+		y = 4
+		cost = 5
+		prerequisite = { focus = DEJ_focus_39 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+							limit = {
+								free_building_slots = {
+									building = industrial_complex
+									size > 1
+									include_locked = yes
+								}
+								OR = {
+									is_in_home_area = yes
+									NOT = {
+										owner = {
+											any_owned_state = {
+												free_building_slots = {
+													building = industrial_complex
+													size > 1
+													include_locked = yes
+												}
+												is_in_home_area = yes
+											}
+										}
+									}
+								}
+							}
+							add_extra_state_shared_building_slots = 2
+							add_building_construction = {
+								type = industrial_complex
+								level = 2
+								instant_build = yes
+							}
+						}
+						random_owned_controlled_state = {
+							limit = {
+								free_building_slots = {
+									building = dockyard
+									size > 1
+									include_locked = yes
+								}
+								OR = {
+									is_in_home_area = yes
+									NOT = {
+										owner = {
+											any_owned_state = {
+												free_building_slots = {
+													building = industrial_complex
+													size > 1
+													include_locked = yes
+												}
+												is_in_home_area = yes
+											}
+										}
+									}
+								}
+							}
+							add_extra_state_shared_building_slots = 2
+							add_building_construction = {
+								type = infrastructure
+								level = 2
+								instant_build = yes
+							}
+						}
+						if = {
+							limit = {
+								NOT = {
+									any_owned_state = {
+										dockyard > 0
+										free_building_slots = {
+											building = dockyard
+											size > 2
+											include_locked = yes
+										}
+									}
+								}
+								any_owned_state = {
+									is_coastal = yes
+								}
+							}
+							random_owned_controlled_state = {
+								limit = {
+									is_coastal = yes
+									free_building_slots = {
+										building = dockyard
+										size > 2
+										include_locked = yes
+									}
+								}
+								add_extra_state_shared_building_slots = 3
+								add_building_construction = {
+									type = dockyard
+									level = 3
+									instant_build = yes
+								}
+							}
+							set_country_flag = naval_effort_built
+						}
+						if = {
+							limit = {
+								NOT = { has_country_flag = naval_effort_built }
+								any_owned_state = {
+									dockyard > 0
+									free_building_slots = {
+										building = dockyard
+										size > 2
+										include_locked = yes
+									}
+								}
+							}
+							random_owned_controlled_state = {
+								limit = {
+									dockyard > 0
+									free_building_slots = {
+										building = dockyard
+										size > 2
+										include_locked = yes
+									}
+								}
+								add_extra_state_shared_building_slots = 3
+								add_building_construction = {
+									type = dockyard
+									level = 3
+									instant_build = yes
+								}
+							}
+							set_country_flag = naval_effort_built
+						}
+						if = {
+							limit = {
+								NOT = { has_country_flag = naval_effort_built }
+								NOT = {
+									any_owned_state = {
+										free_building_slots = {
+											building = dockyard
+											size > 2
+											include_locked = yes
+										}
+									}
+								}
+							}
+							random_state = {
+								limit = {
+									controller = { tag = ROOT }
+									free_building_slots = {
+										building = dockyard
+										size > 2
+										include_locked = yes
+									}
+								}
+								add_extra_state_shared_building_slots = 3
+								add_building_construction = {
+									type = dockyard
+									level = 3
+									instant_build = yes
+								}
+							}
+						}
+		navy_experience = 25
+		}
+
+		ai_will_do = {
+			base = 70
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_48
+		icon = GFX_SOV_oil_production_ccp_2d_sov_compatibility
+		x = 12
+		y = 3
+		cost = 1
+		mutually_exclusive = { focus = DEJ_focus_50 focus = DEJ_focus_49 }
+		prerequisite = { focus = Dejv_Dreams }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+			available = {
+			188 = {
+			is_owned_by = ROOT
+			}
+		}
+
+		completion_reward = {
+			188 = {
+				if = { limit = { is_owned_by = ROOT } # tylko własny stan (inaczej budynki dostałby właściciel)
+										#limit = { # wyłączone: limit nie działa w bloku stanu
+											#free_building_slots = {
+												#building = arms_factory
+												#size > 0
+												#include_locked = yes
+											#}
+										#}
+											#OR = { # wyłączone: resztka martwego limitu
+												#is_in_home_area = yes
+												#NOT = {
+													#owner = {
+														#any_owned_state = {
+															#free_building_slots = {
+																#building = arms_factory
+																#size > 0
+																#include_locked = yes
+															#}
+															#is_in_home_area = yes
+														#}
+													#}
+												#}
+											#}
+
+										add_extra_state_shared_building_slots = 3
+										add_building_construction = {
+											type = arms_factory
+											level = 2
+											instant_build = yes
+										}
+	add_resource = {
+    type = oil
+    amount = 6
+				}
+	add_resource = {
+    type = rubber
+    amount = 4
+				}
+	add_resource = {
+    type = aluminium
+    amount = 12
+				}
+	add_compliance = 15
+
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_49
+		icon = GFX_focus_ETH_adopt_the_lira
+		x = 16
+		y = 3
+		cost = 1
+		mutually_exclusive = { focus = DEJ_focus_48 focus = DEJ_focus_50 }
+		prerequisite = { focus = Dejv_Dreams }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			188 = {
+			is_owned_by = ROOT
+			}
+		}
+
+		completion_reward = {
+		188 = {
+		add_state_modifier = {
+		modifier = {
+        local_resources = 0.20
+        compliance_growth = 0.05
+    }
+}
+		}
+	}
+
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_50
+		icon = GFX_goal_generic_neutrality_focus
+		x = 14
+		y = 3
+		cost = 1
+		mutually_exclusive = { focus = DEJ_focus_48 focus = DEJ_focus_49 }
+		prerequisite = { focus = Dejv_Dreams }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			188 = {
+			is_owned_by = ROOT
+			}
+		}
+
+		completion_reward = {
+			188 = {
+					add_compliance = 45
+						}
+		}
+
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_51
+		icon = GFX_focus_generic_jungle_training
+		x = 15
+		y = 4
+		cost = 3
+		mutually_exclusive = { focus = DEJ_focus_53 }
+		prerequisite = { focus = DEJ_focus_49 focus = DEJ_focus_50 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		set_country_flag = DEJ_baltic_operation_prepared
+		custom_effect_tooltip = DEJ_baltic_tt
+		}
+						
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_52
+		icon = GFX_focus_generic_forest_brothers
+		x = 14
+		y = 5
+		cost = 7
+		will_lead_to_war_with = LIT
+		will_lead_to_war_with = LAT
+		will_lead_to_war_with = EST
+		prerequisite = { focus = DEJ_focus_51 focus = DEJ_focus_53 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_army_size = {
+			    size > 22
+			    type = infantry
+			}
+		}
+completion_reward = {
+    declare_war_on = {
+        target = LIT
+        type = annex_everything
+    }
+
+    declare_war_on = {
+        target = LAT
+        type = annex_everything
+    }
+
+    declare_war_on = {
+        target = EST
+        type = annex_everything
+    }
+
+    if = {
+        limit = {
+            has_country_flag = DEJ_baltic_operation_prepared
+        }
+
+        clr_country_flag = DEJ_baltic_operation_prepared
+
+        add_timed_idea = {
+            idea = DEJ_bal
+            days = 90
+        }
+    }
+	else_if = {
+    limit = {
+	has_country_flag = DEJ_baltic_operation_prepared_alt
+        }
+
+	clr_country_flag = DEJ_baltic_operation_prepared_alt
+
+	add_timed_idea = {
+		idea = DEJ_bal1
+		days = 90
+        }
+    }
+
+    DEJ = {
+    add_state_claim = 814
+    add_state_claim = 11
+    add_state_claim = 189
+    add_state_claim = 815
+    add_state_claim = 190
+    add_state_claim = 809
+    add_state_claim = 808
+    add_state_claim = 12
+    add_state_claim = 810
+    add_state_claim = 191
+    add_state_claim = 13
+    add_state_claim = 813
+    add_state_claim = 812
+    add_state_claim = 811
+    add_state_claim = 784
+    }
+}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_53
+		icon = GFX_focus_SWI_issue_war_bonds
+		x = 13
+		y = 4
+		cost = 3
+		mutually_exclusive = { focus = DEJ_focus_51 }
+		prerequisite = { focus = DEJ_focus_48 focus = DEJ_focus_50 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		set_country_flag = DEJ_baltic_operation_prepared_alt
+		custom_effect_tooltip = DEJ_baltic_alt_tt
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_54
+		icon = GFX_focus_generic_army_doctrines_2
+		x = 19
+		y = 5
+		cost = 5
+		prerequisite = { focus = DEJ_focus_42 focus = DEJ_focus_43 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_ideas = DEJ_pos1
+			army_experience = 100
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_55
+		icon = GFX_focus_IRQ_attempted_assasination_of_sidqi
+		x = 16
+		y = 10
+		cost = 2
+		prerequisite = { focus = DEJ_focus_62 focus = DEJ_focus_69 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_trait = {
+				character = DEJ_dejv_davide_de_sena
+				ideology = despotism
+				trait = GXC_fierce_leader # Fierce_Leader nie istnieje
+			}
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_56
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 14
+		y = 7
+		cost = 2
+		prerequisite = { focus = DEJ_focus_68 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+
+			army_experience  = 35
+			air_experience = 35
+			navy_experience = 35
+
+			add_doctrine_cost_reduction = {
+				name = DEJ_end_the_bialystok
+				cost_reduction = 0.5
+				uses = 1
+				category = land_doctrine # optional
+				# tecnology  = technology_id # optional
+			}
+			add_doctrine_cost_reduction = {
+				name = DEJ_end_the_bialystok
+				cost_reduction = 0.5
+				uses = 1
+				category = air_doctrine # optional
+				# tecnology  = technology_id # optional
+			}
+
+			add_doctrine_cost_reduction = {
+				name = DEJ_end_the_bialystok
+				cost_reduction = 0.5
+				uses = 1
+				category = naval_doctrine # optional
+				# tecnology  = technology_id # optional
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_57
+		icon = GFX_goal_generic_propaganda
+		x = 13
+		y = 9
+		cost = 2
+		prerequisite = { focus = DEJ_focus_58 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_war_support = 0.1
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_58
+		icon = GFX_focus_generic_befriend_sweden
+		x = 13
+		y = 8
+		cost = 5
+		prerequisite = { focus = DEJ_focus_56 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_ideas = DEJ_pos4
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_59
+		icon = GFX_focus_NORDIC_mon_research
+		x = 10
+		y = 8
+		cost = 5
+		prerequisite = { focus = DEJ_focus_56 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_ideas = DEJ_pos2
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_60
+		icon = GFX_focus_AUS_frontmiliz_focus
+		x = 18
+		y = 8
+		cost = 5
+		prerequisite = { focus = DEJ_focus_56 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_ideas = DEJ_pos3
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_61
+		icon = GFX_focus_CHL_enlarge_the_textile_industries
+		x = 11
+		y = 9
+		cost = 2
+		prerequisite = { focus = DEJ_focus_59 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+					every_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				random_select_amount = 2
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+
+random_owned_controlled_state = {
+add_resource = {
+    type = aluminium
+    amount = 8
+			}
+		}
+}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_62
+		icon = GFX_focus_generic_public_meetings
+		x = 15
+		y = 9
+		cost = 2
+		prerequisite = { focus = DEJ_focus_66 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus DEJ_focus_62"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_63
+		icon = GFX_focus_PER_strengthen_the_tudeh
+		x = 12
+		y = 10
+		cost = 2
+		prerequisite = { focus = DEJ_focus_57 focus = DEJ_focus_61 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.1
+	add_popularity = {
+    ideology = neutrality
+    popularity = 0.1
+}
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_64
+		icon = GFX_goal_generic_cavalry
+		x = 19
+		y = 9
+		cost = 2
+		prerequisite = { focus = DEJ_focus_60 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_ideas = DEJ_pre1
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_65
+		icon = GFX_focus_generic_money_for_equipment
+		x = 14
+		y = 10
+		cost = 2
+		prerequisite = { focus = DEJ_focus_57 focus = DEJ_focus_62 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+																						add_equipment_to_stockpile = {
+																					    type = artillery_equipment_1
+																					    amount = 500
+																					    producer = DEJ
+																					}
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_66
+		icon = GFX_goal_generic_territory_or_war
+		x = 15
+		y = 8
+		cost = 5
+		prerequisite = { focus = DEJ_focus_56 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_ideas = DEJ_pos5
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_67
+		icon = GFX_focus_generic_italy_propaganda
+		x = 18
+		y = 10
+		cost = 2
+		prerequisite = { focus = DEJ_focus_64 }
+		prerequisite = { focus = DEJ_focus_69 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_ideas = DEJ_pos6
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_68
+		icon = GFX_focus_POL_belarus_army
+		x = 14
+		y = 6
+		cost = 5
+		prerequisite = { focus = DEJ_focus_52 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			11 = {
+						is_owned_and_controlled_by = DEJ
+						}
+						808 = {
+						is_owned_and_controlled_by = DEJ
+						}
+						812 = {
+						is_owned_and_controlled_by = DEJ
+						}
+		}
+
+		completion_reward = {
+			country_event = DEJ_events.9
+			DEJ = {
+					add_state_core = 188
+					814 = {
+					add_compliance = 40
+					}
+					11 = {
+					add_compliance = 40
+					}
+					189 = {
+					add_compliance = 40
+					}
+					815 = {
+					add_compliance = 40
+					}
+					190 = {
+					add_compliance = 40
+					}
+					808 = {
+					add_compliance = 40
+					}
+					809 = {
+					add_compliance = 40
+					}
+					810 = {
+					add_compliance = 40
+					}
+					12 = {
+					add_compliance = 40
+					}
+					191 = {
+					add_compliance = 40
+					}
+					13 = {
+					add_compliance = 40
+					}
+					811 = {
+					add_compliance = 40
+					}
+					812 = {
+					add_compliance = 40
+					}
+					813 = {
+					add_compliance = 40
+					}
+					784 = {
+					add_compliance = 40
+					}
+				}
+			}
+
+		ai_will_do = {
+			base = 10000
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_69
+		icon = GFX_focus_generic_soldier_salute
+		x = 17
+		y = 9
+		cost = 2
+		prerequisite = { focus = DEJ_focus_60 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_ideas = DEJ_pre
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	focus = {
+		id = Dejv_Dreams
+		icon = GFX_goal_generic_attack_allies
+		x = 14
+		y = 2
+		cost = 5
+		prerequisite = { focus = NSP_is_no_more }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_army_size = {
+			    size > 15
+			    type = infantry
+			}
+		}
+
+		completion_reward = {
+			news_event = {
+			id = DEJ_events.1
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_72
+		icon = GFX_focus_mex_privatisation
+		x = 8
+		y = 5
+		cost = 5
+		prerequisite = { focus = DEJ_focus_45 }
+		prerequisite = { focus = DEJ_focus_46 }
+		prerequisite = { focus = DEJ_focus_47 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus DEJ_focus_72"
+			add_ideas = DEJ_eco
+			custom_effect_tooltip = generic_skip_one_line_tt
+			random_owned_controlled_state = {
+add_resource = {
+    type = aluminium
+    amount = 8
+	}
+}
+			random_owned_controlled_state = {
+add_resource = {
+    type = rubber
+    amount = 4
+	}
+}
+			random_owned_controlled_state = {
+add_resource = {
+    type = steel
+    amount = 12
+	}
+}
+			}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_73
+		icon = GFX_focus_generic_price_controls
+		x = 10
+		y = 10
+		cost = 2
+		prerequisite = { focus = DEJ_focus_74 }
+		prerequisite = { focus = DEJ_focus_61 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus DEJ_focus_73"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_74
+		icon = GFX_focus_CONGO_gold_and_diamonds
+		x = 9
+		y = 9
+		cost = 2
+		prerequisite = { focus = DEJ_focus_59 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_ideas = DEJ_pre2
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_75
+		icon = GFX_focus_PER_communist_afghanistan_intervention
+		x = 14
+		y = 11
+		cost = 7
+		available = {
+		has_army_manpower = {
+		size > 700000
+			}
+		is_in_faction = yes
+		}
+
+		prerequisite = { focus = DEJ_focus_73 }
+	    prerequisite = { focus = DEJ_focus_63 }
+	    prerequisite = { focus = DEJ_focus_65 }
+	    prerequisite = { focus = DEJ_focus_55 }
+	    prerequisite = { focus = DEJ_focus_67 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		will_lead_to_war_with = ORI
+
+		completion_reward = {
+			add_threat = 10
+			add_timed_idea = {
+            idea = DEJ_war
+            days = 30
+        }
+		custom_effect_tooltip = generic_skip_one_line_tt
+
+		create_wargoal = {
+		target = ORI
+		type = annex_everything
+			}
+		create_wargoal = {
+		target = RYP
+		type = topple_government
+			}
+		create_wargoal = {
+		target = SUW
+		type = topple_government
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+		focus = {
+		id = DEJ_focus_76
+		icon = GFX_focus_ETH_invite_italian_settlers
+		x = 28
+		y = 1
+		cost = 3
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_political_power = 60
+		add_stability = 0.05
+		add_offsite_building = { type = arms_factory level = 1 }
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+			focus = {
+		id = DEJ_focus_77
+		icon = GFX_focus_PHI_battalion_combat_teams
+		prerequisite = { focus = DEJ_focus_76 }
+		x = 25
+		y = 2
+		cost = 2
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+																						add_equipment_to_stockpile = {
+																					    type = infantry_equipment
+																					    amount = 500
+																					    producer = DEJ
+																					}
+																					    add_equipment_to_stockpile = {
+																					    type = artillery_equipment
+																					    amount = 50
+																					    producer = DEJ
+																					}
+																					army_experience = 15
+																				}
+
+
+		ai_will_do = {
+			base = 50
+			modifier = {
+			has_war_with = NSP
+			factor = 2
+				}
+			}
+	}
+
+			focus = {
+		id = DEJ_focus_78
+		icon = GFX_focus_PHI_declare_military_emergency
+		prerequisite = { focus = DEJ_focus_76 }
+		x = 27
+		y = 2
+		cost = 2
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { has_country_flag = DEJ_won_dejvonian_war }
+
+		completion_reward = {
+		country_event = DEJ_events.6
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+			focus = {
+		id = DEJ_focus_79
+		icon = GFX_focus_PER_stage_mass_protests
+		prerequisite = { focus = DEJ_focus_76 }
+		x = 29
+		y = 2
+		cost = 3
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_political_power = 100
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+			focus = {
+		id = DEJ_focus_80
+		icon = GFX_focus_RAJ_kingmaker
+		prerequisite = { focus = DEJ_focus_76 }
+		prerequisite = { focus = DEJ_focus_79 }
+		mutually_exclusive = { focus = DEJ_focus_82 }
+		available = { 763 = { compliance > 35	} }
+		x = 31
+		y = 3
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = -0.15
+		add_war_support = -0.15
+		763 = {
+		add_manpower = -50021
+			}
+		add_state_core = 763
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+			focus = {
+		id = DEJ_focus_81
+		icon = GFX_focus_RAJ_i_am_death
+		prerequisite = { focus = DEJ_focus_77 }
+		prerequisite = { focus = DEJ_focus_78 }
+		x = 26
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+			focus = {
+		id = DEJ_focus_82
+		icon = GFX_focus_INS_eventual_autonomy
+		prerequisite = { focus = DEJ_focus_76 }
+		mutually_exclusive = { focus = DEJ_focus_80 }
+		available = { 763 = { compliance > 35	} }
+		x = 28
+		y = 3
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		763 = {
+		add_compliance = 45
+			}
+		}
+
+		ai_will_do = {
+			base = 20
+			modifier = {
+			add = 100
+			AND = {
+			has_country_flag = DEJ_stability1_done
+			has_country_flag = DEJ_stability2_done
+			has_country_flag = DEJ_stability3_done
+			}
+		}
+	}
+}
+
+				focus = {
+		id = DEJ_focus_83
+		icon = GFX_focus_FIN_keepers_of_the_baltic_countries
+		prerequisite = { focus = DEJ_focus_82 focus = DEJ_focus_80 }
+		x = 30
+		y = 4
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL }
+				available = {
+			11 = {
+						is_owned_and_controlled_by = DEJ
+						}
+						808 = {
+						is_owned_and_controlled_by = DEJ
+						}
+						812 = {
+						is_owned_and_controlled_by = DEJ
+						}
+		}
+
+		completion_reward = {
+					11 = {
+						if = { limit = { is_owned_by = ROOT } # tylko własny stan (inaczej budynki dostałby właściciel)
+				#limit = { # wyłączone: limit nie działa w bloku stanu
+					#free_building_slots = {
+						#building = industrial_complex
+						#size > 0
+						#include_locked = yes
+					#}
+				#}
+				#random_select_amount = 2 # wyłączone: nie działa w bloku stanu
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+						}
+			}
+
+					808 = {
+						if = { limit = { is_owned_by = ROOT } # tylko własny stan (inaczej budynki dostałby właściciel)
+				#limit = { # wyłączone: limit nie działa w bloku stanu
+					#free_building_slots = {
+						#building = industrial_complex
+						#size > 0
+						#include_locked = yes
+					#}
+				#}
+				#random_select_amount = 2 # wyłączone: nie działa w bloku stanu
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+						}
+			}
+
+					812 = {
+						if = { limit = { is_owned_by = ROOT } # tylko własny stan (inaczej budynki dostałby właściciel)
+				#limit = { # wyłączone: limit nie działa w bloku stanu
+					#free_building_slots = {
+						#building = industrial_complex
+						#size > 0
+						#include_locked = yes
+					#}
+				#}
+				#random_select_amount = 2 # wyłączone: nie działa w bloku stanu
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+						}
+			}
+		}
+
+		ai_will_do = {
+			base = 20
+			modifier = {
+			factor = 10
+			has_completed_focus = DEJ_focus_68
+			}
+		}
+	}
+
+				focus = {
+		id = DEJ_focus_84
+		icon = GFX_focus_generic_annex_country_2
+		prerequisite = { focus = DEJ_focus_82 }
+		available = {
+		has_country_flag = DEJ_stability1_done
+		has_country_flag = DEJ_stability2_done
+		has_country_flag = DEJ_stability3_done
+		}
+		x = 28
+		y = 4
+		cost = 8
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		country_event = DEJ_events.8
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+				focus = {
+		id = DEJ_focus_85
+		icon = GFX_focus_POL_riot_of_37
+		prerequisite = { focus = DEJ_focus_86 }
+		x = 23
+		y = 9
+		cost = 2
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		country_event = DEJ_economy.1
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+					focus = {
+		id = DEJ_focus_86
+		icon = GFX_focus_GER_factories_for_resources
+		prerequisite = { focus = DEJ_focus_87 }
+		available = { has_country_flag = choosed_urban }
+		x = 24
+		y = 8
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+				1084 = {
+				add_resource = {
+				type = oil
+				amount = 4
+				}
+				add_resource = {
+				type = tungsten
+				amount = 4
+				}
+				add_resource = {
+				type = steel
+				amount = 4
+				}
+			}
+		country_event = DEJ_economy.3
+		add_stability = -0.05
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+					focus = {
+		id = DEJ_focus_87
+		icon = GFX_focus_GER_customs_union
+		x = 26
+		y = 7
+		cost = 7
+		available = {	has_idea = DEJ_eco has_idea = DEJ_eco2 num_of_civilian_factories > 20	}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		remove_ideas = DEJ_eco2
+		add_ideas = DEJ_eco3
+		add_political_power = -50
+		country_event = DEJ_economy.2
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+					focus = {
+		id = DEJ_focus_88
+		icon = GFX_focus_INS_import_lumber
+		prerequisite = { focus = DEJ_focus_87 }
+		available = { has_country_flag = choosed_farm }
+		x = 28
+		y = 8
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.02
+		country_event = DEJ_economy.4
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+						focus = {
+		id = DEJ_focus_89
+		icon = GFX_focus_GER_integrated_economies
+		prerequisite = { focus = DEJ_focus_86 }
+		x = 25
+		y = 9
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		1084 = {
+			if = { limit = { is_owned_by = ROOT } # tylko własny stan (inaczej budynki dostałby właściciel)
+											#limit = { # wyłączone: limit nie działa w bloku stanu
+											#free_building_slots = {
+												#building = arms_factory
+												#size > 0
+												#include_locked = yes
+											#}
+											#OR = {
+												#is_in_home_area = yes
+												#NOT = {
+													#owner = {
+														#any_owned_state = {
+															#free_building_slots = {
+																#building = arms_factory
+																#size > 2
+																#include_locked = yes
+															#}
+															#is_in_home_area = yes
+														#}
+													#}
+												#}
+											#}
+										#}
+										add_extra_state_shared_building_slots = 2
+										add_building_construction = {
+											type = arms_factory
+											level = 2
+											instant_build = yes
+										}
+			}
+		}
+		1083 = {
+			if = { limit = { is_owned_by = ROOT } # tylko własny stan (inaczej budynki dostałby właściciel)
+											#limit = { # wyłączone: limit nie działa w bloku stanu
+											#free_building_slots = {
+												#building = arms_factory
+												#size > 0
+												#include_locked = yes
+											#}
+											#OR = {
+												#is_in_home_area = yes
+												#NOT = {
+													#owner = {
+														#any_owned_state = {
+															#free_building_slots = {
+																#building = arms_factory
+																#size > 2
+																#include_locked = yes
+															#}
+															#is_in_home_area = yes
+														#}
+													#}
+												#}
+											#}
+										#}
+										add_extra_state_shared_building_slots = 2
+										add_building_construction = {
+											type = arms_factory
+											level = 2
+											instant_build = yes
+										}
+			}
+		}
+		add_ideas = DEJ_eco4
+		add_stability = -0.05
+		add_political_power = -50
+		country_event = DEJ_economy.5
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+						focus = {
+		id = DEJ_focus_90
+		icon = GFX_focus_PRC_rural_region_development
+		prerequisite = { focus = DEJ_focus_88 }
+		prerequisite = { focus = DEJ_focus_91 }
+		x = 27
+		y = 9
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.02
+		country_event = DEJ_economy.6
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+						focus = {
+		id = DEJ_focus_91
+		icon = GFX_focus_GER_the_peoples_victory
+		prerequisite = { focus = DEJ_focus_87 }
+		available = { has_country_flag = choosed_farm }
+		x = 30
+		y = 8
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.02
+		add_popularity = {
+		ideology = communism
+		popularity = 0.05
+			}
+		country_event = DEJ_economy.7
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+
+		focus = {
+		id = DEJ_focus_92
+		icon = GFX_focus_PRC_rural_region_development_two
+		prerequisite = { focus = DEJ_focus_90 }
+		prerequisite = { focus = DEJ_focus_96 }
+		prerequisite = { focus = DEJ_focus_97 }
+		mutually_exclusive = { focus = DEJ_focus_93 }
+		x = 28
+		y = 10
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		country_event = DEJ_economy.8
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+						focus = {
+		id = DEJ_focus_93
+		icon = GFX_focus_PRC_urbanization
+		prerequisite = { focus = DEJ_focus_85 }
+		prerequisite = { focus = DEJ_focus_89 }
+		mutually_exclusive = { focus = DEJ_focus_92 }
+		x = 26
+		y = 10
+		cost = 15
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		1083 = {
+			if = { limit = { is_owned_by = ROOT } # tylko własny stan (inaczej budynki dostałby właściciel)
+		set_state_category = megalopolis
+											#limit = { # wyłączone: limit nie działa w bloku stanu
+											#free_building_slots = {
+												#building = arms_factory
+												#size > 0
+												#include_locked = yes
+											#}
+											#OR = {
+												#is_in_home_area = yes
+												#NOT = {
+													#owner = {
+														#any_owned_state = {
+															#free_building_slots = {
+																#building = arms_factory
+																#size > 2
+																#include_locked = yes
+															#}
+															#is_in_home_area = yes
+														#}
+													#}
+												#}
+											#}
+										#}
+										add_extra_state_shared_building_slots = 2
+										add_building_construction = {
+											type = arms_factory
+											level = 2
+											instant_build = yes
+										}
+		set_victory_points = {
+		province = 9327
+		value = 35
+			}
+			}
+		}
+		1082 = {
+			if = { limit = { is_owned_by = ROOT } # tylko własny stan (inaczej budynki dostałby właściciel)
+		set_state_category = metropolis
+											#limit = { # wyłączone: limit nie działa w bloku stanu
+											#free_building_slots = {
+												#building = arms_factory
+												#size > 0
+												#include_locked = yes
+											#}
+											#OR = {
+												#is_in_home_area = yes
+												#NOT = {
+													#owner = {
+														#any_owned_state = {
+															#free_building_slots = {
+																#building = arms_factory
+																#size > 2
+																#include_locked = yes
+															#}
+															#is_in_home_area = yes
+														#}
+													#}
+												#}
+											#}
+										#}
+										add_extra_state_shared_building_slots = 2
+										add_building_construction = {
+											type = arms_factory
+											level = 2
+											instant_build = yes
+										}
+		set_victory_points = {
+		province = 11386
+		value = 10
+			}
+			}
+		}
+		1084 = {
+			if = { limit = { is_owned_by = ROOT } # tylko własny stan (inaczej budynki dostałby właściciel)
+		set_state_category = metropolis
+												#limit = { # wyłączone: limit nie działa w bloku stanu
+											#free_building_slots = {
+												#building = arms_factory
+												#size > 0
+												#include_locked = yes
+											#}
+											#OR = {
+												#is_in_home_area = yes
+												#NOT = {
+													#owner = {
+														#any_owned_state = {
+															#free_building_slots = {
+																#building = arms_factory
+																#size > 2
+																#include_locked = yes
+															#}
+															#is_in_home_area = yes
+														#}
+													#}
+												#}
+											#}
+										#}
+										add_extra_state_shared_building_slots = 2
+										add_building_construction = {
+											type = arms_factory
+											level = 2
+											instant_build = yes
+										}
+		set_victory_points = {
+		province = 266
+		value = 15
+			}
+			}
+		}
+		country_event = DEJ_economy.9
+		swap_ideas = {
+		remove_idea = DEJ_eco2
+		add_idea = DEJ_eco5
+			}
+		add_political_power = -200
+		add_stability = -0.1
+		add_popularity = {
+		ideology = neutrality
+		popularity = -0.1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+			focus = {
+		id = DEJ_focus_94
+		icon = GFX_focus_SOV_baltic_security
+		available = { has_country_flag = baltic_pacified }
+		prerequisite = { focus = DEJ_focus_83 }
+		mutually_exclusive = { focus = DEJ_focus_95 }
+		x = 29
+		y = 5
+		cost = 2
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		custom_effect_tooltip = DEJ_baltic_focus_tt
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+						focus = {
+		id = DEJ_focus_95
+		icon = GFX_focus_generic_attack_baltics
+		prerequisite = { focus = DEJ_focus_83 }
+		mutually_exclusive = { focus = DEJ_focus_94}
+		available = {
+			always = no
+		}
+		x = 31
+		y = 5
+		cost = 2
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		custom_effect_tooltip = WIP_tt
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+
+						focus = {
+		id = DEJ_focus_96
+		icon = GFX_focus_GER_autarky_ambitions
+		prerequisite = { focus = DEJ_focus_88 }
+		prerequisite = { focus = DEJ_focus_91 }
+		x = 29
+		y = 9
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.02
+		country_event = DEJ_economy.10
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+
+			focus = {
+		id = DEJ_focus_97
+		icon = GFX_focus_ITA_italian_irredentism
+		prerequisite = { focus = DEJ_focus_88 }
+		prerequisite = { focus = DEJ_focus_91 }
+		x = 31
+		y = 9
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.02
+		country_event = DEJ_economy.11
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+			focus = {
+		id = DEJ_focus_98
+		icon = GFX_focus_generic_home_defense
+		available = {
+		97 = {
+		is_controlled_by_ROOT_or_ally = yes
+		}
+		NOT = {
+		country_exists = ORI
+		}
+	}
+		x = 14
+		y = 20
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+				focus = {
+		id = DEJ_focus_99
+		icon = GFX_focus_generic_conspiracy
+		prerequisite = { focus =  DEJ_focus_98 }
+		x = 13
+		y = 21
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+				focus = {
+		id = DEJ_focus_100
+		icon = GFX_focus_eng_move_to_secure_the_dominions
+		prerequisite = { focus =  DEJ_focus_98 }
+		x = 15
+		y = 21
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+					focus = {
+		id = DEJ_focus_101
+		icon = GFX_focus_eng_move_to_secure_the_dominions
+		available = {
+		has_war_with = ORI
+		}
+		x = 14
+		y = 12
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+					focus = {
+		id = DEJ_focus_102
+		icon = GFX_focus_eng_move_to_secure_the_dominions
+		prerequisite = { focus =  DEJ_focus_101 }
+		available = {
+		has_war_with = ORI
+		}
+		x = 12
+		y = 13
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+					focus = {
+		id = DEJ_focus_103
+		icon = GFX_focus_eng_move_to_secure_the_dominions
+		prerequisite = { focus =  DEJ_focus_101 }
+		available = {
+		has_war_with = ORI
+		}
+		x = 14
+		y = 13
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+					focus = {
+		id = DEJ_focus_104
+		icon = GFX_focus_eng_move_to_secure_the_dominions
+		prerequisite = { focus =  DEJ_focus_101 }
+		available = {
+		has_war_with = ORI
+		}
+		x = 16
+		y = 13
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+		focus = {
+		id = DEJ_focus_105
+		icon = GFX_SOV_romanov_reconstruction_ccp_2d_sov_compatibility
+		prerequisite = { focus =  DEJ_focus_76 focus =  DEJ_focus_114 }
+		x = 33
+		y = 3
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { has_country_flag = DEJ_won_dejvonian_war }
+
+		completion_reward = {
+		custom_effect_tooltip = DEJ_zachod_pacification_tt
+		add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+		focus = {
+		id = DEJ_focus_106
+		icon = GFX_focus_AFG_scavenging
+		prerequisite = { focus =  DEJ_focus_80 }
+		prerequisite = { focus =  DEJ_focus_105 }
+		x = 32
+		y = 4
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_equipment_to_stockpile = {
+		type = infantry_equipment
+		amount = 1200
+		producer = DEJ
+		}
+		add_equipment_to_stockpile = {
+		type = artillery_equipment
+		amount = 200
+		producer = DEJ
+			}
+		add_equipment_to_stockpile = {
+		type = support_equipment
+		amount = 200
+		producer = DEJ
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+		focus = {
+		id = DEJ_focus_107
+		icon = GFX_focus_AUS_lawmaking_leniency
+		prerequisite = { focus =  DEJ_focus_105 }
+		available = {
+			1107 = { compliance > 50	}
+			1108 = { compliance > 50	}
+			1087 = { compliance > 50	}
+			}
+		x = 33
+		y = 5
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		1108 = {
+		add_core_of = DEJ
+		}
+		1107 = {
+		add_core_of = DEJ
+		}
+		1087 = {
+		add_core_of = DEJ
+		}
+		add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+		focus = {
+		id = DEJ_focus_108
+		icon = GFX_focus_CHI_promote_national_currency
+		prerequisite = { focus =  DEJ_focus_114 }
+		x = 35
+		y = 2
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		set_rule = { can_send_volunteers = yes }
+		add_ideas = DEJ_vol
+		}
+
+		ai_will_do = {
+			base = 10
+			modifier = {
+			country_exists = ZUL
+			factor = 100
+			}
+		}
+	}
+
+		focus = {
+		id = DEJ_focus_109
+		icon = GFX_focus_CONGO_copper_cartridges
+		prerequisite = { focus =  DEJ_focus_108 }
+		x = 35
+		y = 3
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+					1083 = {
+						if = { limit = { is_owned_by = ROOT } # tylko własny stan (inaczej budynki dostałby właściciel)
+							#limit = { # wyłączone: limit nie działa w bloku stanu
+								#free_building_slots = {
+									#building = industrial_complex
+									#size > 1
+									#include_locked = yes
+								#}
+								#OR = {
+									#is_in_home_area = yes
+									#NOT = {
+										#owner = {
+											#any_owned_state = {
+												#free_building_slots = {
+													#building = industrial_complex
+													#size > 1
+													#include_locked = yes
+												#}
+												#is_in_home_area = yes
+											#}
+										#}
+									#}
+								#}
+							#}
+							add_extra_state_shared_building_slots = 1
+							add_building_construction = {
+								type = arms_factory
+								level = 1
+								instant_build = yes
+							}
+						}
+						}
+		add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+			focus = {
+		id = DEJ_focus_110
+		icon = GFX_focus_CHI_planned_economy
+		prerequisite = { focus =  DEJ_focus_114 }
+		x = 37
+		y = 3
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		custom_effect_tooltip = DEJ_industrial_decision_focus_tt
+		custom_effect_tooltip = WIP_tt
+		add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+			focus = {
+		id = DEJ_focus_111
+		icon = GFX_focus_PRC_allow_special_goods_trade
+		prerequisite = { focus =  DEJ_focus_105 focus =  DEJ_focus_109 }
+		x = 34
+		y = 4
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_ideas = DEJ_kwiat
+		add_stability = 0.05
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+			focus = {
+		id = DEJ_focus_112
+		icon = GFX_focus_generic_field_hostpital
+		prerequisite = { focus =  DEJ_focus_109 }
+		prerequisite = { focus =  DEJ_focus_110 }
+		x = 36
+		y = 4
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_ideas = DEJ_hos
+		}
+
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+				focus = {
+		id = DEJ_focus_113
+		icon = GFX_focus_rom_royal_dictatorship
+		prerequisite = { focus =  DEJ_focus_111 }
+		prerequisite = { focus =  DEJ_focus_112 }
+		x = 35
+		y = 5
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+				add_political_power = 100
+				add_popularity = {
+				ideology = neutrality
+				popularity = 0.05
+			}
+			remove_ideas = DEJ_neg1
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+			focus = {
+		id = DEJ_focus_114
+		icon = GFX_focus_generic_low_cost_housing
+		x = 35
+		y = 1
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { has_country_flag = DEJ_won_dejvonian_war }
+
+		completion_reward = {
+		1083 = {
+		add_dynamic_modifier = { modifier = olecko_upgrade_modifier }
+	}
+			custom_effect_tooltip = DEJ_infra_tt
+			hidden_effect = {
+				1084 = {
+					if = {
+						limit = { is_controlled_by = ROOT }
+
+						add_building_construction = {
+							type = infrastructure
+							level = 5
+							instant_build = yes
+						}
+					}
+				}
+				1082 = {
+					if = {
+						limit = { is_controlled_by = ROOT }
+						add_building_construction = {
+							type = infrastructure
+							level = 5
+							instant_build = yes
+						}
+					}
+				}
+				1083 = {
+					if = {
+						limit = { is_controlled_by = ROOT }
+						add_building_construction = {
+							type = infrastructure
+							level = 5
+							instant_build = yes
+						}
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+			focus = {
+		id = DEJ_focus_115
+		icon = GFX_focus_INS_fund_ml_knil
+		prerequisite = { focus =  DEJ_focus_110 }
+		x = 38
+		y = 4
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		custom_effect_tooltip = WIP_tt
+		add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+		focus = {
+		id = DEJ_focus_116
+		icon = GFX_focus_generic_self_propelled_gun
+		prerequisite = { focus =  DEJ_focus_110 }
+		x = 37
+		y = 5
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		custom_effect_tooltip = WIP_tt
+		add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+			focus = {
+		id = DEJ_focus_117
+		icon = GFX_focus_generic_tank_assault
+		prerequisite = { focus =  DEJ_focus_109 }
+		prerequisite = { focus =  DEJ_focus_110 }
+		x = 39
+		y = 5
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+				add_mastery_bonus = {
+				name = GER_adopt_new_panzer_doctrine
+				bonus = 0.1
+				days = 240
+				track = armor
+			}
+	}
+
+		ai_will_do = {
+			base = 30
+		}
+	}
+		focus = {
+		id = DEJ_focus_118
+		icon = GFX_goal_anschluss
+		prerequisite = { focus =  DEJ_focus_107 }
+		prerequisite = { focus =  DEJ_focus_113 }
+		prerequisite = { focus =  DEJ_focus_116 }
+		prerequisite = { focus =  DEJ_focus_117 }
+		x = 36
+		y = 6
+		cost = 1
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		create_faction = Korki_Dejva
+		set_rule = {
+		desc = TAG_my_rule_description
+		can_create_factions = yes
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+		focus = {
+		id = DEJ_focus_119
+		icon = GFX_SOV_national_specialists_ccp_2d_sov_compatibility
+		prerequisite = { focus =  DEJ_focus_72 }
+		mutually_exclusive = { focus = DEJ_focus_120 }
+		x = 7
+		y = 6
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_ideas = DEJ_build1
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+		focus = {
+		id = DEJ_focus_120
+		icon = GFX_SOV_paced_industrialization_ccp_2d_sov_compatibility
+		prerequisite = { focus =  DEJ_focus_72 }
+		mutually_exclusive = { focus = DEJ_focus_119 }
+		x = 9
+		y = 6
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = -0.2
+		add_political_power = -200
+			every_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				random_select_amount = 5
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+			focus = {
+		id = DEJ_focus_121
+		icon = GFX_focus_DEJ_viva_dejvonia
+		prerequisite = { focus =  DEJ_focus_54 }
+		x = 20
+		y = 6
+		cost = 2
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_ideas = DEJ_pla
+		add_state_claim = 1097
+		add_state_claim = 1101
+		add_state_claim = 1090
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+				focus = {
+		id = DEJ_focus_122
+		icon = GFX_focus_RAJ_a_private_military
+		prerequisite = { focus =  DEJ_focus_54 }
+		available = { surrender_progress > 0.1 }
+		x = 18
+		y = 6
+		cost = 2
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+        add_timed_idea = {
+            idea = DEJ_cap
+            days = 180
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+				focus = {
+		id = DEJ_focus_123
+		icon = GFX_focus_ETH_freedom_at_gunpoint
+		prerequisite = { focus =  No_more_Szczypiorks }
+		available = { surrender_progress > 0.05 }
+		x = 21
+		y = 5
+		cost = 2
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_equipment_to_stockpile = {
+		type = infantry_equipment
+		amount = 1200
+		producer = DEJ
+		}
+		add_equipment_to_stockpile = {
+		type = artillery_equipment
+		amount = 200
+		producer = DEJ
+			}
+		add_equipment_to_stockpile = {
+		type = support_equipment
+		amount = 200
+		producer = DEJ
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+		focus = {
+		id = DEJ_focus_politic
+		icon = GFX_focus_generic_diplomatic_treaty
+		available = {
+		97 = {
+		is_controlled_by_ROOT_or_ally = yes
+		}
+		NOT = {
+		country_exists = ORI
+		}
+	}
+		x = 20
+		y = 21
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_124
+		icon = GFX_focus_generic_befriend_hungary
+		prerequisite = { focus =  DEJ_focus_politic }
+		x = 20
+		y = 22
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_125
+		icon = GFX_focus_HUN_legacy_of_the_black_legion
+		prerequisite = { focus =  DEJ_focus_124 }
+		x = 19
+		y = 23
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_126
+		icon = GFX_focus_HUN_magyar_allamvasutak
+		prerequisite = { focus =  DEJ_focus_124 }
+		x = 21
+		y = 23
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_127
+		icon = GFX_focus_CHI_dang_guo
+		prerequisite = { focus =  DEJ_focus_politic }
+		x = 24
+		y = 22
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_128
+		icon = GFX_focus_HUN_establish_the_second_republic
+		prerequisite = { focus =  DEJ_focus_125 }
+		prerequisite = { focus =  DEJ_focus_126 }
+		x = 20
+		y = 24
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_129
+		icon = GFX_focus_generic_attack_usa
+		prerequisite = { focus =  DEJ_focus_politic }
+		x = 28
+		y = 22
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_130
+		icon = GFX_focus_LIT_restore_the_grand_duchy
+		prerequisite = { focus =  DEJ_focus_politic }
+		x = 32
+		y = 22
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_crisis1
+		icon = GFX_focus_BRA_coffee_crisis
+		available = {
+		has_idea = DEJ_crash
+		}
+		x = 1
+		y = 8
+		cost = 67
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_crisis2
+		icon = GFX_focus_RAJ_trickle_down_economics
+		prerequisite = { focus = DEJ_focus_crisis1 }
+		x = 0
+		y = 9
+		cost = 2
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+	completion_reward = {
+	if = {
+	limit = {
+	has_idea = DEJ_crash
+	}
+		remove_ideas = DEJ_crash
+		add_ideas = DEJ_crash1
+}
+
+	else_if = {
+	limit = {
+	has_idea = DEJ_crash1
+	}
+		remove_ideas = DEJ_crash1
+		add_ideas = DEJ_crash2
+		}
+
+	else_if = {
+	limit = {
+	has_idea = DEJ_crash2
+	}
+		remove_ideas = DEJ_crash2
+		add_ideas = DEJ_crash3
+		}
+
+	else_if = {
+	limit = {
+	has_idea = DEJ_crash3
+	}
+		remove_ideas = DEJ_crash3
+		add_ideas = DEJ_crash4
+		}
+}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+
+		focus = {
+		id = DEJ_focus_crisis3
+		icon = GFX_focus_generic_industral_devlopment_bucket
+		prerequisite = { focus = DEJ_focus_crisis1 }
+		x = 2
+		y = 9
+		cost = 2
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+	completion_reward = {
+	if = {
+	limit = {
+	has_idea = DEJ_crash
+	}
+		remove_ideas = DEJ_crash
+		add_ideas = DEJ_crash1
+}
+
+	else_if = {
+	limit = {
+	has_idea = DEJ_crash1
+	}
+		remove_ideas = DEJ_crash1
+		add_ideas = DEJ_crash2
+		}
+
+	else_if = {
+	limit = {
+	has_idea = DEJ_crash2
+	}
+		remove_ideas = DEJ_crash2
+		add_ideas = DEJ_crash3
+		}
+
+	else_if = {
+	limit = {
+	has_idea = DEJ_crash3
+	}
+		remove_ideas = DEJ_crash3
+		add_ideas = DEJ_crash4
+		}
+}
+
+		ai_will_do = {
+			base = 1000
+		}
+	}
+
+		focus = {
+		id = DEJ_focus_crisis4
+		icon = GFX_focus_generic_economic_recovery
+		prerequisite = { focus = DEJ_focus_crisis3 }
+		x = 2
+		y = 10
+		cost = 2
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+	completion_reward = {
+	if = {
+	limit = {
+	has_idea = DEJ_crash
+	}
+		remove_ideas = DEJ_crash
+		add_ideas = DEJ_crash1
+}
+
+	else_if = {
+	limit = {
+	has_idea = DEJ_crash1
+	}
+		remove_ideas = DEJ_crash1
+		add_ideas = DEJ_crash2
+		}
+
+	else_if = {
+	limit = {
+	has_idea = DEJ_crash2
+	}
+		remove_ideas = DEJ_crash2
+		add_ideas = DEJ_crash3
+		}
+
+	else_if = {
+	limit = {
+	has_idea = DEJ_crash3
+	}
+		remove_ideas = DEJ_crash3
+		add_ideas = DEJ_crash4
+		}
+}
+
+		ai_will_do = {
+			base = 1000
+		}
+	}
+
+		focus = {
+		id = DEJ_focus_crisis5
+		icon = GFX_focus_generic_monetary_union
+		prerequisite = { focus = DEJ_focus_crisis2 }
+		x = 0
+		y = 10
+		cost = 2
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+	completion_reward = {
+	if = {
+	limit = {
+	has_idea = DEJ_crash
+	}
+		remove_ideas = DEJ_crash
+		add_ideas = DEJ_crash1
+}
+
+	else_if = {
+	limit = {
+	has_idea = DEJ_crash1
+	}
+		remove_ideas = DEJ_crash1
+		add_ideas = DEJ_crash2
+		}
+
+	else_if = {
+	limit = {
+	has_idea = DEJ_crash2
+	}
+		remove_ideas = DEJ_crash2
+		add_ideas = DEJ_crash3
+		}
+
+	else_if = {
+	limit = {
+	has_idea = DEJ_crash3
+	}
+		remove_ideas = DEJ_crash3
+		add_ideas = DEJ_crash4
+		}
+}
+
+		ai_will_do = {
+			base = 1000
+		}
+	}
+
+	focus = {
+		id = DEJ_focus_crisis6
+		icon = GFX_focus_generic_treaty
+		prerequisite = { focus = DEJ_focus_crisis4 }
+		prerequisite = { focus = DEJ_focus_crisis5 }
+		x = 1
+		y = 11
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		remove_ideas = DEJ_crash4
+		}
+
+		ai_will_do = {
+			base = 1000
+		}
+	}
+	###################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################	###################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################	###################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################
+
+	focus = {
+		id = DEJ_alt1
+		icon = GFX_focus_generic_surrender
+		x = 59
+		y = 0
+		cost = 700
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		mutually_exclusive = { focus = NSP_is_no_more }
+		available = {
+			always = no
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus NSP_is_no_more"
+			remove_ideas = {
+			DEJ_neg3
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = DEJ_alt2
+		icon = GFX_focus_generic_support_the_left_right
+		x = 54
+		y = 1
+		cost = 700
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = DEJ_alt1 }
+		available = {
+			always = no
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus NSP_is_no_more"
+			remove_ideas = {
+			DEJ_neg3
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = DEJ_alt3
+		icon = GFX_focus_generic_the_council_of_europe
+		x = 57
+		y = 1
+		cost = 700
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = DEJ_alt1 }
+		available = {
+			always = no
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus NSP_is_no_more"
+			remove_ideas = {
+			DEJ_neg3
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = DEJ_alt4
+		icon = GFX_focus_generic_italy_first
+		x = 61
+		y = 1
+		cost = 700
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = DEJ_alt1 }
+		available = {
+			always = no
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus NSP_is_no_more"
+			remove_ideas = {
+			DEJ_neg3
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = DEJ_alt5
+		icon = GFX_focus_generic_piracy
+		x = 64
+		y = 1
+		cost = 700
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = DEJ_alt1 }
+		available = {
+			always = no
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus NSP_is_no_more"
+			remove_ideas = {
+			DEJ_neg3
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

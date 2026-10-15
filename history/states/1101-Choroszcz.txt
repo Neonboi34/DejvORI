@@ -1,0 +1,32 @@
+state={
+	id=1101
+	name="STATE_1101"
+
+	history={
+		owner = ORI
+
+		victory_points = {
+			11329 3
+		}
+
+		victory_points = {
+			11274 3
+		}
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 1
+
+		}
+		add_core_of = ORI
+		add_core_of = BLR
+	}
+
+	provinces={
+		 11274 11329 13414 13415 13421 13422 13423
+	}
+	manpower=753263
+	buildings_max_level_factor=1.000
+	state_category=rural
+
+	local_supplies=5.0 
+}

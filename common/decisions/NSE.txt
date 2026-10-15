@@ -1,0 +1,52 @@
+NSE_war = {
+
+	NSE_war_decision = {
+
+		icon = GFX_decision_SWI_dismiss_council
+
+		allowed = {
+			tag = NSE
+		}
+		available = {
+			has_government = fascism
+			NSP = {
+			has_war_with = DEJ
+				}
+			}
+
+		cost = 5
+
+		days_remove = 3
+
+		fire_only_once = yes
+
+		war_with_on_remove = DEJ
+
+		remove_effect = {
+    every_country = {
+        limit = {
+            has_war_with = NSP
+            NOT = { tag = ROOT }
+            NOT = { tag = NSP }
+            NOT = { tag = NSN }
+        }
+
+        ROOT = {
+            declare_war_on = {
+                target = PREV
+                type = annex_everything
+            }
+        }
+    }
+
+    declare_war_on = {
+        target = DEJ
+        type = annex_everything
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			}
+	}
+}

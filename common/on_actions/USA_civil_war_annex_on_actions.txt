@@ -1,0 +1,32 @@
+on_actions = {
+	on_capitulation_immediate = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = usa_civil_war_MOD
+					is_USA_civil_war_warlord = yes
+					FROM = { is_USA_civil_war_warlord = yes }
+				}
+				# stany zajęte przez innych wrogów idą do okupanta
+				every_owned_state = {
+					limit = {
+						CONTROLLER = {
+							NOT = { tag = ROOT }
+							NOT = { tag = FROM }
+							has_war_with = ROOT
+							is_USA_civil_war_warlord = yes
+						}
+					}
+					CONTROLLER = { transfer_state = PREV }
+				}
+				# reszta do zwycięzcy
+				FROM = {
+					annex_country = {
+						target = ROOT
+						transfer_troops = no
+					}
+				}
+			}
+		}
+	}
+}

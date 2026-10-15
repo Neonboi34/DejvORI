@@ -1,0 +1,977 @@
+add_namespace = DEJ_events
+add_namespace = NSP_invasion
+add_namespace = DEJ_economy
+add_namespace = DEJ_PUP
+add_namespace = DEJ_miasto
+add_namespace = DEJ_timed_events
+add_namespace = DEJ_random
+add_namespace = DEJ_crisis
+
+country_event = {
+	id = DEJ_crisis.1
+	title = DEJ_crisis.1.t
+	desc = DEJ_crisis.1.d
+	picture = GFX_news_event_ast_army
+	is_triggered_only = yes
+
+		trigger = {
+		tag = DEJ
+	}
+
+	option = {
+		name = DEJ_crisis.1.a
+		add_ideas = DEJ_crash
+		complete_national_focus = DEJ_focus_crisis1
+		add_political_power = -200
+		add_stability = -0.1
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = DEJ_random.1
+	title = DEJ_random.1.t
+	desc = DEJ_random.1.d
+	picture = GFX_report_event_AST_winston_platypus_2
+	is_triggered_only = yes
+
+		trigger = {
+		tag = DEJ
+	}
+
+	option = {
+		name = DEJ_random.1.a
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = DEJ_random.1.b
+		ai_chance = { base = 100 }
+	}
+}
+
+
+country_event = {
+	id = DEJ_random.2
+	title = DEJ_random.2.t
+	desc = DEJ_random.2.d
+	picture = GFX_report_event_DEN_resistance
+	is_triggered_only = yes
+
+		trigger = {
+		tag = DEJ
+	}
+
+	option = {
+		name = DEJ_random.2.a
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = DEJ_random.2.b
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = DEJ_random.2.c
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = DEJ_random.3
+	title = DEJ_random.3.t
+	desc = DEJ_random.3.d
+	picture = GFX_report_event_gre_city_siege
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+    tag = DEJ
+}
+
+	option = {
+		name = DEJ_random.3.a
+		ai_chance = { base = 100 }
+		add_war_support = 0.02
+		army_experience = 5
+		add_manpower = -1
+	}
+}
+
+country_event = {
+	id = DEJ_random.4
+	title = DEJ_random.4.t
+	desc = DEJ_random.4.d
+	picture = GFX_report_event_japanese_soldiers_01
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+    tag = DEJ
+}
+
+	option = {
+		name = DEJ_random.4.a
+		ai_chance = { base = 100 }
+		add_political_power = -10
+		add_war_support = 0.02
+		1082 = {
+			create_unit = {
+			division = "name = \"Dejvo\" division_template = \"Dejvoniec\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = ROOT  count = 1
+			}
+					}
+						add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = 100
+						producer = DEJ
+						}
+	}
+}
+
+country_event = {
+	id = DEJ_random.5
+	title = DEJ_random.5.t
+	desc = DEJ_random.5.d
+	picture = GFX_report_event_generic_polish_machinegunners
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+    tag = DEJ
+}
+
+	option = {
+		name = DEJ_random.5.a
+		ai_chance = { base = 50 }
+		add_political_power = -30
+		1083 = {
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 9327
+					}
+					instant_build = yes
+				}
+			}
+	}
+
+	option = {
+		name = DEJ_random.5.b
+		ai_chance = { base = 50 }
+	}
+}
+
+country_event = {
+	id = DEJ_random.6
+	title = DEJ_random.6.t
+	desc = DEJ_random.6.d
+	picture = GFX_report_event_PRC_new_fourth_army_incident
+	is_triggered_only = yes
+
+	trigger = {
+    tag = DEJ
+}
+
+	option = {
+		name = DEJ_random.6.a
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = DEJ_random.6.b
+		ai_chance = { base = 50 }
+	}
+}
+
+country_event = {
+	id = DEJ_random.7
+	title = DEJ_random.7.t
+	desc = DEJ_random.7.d
+	picture = GFX_news_event_ast_army
+	is_triggered_only = yes
+
+	trigger = {
+    tag = DEJ
+}
+
+	option = {
+		name = DEJ_random.7.a
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = DEJ_random.8
+	title = DEJ_random.8.t
+	desc = DEJ_random.8.d
+	picture = GFX_news_event_ast_army
+	is_triggered_only = yes
+
+	trigger = {
+    tag = DEJ
+}
+
+	option = {
+		name = DEJ_random.8.a
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = DEJ_random.9
+	title = DEJ_random.9.t
+	desc = DEJ_random.9.d
+	picture = GFX_news_event_ast_army
+	is_triggered_only = yes
+
+	trigger = {
+    tag = DEJ
+}
+
+	option = {
+		name = DEJ_random.9.a
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = DEJ_random.10
+	title = DEJ_random.10.t
+	desc = DEJ_random.10.d
+	picture = GFX_news_event_ast_army
+	is_triggered_only = yes
+
+	trigger = {
+    tag = DEJ
+}
+
+	option = {
+		name = DEJ_random.10.a
+		ai_chance = { base = 100 }
+	}
+}
+
+
+news_event = {
+	id = DEJ_miasto.1
+	title = DEJ_miasto.1.t
+	desc = DEJ_miasto.1.d
+	picture = GFX_news_event_ast_army
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = DEJ_miasto.1.a
+		ai_chance = { base = 100 }
+	}
+}
+
+news_event = {
+	id = DEJ_miasto.2
+	title = DEJ_miasto.2.t
+	desc = DEJ_miasto.2.d
+	picture = GFX_news_event_ITA_civil_war
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = DEJ_miasto.2.a
+		ai_chance = { base = 100 }
+	}
+}
+
+news_event = {
+	id = DEJ_miasto.3
+	title = DEJ_miasto.3.t
+	desc = DEJ_miasto.3.d
+	picture = GFX_news_event_spr_spanish_civil_war
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = DEJ_miasto.3.a
+		ai_chance = { base = 100 }
+	}
+}
+
+news_event = {
+	id = DEJ_miasto.4
+	title = DEJ_miasto.4.t
+	desc = DEJ_miasto.4.d
+	picture = GFX_news_event_spr_spanish_civil_war
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = DEJ_miasto.4.a
+		ai_chance = { base = 100 }
+	}
+}
+
+news_event = {
+	id = DEJ_events.1
+	title = DEJ_events.1.t
+	desc = DEJ_events.1.d
+	picture = GFX_news_event_generic_parliament
+	major = yes
+	is_triggered_only = yes
+
+	immediate = {
+		add_threat = 2.0
+	}
+
+	option = {
+		name = DEJ_events.1.a
+		log = "[GetDateText]: [This.GetName]: my_namespace.1.a executed"
+		LIT = {
+			country_event = {
+				id = DEJ_events.4
+				days = 1
+			}
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+news_event = {
+	id = DEJ_events.2
+	title = DEJ_events.2.t
+	desc = DEJ_events.2.d
+	picture = GFX_report_event_generic_handshake
+	major = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = DEJ_events.2.a
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = DEJ_events.3
+	title = DEJ_events.3.t
+	desc = DEJ_events.3.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		news_event = {
+				id = DEJ_events.2
+				days = 1
+			}
+	}
+
+	option = {
+		name = DEJ_events.3.a
+		log = "[GetDateText]: [This.GetName]: my_namespace.3.a executed"
+		add_political_power = 25	
+		DEJ = { transfer_state = 188 }
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = DEJ_events.4
+	title = DEJ_events.4.t
+	desc = DEJ_events.4.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = my_namespace.litwa.a
+		log = "[GetDateText]: [This.GetName]: my_namespace.litwa.a executed"
+		DEJ = {
+			country_event = {
+				id = DEJ_events.3
+				days = 1
+			}
+		}
+			news_event = {
+				id = DEJ_events.2
+				days = 1
+			}
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = DEJ_events.5
+	title = DEJ_events.5.t
+	desc = DEJ_events.5.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = DEJ_events.5.a
+		add_stability = -0.03
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = DEJ_events.6
+	title = DEJ_events.6.t
+	desc = DEJ_events.6.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = DEJ_events.6.a
+		swap_ideas = {
+		remove_idea = DEJ_eco1
+		add_idea = DEJ_eco2
+			}
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = DEJ_events.7
+	title = DEJ_events.7.t
+	desc = DEJ_events.7.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = DEJ_events.7.a
+		add_political_power = 100
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = DEJ_events.8
+	title = DEJ_events.8.t
+	desc = DEJ_events.8.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = DEJ_events.8.a
+		add_state_core = 763
+		add_stability = 0.05
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = DEJ_events.9
+	title = DEJ_events.9.t
+	desc = DEJ_events.9.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = DEJ_events.9.a
+		set_country_flag = baltic_pacified
+		add_stability = 0.05
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = DEJ_timed_events.1
+	title = DEJ_events.1.t
+	desc = DEJ_events.1.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = DEJ_events.9.a
+		set_country_flag = baltic_pacified
+		add_stability = 0.05
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = DEJ_economy.1
+	title = DEJ_economy.1.t
+	desc = DEJ_economy.1.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = DEJ_economy.1.a
+        add_timed_idea = {
+            idea = DEJ_eco6
+            days = 90
+        }
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = DEJ_economy.2
+	title = DEJ_economy.2.t
+	desc = DEJ_economy.2.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = DEJ_economy.2.a
+		add_stability = 0.01
+		set_country_flag = choosed_urban
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = DEJ_economy.2.b
+		add_stability = 0.01
+		set_country_flag = choosed_farm
+		ai_chance = { base = 50 }
+	}
+}
+
+country_event = {
+	id = DEJ_economy.3
+	title = DEJ_economy.3.t
+	desc = DEJ_economy.3.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = DEJ_economy.3.a
+		add_war_support = -0.03
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = DEJ_economy.4
+	title = DEJ_economy.4.t
+	desc = DEJ_economy.4.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = DEJ_economy.4.a
+		add_ideas = DEJ_eco7
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = DEJ_economy.5
+	title = DEJ_economy.5.t
+	desc = DEJ_economy.5.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = DEJ_economy.5.a
+        add_timed_idea = {
+            idea = DEJ_neg4
+            days = 120
+        }
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = DEJ_economy.6
+	title = DEJ_economy.6.t
+	desc = DEJ_economy.6.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = DEJ_economy.6.a
+		every_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				random_select_amount = 2
+				add_extra_state_shared_building_slots = 4
+			}
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = DEJ_economy.7
+	title = DEJ_economy.7.t
+	desc = DEJ_economy.7.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = DEJ_economy.7.a
+        add_ideas = DEJ_eco8
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = DEJ_economy.8
+	title = DEJ_economy.8.t
+	desc = DEJ_economy.8.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = DEJ_economy.8.a
+		add_stability = 0.15
+		add_ideas = DEJ_eco9
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = DEJ_economy.9
+	title = DEJ_economy.9.t
+	desc = DEJ_economy.9.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = DEJ_economy.9.a
+		add_ideas = DEJ_eco10
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = DEJ_economy.10
+	title = DEJ_economy.10.t
+	desc = DEJ_economy.10.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = DEJ_economy.10.a
+					random_owned_controlled_state = {
+										limit = {
+												is_in_home_area = yes
+												NOT = {
+													owner = {
+														any_owned_state = {
+															free_building_slots = {
+																building = arms_factory
+																size > 0
+																include_locked = yes
+															}
+															is_in_home_area = yes
+														}
+													}
+												}
+											}
+										add_extra_state_shared_building_slots = 2
+
+	add_resource = {
+    type = oil
+    amount = 6
+				}
+
+	add_resource = {
+    type = steel
+    amount = 4
+				}
+			}
+		ai_chance = { base = 100 }
+		}
+	}
+
+country_event = {
+	id = DEJ_economy.11
+	title = DEJ_economy.11.t
+	desc = DEJ_economy.11.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = DEJ_economy.11.a
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+    id = NSP_invasion.1
+	title = NSP_invasion.1.t
+	desc = NSP_invasion.1.d
+	picture = GFX_report_event_generic_handshake
+    is_triggered_only = yes
+
+    immediate = {
+        if = {
+            limit = {
+                has_idea = DEJ_fas
+                NSP = { exists = yes }
+            }
+
+            remove_ideas = DEJ_fas
+            add_ideas = DEJ_fas1
+        }
+        else = {
+            remove_ideas = DEJ_fas
+        }
+    }
+
+    option = { # brakowało opcji — event nie miał przycisku
+        name = NSP_invasion.1.a
+    }
+}
+
+country_event = {
+    id = NSP_invasion.2
+	title = NSP_invasion.2.t
+	desc = NSP_invasion.2.d
+	picture = GFX_report_event_generic_handshake
+    is_triggered_only = yes
+
+	option = {
+		name = NSP_invasion.2.a
+		NSP = {
+		add_stability = -0.1
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = DEJ_PUP.1
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event DEJ_PUP.1"
+		hidden_effect = {
+			DEJ = {
+				set_country_flag = released_podlasie_puppet
+			}
+			POD = {
+			set_capital = {state = 97}
+			}
+		}
+	}
+	title = DEJ_PUP.1.t
+	desc = DEJ_PUP.1.d
+	picture = GFX_report_event_ITA_democratic_parlament
+	is_triggered_only = yes
+
+	option = {
+		name = DEJ_PUP.1.a
+		ai_chance = {
+			factor = 1
+		}
+		hidden_effect = {
+			#add_cores_POD = yes # wyłączone: taki efekt nie istnieje, rdzenie dodaje blok niżej
+			POD = {
+			add_state_core = 97
+			add_state_core = 1089
+			add_state_core = 1088
+			add_state_core = 1091
+			add_state_core = 1092
+			add_state_core = 1093
+			add_state_core = 1094
+			add_state_core = 1100
+			}
+			release_puppet = POD
+			POD = {
+				#add_to_tech_sharing_group = POD_research # wyłączone: grupa nie istnieje
+				hidden_effect = {
+					set_country_flag = is_dejvonian_puppet
+					set_cosmetic_tag = DEJ_PUP
+				}
+				add_popularity = {
+					ideology = fascism
+					popularity = 0.1
+				}
+				add_popularity = {
+					ideology = neutrality
+					popularity = 1
+				}
+				set_party_name = {
+					ideology = neutrality
+					name = POD_collaborator_establishment
+					long_name = POD_collaborator_establishment_long
+				}
+				#load_oob = "DEJ_PUP_garrison" # wyłączone: brak pliku OOB
+				add_manpower = -30000
+				set_war_support = 0.05
+			}
+			DEJ = {
+				POD = { inherit_technology = DEJ }
+			}
+		}
+	}
+	option = {
+		name = DEJ_PUP.1800.b
+		ai_chance = {
+			factor = 0
+		}
+		hidden_effect = {
+			#add_cores_POD = yes # wyłączone: taki efekt nie istnieje, rdzenie dodaje blok niżej
+			POD = {
+			add_state_core = 97
+			add_state_core = 1089
+			add_state_core = 1088
+			add_state_core = 1091
+			add_state_core = 1092
+			add_state_core = 1093
+			add_state_core = 1094
+			add_state_core = 1100
+			}
+			release_puppet = POD
+			POD = { # było DEJ — efekty marionetki trafiały do Dejvonii
+				#add_to_tech_sharing_group = POD_research # wyłączone: grupa nie istnieje
+				hidden_effect = {
+					set_country_flag = is_dejvonian_puppet
+					set_cosmetic_tag = DEJ_PUP
+				}
+				add_popularity = {
+					ideology = fascism
+					popularity = 0.1
+				}
+				add_popularity = {
+					ideology = neutrality
+					popularity = 1
+				}
+				set_party_name = {
+					ideology = neutrality
+					name = POD_collaborator_establishment
+					long_name = POD_collaborator_establishment_long
+				}
+				#load_oob = "DEJ_PUP_garrison" # wyłączone: brak pliku OOB
+				add_manpower = -30000
+				set_war_support = 0.05
+			}
+			DEJ = {
+				POD = { inherit_technology = DEJ }
+			}
+			ROOT = { goto_state = 97 }
+		}
+		POD = {
+			change_tag_from = ROOT
+		}
+		custom_effect_tooltip = POD_must_select_this_option_for_player
+	}
+}
+
+country_event = {
+	id = DEJ_PUP.2
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event DEJ_PUP.2"
+		hidden_effect = {
+			DEJ = {
+				set_country_flag = released_baltic_puppet
+			}
+			LIT = {
+			set_capital = {state = 784}
+			}
+		}
+	}
+	title = DEJ_PUP.2.t
+	desc = DEJ_PUP.2.d
+	picture = GFX_report_event_ITA_democratic_parlament
+	is_triggered_only = yes
+
+	option = {
+		name = DEJ_PUP.2.a
+		ai_chance = {
+			factor = 1
+		}
+		hidden_effect = {
+			#add_cores_LIT = yes # wyłączone: taki efekt nie istnieje, rdzenie dodaje blok niżej
+			LIT = {
+			remove_state_core = 188
+			add_state_core = 190
+			add_state_core = 809
+			add_state_core = 808
+			add_state_core = 12
+			add_state_core = 810
+			add_state_core = 191
+			add_state_core = 13
+			add_state_core = 811
+			add_state_core = 812
+			add_state_core = 813
+			add_state_core = 814
+			}
+			release_puppet = LIT
+			LIT = {
+				#add_to_tech_sharing_group = LIT_research # wyłączone: grupa nie istnieje
+				hidden_effect = {
+					set_country_flag = is_dejvonian_puppet
+					set_cosmetic_tag = DEJ_LIT
+				}
+				add_popularity = {
+					ideology = fascism
+					popularity = 0.1
+				}
+				add_popularity = {
+					ideology = neutrality
+					popularity = 1
+				}
+				set_party_name = {
+					ideology = neutrality
+					name = LIT_collaborator_establishment
+					long_name = LIT_collaborator_establishment_long
+				}
+				#load_oob = "DEJ_LIT_garrison" # wyłączone: brak pliku OOB
+				add_manpower = -30000
+				set_war_support = 0.05
+			}
+			DEJ = {
+				LIT = { inherit_technology = DEJ }
+			}
+		}
+	}
+	option = {
+		name = DEJ_PUP.2.b
+		ai_chance = {
+			factor = 0
+		}
+		hidden_effect = {
+			#add_cores_LIT = yes # wyłączone: taki efekt nie istnieje, rdzenie dodaje blok niżej
+			LIT = {
+			remove_state_core = 188
+			add_state_core = 190
+			add_state_core = 809
+			add_state_core = 808
+			add_state_core = 12
+			add_state_core = 810
+			add_state_core = 191
+			add_state_core = 13
+			add_state_core = 811
+			add_state_core = 812
+			add_state_core = 813
+			add_state_core = 814
+			}
+			release_puppet = LIT
+			LIT = {
+				#add_to_tech_sharing_group = LIT_research # wyłączone: grupa nie istnieje
+				hidden_effect = {
+					set_country_flag = is_dejvonian_puppet
+					set_cosmetic_tag = DEJ_LIT
+				}
+				add_popularity = {
+					ideology = fascism
+					popularity = 0.1
+				}
+				add_popularity = {
+					ideology = neutrality
+					popularity = 1
+				}
+				set_party_name = {
+					ideology = neutrality
+					name = LIT_collaborator_establishment
+					long_name = LIT_collaborator_establishment_long
+				}
+				#load_oob = "DEJ_LIT_garrison" # wyłączone: brak pliku OOB
+				add_manpower = -30000
+				set_war_support = 0.05
+			}
+			DEJ = {
+				LIT = { inherit_technology = DEJ }
+			}
+		}
+			ROOT = { goto_state = 784 }
+		LIT = {
+			change_tag_from = ROOT
+		}
+		custom_effect_tooltip = LIT_must_select_this_option_for_player
+	}
+}

@@ -1,0 +1,22 @@
+﻿capital = 47
+
+set_convoys = 10
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1935.6.9"
+	election_frequency = 7
+	elections_allowed = yes # none after offset 1
+}
+set_popularities = {
+	democratic = 93
+	communism = 7
+}
+
+add_ideas = {
+	Europa_union
+}
+
+set_stability = 0.72
+set_war_support = 0.23
+set_convoys = 80

@@ -1,0 +1,33 @@
+
+state={
+	id=1118
+	name="STATE_1118"
+	manpower = 958394
+
+
+	state_category = town
+
+	history={
+		owner = YUG
+		victory_points = { #Varna
+			9783 5
+		}
+		victory_points = { #Shumen
+			9769 1
+		}
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 2
+			9783 = {
+				naval_base = 3
+			}
+		}
+		add_core_of = YUG
+	}
+
+	provinces={
+		649 9769 9783
+	}
+
+	local_supplies=4.0 
+}

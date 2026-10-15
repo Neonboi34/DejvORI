@@ -1,0 +1,30 @@
+
+state={
+	id=1126
+	name="STATE_1126"
+	manpower = 436564
+
+	resources = {
+		coal = 12 #initial distributionn = with infra 12.6 / 1280 total
+	}
+
+	state_category = rural
+
+	history={
+		owner = USA
+		victory_points = {
+		4865 10
+		}
+		buildings = {
+			infrastructure = 2
+		}
+		add_core_of = USA
+	}
+
+	provinces={
+		7888 12535 9695 12607 10582 4865 1663 7756 1862 10625 7721 13438
+	}
+	
+
+	local_supplies=0.0 
+}

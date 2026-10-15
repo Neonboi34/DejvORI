@@ -1,0 +1,52 @@
+EUR_anx = {
+
+EUR_annex_SIL = {
+
+    icon = GFX_decision_SWI_dismiss_council
+
+    allowed = {
+        tag = EUR
+    }
+
+    available = {
+        has_government = democratic
+        has_completed_focus = EUR_focus_36
+
+            # SIL still exists
+            AND = {
+                country_exists = SIL
+                any_neighbor_country = {
+                    original_tag = SIL
+                }
+                NOT = {
+                has_war = yes
+                }
+            }
+    }
+
+    cost = 5
+
+    visible = {
+        has_war = no
+    }
+
+    complete_effect = {
+
+            SIL = {
+                every_core_state = {
+                    transfer_state_to = EUR
+                    add_core_of = EUR
+                }
+            }
+
+            annex_country = {
+                target = SIL
+                transfer_troops = yes
+            }
+        }
+
+    ai_will_do = {
+        base = 100
+		}
+	}
+}

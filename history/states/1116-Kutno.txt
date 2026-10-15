@@ -1,0 +1,24 @@
+state={
+	id=1116
+	name="STATE_1116"
+	manpower = 385000
+	
+	state_category = town
+	history={
+		owner = POL
+		buildings = {
+			infrastructure = 3
+		}
+		victory_points = {
+			548 5
+		}
+		add_core_of = POL
+
+	}
+
+	provinces={
+		548
+	}
+
+	local_supplies=0.0 
+}

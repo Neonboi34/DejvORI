@@ -1,0 +1,29 @@
+CSA_focus_FED = {
+	enable = {
+		original_tag = CSA
+		has_country_flag = CSA_target_FED
+		country_exists = FED
+	}
+
+	abort = {
+		OR = {
+			NOT = { country_exists = FED }
+			AND = {
+				has_country_flag = CSA_FED_war_started
+				NOT = { has_war_with = FED }
+			}
+		}
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "FED"
+		value = 200
+	}
+
+	ai_strategy = {
+		type = antagonize
+		id = "FED"
+		value = 200
+	}
+}

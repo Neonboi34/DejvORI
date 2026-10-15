@@ -1,0 +1,32 @@
+state={
+	id=1090
+	name="STATE_1090"
+
+	history={
+		owner = SUW
+
+		victory_points = {
+			3254 20
+		}
+		victory_points = {
+			13416 1
+		}
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 1
+			air_base = 3
+
+		}
+		add_core_of = SUW
+
+	}
+
+	provinces={
+		3254 13416 13417 13418
+	}
+	manpower=21872004
+	buildings_max_level_factor=1.000
+	state_category=rural
+
+	local_supplies=5.0 
+}

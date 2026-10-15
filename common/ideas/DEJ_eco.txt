@@ -1,0 +1,731 @@
+# ============================================================
+# FILE: common/ideas/DEJ_eco.txt
+# ============================================================
+
+ideas = {
+	country = {
+		DEJ_eco = {
+			picture = SPR_seize_the_gold_reserves
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				original_tag = DEJ
+			}
+			rule = {
+				can_access_market = yes
+			}
+			modifier = {
+				consumer_goods_factor = -0.1
+				political_power_gain = 0.15
+				production_factory_efficiency_gain_factor = 0.1
+				production_factory_max_efficiency_factor = 0.1
+				industrial_capacity_factory = 0.05
+			}
+			ai_will_do = { factor = 1 }
+		}
+
+			DEJ_eco1 = {
+			picture = SPR_seize_the_gold_reserves
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				original_tag = DEJ
+			}
+			modifier = {
+				consumer_goods_factor = 0.3
+				political_power_gain = -0.15
+				production_factory_efficiency_gain_factor = -0.1
+				production_factory_max_efficiency_factor = -0.1
+				industrial_capacity_factory = -0.05
+			}
+			ai_will_do = { factor = 1 }
+		}
+
+			DEJ_eco2 = {
+			picture = SPR_seize_the_gold_reserves
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				original_tag = DEJ
+			}
+			modifier = {
+				consumer_goods_factor = 0.1
+				political_power_gain = -0.1
+				production_factory_efficiency_gain_factor = -0.05
+				production_factory_max_efficiency_factor = -0.05
+			}
+			ai_will_do = { factor = 1 }
+		}
+
+			DEJ_eco3 = {
+			picture = SPR_seize_the_gold_reserves
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				original_tag = DEJ
+			}
+			modifier = {
+				political_power_gain = 0.05
+			}
+			ai_will_do = { factor = 1 }
+		}
+
+			DEJ_eco4 = {
+			picture = SPR_seize_the_gold_reserves
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				original_tag = DEJ
+			}
+			modifier = {
+				industrial_capacity_factory = 0.1
+			}
+			ai_will_do = { factor = 1 }
+		}
+
+			DEJ_eco5 = {
+			picture = SPR_seize_the_gold_reserves
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				original_tag = DEJ
+			}
+			modifier = {
+				industrial_capacity_factory = 0.15
+				consumer_goods_factor = -0.1
+			}
+			ai_will_do = { factor = 1 }
+		}
+
+			DEJ_eco6 = {
+			picture = SPR_seize_the_gold_reserves
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				original_tag = DEJ
+			}
+			modifier = {
+			stability_weekly = -0.01
+			civilian_factory_use = 10
+			consumer_goods_factor = 0.05
+			}
+			ai_will_do = { factor = 1 }
+		}
+
+			DEJ_eco7 = {
+			picture = SPR_seize_the_gold_reserves
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				original_tag = DEJ
+			}
+			modifier = {
+			production_speed_industrial_complex_factor = 0.1
+			}
+			ai_will_do = { factor = 1 }
+		}
+
+			DEJ_eco8 = {
+			picture = SPR_seize_the_gold_reserves
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				original_tag = DEJ
+			}
+			modifier = {
+			recruitable_population_factor = 0.05
+			}
+			ai_will_do = { factor = 1 }
+		}
+
+			DEJ_eco9 = {
+			picture = SPR_seize_the_gold_reserves
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				original_tag = DEJ
+			}
+			modifier = {
+			monthly_population = 0.10
+			recruitable_population_factor = 0.15
+			industrial_capacity_factory = -0.2
+			research_speed_factor = -0.05
+			}
+			ai_will_do = { factor = 1 }
+		}
+
+			DEJ_eco10 = {
+			picture = SPR_seize_the_gold_reserves
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				original_tag = DEJ
+			}
+			modifier = {
+			monthly_population = -0.10
+			}
+			ai_will_do = { factor = 1 }
+		}
+
+		DEJ_bal = {
+			picture = BALTIC_forest_brothers
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				original_tag = DEJ
+			}
+
+			targeted_modifier = {
+				tag = LIT
+				attack_bonus_against = 0.10
+				}
+
+			targeted_modifier = {
+				tag = LAT
+				attack_bonus_against = 0.10
+				}
+
+			targeted_modifier = {
+				tag = EST
+				attack_bonus_against = 0.10
+				}
+			}
+
+		DEJ_bal1 = {
+			picture = BALTIC_forest_brothers
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				original_tag = DEJ
+			}
+
+			modifier = {
+			terrain_penalty_reduction = 0.2
+			acclimatization_cold_climate_gain_factor = 0.2
+			}
+			ai_will_do = { factor = 1 }
+		}
+
+		DEJ_neg1 = {
+					picture = RAJ_debt_relief
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+					modifier = {
+						stability_factor = -0.5
+						army_attack_factor = -0.1
+					}
+					ai_will_do = { factor = 1 }
+				}
+
+		DEJ_neg2 = {
+					picture = RAJ_a_policy_of_silence
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+					modifier = {
+						intelligence_agency_defense = -0.2
+						army_core_defence_factor = -0.15
+					}
+					ai_will_do = { factor = 1 }
+				}
+
+		DEJ_neg3 = {
+					picture = RAJ_partition_chaos_bad
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+					modifier = {
+						ai_focus_aggressive_factor = 1
+						attrition = 0.05
+					}
+					ai_will_do = { factor = 1 }
+				}
+
+		DEJ_neg4 = {
+					picture = RAJ_partition_chaos_bad
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+					modifier = {
+					political_power_gain = -0.15
+					}
+					ai_will_do = { factor = 1 }
+				}
+
+		DEJ_fas = {
+					picture = SWE_neither_death_nor_dishonor
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+		targeted_modifier = {
+			tag = NSP
+			attack_bonus_against = 0.1
+			defense_bonus_against = 0.15
+						}
+			targeted_modifier = {
+			tag = NSE
+			attack_bonus_against = 0.1
+			defense_bonus_against = 0.15
+						}
+					ai_will_do = { factor = 1 }
+				}
+
+		DEJ_fas1 = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+		targeted_modifier = {
+			tag = NSP    # this can also take a variable that stores a scope
+			attack_bonus_against = -0.8
+			defense_bonus_against = -0.8
+						}
+					ai_will_do = { factor = 1 }
+				}
+
+		DEJ_pre = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+				modifier = {
+				conscription = 0.02
+				offence = 0.05
+						}
+					ai_will_do = { factor = 1 }
+				}
+
+			DEJ_pre1 = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+				modifier = {
+				army_attack_speed_factor = 0.1
+						}
+					ai_will_do = { factor = 1 }
+				}
+
+			DEJ_pre2 = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+				modifier = {
+				local_resources = 0.1
+				}
+					ai_will_do = { factor = 1 }
+				}
+
+
+			DEJ_pre3 = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+				modifier = {
+				political_power_cost = 0.3
+				}
+					ai_will_do = { factor = 1 }
+				}
+
+			DEJ_war = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+				modifier = {
+				ai_badass_factor = 1
+				ai_focus_aggressive_factor = 1
+				breakthrough_factor = 0.2
+				offence = 0.2
+				army_core_defence_factor = 0.5
+				}
+					ai_will_do = { factor = 1 }
+				}
+
+			DEJ_reb1 = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+				modifier = {
+				local_resources = 0.02
+				monthly_population = 0.01
+				consumer_goods_factor = -0.02
+				production_speed_buildings_factor = 0.02
+				industrial_capacity_factory = 0.02
+				research_speed_factor = 0.02
+				production_factory_efficiency_gain_factor = 0.02
+				political_power_gain = -0.02
+				}
+					ai_will_do = { factor = 1 }
+				}
+
+			DEJ_reb2 = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+				modifier = {
+				local_resources = 0.04
+				monthly_population = 0.02
+				consumer_goods_factor = -0.04
+				production_speed_buildings_factor = 0.04
+				industrial_capacity_factory = 0.04
+				research_speed_factor = 0.03
+				production_factory_efficiency_gain_factor = 0.04
+				political_power_gain = -0.04
+				}
+					ai_will_do = { factor = 1 }
+				}
+
+			DEJ_reb3 = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+				modifier = {
+				local_resources = 0.06
+				monthly_population = 0.03
+				consumer_goods_factor = -0.04
+				production_speed_buildings_factor = 0.05
+				industrial_capacity_factory = 0.05
+				research_speed_factor = 0.03
+				production_factory_efficiency_gain_factor = 0.05
+				political_power_gain = -0.05
+				}
+					ai_will_do = { factor = 1 }
+				}
+
+			DEJ_reb4 = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+				modifier = {
+				local_resources = 0.07
+				monthly_population = 0.04
+				consumer_goods_factor = -0.05
+				production_speed_buildings_factor = 0.07
+				industrial_capacity_factory = 0.07
+				research_speed_factor = 0.04
+				production_factory_efficiency_gain_factor = 0.07
+				political_power_gain = -0.08
+				}
+					ai_will_do = { factor = 1 }
+				}
+
+			DEJ_reb5 = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+				modifier = {
+				local_resources = 0.1
+				monthly_population = 0.05
+				consumer_goods_factor = -0.1
+				production_speed_buildings_factor = 0.1
+				industrial_capacity_factory = 0.1
+				research_speed_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.1
+				political_power_gain = -0.1
+				}
+					ai_will_do = { factor = 1 }
+				}
+
+			BAL_fac = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = LIT
+					}
+				modifier = {
+				mic_to_overlord_factor = 0.8
+				extra_trade_to_overlord_factor = 0.8
+				can_master_build_for_us = 1
+				autonomy_manpower_share = 0.5
+				offence = 0.1
+				}
+					ai_will_do = { factor = 1 }
+				}
+
+			DEJ_ope1 = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+				modifier = {
+				defence = 0.015
+				breakthrough_factor = 0.1
+			}
+				targeted_modifier = {
+				tag = ORI
+				breakthrough_bonus_against = 0.15
+				}
+					ai_will_do = { factor = 1 }
+				}
+
+			DEJ_ope2 = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+				modifier = {
+				army_attack_speed_factor = 0.1
+				army_morale_factor = 0.1
+			}
+				targeted_modifier = {
+				tag = ORI
+				breakthrough_bonus_against = 0.1
+				}
+					ai_will_do = { factor = 1 }
+				}
+
+			DEJ_vol = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+				modifier = {
+				send_volunteer_factor = 0.3
+				send_volunteers_tension = -0.8
+				send_volunteer_divisions_required = -0.5
+			}
+					ai_will_do = { factor = 1 }
+				}
+			DEJ_hos = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+				modifier = {
+				army_morale_factor = 0.05
+				army_org_factor = 0.05
+						}
+					ai_will_do = { factor = 1 }
+				}
+			DEJ_kwiat = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+				modifier = {
+				consumer_goods_factor = -0.1
+				 political_power_gain = 0.05
+						}
+					ai_will_do = { factor = 1 }
+				}
+			DEJ_cap = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+				modifier = {
+	army_speed_factor = -0.1
+	army_defence_factor = 0.2
+	dig_in_speed_factor = 0.5
+						}
+					ai_will_do = { factor = 1 }
+				}
+			DEJ_pla = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+				modifier = {
+			max_planning_factor = 0.1
+						}
+					ai_will_do = { factor = 1 }
+				}
+			DEJ_build1 = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+				modifier = {
+			production_speed_buildings_factor = 0.15
+			industrial_capacity_factory = 0.15
+			consumer_goods_factor = 0.1
+						}
+					ai_will_do = { factor = 1 }
+				}
+			DEJ_crash = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+				modifier = {
+			production_speed_buildings_factor = -0.2
+			stability_factor = -0.2
+			industrial_capacity_factory = -0.20
+			consumer_goods_factor = 0.3
+
+						}
+					ai_will_do = { factor = 1 }
+				}
+
+			DEJ_crash1 = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+				modifier = {
+			production_speed_buildings_factor = -0.18
+			stability_factor = -0.15
+			industrial_capacity_factory = -0.15
+			consumer_goods_factor = 0.25
+
+						}
+					ai_will_do = { factor = 1 }
+				}
+
+		DEJ_crash2 = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+				modifier = {
+			production_speed_buildings_factor = -0.14
+			stability_factor = -0.12
+			industrial_capacity_factory = -0.12
+			consumer_goods_factor = 0.2
+
+						}
+					ai_will_do = { factor = 1 }
+				}
+		DEJ_crash3 = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+				modifier = {
+			production_speed_buildings_factor = -0.10
+			stability_factor = -0.10
+			industrial_capacity_factory = -0.08
+			consumer_goods_factor = 0.10
+
+						}
+					ai_will_do = { factor = 1 }
+				}
+		DEJ_crash4 = {
+					picture = disarmed_nation
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+				modifier = {
+			production_speed_buildings_factor = -0.05
+			stability_factor = -0.05
+			industrial_capacity_factory = -0.05
+			consumer_goods_factor = 0.05
+
+						}
+					ai_will_do = { factor = 1 }
+				}
+}
+
+# ============================================================
+}

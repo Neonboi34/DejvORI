@@ -1,0 +1,12 @@
+# Tarnów: operacje w wojnie z Onyxem, odblokowywane fokusem TAR_operations_room
+TAR_onyx_war = {
+	icon = GFX_decision_category_military_operation
+	priority = 90
+	allowed = {
+		original_tag = TAR
+	}
+	visible = {
+		has_country_flag = TAR_onyx_ops_unlocked
+		has_war_with = ONY
+	}
+}

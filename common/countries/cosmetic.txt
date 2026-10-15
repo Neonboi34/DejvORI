@@ -1,0 +1,4 @@
+DEJ_LIT = {
+	color = rgb { 190 186 212 }
+	color_ui = rgb { 192 189 215 }
+}

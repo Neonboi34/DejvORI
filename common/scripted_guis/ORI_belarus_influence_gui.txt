@@ -1,0 +1,32 @@
+scripted_gui = {
+
+	ORI_belarus_influence_gui = {
+
+		# This is embedded directly inside the decision category.
+		context_type = decision_category
+
+		window_name = "ORI_belarus_influence_gui"
+
+		visible = {
+			always = yes
+		}
+
+		properties = {
+
+			# Oritopia flag
+			ori_flag = {
+				image = [ORI.GetFlag]
+			}
+
+			# Belarus flag
+			bls_flag = {
+				image = [BLS.GetFlag]
+			}
+
+			# Russia flag
+			sov_flag = {
+				image = [SOV.GetFlag]
+			}
+		}
+	}
+}

@@ -1,0 +1,25 @@
+ideas = {
+	country = {
+		POL_war = {
+			picture = RAJ_private_military_complex
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				OR = { # bez OR tagi łączyły się przez „i”, warunek nigdy nie przechodził
+					original_tag = PLA
+					original_tag = WSC
+					original_tag = PKP
+					original_tag = ZUL
+					original_tag = BOR
+				}
+			}
+			modifier = {
+				surrender_limit = 1
+				max_surrender_limit_offset = 0.15
+				ai_focus_aggressive_factor = 0.8
+			}
+			ai_will_do = { factor = 1 }
+		}
+	}
+}

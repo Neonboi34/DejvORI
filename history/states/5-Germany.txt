@@ -1,0 +1,32 @@
+state = {
+	id = 5
+	name = "STATE_5"
+	manpower = 1238108
+	state_category = town
+
+	history = {
+
+		owner = DEJ
+		add_core_of = DEJ
+
+		victory_points = {
+			6375 3 # Allenstein
+		}
+
+			victory_points = {
+			9398 1 # Szczyp
+		}
+
+		
+		buildings = {
+			infrastructure = 3
+		}
+		
+	}
+
+	provinces={
+		6375 9398 9372
+	}
+
+	local_supplies=12.0 
+}

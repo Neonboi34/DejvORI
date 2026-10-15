@@ -1,0 +1,29 @@
+state = {
+	id = 1110
+	name = "STATE_1110"
+	manpower = 8108
+	state_category = rural
+
+	history = {
+
+		owner = YUG
+		add_core_of = YUG
+		add_core_of = SER
+		
+		victory_points = {
+			11580 1
+		}
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 2
+			air_base = 2
+		}
+		
+	}
+
+	provinces={
+		11580
+	}
+
+	local_supplies=12.0 
+}

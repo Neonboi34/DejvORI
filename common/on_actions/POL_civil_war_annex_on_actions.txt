@@ -1,0 +1,46 @@
+on_actions = {
+	on_capitulation_immediate = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = poland_civil_war_weapons_MOD
+					is_POL_civil_war_faction = yes
+					FROM = { is_POL_civil_war_faction = yes }
+				}
+				# stany zajęte przez innych wrogów idą do okupanta
+				every_owned_state = {
+					limit = {
+						CONTROLLER = {
+							NOT = { tag = ROOT }
+							NOT = { tag = FROM }
+							has_war_with = ROOT
+							is_POL_civil_war_faction = yes
+						}
+					}
+					CONTROLLER = { transfer_state = PREV }
+				}
+				# reszta do zwycięzcy
+				FROM = {
+					annex_country = {
+						target = ROOT
+						transfer_troops = no
+					}
+				}
+			}
+			# po każdej kapitulacji frakcji sprawdź, czy ktoś wygrał wojnę
+			if = {
+				limit = {
+					has_global_flag = poland_civil_war_weapons_MOD
+					is_POL_civil_war_faction = yes
+				}
+				every_country = {
+					limit = {
+						is_POL_civil_war_faction = yes
+						NOT = { tag = ROOT }
+					}
+					country_event = { id = POL_cw_victory.1 days = 1 }
+				}
+			}
+		}
+	}
+}

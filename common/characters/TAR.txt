@@ -1,0 +1,19 @@
+
+characters = {
+    TAR_Borsuk = {
+        name = TAR_borsuk
+        gender = female
+        portraits = {
+            civilian = {
+                large = GFX_portrait_Borsuk # tymczasowy
+            }
+        }
+
+        country_leader = {
+            ideology = moderatism
+            traits = {
+            }
+            expire = "2150.1.1"
+        }
+    }
+}

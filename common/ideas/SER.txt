@@ -1,0 +1,20 @@
+ideas = {
+	country = {
+		SER_war = {
+			picture = RAJ_kingmaker
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				original_tag = SER
+			}
+			modifier = {
+				surrender_limit = 1
+				weekly_manpower = 800
+				army_attack_factor = 0.2
+				defence = 0.25
+			}
+			ai_will_do = { factor = 1 }
+		}
+	}
+}

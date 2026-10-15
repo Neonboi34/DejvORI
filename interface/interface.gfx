@@ -1,0 +1,16 @@
+spriteTypes = {
+	
+	spriteType = {
+		name = "thisisdog"
+		texturefile = "gfx/interface/thisisdog.dds"
+	}
+
+	spriteType = {
+		name = "console_win_bg"
+		texturefile = "gfx/interface/console_win_bg.dds"
+	}
+
+}
+
+
+

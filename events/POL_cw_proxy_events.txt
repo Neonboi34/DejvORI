@@ -1,0 +1,66 @@
+add_namespace = POL_cw_proxy
+
+# Wybór strony w polskiej wojnie domowej (ONY, SOV). In development, potem do rozbudowy.
+country_event = {
+	id = POL_cw_proxy.1
+	title = POL_cw_proxy.1.t
+	desc = POL_cw_proxy.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = POL_cw_proxy.1.a
+		trigger = {
+			country_exists = WSC
+		}
+		set_country_flag = POL_cw_side_picked
+		set_country_flag = POL_cw_supports_WSC
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = POL_cw_proxy.1.b
+		trigger = {
+			country_exists = PKP
+		}
+		set_country_flag = POL_cw_side_picked
+		set_country_flag = POL_cw_supports_PKP
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = POL_cw_proxy.1.c
+		trigger = {
+			country_exists = BOR
+		}
+		set_country_flag = POL_cw_side_picked
+		set_country_flag = POL_cw_supports_BOR
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = POL_cw_proxy.1.e
+		trigger = {
+			country_exists = ZUL
+		}
+		set_country_flag = POL_cw_side_picked
+		set_country_flag = POL_cw_supports_ZUL
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = POL_cw_proxy.1.f
+		trigger = {
+			country_exists = PLA
+		}
+		set_country_flag = POL_cw_side_picked
+		set_country_flag = POL_cw_supports_PLA
+		ai_chance = { base = 10 }
+	}
+
+	# nikt nie wybrany, decyzja wraca po 60 dniach
+	option = {
+		name = POL_cw_proxy.1.g
+		ai_chance = { base = 5 }
+	}
+}

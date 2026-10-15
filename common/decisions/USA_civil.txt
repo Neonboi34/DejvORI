@@ -1,0 +1,658 @@
+USA_civil = {
+
+	CSA_war_decisions = {
+
+		icon = GFX_decision_CHL_mapuche_reorganize_the_bolivian_government
+
+		visible = {
+			tag = CSA
+			has_global_flag = usa_civil_war_MOD
+		}
+		available = {
+			NOT = {
+			country_exists = NFR
+			country_exists = FLO
+				}
+			has_war = no
+			country_exists = CSA
+			country_exists = FED
+			}
+
+		cost = 5
+
+		days_remove = 25
+
+		fire_only_once = yes
+
+		war_with_on_remove = FED
+
+		complete_effect = {
+		custom_effect_tooltip = CSA_war_decisions_war_tt
+		set_country_flag = CSA_target_FED
+	}
+
+	remove_effect = {
+		declare_war_on = {
+			target = FED
+			type = annex_everything
+		}
+		every_state = {
+				limit = {
+					is_core_of = FED
+				}
+				add_claim_by = CSA
+			}
+		set_country_flag = CSA_FED_war_started
+		custom_effect_tooltip = CSA_war_decisions_claims_tt
+	}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	DET_military_access_WEE = {
+		icon = GFX_decision_CHL_mapuche_reorganize_the_bolivian_government
+		visible = {
+			tag = DET
+			has_global_flag = usa_civil_war_MOD
+			country_exists = WEE
+		}
+		available = {
+			country_exists = WEE
+			NOT = { has_war_with = WEE }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			give_military_access = WEE
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	WEE_military_access_DET = {
+		icon = GFX_decision_CHL_mapuche_reorganize_the_bolivian_government
+		visible = {
+			tag = WEE
+			has_global_flag = usa_civil_war_MOD
+			country_exists = DET
+		}
+		available = {
+			country_exists = DET
+			NOT = { has_war_with = DET }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			give_military_access = DET
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	NWE_unite_new_england = {
+		icon = GFX_decision_CHL_mapuche_reorganize_the_bolivian_government
+		visible = {
+			tag = NWE
+			has_global_flag = usa_civil_war_MOD
+		}
+		available = {
+			NOT = {
+				country_exists = VER
+				country_exists = ALM
+				country_exists = NEY
+				country_exists = CHV
+				country_exists = FRG
+				country_exists = HRD
+				country_exists = IRF
+				country_exists = KAP
+				country_exists = NRU
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			every_state = {
+				limit = {
+					OR = {
+						state = 357
+						state = 1136
+						state = 1141
+						state = 358
+						state = 1138
+						state = 1139
+						state = 1140
+						state = 1142
+						state = 1143
+						state = 1144
+					}
+				}
+				add_core_of = NWE
+			}
+			set_country_flag = NE_united
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	VER_unite_new_england = {
+		icon = GFX_decision_CHL_mapuche_reorganize_the_bolivian_government
+		visible = {
+			tag = VER
+			has_global_flag = usa_civil_war_MOD
+		}
+		available = {
+			NOT = {
+				country_exists = NWE
+				country_exists = ALM
+				country_exists = NEY
+				country_exists = CHV
+				country_exists = FRG
+				country_exists = HRD
+				country_exists = IRF
+				country_exists = KAP
+				country_exists = NRU
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			every_state = {
+				limit = {
+					OR = {
+						state = 357
+						state = 1136
+						state = 1141
+						state = 358
+						state = 1138
+						state = 1139
+						state = 1140
+						state = 1142
+						state = 1143
+						state = 1144
+					}
+				}
+				add_core_of = VER
+			}
+			set_country_flag = NE_united
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	ALM_unite_new_england = {
+		icon = GFX_decision_CHL_mapuche_reorganize_the_bolivian_government
+		visible = {
+			tag = ALM
+			has_global_flag = usa_civil_war_MOD
+		}
+		available = {
+			NOT = {
+				country_exists = NWE
+				country_exists = VER
+				country_exists = NEY
+				country_exists = CHV
+				country_exists = FRG
+				country_exists = HRD
+				country_exists = IRF
+				country_exists = KAP
+				country_exists = NRU
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			every_state = {
+				limit = {
+					OR = {
+						state = 357
+						state = 1136
+						state = 1141
+						state = 358
+						state = 1138
+						state = 1139
+						state = 1140
+						state = 1142
+						state = 1143
+						state = 1144
+					}
+				}
+				add_core_of = ALM
+			}
+			set_country_flag = NE_united
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	NEY_unite_new_england = {
+		icon = GFX_decision_CHL_mapuche_reorganize_the_bolivian_government
+		visible = {
+			tag = NEY
+			has_global_flag = usa_civil_war_MOD
+		}
+		available = {
+			NOT = {
+				country_exists = NWE
+				country_exists = VER
+				country_exists = ALM
+				country_exists = CHV
+				country_exists = FRG
+				country_exists = HRD
+				country_exists = IRF
+				country_exists = KAP
+				country_exists = NRU
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			every_state = {
+				limit = {
+					OR = {
+						state = 357
+						state = 1136
+						state = 1141
+						state = 358
+						state = 1138
+						state = 1139
+						state = 1140
+						state = 1142
+						state = 1143
+						state = 1144
+					}
+				}
+				add_core_of = NEY
+			}
+			set_country_flag = NE_united
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	CHV_unite_new_england = {
+		icon = GFX_decision_CHL_mapuche_reorganize_the_bolivian_government
+		visible = {
+			tag = CHV
+			has_global_flag = usa_civil_war_MOD
+		}
+		available = {
+			NOT = {
+				country_exists = NWE
+				country_exists = VER
+				country_exists = ALM
+				country_exists = NEY
+				country_exists = FRG
+				country_exists = HRD
+				country_exists = IRF
+				country_exists = KAP
+				country_exists = NRU
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			every_state = {
+				limit = {
+					OR = {
+						state = 357
+						state = 1136
+						state = 1141
+						state = 358
+						state = 1138
+						state = 1139
+						state = 1140
+						state = 1142
+						state = 1143
+						state = 1144
+					}
+				}
+				add_core_of = CHV
+			}
+			set_country_flag = NE_united
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	FRG_unite_new_england = {
+		icon = GFX_decision_CHL_mapuche_reorganize_the_bolivian_government
+		visible = {
+			tag = FRG
+			has_global_flag = usa_civil_war_MOD
+		}
+		available = {
+			NOT = {
+				country_exists = NWE
+				country_exists = VER
+				country_exists = ALM
+				country_exists = NEY
+				country_exists = CHV
+				country_exists = HRD
+				country_exists = IRF
+				country_exists = KAP
+				country_exists = NRU
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			every_state = {
+				limit = {
+					OR = {
+						state = 357
+						state = 1136
+						state = 1141
+						state = 358
+						state = 1138
+						state = 1139
+						state = 1140
+						state = 1142
+						state = 1143
+						state = 1144
+					}
+				}
+				add_core_of = FRG
+			}
+			set_country_flag = NE_united
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	HRD_unite_new_england = {
+		icon = GFX_decision_CHL_mapuche_reorganize_the_bolivian_government
+		visible = {
+			tag = HRD
+			has_global_flag = usa_civil_war_MOD
+		}
+		available = {
+			NOT = {
+				country_exists = NWE
+				country_exists = VER
+				country_exists = ALM
+				country_exists = NEY
+				country_exists = CHV
+				country_exists = FRG
+				country_exists = IRF
+				country_exists = KAP
+				country_exists = NRU
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			every_state = {
+				limit = {
+					OR = {
+						state = 357
+						state = 1136
+						state = 1141
+						state = 358
+						state = 1138
+						state = 1139
+						state = 1140
+						state = 1142
+						state = 1143
+						state = 1144
+					}
+				}
+				add_core_of = HRD
+			}
+			set_country_flag = NE_united
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	IRF_unite_new_england = {
+		icon = GFX_decision_CHL_mapuche_reorganize_the_bolivian_government
+		visible = {
+			tag = IRF
+			has_global_flag = usa_civil_war_MOD
+		}
+		available = {
+			NOT = {
+				country_exists = NWE
+				country_exists = VER
+				country_exists = ALM
+				country_exists = NEY
+				country_exists = CHV
+				country_exists = FRG
+				country_exists = HRD
+				country_exists = KAP
+				country_exists = NRU
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			every_state = {
+				limit = {
+					OR = {
+						state = 357
+						state = 1136
+						state = 1141
+						state = 358
+						state = 1138
+						state = 1139
+						state = 1140
+						state = 1142
+						state = 1143
+						state = 1144
+					}
+				}
+				add_core_of = IRF
+			}
+			set_country_flag = NE_united
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	KAP_unite_new_england = {
+		icon = GFX_decision_CHL_mapuche_reorganize_the_bolivian_government
+		visible = {
+			tag = KAP
+			has_global_flag = usa_civil_war_MOD
+		}
+		available = {
+			NOT = {
+				country_exists = NWE
+				country_exists = VER
+				country_exists = ALM
+				country_exists = NEY
+				country_exists = CHV
+				country_exists = FRG
+				country_exists = HRD
+				country_exists = IRF
+				country_exists = NRU
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			every_state = {
+				limit = {
+					OR = {
+						state = 357
+						state = 1136
+						state = 1141
+						state = 358
+						state = 1138
+						state = 1139
+						state = 1140
+						state = 1142
+						state = 1143
+						state = 1144
+					}
+				}
+				add_core_of = KAP
+			}
+			set_country_flag = NE_united
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	NRU_unite_new_england = {
+		icon = GFX_decision_CHL_mapuche_reorganize_the_bolivian_government
+		visible = {
+			tag = NRU
+			has_global_flag = usa_civil_war_MOD
+		}
+		available = {
+			NOT = {
+				country_exists = NWE
+				country_exists = VER
+				country_exists = ALM
+				country_exists = NEY
+				country_exists = CHV
+				country_exists = FRG
+				country_exists = HRD
+				country_exists = IRF
+				country_exists = KAP
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			every_state = {
+				limit = {
+					OR = {
+						state = 357
+						state = 1136
+						state = 1141
+						state = 358
+						state = 1138
+						state = 1139
+						state = 1140
+						state = 1142
+						state = 1143
+						state = 1144
+					}
+				}
+				add_core_of = NRU
+			}
+			set_country_flag = NE_united
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	NE_claim_america = {
+		icon = GFX_decision_CHL_mapuche_reorganize_the_bolivian_government
+		visible = {
+			has_global_flag = usa_civil_war_MOD
+			OR = {
+				original_tag = NWE
+				original_tag = VER
+				original_tag = ALM
+				original_tag = NEY
+				original_tag = CHV
+				original_tag = FRG
+				original_tag = HRD
+				original_tag = IRF
+				original_tag = KAP
+				original_tag = NRU
+			}
+		}
+		available = {
+			has_country_flag = NE_united
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			# claimy na core CSA FLO NFR FED WEE DET
+			every_state = {
+				limit = {
+					NOT = { is_owned_by = ROOT }
+					OR = {
+						is_core_of = CSA
+						is_core_of = FLO
+						is_core_of = NFR
+						is_core_of = FED
+						is_core_of = WEE
+						is_core_of = DET
+					}
+				}
+				add_claim_by = ROOT
+			}
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	FED_annex_CHG = {
+		icon = GFX_decision_CHL_mapuche_reorganize_the_bolivian_government
+		visible = {
+			tag = FED
+			has_global_flag = usa_civil_war_MOD
+			country_exists = CHG
+		}
+		available = {
+			has_war = no
+			country_exists = CHG
+			any_neighbor_country = { original_tag = CHG }
+		}
+		cost = 150
+		fire_only_once = yes
+		complete_effect = {
+			annex_country = {
+				target = CHG
+				transfer_troops = yes
+			}
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	DET_invade_CHG = {
+		icon = GFX_decision_CHL_mapuche_reorganize_the_bolivian_government
+		visible = {
+			tag = DET
+			has_global_flag = usa_civil_war_MOD
+			country_exists = CHG
+		}
+		available = {
+			country_exists = CHG
+			NOT = { has_war_with = CHG }
+			any_neighbor_country = { original_tag = CHG }
+			CHG = {
+				NOT = { any_neighbor_country = { original_tag = FED } }
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		war_with_on_complete = CHG
+		complete_effect = {
+			every_state = {
+				limit = { is_core_of = CHG }
+				add_claim_by = DET
+			}
+			declare_war_on = {
+				target = CHG
+				type = annex_everything
+			}
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	WEE_invade_CHG = {
+		icon = GFX_decision_CHL_mapuche_reorganize_the_bolivian_government
+		visible = {
+			tag = WEE
+			has_global_flag = usa_civil_war_MOD
+			country_exists = CHG
+		}
+		available = {
+			country_exists = CHG
+			NOT = { has_war_with = CHG }
+			any_neighbor_country = { original_tag = CHG }
+			CHG = {
+				NOT = { any_neighbor_country = { original_tag = FED } }
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		war_with_on_complete = CHG
+		complete_effect = {
+			every_state = {
+				limit = { is_core_of = CHG }
+				add_claim_by = WEE
+			}
+			declare_war_on = {
+				target = CHG
+				type = annex_everything
+			}
+		}
+		ai_will_do = { base = 100 }
+	}
+}

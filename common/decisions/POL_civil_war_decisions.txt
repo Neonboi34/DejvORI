@@ -1,0 +1,3812 @@
+# Wojna domowa w Polsce: decyzje wsparcia z zewnątrz
+# Kategorie: common/decisions/categories/POL_civil_war_categories.txt
+# Każdy kraj widzi tylko swoją kategorię. Później dojdzie wspólne okno dla uczestników wojny proxy.
+# Rodzaje: guns (karabiny), art (artyleria), planes (samoloty), aid (support equipment), xp (doświadczenie armii)
+# Dejvonia wspiera Zule (mocniej po DEJ_focus_108)
+POL_cw_DEJ = {
+
+	POL_cw_DEJ_ZUL_guns = {
+		icon = GFX_decision_SWI_dismiss_council
+		allowed = {
+			original_tag = DEJ
+		}
+		visible = {
+			country_exists = ZUL
+			ZUL = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = ZUL
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = has_500_guns_15_political_power
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 500
+				target = ZUL
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 3 # po DEJ_focus_108 Dejv chętniej sponsoruje Zule
+				has_completed_focus = DEJ_focus_108
+			}
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				ZUL = {
+					has_equipment = {
+						infantry_equipment > 500
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_DEJ_ZUL_art = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			original_tag = DEJ
+		}
+		visible = {
+			country_exists = ZUL
+			ZUL = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = ZUL
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_art
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = artillery_equipment
+				amount = 36
+				target = ZUL
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 3 # po DEJ_focus_108 Dejv chętniej sponsoruje Zule
+				has_completed_focus = DEJ_focus_108
+			}
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				ZUL = {
+					has_equipment = {
+						artillery_equipment > 100
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_DEJ_ZUL_planes = {
+		icon = GFX_decision_generic_air
+		allowed = {
+			original_tag = DEJ
+		}
+		visible = {
+			country_exists = ZUL
+			ZUL = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = ZUL
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_planes
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = small_plane_airframe
+				amount = 12
+				target = ZUL
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 3 # po DEJ_focus_108 Dejv chętniej sponsoruje Zule
+				has_completed_focus = DEJ_focus_108
+			}
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				ZUL = {
+					has_equipment = {
+						small_plane_airframe > 40
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_DEJ_ZUL_aid = {
+		icon = GFX_decision_generic_consumer_goods
+		allowed = {
+			original_tag = DEJ
+		}
+		visible = {
+			country_exists = ZUL
+			ZUL = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = ZUL
+			}
+		}
+		available = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_aid
+		custom_cost_trigger = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -10 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = support_equipment
+				amount = 50
+				target = ZUL
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 3 # po DEJ_focus_108 Dejv chętniej sponsoruje Zule
+				has_completed_focus = DEJ_focus_108
+			}
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				ZUL = {
+					has_equipment = {
+						support_equipment > 150
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_DEJ_ZUL_xp = {
+		icon = GFX_decision_generic_army_support
+		allowed = {
+			original_tag = DEJ
+		}
+		visible = {
+			country_exists = ZUL
+			ZUL = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = ZUL
+			}
+		}
+		available = {
+			has_army_experience > 14.99
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_xp
+		custom_cost_trigger = {
+			has_army_experience > 14.99
+		}
+
+		complete_effect = {
+			army_experience = -15
+			ZUL = {
+				army_experience = 15
+			}
+		}
+
+		ai_will_do = {
+			base = 50
+			modifier = {
+				factor = 3 # po DEJ_focus_108 Dejv chętniej sponsoruje Zule
+				has_completed_focus = DEJ_focus_108
+			}
+			modifier = {
+				factor = 0 # nie oddawaj ostatniego doświadczenia
+				has_army_experience < 50
+			}
+		}
+	}
+
+	POL_cw_DEJ_ZUL_big_shipment = {
+		icon = GFX_decision_SWI_dismiss_council
+		allowed = {
+			original_tag = DEJ
+		}
+		visible = {
+			has_completed_focus = DEJ_focus_108
+			country_exists = ZUL
+			ZUL = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = ZUL
+			}
+		}
+		available = {
+			has_political_power > 29.99
+			has_equipment = {
+				infantry_equipment > 999
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 30
+
+		custom_cost_text = POL_cw_cost_1000_guns_30_pp
+		custom_cost_trigger = {
+			has_political_power > 29.99
+			has_equipment = {
+				infantry_equipment > 999
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -30 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 1000
+				target = ZUL
+			}
+		}
+
+		ai_will_do = {
+			base = 150
+			modifier = {
+				factor = 0 # odbiorca ma zapas karabinów
+				ZUL = {
+					has_equipment = {
+						infantry_equipment > 1500
+					}
+				}
+			}
+		}
+	}
+}
+
+# Oritopia wspiera War Slop City (dawne ORI_poland_war_1 = POL_cw_ORI_WSC_guns)
+POL_cw_ORI = {
+
+	POL_cw_ORI_WSC_guns = {
+		icon = GFX_decision_SWI_dismiss_council
+		allowed = {
+			original_tag = ORI
+		}
+		visible = {
+			country_exists = WSC
+			WSC = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = WSC
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = has_500_guns_15_political_power
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 500
+				target = WSC
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				WSC = {
+					has_equipment = {
+						infantry_equipment > 500
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ORI_WSC_art = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			original_tag = ORI
+		}
+		visible = {
+			country_exists = WSC
+			WSC = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = WSC
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_art
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = artillery_equipment
+				amount = 36
+				target = WSC
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				WSC = {
+					has_equipment = {
+						artillery_equipment > 100
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ORI_WSC_planes = {
+		icon = GFX_decision_generic_air
+		allowed = {
+			original_tag = ORI
+		}
+		visible = {
+			country_exists = WSC
+			WSC = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = WSC
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_planes
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = small_plane_airframe
+				amount = 12
+				target = WSC
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				WSC = {
+					has_equipment = {
+						small_plane_airframe > 40
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ORI_WSC_aid = {
+		icon = GFX_decision_generic_consumer_goods
+		allowed = {
+			original_tag = ORI
+		}
+		visible = {
+			country_exists = WSC
+			WSC = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = WSC
+			}
+		}
+		available = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_aid
+		custom_cost_trigger = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -10 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = support_equipment
+				amount = 50
+				target = WSC
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				WSC = {
+					has_equipment = {
+						support_equipment > 150
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ORI_WSC_xp = {
+		icon = GFX_decision_generic_army_support
+		allowed = {
+			original_tag = ORI
+		}
+		visible = {
+			country_exists = WSC
+			WSC = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = WSC
+			}
+		}
+		available = {
+			has_army_experience > 14.99
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_xp
+		custom_cost_trigger = {
+			has_army_experience > 14.99
+		}
+
+		complete_effect = {
+			army_experience = -15
+			WSC = {
+				army_experience = 15
+			}
+		}
+
+		ai_will_do = {
+			base = 50
+			modifier = {
+				factor = 0 # nie oddawaj ostatniego doświadczenia
+				has_army_experience < 50
+			}
+		}
+	}
+}
+
+# Aurelistan wspiera Plantas
+POL_cw_EUR = {
+
+	POL_cw_EUR_PLA_guns = {
+		icon = GFX_decision_SWI_dismiss_council
+		allowed = {
+			original_tag = EUR
+		}
+		visible = {
+			country_exists = PLA
+			PLA = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PLA
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = has_500_guns_15_political_power
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 500
+				target = PLA
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				PLA = {
+					has_equipment = {
+						infantry_equipment > 500
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_EUR_PLA_art = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			original_tag = EUR
+		}
+		visible = {
+			country_exists = PLA
+			PLA = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PLA
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_art
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = artillery_equipment
+				amount = 36
+				target = PLA
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				PLA = {
+					has_equipment = {
+						artillery_equipment > 100
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_EUR_PLA_planes = {
+		icon = GFX_decision_generic_air
+		allowed = {
+			original_tag = EUR
+		}
+		visible = {
+			country_exists = PLA
+			PLA = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PLA
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_planes
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = small_plane_airframe
+				amount = 12
+				target = PLA
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				PLA = {
+					has_equipment = {
+						small_plane_airframe > 40
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_EUR_PLA_aid = {
+		icon = GFX_decision_generic_consumer_goods
+		allowed = {
+			original_tag = EUR
+		}
+		visible = {
+			country_exists = PLA
+			PLA = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PLA
+			}
+		}
+		available = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_aid
+		custom_cost_trigger = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -10 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = support_equipment
+				amount = 50
+				target = PLA
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				PLA = {
+					has_equipment = {
+						support_equipment > 150
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_EUR_PLA_xp = {
+		icon = GFX_decision_generic_army_support
+		allowed = {
+			original_tag = EUR
+		}
+		visible = {
+			country_exists = PLA
+			PLA = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PLA
+			}
+		}
+		available = {
+			has_army_experience > 14.99
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_xp
+		custom_cost_trigger = {
+			has_army_experience > 14.99
+		}
+
+		complete_effect = {
+			army_experience = -15
+			PLA = {
+				army_experience = 15
+			}
+		}
+
+		ai_will_do = {
+			base = 50
+			modifier = {
+				factor = 0 # nie oddawaj ostatniego doświadczenia
+				has_army_experience < 50
+			}
+		}
+	}
+}
+
+# Tarnów wspiera Bobsuki
+POL_cw_TAR = {
+
+	POL_cw_TAR_BOR_guns = {
+		icon = GFX_decision_SWI_dismiss_council
+		allowed = {
+			original_tag = TAR
+		}
+		visible = {
+			country_exists = BOR
+			BOR = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = BOR
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = has_500_guns_15_political_power
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 500
+				target = BOR
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				BOR = {
+					has_equipment = {
+						infantry_equipment > 500
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_TAR_BOR_art = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			original_tag = TAR
+		}
+		visible = {
+			country_exists = BOR
+			BOR = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = BOR
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_art
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = artillery_equipment
+				amount = 36
+				target = BOR
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				BOR = {
+					has_equipment = {
+						artillery_equipment > 100
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_TAR_BOR_planes = {
+		icon = GFX_decision_generic_air
+		allowed = {
+			original_tag = TAR
+		}
+		visible = {
+			country_exists = BOR
+			BOR = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = BOR
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_planes
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = small_plane_airframe
+				amount = 12
+				target = BOR
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				BOR = {
+					has_equipment = {
+						small_plane_airframe > 40
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_TAR_BOR_aid = {
+		icon = GFX_decision_generic_consumer_goods
+		allowed = {
+			original_tag = TAR
+		}
+		visible = {
+			country_exists = BOR
+			BOR = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = BOR
+			}
+		}
+		available = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_aid
+		custom_cost_trigger = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -10 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = support_equipment
+				amount = 50
+				target = BOR
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				BOR = {
+					has_equipment = {
+						support_equipment > 150
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_TAR_BOR_xp = {
+		icon = GFX_decision_generic_army_support
+		allowed = {
+			original_tag = TAR
+		}
+		visible = {
+			country_exists = BOR
+			BOR = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = BOR
+			}
+		}
+		available = {
+			has_army_experience > 14.99
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_xp
+		custom_cost_trigger = {
+			has_army_experience > 14.99
+		}
+
+		complete_effect = {
+			army_experience = -15
+			BOR = {
+				army_experience = 15
+			}
+		}
+
+		ai_will_do = {
+			base = 50
+			modifier = {
+				factor = 0 # nie oddawaj ostatniego doświadczenia
+				has_army_experience < 50
+			}
+		}
+	}
+}
+
+# Kraków: na razie nikogo nie wspiera, strona wybierana eventem POL_cw_proxy.1 (in development)
+POL_cw_ONY = {
+
+	POL_cw_ONY_pick_side = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			NOT = {
+				has_country_flag = POL_cw_side_picked
+			}
+		}
+
+		days_re_enable = 60
+
+		complete_effect = {
+			country_event = {
+				id = POL_cw_proxy.1
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	POL_cw_ONY_WSC_guns = {
+		icon = GFX_decision_SWI_dismiss_council
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_WSC
+			country_exists = WSC
+			WSC = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = WSC
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = has_500_guns_15_political_power
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 500
+				target = WSC
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				WSC = {
+					has_equipment = {
+						infantry_equipment > 500
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ONY_WSC_art = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_WSC
+			country_exists = WSC
+			WSC = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = WSC
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_art
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = artillery_equipment
+				amount = 36
+				target = WSC
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				WSC = {
+					has_equipment = {
+						artillery_equipment > 100
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ONY_WSC_planes = {
+		icon = GFX_decision_generic_air
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_WSC
+			country_exists = WSC
+			WSC = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = WSC
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_planes
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = small_plane_airframe
+				amount = 12
+				target = WSC
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				WSC = {
+					has_equipment = {
+						small_plane_airframe > 40
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ONY_WSC_aid = {
+		icon = GFX_decision_generic_consumer_goods
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_WSC
+			country_exists = WSC
+			WSC = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = WSC
+			}
+		}
+		available = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_aid
+		custom_cost_trigger = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -10 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = support_equipment
+				amount = 50
+				target = WSC
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				WSC = {
+					has_equipment = {
+						support_equipment > 150
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ONY_WSC_xp = {
+		icon = GFX_decision_generic_army_support
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_WSC
+			country_exists = WSC
+			WSC = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = WSC
+			}
+		}
+		available = {
+			has_army_experience > 14.99
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_xp
+		custom_cost_trigger = {
+			has_army_experience > 14.99
+		}
+
+		complete_effect = {
+			army_experience = -15
+			WSC = {
+				army_experience = 15
+			}
+		}
+
+		ai_will_do = {
+			base = 50
+			modifier = {
+				factor = 0 # nie oddawaj ostatniego doświadczenia
+				has_army_experience < 50
+			}
+		}
+	}
+
+	POL_cw_ONY_PKP_guns = {
+		icon = GFX_decision_SWI_dismiss_council
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_PKP
+			country_exists = PKP
+			PKP = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PKP
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = has_500_guns_15_political_power
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 500
+				target = PKP
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				PKP = {
+					has_equipment = {
+						infantry_equipment > 500
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ONY_PKP_art = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_PKP
+			country_exists = PKP
+			PKP = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PKP
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_art
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = artillery_equipment
+				amount = 36
+				target = PKP
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				PKP = {
+					has_equipment = {
+						artillery_equipment > 100
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ONY_PKP_planes = {
+		icon = GFX_decision_generic_air
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_PKP
+			country_exists = PKP
+			PKP = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PKP
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_planes
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = small_plane_airframe
+				amount = 12
+				target = PKP
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				PKP = {
+					has_equipment = {
+						small_plane_airframe > 40
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ONY_PKP_aid = {
+		icon = GFX_decision_generic_consumer_goods
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_PKP
+			country_exists = PKP
+			PKP = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PKP
+			}
+		}
+		available = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_aid
+		custom_cost_trigger = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -10 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = support_equipment
+				amount = 50
+				target = PKP
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				PKP = {
+					has_equipment = {
+						support_equipment > 150
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ONY_PKP_xp = {
+		icon = GFX_decision_generic_army_support
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_PKP
+			country_exists = PKP
+			PKP = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PKP
+			}
+		}
+		available = {
+			has_army_experience > 14.99
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_xp
+		custom_cost_trigger = {
+			has_army_experience > 14.99
+		}
+
+		complete_effect = {
+			army_experience = -15
+			PKP = {
+				army_experience = 15
+			}
+		}
+
+		ai_will_do = {
+			base = 50
+			modifier = {
+				factor = 0 # nie oddawaj ostatniego doświadczenia
+				has_army_experience < 50
+			}
+		}
+	}
+
+	POL_cw_ONY_BOR_guns = {
+		icon = GFX_decision_SWI_dismiss_council
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_BOR
+			country_exists = BOR
+			BOR = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = BOR
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = has_500_guns_15_political_power
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 500
+				target = BOR
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				BOR = {
+					has_equipment = {
+						infantry_equipment > 500
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ONY_BOR_art = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_BOR
+			country_exists = BOR
+			BOR = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = BOR
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_art
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = artillery_equipment
+				amount = 36
+				target = BOR
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				BOR = {
+					has_equipment = {
+						artillery_equipment > 100
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ONY_BOR_planes = {
+		icon = GFX_decision_generic_air
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_BOR
+			country_exists = BOR
+			BOR = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = BOR
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_planes
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = small_plane_airframe
+				amount = 12
+				target = BOR
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				BOR = {
+					has_equipment = {
+						small_plane_airframe > 40
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ONY_BOR_aid = {
+		icon = GFX_decision_generic_consumer_goods
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_BOR
+			country_exists = BOR
+			BOR = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = BOR
+			}
+		}
+		available = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_aid
+		custom_cost_trigger = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -10 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = support_equipment
+				amount = 50
+				target = BOR
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				BOR = {
+					has_equipment = {
+						support_equipment > 150
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ONY_BOR_xp = {
+		icon = GFX_decision_generic_army_support
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_BOR
+			country_exists = BOR
+			BOR = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = BOR
+			}
+		}
+		available = {
+			has_army_experience > 14.99
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_xp
+		custom_cost_trigger = {
+			has_army_experience > 14.99
+		}
+
+		complete_effect = {
+			army_experience = -15
+			BOR = {
+				army_experience = 15
+			}
+		}
+
+		ai_will_do = {
+			base = 50
+			modifier = {
+				factor = 0 # nie oddawaj ostatniego doświadczenia
+				has_army_experience < 50
+			}
+		}
+	}
+
+	POL_cw_ONY_ZUL_guns = {
+		icon = GFX_decision_SWI_dismiss_council
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_ZUL
+			country_exists = ZUL
+			ZUL = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = ZUL
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = has_500_guns_15_political_power
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 500
+				target = ZUL
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				ZUL = {
+					has_equipment = {
+						infantry_equipment > 500
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ONY_ZUL_art = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_ZUL
+			country_exists = ZUL
+			ZUL = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = ZUL
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_art
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = artillery_equipment
+				amount = 36
+				target = ZUL
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				ZUL = {
+					has_equipment = {
+						artillery_equipment > 100
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ONY_ZUL_planes = {
+		icon = GFX_decision_generic_air
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_ZUL
+			country_exists = ZUL
+			ZUL = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = ZUL
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_planes
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = small_plane_airframe
+				amount = 12
+				target = ZUL
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				ZUL = {
+					has_equipment = {
+						small_plane_airframe > 40
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ONY_ZUL_aid = {
+		icon = GFX_decision_generic_consumer_goods
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_ZUL
+			country_exists = ZUL
+			ZUL = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = ZUL
+			}
+		}
+		available = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_aid
+		custom_cost_trigger = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -10 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = support_equipment
+				amount = 50
+				target = ZUL
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				ZUL = {
+					has_equipment = {
+						support_equipment > 150
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ONY_ZUL_xp = {
+		icon = GFX_decision_generic_army_support
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_ZUL
+			country_exists = ZUL
+			ZUL = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = ZUL
+			}
+		}
+		available = {
+			has_army_experience > 14.99
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_xp
+		custom_cost_trigger = {
+			has_army_experience > 14.99
+		}
+
+		complete_effect = {
+			army_experience = -15
+			ZUL = {
+				army_experience = 15
+			}
+		}
+
+		ai_will_do = {
+			base = 50
+			modifier = {
+				factor = 0 # nie oddawaj ostatniego doświadczenia
+				has_army_experience < 50
+			}
+		}
+	}
+
+	POL_cw_ONY_PLA_guns = {
+		icon = GFX_decision_SWI_dismiss_council
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_PLA
+			country_exists = PLA
+			PLA = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PLA
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = has_500_guns_15_political_power
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 500
+				target = PLA
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				PLA = {
+					has_equipment = {
+						infantry_equipment > 500
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ONY_PLA_art = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_PLA
+			country_exists = PLA
+			PLA = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PLA
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_art
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = artillery_equipment
+				amount = 36
+				target = PLA
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				PLA = {
+					has_equipment = {
+						artillery_equipment > 100
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ONY_PLA_planes = {
+		icon = GFX_decision_generic_air
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_PLA
+			country_exists = PLA
+			PLA = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PLA
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_planes
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = small_plane_airframe
+				amount = 12
+				target = PLA
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				PLA = {
+					has_equipment = {
+						small_plane_airframe > 40
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ONY_PLA_aid = {
+		icon = GFX_decision_generic_consumer_goods
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_PLA
+			country_exists = PLA
+			PLA = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PLA
+			}
+		}
+		available = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_aid
+		custom_cost_trigger = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -10 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = support_equipment
+				amount = 50
+				target = PLA
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				PLA = {
+					has_equipment = {
+						support_equipment > 150
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ONY_PLA_xp = {
+		icon = GFX_decision_generic_army_support
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_PLA
+			country_exists = PLA
+			PLA = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PLA
+			}
+		}
+		available = {
+			has_army_experience > 14.99
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_xp
+		custom_cost_trigger = {
+			has_army_experience > 14.99
+		}
+
+		complete_effect = {
+			army_experience = -15
+			PLA = {
+				army_experience = 15
+			}
+		}
+
+		ai_will_do = {
+			base = 50
+			modifier = {
+				factor = 0 # nie oddawaj ostatniego doświadczenia
+				has_army_experience < 50
+			}
+		}
+	}
+}
+
+# Sowieci: na razie nikogo nie wspiera, strona wybierana eventem POL_cw_proxy.1 (in development)
+POL_cw_SOV = {
+
+	POL_cw_SOV_pick_side = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			NOT = {
+				has_country_flag = POL_cw_side_picked
+			}
+		}
+
+		days_re_enable = 60
+
+		complete_effect = {
+			country_event = {
+				id = POL_cw_proxy.1
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	POL_cw_SOV_WSC_guns = {
+		icon = GFX_decision_SWI_dismiss_council
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_WSC
+			country_exists = WSC
+			WSC = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = WSC
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = has_500_guns_15_political_power
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 500
+				target = WSC
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				WSC = {
+					has_equipment = {
+						infantry_equipment > 500
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_SOV_WSC_art = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_WSC
+			country_exists = WSC
+			WSC = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = WSC
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_art
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = artillery_equipment
+				amount = 36
+				target = WSC
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				WSC = {
+					has_equipment = {
+						artillery_equipment > 100
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_SOV_WSC_planes = {
+		icon = GFX_decision_generic_air
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_WSC
+			country_exists = WSC
+			WSC = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = WSC
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_planes
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = small_plane_airframe
+				amount = 12
+				target = WSC
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				WSC = {
+					has_equipment = {
+						small_plane_airframe > 40
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_SOV_WSC_aid = {
+		icon = GFX_decision_generic_consumer_goods
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_WSC
+			country_exists = WSC
+			WSC = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = WSC
+			}
+		}
+		available = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_aid
+		custom_cost_trigger = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -10 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = support_equipment
+				amount = 50
+				target = WSC
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				WSC = {
+					has_equipment = {
+						support_equipment > 150
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_SOV_WSC_xp = {
+		icon = GFX_decision_generic_army_support
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_WSC
+			country_exists = WSC
+			WSC = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = WSC
+			}
+		}
+		available = {
+			has_army_experience > 14.99
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_xp
+		custom_cost_trigger = {
+			has_army_experience > 14.99
+		}
+
+		complete_effect = {
+			army_experience = -15
+			WSC = {
+				army_experience = 15
+			}
+		}
+
+		ai_will_do = {
+			base = 50
+			modifier = {
+				factor = 0 # nie oddawaj ostatniego doświadczenia
+				has_army_experience < 50
+			}
+		}
+	}
+
+	POL_cw_SOV_PKP_guns = {
+		icon = GFX_decision_SWI_dismiss_council
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_PKP
+			country_exists = PKP
+			PKP = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PKP
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = has_500_guns_15_political_power
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 500
+				target = PKP
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				PKP = {
+					has_equipment = {
+						infantry_equipment > 500
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_SOV_PKP_art = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_PKP
+			country_exists = PKP
+			PKP = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PKP
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_art
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = artillery_equipment
+				amount = 36
+				target = PKP
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				PKP = {
+					has_equipment = {
+						artillery_equipment > 100
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_SOV_PKP_planes = {
+		icon = GFX_decision_generic_air
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_PKP
+			country_exists = PKP
+			PKP = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PKP
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_planes
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = small_plane_airframe
+				amount = 12
+				target = PKP
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				PKP = {
+					has_equipment = {
+						small_plane_airframe > 40
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_SOV_PKP_aid = {
+		icon = GFX_decision_generic_consumer_goods
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_PKP
+			country_exists = PKP
+			PKP = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PKP
+			}
+		}
+		available = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_aid
+		custom_cost_trigger = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -10 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = support_equipment
+				amount = 50
+				target = PKP
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				PKP = {
+					has_equipment = {
+						support_equipment > 150
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_SOV_PKP_xp = {
+		icon = GFX_decision_generic_army_support
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_PKP
+			country_exists = PKP
+			PKP = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PKP
+			}
+		}
+		available = {
+			has_army_experience > 14.99
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_xp
+		custom_cost_trigger = {
+			has_army_experience > 14.99
+		}
+
+		complete_effect = {
+			army_experience = -15
+			PKP = {
+				army_experience = 15
+			}
+		}
+
+		ai_will_do = {
+			base = 50
+			modifier = {
+				factor = 0 # nie oddawaj ostatniego doświadczenia
+				has_army_experience < 50
+			}
+		}
+	}
+
+	POL_cw_SOV_BOR_guns = {
+		icon = GFX_decision_SWI_dismiss_council
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_BOR
+			country_exists = BOR
+			BOR = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = BOR
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = has_500_guns_15_political_power
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 500
+				target = BOR
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				BOR = {
+					has_equipment = {
+						infantry_equipment > 500
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_SOV_BOR_art = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_BOR
+			country_exists = BOR
+			BOR = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = BOR
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_art
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = artillery_equipment
+				amount = 36
+				target = BOR
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				BOR = {
+					has_equipment = {
+						artillery_equipment > 100
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_SOV_BOR_planes = {
+		icon = GFX_decision_generic_air
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_BOR
+			country_exists = BOR
+			BOR = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = BOR
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_planes
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = small_plane_airframe
+				amount = 12
+				target = BOR
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				BOR = {
+					has_equipment = {
+						small_plane_airframe > 40
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_SOV_BOR_aid = {
+		icon = GFX_decision_generic_consumer_goods
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_BOR
+			country_exists = BOR
+			BOR = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = BOR
+			}
+		}
+		available = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_aid
+		custom_cost_trigger = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -10 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = support_equipment
+				amount = 50
+				target = BOR
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				BOR = {
+					has_equipment = {
+						support_equipment > 150
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_SOV_BOR_xp = {
+		icon = GFX_decision_generic_army_support
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_BOR
+			country_exists = BOR
+			BOR = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = BOR
+			}
+		}
+		available = {
+			has_army_experience > 14.99
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_xp
+		custom_cost_trigger = {
+			has_army_experience > 14.99
+		}
+
+		complete_effect = {
+			army_experience = -15
+			BOR = {
+				army_experience = 15
+			}
+		}
+
+		ai_will_do = {
+			base = 50
+			modifier = {
+				factor = 0 # nie oddawaj ostatniego doświadczenia
+				has_army_experience < 50
+			}
+		}
+	}
+
+	POL_cw_SOV_ZUL_guns = {
+		icon = GFX_decision_SWI_dismiss_council
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_ZUL
+			country_exists = ZUL
+			ZUL = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = ZUL
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = has_500_guns_15_political_power
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 500
+				target = ZUL
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				ZUL = {
+					has_equipment = {
+						infantry_equipment > 500
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_SOV_ZUL_art = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_ZUL
+			country_exists = ZUL
+			ZUL = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = ZUL
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_art
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = artillery_equipment
+				amount = 36
+				target = ZUL
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				ZUL = {
+					has_equipment = {
+						artillery_equipment > 100
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_SOV_ZUL_planes = {
+		icon = GFX_decision_generic_air
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_ZUL
+			country_exists = ZUL
+			ZUL = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = ZUL
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_planes
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = small_plane_airframe
+				amount = 12
+				target = ZUL
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				ZUL = {
+					has_equipment = {
+						small_plane_airframe > 40
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_SOV_ZUL_aid = {
+		icon = GFX_decision_generic_consumer_goods
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_ZUL
+			country_exists = ZUL
+			ZUL = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = ZUL
+			}
+		}
+		available = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_aid
+		custom_cost_trigger = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -10 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = support_equipment
+				amount = 50
+				target = ZUL
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				ZUL = {
+					has_equipment = {
+						support_equipment > 150
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_SOV_ZUL_xp = {
+		icon = GFX_decision_generic_army_support
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_ZUL
+			country_exists = ZUL
+			ZUL = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = ZUL
+			}
+		}
+		available = {
+			has_army_experience > 14.99
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_xp
+		custom_cost_trigger = {
+			has_army_experience > 14.99
+		}
+
+		complete_effect = {
+			army_experience = -15
+			ZUL = {
+				army_experience = 15
+			}
+		}
+
+		ai_will_do = {
+			base = 50
+			modifier = {
+				factor = 0 # nie oddawaj ostatniego doświadczenia
+				has_army_experience < 50
+			}
+		}
+	}
+
+	POL_cw_SOV_PLA_guns = {
+		icon = GFX_decision_SWI_dismiss_council
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_PLA
+			country_exists = PLA
+			PLA = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PLA
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = has_500_guns_15_political_power
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 500
+				target = PLA
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				PLA = {
+					has_equipment = {
+						infantry_equipment > 500
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_SOV_PLA_art = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_PLA
+			country_exists = PLA
+			PLA = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PLA
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_art
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = artillery_equipment
+				amount = 36
+				target = PLA
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				PLA = {
+					has_equipment = {
+						artillery_equipment > 100
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_SOV_PLA_planes = {
+		icon = GFX_decision_generic_air
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_PLA
+			country_exists = PLA
+			PLA = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PLA
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_planes
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = small_plane_airframe
+				amount = 12
+				target = PLA
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				PLA = {
+					has_equipment = {
+						small_plane_airframe > 40
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_SOV_PLA_aid = {
+		icon = GFX_decision_generic_consumer_goods
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_PLA
+			country_exists = PLA
+			PLA = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PLA
+			}
+		}
+		available = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_aid
+		custom_cost_trigger = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -10 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = support_equipment
+				amount = 50
+				target = PLA
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				PLA = {
+					has_equipment = {
+						support_equipment > 150
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_SOV_PLA_xp = {
+		icon = GFX_decision_generic_army_support
+		allowed = {
+			original_tag = SOV
+		}
+		visible = {
+			has_country_flag = POL_cw_supports_PLA
+			country_exists = PLA
+			PLA = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PLA
+			}
+		}
+		available = {
+			has_army_experience > 14.99
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_xp
+		custom_cost_trigger = {
+			has_army_experience > 14.99
+		}
+
+		complete_effect = {
+			army_experience = -15
+			PLA = {
+				army_experience = 15
+			}
+		}
+
+		ai_will_do = {
+			base = 50
+			modifier = {
+				factor = 0 # nie oddawaj ostatniego doświadczenia
+				has_army_experience < 50
+			}
+		}
+	}
+}

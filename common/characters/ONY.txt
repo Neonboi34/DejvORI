@@ -1,0 +1,18 @@
+
+characters = {
+    ONY_Onyx = {
+        name = ONY_onyx
+        portraits = {
+            civilian = {
+                large = GFX_portrait_Onyx
+            }
+        }
+
+        country_leader = {
+            ideology = despotism
+            traits = {
+            }
+            expire = "2150.1.1"
+        }
+    }
+}

@@ -1,0 +1,63 @@
+# ================================================================
+# FILE: common/decisions/ORI_decisions.txt
+# ================================================================
+
+BAL_soj = {
+
+	BAL_invoke_the_alliance_of_baltics = {
+
+		icon = GFX_decision_SWI_dismiss_council
+
+		allowed = {
+			tag = EST
+		}
+
+		available = {
+			has_government = neutrality
+			DEJ = {
+			focus_progress = {
+			focus = DEJ_focus_52
+			progress > 0.5
+				}
+			}
+		}
+
+		cost = 5
+
+		visible = {
+			has_war = no
+			NOT = { has_war_with = LIT }
+			LIT = { is_in_faction = no }
+			NOT = { has_war_with = LAT }
+			LAT = { is_in_faction = no }
+		}
+
+		complete_effect = {
+		create_faction = Baltica
+			EST = {
+				hidden_effect = {
+					save_event_target_as = alliance_inviter
+				}
+			}
+
+			LIT = {
+				country_event = {
+					id = generic.5
+					hours = 6
+				}
+			}
+
+			LAT = {
+				country_event = {
+					id = generic.5
+					hours = 6
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+}
+

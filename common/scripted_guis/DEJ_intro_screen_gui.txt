@@ -1,0 +1,100 @@
+scripted_gui = {
+	DEJ_intro_screen_button = {
+		context_type = player_context
+		window_name = "DEJ_intro_screen_button_container"
+		parent_window_token = top_bar
+		dirty = DEJ_intro_screen_variable
+		ai_enabled = { always = no }
+		effects = {
+			DEJ_intro_screen_button_click = {
+				if = {
+					limit = { has_variable = DEJ_intro_screen_variable }
+					clear_variable = DEJ_intro_screen_variable
+				}
+				else = {
+					set_variable = { DEJ_intro_screen_variable = 1 }
+					set_variable = { curr_page_country = 0 }
+					set_variable = { country_intro_page_count = 1 }
+				}
+				set_variable_to_random = DEJ_intro_screen_refresh
+			}
+		}
+	}
+
+	DEJ_intro_screen = {
+		context_type = player_context
+		window_name = "DEJ_intro_screen_container"
+		dirty = DEJ_intro_screen_refresh
+		ai_enabled = { always = no }
+		visible = { has_variable = DEJ_intro_screen_variable }
+		triggers = {
+			tab_2_visible = { always = yes }
+			tab_1_click_enabled = { NOT = { check_variable = { DEJ_intro_screen_variable = 1 } } }
+			tab_2_click_enabled = { NOT = { check_variable = { DEJ_intro_screen_variable = 2 } } }
+			tab_4_click_enabled = { NOT = { check_variable = { DEJ_intro_screen_variable = 4 } } }
+		}
+		effects = {
+			tab_1_click = { set_variable = { DEJ_intro_screen_variable = 1 } set_variable_to_random = DEJ_intro_screen_refresh }
+			tab_2_click = { set_variable = { DEJ_intro_screen_variable = 2 } set_variable_to_random = DEJ_intro_screen_refresh }
+			tab_4_click = { set_variable = { DEJ_intro_screen_variable = 4 } set_variable_to_random = DEJ_intro_screen_refresh }
+			mod_options_button_click = { clear_variable = DEJ_intro_screen_variable set_variable_to_random = DEJ_intro_screen_refresh }
+		}
+	}
+
+	DEJ_intro_screen_tab_1 = {
+		context_type = player_context
+		window_name = DEJ_intro_screen_tab_1_container
+		parent_window_name = "DEJ_intro_screen_container"
+		dirty = DEJ_intro_screen_refresh
+		ai_enabled = { always = no }
+		visible = { check_variable = { DEJ_intro_screen_variable = 1 } }
+		triggers = {
+			country_intro_page_indicator_box_visible = { has_variable = country_intro_page_count }
+			country_intro_page_indicator_visible = { has_variable = country_intro_page_count }
+			country_flip_back_visible = { has_variable = country_intro_page_count }
+			country_flip_forward_visible = { has_variable = country_intro_page_count }
+			country_flip_back_click_enabled = { check_variable = { curr_page_country > 0 } }
+			country_flip_forward_click_enabled = { check_variable = { curr_page_country < country_intro_page_count } }
+		}
+		effects = {
+			country_flip_back_click = { subtract_from_variable = { curr_page_country = 1 } set_variable_to_random = DEJ_intro_screen_refresh }
+			country_flip_forward_click = { add_to_variable = { curr_page_country = 1 } set_variable_to_random = DEJ_intro_screen_refresh }
+		}
+		properties = {
+			DEJ_intro_screen_tab_1_background_icon = { image = "[ROOT.GetDEJIntroBackground]" }
+		}
+	}
+
+	DEJ_intro_screen_tab_2 = {
+		context_type = player_context
+		window_name = DEJ_intro_screen_tab_2_container
+		parent_window_name = "DEJ_intro_screen_container"
+		dirty = DEJ_intro_screen_refresh
+		ai_enabled = { always = no }
+		visible = { check_variable = { DEJ_intro_screen_variable = 2 } }
+		triggers = {
+			DEJ_intro_screen_tab_2_reveal_spoilers_button_visible = { NOT = { has_variable = DEJ_intro_screen_spoilers_revealed } }
+			DEJ_intro_screen_tab_2_header_visible = { has_variable = DEJ_intro_screen_spoilers_revealed }
+			DEJ_intro_screen_tab_2_content_visible = { has_variable = DEJ_intro_screen_spoilers_revealed }
+			country_guide_page_indicator_box_visible = { always = no }
+			country_guide_page_indicator_visible = { always = no }
+			guide_flip_back_visible = { always = no }
+			guide_flip_forward_visible = { always = no }
+		}
+		effects = {
+			DEJ_intro_screen_tab_2_reveal_spoilers_button_click = {
+				set_variable = { DEJ_intro_screen_spoilers_revealed = 1 }
+				set_variable_to_random = DEJ_intro_screen_refresh
+			}
+		}
+	}
+
+	DEJ_intro_screen_tab_4 = {
+		context_type = player_context
+		window_name = DEJ_intro_screen_tab_4_container
+		parent_window_name = "DEJ_intro_screen_container"
+		dirty = DEJ_intro_screen_refresh
+		ai_enabled = { always = no }
+		visible = { check_variable = { DEJ_intro_screen_variable = 4 } }
+	}
+}

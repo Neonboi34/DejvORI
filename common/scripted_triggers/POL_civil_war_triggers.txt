@@ -1,0 +1,9 @@
+is_POL_civil_war_faction = {
+	OR = {
+		original_tag = PLA
+		original_tag = WSC
+		original_tag = ZUL
+		original_tag = PKP
+		original_tag = BOR
+	}
+}

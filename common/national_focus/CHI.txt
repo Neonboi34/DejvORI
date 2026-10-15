@@ -1,0 +1,24 @@
+focus_tree = {
+    id = CHI_focus_tree
+
+    country = {
+        factor = 0
+        modifier = {
+            add = 10
+            original_tag = CHI
+        }
+    }
+
+    focus = {
+        id = CHI_test_focus
+        icon = GFX_goal_generic_political_pressure
+        x = 0
+        y = 0
+
+        cost = 1
+
+        completion_reward = {
+            add_political_power = 50
+        }
+    }
+}

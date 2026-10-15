@@ -1,0 +1,44 @@
+state = {
+	id = 66
+	name = "STATE_66"
+	manpower = 328226
+
+	resources = {
+		steel = 2 #was 32 #was 50 # was: 110
+		aluminium = 3 # was: 38
+		coal = 3 # initial distribution / 660 total
+	}
+	
+	state_category = rural
+
+	history = {
+
+		owner = EUR
+		add_core_of = EUR
+		add_core_of = SIL
+
+
+		victory_points = {
+			6462 3 # Olesnica
+		}
+
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 1
+			air_base = 6
+		}
+
+		2026.1.1 = {
+			buildings = {
+				air_base = 5
+				arms_factory = 1
+			}
+		}
+	}
+
+	provinces = {
+		3283 3510 6462 9470
+	}
+
+	local_supplies = 10.0 
+}

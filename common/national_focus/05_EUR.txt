@@ -1,0 +1,1129 @@
+focus_tree = {
+	id = unia_europejska_focus
+
+	country = {
+		base = 0
+		modifier = {
+			add = 100
+			original_tag = EUR
+		}
+	}
+
+	continuous_focus_position = { x = 100 y = 1600 }
+
+
+	focus = {
+		id = EUR_focus_3
+		icon = GFX_SOV_funds_for_the_cause_ccp_2d_sov_compatibility
+		x = 4
+		y = 1
+		cost = 6
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		capital_scope = {
+		add_building_construction = {
+		type = industrial_complex
+		level = 5
+		instant_build = yes
+			}
+		}
+		add_popularity = {
+		ideology = democratic
+		popularity = 0.05
+}
+	}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_4
+		icon = GFX_goal_generic_political_pressure
+		x = 11
+		y = 2
+		cost = 10
+		prerequisite = { focus = EUR_focus_5 focus = EUR_focus_6 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_4"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_5
+		icon = GFX_goal_generic_political_pressure
+		available = {
+			always = no
+		}
+		x = 12
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_5"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_6
+		icon = GFX_goal_generic_political_pressure
+		available = {
+			always = no
+		}
+		x = 10
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_6"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_7
+		icon = GFX_focus_AST_wool_agreement
+		x = 3
+		y = 2
+		cost = 7
+		prerequisite = { focus = EUR_focus_3 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			every_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				random_select_amount = 2
+				set_state_flag = choosen_for_dejvelompment
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_8
+		icon = GFX_focus_CHL_domestic_production_of_the_willys_mb
+		x = 5
+		y = 2
+		cost = 7
+		prerequisite = { focus = EUR_focus_3 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+										limit = {
+											free_building_slots = {
+												building = arms_factory
+												size > 0
+												include_locked = yes
+											}
+											OR = {
+												is_in_home_area = yes
+												NOT = {
+													owner = {
+														any_owned_state = {
+															free_building_slots = {
+																building = arms_factory
+																size > 0
+																include_locked = yes
+															}
+															is_in_home_area = yes
+														}
+													}
+												}
+											}
+										}
+										add_extra_state_shared_building_slots = 3
+										add_building_construction = {
+											type = arms_factory
+											level = 3
+											instant_build = yes
+										}
+	add_resource = {
+    type = tungsten
+    amount = 6
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_9
+		icon = GFX_focus_GER_customs_union
+		x = 3
+		y = 3
+		cost = 7
+		prerequisite = { focus = EUR_focus_7 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+						#random_select_amount = 2 # wyłączone: nie działa w random_
+						if = {
+							limit = {
+								free_building_slots = {
+									building = infrastructure
+									size > 1
+									#include_locked = yes # tylko dla shared slots, infrastruktura ich nie uzywa
+								}
+									is_in_home_area = yes
+							}
+							add_extra_state_shared_building_slots = 2
+							add_building_construction = {
+								type = infrastructure
+								level = 1
+								instant_build = yes
+							}
+						}
+					}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_10
+		icon = GFX_goal_generic_political_pressure
+		x = 5
+		y = 3
+		cost = 7
+		prerequisite = { focus = EUR_focus_8 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_10"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_11
+		icon = GFX_goal_generic_political_pressure
+		x = 13
+		y = 2
+		cost = 7
+		prerequisite = { focus = EUR_focus_12 focus = EUR_focus_5 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_11"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_12
+		icon = GFX_goal_generic_political_pressure
+		available = {
+			always = no
+		}
+		x = 14
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_12"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_13
+		icon = GFX_goal_generic_political_pressure
+		x = 5
+		y = 4
+		cost = 7
+		prerequisite = { focus = EUR_focus_10 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_13"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_14
+		icon = GFX_focus_PHI_uncouple_the_peso_and_dollar
+		x = 3
+		y = 4
+		cost = 7
+		prerequisite = { focus = EUR_focus_9 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_14"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_18
+		icon = GFX_goal_generic_political_pressure
+		x = 4
+		y = 8
+		cost = 10
+		prerequisite = { focus = EUR_focus_51 }
+		prerequisite = { focus = EUR_focus_54 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_18"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_19
+		icon = GFX_focus_ARG_defense_and_democracy
+		available = {
+		has_global_flag = poland_civil_war_MOD
+		has_political_power > 30
+		}
+		x = 21
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_political_power = -30
+		PLA = {
+				add_manpower = 10000
+				add_stability = 0.05
+		        add_political_power = 100
+			random_owned_controlled_state = {
+										limit = {
+											free_building_slots = {
+												building = arms_factory
+												size > 0
+												include_locked = yes
+											}
+											OR = {
+												is_in_home_area = yes
+												NOT = {
+													owner = {
+														any_owned_state = {
+															free_building_slots = {
+																building = arms_factory
+																size > 0
+																include_locked = yes
+															}
+															is_in_home_area = yes
+														}
+													}
+												}
+											}
+										}
+										add_extra_state_shared_building_slots = 1
+										add_building_construction = {
+											type = arms_factory
+											level = 1
+											instant_build = yes
+										}
+			}
+		}
+	}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	focus = {
+		id = EUR_focus_20
+		icon = GFX_focus_SWE_let_fly_all_guns
+		x = 20
+		y = 2
+		cost = 4
+		available = {
+		has_political_power > 30
+		}
+		prerequisite = { focus = EUR_focus_19 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_political_power = -30
+		PLA = {
+		add_equipment_to_stockpile = {
+		type = infantry_equipment
+		amount = 1200
+		producer = EUR
+		}
+		add_equipment_to_stockpile = {
+		type = artillery_equipment
+		amount = 200
+		producer = EUR
+			}
+		add_equipment_to_stockpile = {
+		type = support_equipment
+		amount = 200
+		producer = EUR
+			}
+		}
+	}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	focus = {
+		id = EUR_focus_21
+		icon = GFX_goal_generic_political_pressure
+		x = 22
+		y = 2
+		cost = 2
+		available = {
+		has_political_power > 30
+		}
+		prerequisite = { focus = EUR_focus_19 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_political_power = -30
+			1102 = {
+	add_resource = {
+    type = steel
+    amount = 6
+			}
+		}
+	}
+
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	focus = {
+		id = EUR_focus_22
+		icon = GFX_goal_generic_political_pressure
+		x = 20
+		y = 3
+		cost = 5
+		available = {
+		has_political_power > 30
+		}
+		prerequisite = { focus = EUR_focus_20 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_political_power = -30
+		PLA = {
+			capital_scope = {
+			create_unit = {
+			division = "name = \"Euro Soldier\" division_template = \"Euro Soldier\" start_experience_factor = 0.1 start_equipment_factor = 0.2" owner = PLA  count = 2
+						}
+					}
+				}
+			}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_23
+		icon = GFX_goal_generic_political_pressure
+		x = 22
+		y = 3
+		cost = 10
+		prerequisite = { focus = EUR_focus_21 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_23"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_24
+		icon = GFX_goal_generic_political_pressure
+		x = 20
+		y = 4
+		cost = 10
+		prerequisite = { focus = EUR_focus_22 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_24"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_25
+		icon = GFX_goal_generic_political_pressure
+		x = 22
+		y = 4
+		cost = 10
+		prerequisite = { focus = EUR_focus_23 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_25"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_26
+		icon = GFX_goal_generic_political_pressure
+		x = 15
+		y = 2
+		cost = 10
+		prerequisite = { focus = EUR_focus_12 focus = EUR_focus_27 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_26"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_27
+		icon = GFX_goal_generic_political_pressure
+		available = {
+			always = no
+		}
+		x = 16
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_27"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_28
+		icon = GFX_goal_generic_political_pressure
+		x = 10
+		y = 3
+		cost = 10
+		prerequisite = { focus = EUR_focus_4 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_28"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_29
+		icon = GFX_goal_generic_political_pressure
+		x = 12
+		y = 3
+		cost = 10
+		prerequisite = { focus = EUR_focus_11 focus = EUR_focus_4 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_29"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_30
+		icon = GFX_goal_generic_political_pressure
+		x = 14
+		y = 3
+		cost = 10
+		prerequisite = { focus = EUR_focus_11 focus = EUR_focus_26 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_30"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_31
+		icon = GFX_goal_generic_political_pressure
+		x = 16
+		y = 3
+		cost = 10
+		prerequisite = { focus = EUR_focus_26 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_31"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_32
+		icon = GFX_goal_generic_political_pressure
+		x = 11
+		y = 5
+		cost = 10
+		prerequisite = { focus = EUR_focus_40 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_32"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_33
+		icon = GFX_goal_generic_political_pressure
+		x = 15
+		y = 5
+		cost = 10
+		prerequisite = { focus = EUR_focus_40 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_33"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_34
+		icon = GFX_goal_generic_political_pressure
+		x = 12
+		y = 6
+		cost = 10
+		prerequisite = { focus = EUR_focus_32 focus = EUR_focus_39 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_34"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_35
+		icon = GFX_goal_generic_political_pressure
+		x = 14
+		y = 6
+		cost = 10
+		prerequisite = { focus = EUR_focus_33 focus = EUR_focus_39 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_35"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_36
+		icon = GFX_goal_generic_political_pressure
+		x = 13
+		y = 7
+		cost = 10
+		prerequisite = { focus = EUR_focus_34 }
+		prerequisite = { focus = EUR_focus_35 }
+		prerequisite = { focus = EUR_focus_37 }
+		prerequisite = { focus = EUR_focus_38 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_36"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_37
+		icon = GFX_goal_generic_political_pressure
+		x = 10
+		y = 6
+		cost = 10
+		prerequisite = { focus = EUR_focus_32 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_37"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_38
+		icon = GFX_goal_generic_political_pressure
+		x = 16
+		y = 6
+		cost = 10
+		prerequisite = { focus = EUR_focus_33 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_38"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_39
+		icon = GFX_goal_generic_political_pressure
+		x = 13
+		y = 5
+		cost = 10
+		prerequisite = { focus = EUR_focus_40 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_39"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_40
+		icon = GFX_goal_generic_political_pressure
+		x = 13
+		y = 4
+		cost = 10
+		prerequisite = { focus = EUR_focus_28 }
+		prerequisite = { focus = EUR_focus_29 }
+		prerequisite = { focus = EUR_focus_30 }
+		prerequisite = { focus = EUR_focus_31 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_40"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_41
+		icon = GFX_goal_generic_political_pressure
+		x = 5
+		y = 5
+		cost = 10
+		prerequisite = { focus = EUR_focus_13 }
+		prerequisite = { focus = EUR_focus_14 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_41"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_42
+		icon = GFX_goal_generic_political_pressure
+		x = 3
+		y = 5
+		cost = 10
+		prerequisite = { focus = EUR_focus_14 }
+		prerequisite = { focus = EUR_focus_13 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_42"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_43
+		icon = GFX_goal_generic_political_pressure
+		x = 20
+		y = 5
+		cost = 10
+		prerequisite = { focus = EUR_focus_24 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_43"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_44
+		icon = GFX_goal_generic_political_pressure
+		x = 22
+		y = 5
+		cost = 10
+		prerequisite = { focus = EUR_focus_25 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_44"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_45
+		icon = GFX_goal_generic_political_pressure
+		x = 7
+		y = 3
+		cost = 10
+		prerequisite = { focus = EUR_focus_8 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_45"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_46
+		icon = GFX_goal_generic_political_pressure
+		x = 7
+		y = 4
+		cost = 10
+		prerequisite = { focus = EUR_focus_45 }
+		prerequisite = { focus = EUR_focus_10 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_46"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_47
+		icon = GFX_goal_generic_political_pressure
+		x = 1
+		y = 4
+		cost = 10
+		prerequisite = { focus = EUR_focus_9 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_47"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_48
+		icon = GFX_goal_generic_political_pressure
+		x = 1
+		y = 6
+		cost = 10
+		prerequisite = { focus = EUR_focus_42 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_48"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_49
+		icon = GFX_goal_generic_political_pressure
+		x = 3
+		y = 6
+		cost = 10
+		prerequisite = { focus = EUR_focus_42 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_49"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_50
+		icon = GFX_goal_generic_political_pressure
+		x = 1
+		y = 7
+		cost = 10
+		prerequisite = { focus = EUR_focus_48 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_50"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_51
+		icon = GFX_goal_generic_political_pressure
+		x = 3
+		y = 7
+		cost = 10
+		prerequisite = { focus = EUR_focus_49 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_51"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_52
+		icon = GFX_goal_generic_political_pressure
+		x = 2
+		y = 8
+		cost = 10
+		prerequisite = { focus = EUR_focus_50 }
+		prerequisite = { focus = EUR_focus_51 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_52"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_53
+		icon = GFX_goal_generic_political_pressure
+		x = 5
+		y = 6
+		cost = 10
+		prerequisite = { focus = EUR_focus_41 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_53"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_54
+		icon = GFX_goal_generic_political_pressure
+		x = 5
+		y = 7
+		cost = 10
+		prerequisite = { focus = EUR_focus_53 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_54"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = EUR_focus_55
+		icon = GFX_goal_generic_political_pressure
+		x = 7
+		y = 5
+		cost = 10
+		prerequisite = { focus = EUR_focus_46 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_55"
+			# TODO: add effects
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

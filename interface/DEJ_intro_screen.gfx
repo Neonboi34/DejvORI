@@ -1,0 +1,69 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_DEJ_intro_screen_icon"
+		texturefile = "gfx/interface/TIR_intro_screen_icon.png"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+	spriteType = {
+		name = "GFX_DEJ_splash_intro"
+		textureFile = "gfx/introscreen/00_splash.png"
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+	spriteType = {
+		name = "GFX_DEJ_default_intro"
+		texturefile = "gfx/introscreen/TIR_default_intro.png"
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+	spriteType = {
+		name = "GFX_DEJ_RBX_intro"
+		texturefile = "gfx/introscreen/RBX_intro.png"
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+	spriteType = {
+		name = "GFX_DEJ_PRR_intro"
+		texturefile = "gfx/introscreen/PRR_intro.png"
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+	spriteType = {
+		name = "GFX_DEJ_KRW_intro"
+		texturefile = "gfx/introscreen/KRW_intro.png"
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+	spriteType = {
+		name = "GFX_DEJ_KRB_intro"
+		texturefile = "gfx/introscreen/KRB_intro.png"
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+	spriteType = {
+		name = "GFX_DEJ_RCF_intro"
+		texturefile = "gfx/introscreen/RCF_intro.png"
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+	spriteType = {
+		name = "GFX_DEJ_NGN_intro"
+		texturefile = "gfx/introscreen/NGN_intro.png"
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+	spriteType = {
+		name = "GFX_DEJ_SAI_intro"
+		texturefile = "gfx/introscreen/SAI_intro.png"
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+	spriteType = {
+		name = "GFX_intro_screen_continue_button"
+		texturefile = "gfx/interface/play_button_ready.dds"
+		animation = {
+			animationmaskfile = "gfx/interface/play_button_mask.dds"
+			animationtexturefile = "gfx/interface/unitcontrol/execute_btn_texture3.dds"
+			animationrotation = -90
+			animationlooping = yes
+			animationtime = 2
+			animationdelay = 0.2
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0 y = 0 }
+			animationtexturescale = { x = 1 y = 1 }
+		}
+		legacy_lazy_load = no
+	}
+}

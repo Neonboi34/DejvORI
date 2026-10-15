@@ -1,0 +1,56 @@
+capital = 9
+
+set_research_slots = 3
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_mountaineers = 1
+	tech_support = 1
+	tech_recon = 1
+	tech_engineers = 1
+	tech_trucks = 1
+	motorised_infantry = 1
+	gw_artillery = 1
+	interwar_antitank = 1
+	interwar_antiair = 1
+
+	fuel_silos = 1
+	basic_train = 1
+	basic_fortification_tech = 1
+}
+
+add_breakthrough_progress = {
+	specialization = specialization_land
+	value = 0.40
+}
+
+add_breakthrough_progress = {
+	specialization = specialization_air
+	value = 0.25
+}
+
+add_breakthrough_progress = {
+	specialization = specialization_naval
+	value = 0.01
+}
+
+
+# SETUP CZECH POLITICS
+set_politics = {
+	ruling_party = democratic
+	last_election = "1935.5.19"
+	election_frequency = 60
+	elections_allowed = yes
+}
+set_popularities = {
+	democratic = 71
+	neutrality = 14
+	fascism = 3
+	communism = 12
+}
+
+	add_ideas = {
+	Europa_union
+}
+

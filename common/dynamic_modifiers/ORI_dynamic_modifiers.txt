@@ -1,0 +1,27 @@
+ORI_progress_modifier = {
+	enable = {
+		always = yes
+	}
+
+	icon = GFX_modifiers_generic_industry
+
+	production_speed_buildings_factor = ORI_production_bonus
+}
+
+olecko_upgrade_modifier = {
+    icon = GFX_idea_unknown
+    enable = { always = yes }
+
+    weekly_manpower = 200
+    local_building_slots_factor = 0.3
+}
+
+ORI_bialystok_defense = {
+	icon = GFX_modifiers_generic_defense
+    enable = { always = yes }
+
+    enemy_attrition = 0.25
+    enemy_local_supplies = -0.25
+    enemy_army_speed_factor = -0.25
+
+}

@@ -1,0 +1,29 @@
+state={
+	id=1098
+	name="STATE_1098"
+
+	history={
+		owner = POL
+
+		victory_points = {
+			 3381 1
+		}
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 1
+			air_base = 3
+
+		}
+		add_core_of = POL
+
+	}
+
+	provinces={
+		 3381 243
+	}
+	manpower=123200
+	buildings_max_level_factor=1.000
+	state_category=rural
+
+	local_supplies=5.0 
+}

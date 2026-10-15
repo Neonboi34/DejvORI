@@ -1,0 +1,91 @@
+add_namespace = BLR_russian_war
+
+news_event = {
+	id = BLR_russian_war.1
+	title = BLR_russian_war.1.t
+	desc = BLR_russian_war.1.d
+	picture = GFX_country_event_soviet_belarus
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = BLR_russian_war.1.a
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = BLR_russian_war.1.b
+		ai_chance = { base = 100 }
+	}
+}
+
+news_event = {
+	id = BLR_russian_war.2
+	title = BLR_russian_war.2.t
+	desc = BLR_russian_war.2.d
+	picture = GFX_country_event_soviet_belarus_A
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = BLR_russian_war.2.a
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = BLR_russian_war.2.b
+		ai_chance = { base = 100 }
+	}
+}
+
+news_event = {
+	id = BLR_russian_war.3
+	title = BLR_russian_war.3.t
+	desc = BLR_russian_war.3.d
+	picture = GFX_country_event_soviet_belarus_B
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = BLR_russian_war.3.a
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = BLR_russian_war.3.b
+		ai_chance = { base = 100 }
+	}
+}
+
+news_event = {
+	id = BLR_russian_war.4
+	title = BLR_russian_war.4.t
+	desc = BLR_russian_war.4.d
+	picture = GFX_country_event_soviet_belarus_C
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = BLR_russian_war.4.a
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = BLR_russian_war.4.b
+		ai_chance = { base = 100 }
+	}
+}
+
+news_event = {
+	id = BLR_russian_war.5
+	title = BLR_russian_war.5.t
+	desc = BLR_russian_war.5.d
+	picture = GFX_country_event_soviet_belarus_D
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = BLR_russian_war.5.a
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = BLR_russian_war.5.b
+		ai_chance = { base = 100 }
+	}
+}

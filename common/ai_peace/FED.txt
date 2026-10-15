@@ -1,0 +1,32 @@
+peace_ai_desires = {
+
+	# All US warlords try to take every state from a defeated enemy,
+	# regardless of cores or claims
+	USA_warlords_take_all_states = {
+		peace_action_type = take_states
+		enable = {
+			OR = {
+				original_tag = CHG
+				original_tag = FED
+				original_tag = CAS
+				original_tag = CAL
+				original_tag = SAN
+				original_tag = LEG
+				original_tag = ADT
+				original_tag = MID
+				original_tag = TEX
+				original_tag = KET
+				original_tag = NFR
+				original_tag = WEE
+				original_tag = FLO
+				original_tag = CSA
+				original_tag = DET
+				original_tag = ALM
+				original_tag = NWE
+				original_tag = NEY
+			}
+		}
+		ai_desire = 3000
+	}
+
+}

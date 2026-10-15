@@ -1,0 +1,25 @@
+DEJ_annex_baddies = {
+
+	allowed = { original_tag = DEJ }
+	enable = { country_exists = NSP } # bez enable strategia nie działa
+	abort = { NOT = { country_exists = NSP } } # bez abort strategia wisi na zawsze
+
+	ai_strategy = {
+		type = conquer
+		id = NSP
+		value = 400
+	}
+	
+	ai_strategy = {
+		type = declare_war
+		id = NSP
+		value = 400
+	}
+	
+	ai_strategy = {
+		type = consider_weak
+		id = NSP
+		value = 400
+	}
+}
+

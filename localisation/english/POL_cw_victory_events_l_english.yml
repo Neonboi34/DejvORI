@@ -1,0 +1,22 @@
+﻿l_english:
+ # tymczasowe opisy zwycięstw w wojnie domowej w Polsce
+
+ POL_cw_victory.21.t: "War Slop City Takes It All"
+ POL_cw_victory.21.d: "The last enemy banner fell today and [WSC.GetName] is the only one left standing. Its leaders announced the reunification of Poland from a balcony that was, admittedly, still on fire.\n\nForeign observers describe the new state as 'Poland, but somehow sloppier'."
+ POL_cw_victory.21.a: "Slop wins again"
+
+ POL_cw_victory.22.t: "Plantas Victorious"
+ POL_cw_victory.22.d: "Against all odds, [PLA.GetName] has outlasted every rival faction. The victory parade was delayed by three hours because nobody could agree on who gets to drive the only working tank.\n\nPoland is united once more, at least until the next election."
+ POL_cw_victory.22.a: "Zajebiscie"
+
+ POL_cw_victory.23.t: "The Rise of Bobsuki"
+ POL_cw_victory.23.d: "[BOR.GetName] has crushed the last resistance and claimed all of Poland. Its soldiers celebrated in the streets, its generals celebrated in the barracks, and its supply officers quietly sold the leftover rifles to whoever asked first.\n\nThe neighbours are nervously checking their borders."
+ POL_cw_victory.23.a: "How tf he did tha?"
+
+ POL_cw_victory.24.t: "Zule Reigns Supreme"
+ POL_cw_victory.24.d: "Nobody believed in [ZUL.GetName]. Nobody except a certain emperor in the north with too many spare rifles. Today the last rival faction surrendered and Zule rules over all of Poland.\n\nIn Dejvonia the champagne is already open."
+ POL_cw_victory.24.a: "Whatafuck? thats awesome!"
+
+ POL_cw_victory.25.t: "The Trains Run Again"
+ POL_cw_victory.25.d: "[PKP.GetName] has won the civil war. For the first time in living memory every train in Poland arrives exactly on time, mostly because the militia shoots anyone who complains about delays.\n\nThe new government's first decree: tickets are now mandatory. Again."
+ POL_cw_victory.25.a: "All aboard"

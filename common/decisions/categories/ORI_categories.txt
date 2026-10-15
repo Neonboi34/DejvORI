@@ -1,0 +1,87 @@
+ORI_soj = {
+	icon = GFX_decision_category_generic_crisis
+	allowed = {
+		original_tag = ORI
+	}
+	visible = {
+		always = yes
+	}
+}
+
+ORI_bop = {
+	icon = GFX_decision_category_power_struggle
+
+	allowed = {
+		original_tag = ORI
+	}
+
+	priority = 90
+
+	visible = {
+
+	}
+}
+
+ORI_shop = {
+	icon = GFX_decision_category_power_struggle
+
+	allowed = {
+		original_tag = ORI
+	}
+
+	priority = 90
+
+	# duplikat allowed, zostaje original_tag = ORI
+	# allowed = {
+	# 	always = yes
+	# }
+	visible = {
+		always = yes
+	}
+}
+
+# przeniesione do POL_civil_war_categories.txt (POL_cw_ORI)
+# ORI_poland = {
+# 	icon = GFX_decision_category_power_struggle
+#
+# 	allowed = {
+# 		original_tag = ORI
+# 	}
+#
+# 	priority = 90
+#
+# 	# duplikat allowed, zostaje original_tag = ORI
+# 	# allowed = {
+# 	# 	always = yes
+# 	# }
+# 	visible = {
+# 		always = yes
+# 	}
+# }
+
+ORI_war = {
+	icon = GFX_decision_category_power_struggle
+
+	allowed = {
+		original_tag = ORI
+	}
+
+	priority = 100
+
+	# duplikat allowed, zostaje original_tag = ORI
+	# allowed = {
+	# 	always = yes
+	# }
+	visible = {
+		always = yes
+	}
+	available = {
+                has_war = yes
+                DEJ = {
+                    exists = yes
+                }
+                check_variable = {
+                    ORI_decision_level > 0 # >= psulo parser
+                }
+		}
+}

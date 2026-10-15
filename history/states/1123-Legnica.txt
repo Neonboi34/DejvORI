@@ -1,0 +1,34 @@
+state = {
+	id = 1123
+	name = "STATE_1123"
+	manpower = 82926
+
+	resources = {
+		steel = 2 #was 32 #was 50 # was: 110
+		coal = 7 # initial distribution / 660 total
+	}
+	
+	state_category = city
+
+	history = {
+
+		owner = EUR
+		add_core_of = EUR
+		add_core_of = SIL
+
+
+		victory_points = {
+			552 5 # Liegnitz
+		}
+
+		buildings = {
+			infrastructure = 3
+		}
+	}
+
+	provinces = {
+		552 3545
+	}
+
+	local_supplies = 10.0 
+}

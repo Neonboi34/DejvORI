@@ -1,0 +1,30 @@
+is_USA_civil_war_warlord = {
+	OR = {
+		original_tag = CHG
+		original_tag = FED
+		original_tag = CAS
+		original_tag = CAL
+		original_tag = SAN
+		original_tag = LEG
+		original_tag = ADT
+		original_tag = MID
+		original_tag = TEX
+		original_tag = KET
+		original_tag = NFR
+		original_tag = WEE
+		original_tag = FLO
+		original_tag = CSA
+		original_tag = DET
+		original_tag = ALM
+		original_tag = NWE
+		original_tag = NEY
+		original_tag = VER
+		original_tag = CHV
+		original_tag = FRG
+		original_tag = HRD
+		original_tag = IRF
+		original_tag = KAP
+		original_tag = NRU
+		original_tag = TFC
+	}
+}

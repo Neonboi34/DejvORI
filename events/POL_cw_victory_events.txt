@@ -1,0 +1,120 @@
+add_namespace = POL_cw_victory
+
+# ukryty: sprawdza, czy ta frakcja została jako jedyna
+country_event = {
+	id = POL_cw_victory.1
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				is_POL_civil_war_faction = yes
+				NOT = { has_global_flag = POL_civil_war_won_MOD }
+				NOT = {
+					any_country = {
+						is_POL_civil_war_faction = yes
+						NOT = { tag = ROOT }
+					}
+				}
+			}
+		set_global_flag = POL_civil_war_won_MOD
+		clr_global_flag = poland_civil_war_weapons_MOD # koniec wojny: wyłącza AI, aneksję i decyzje proxy
+		if = {
+			limit = { original_tag = WSC }
+			news_event = { id = POL_cw_victory.21 hours = 1 }
+		}
+		else_if = {
+			limit = { original_tag = PLA }
+			news_event = { id = POL_cw_victory.22 hours = 1 }
+		}
+		else_if = {
+			limit = { original_tag = BOR }
+			news_event = { id = POL_cw_victory.23 hours = 1 }
+		}
+		else_if = {
+			limit = { original_tag = ZUL }
+			news_event = { id = POL_cw_victory.24 hours = 1 }
+		}
+		else_if = {
+			limit = { original_tag = PKP }
+			news_event = { id = POL_cw_victory.25 hours = 1 }
+		}
+		}
+	}
+}
+
+# WSC wygrywa
+news_event = {
+	id = POL_cw_victory.21
+	title = POL_cw_victory.21.t
+	desc = POL_cw_victory.21.d
+	picture = GFX_news_event_pol_21
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = POL_cw_victory.21.a
+		ai_chance = { base = 100 }
+	}
+}
+
+# PLA wygrywa
+news_event = {
+	id = POL_cw_victory.22
+	title = POL_cw_victory.22.t
+	desc = POL_cw_victory.22.d
+	picture = GFX_news_event_pol_22
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = POL_cw_victory.22.a
+		ai_chance = { base = 100 }
+	}
+}
+
+# BOR wygrywa
+news_event = {
+	id = POL_cw_victory.23
+	title = POL_cw_victory.23.t
+	desc = POL_cw_victory.23.d
+	picture = GFX_news_event_pol_23
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = POL_cw_victory.23.a
+		ai_chance = { base = 100 }
+	}
+}
+
+# ZUL wygrywa
+news_event = {
+	id = POL_cw_victory.24
+	title = POL_cw_victory.24.t
+	desc = POL_cw_victory.24.d
+	picture = GFX_news_event_pol_24
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = POL_cw_victory.24.a
+		ai_chance = { base = 100 }
+	}
+}
+
+# PKP wygrywa
+news_event = {
+	id = POL_cw_victory.25
+	title = POL_cw_victory.25.t
+	desc = POL_cw_victory.25.d
+	picture = GFX_news_event_pol_25
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = POL_cw_victory.25.a
+		ai_chance = { base = 100 }
+	}
+}

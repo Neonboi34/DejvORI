@@ -1,0 +1,12 @@
+on_actions = {
+    on_startup = {
+        effect = {
+            every_country = {
+            news_event = {
+                 id = Fabularne.1
+                 hours = 1
+                }
+            }
+        }
+    }
+}      

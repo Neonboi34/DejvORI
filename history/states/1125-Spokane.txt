@@ -1,0 +1,35 @@
+state = {
+	id = 1125
+	name = "STATE_1125" # Spokane
+	manpower = 432753
+	
+	state_category = rural
+
+	history = {
+
+		owner = USA
+		add_core_of = USA
+
+		buildings = {
+			infrastructure = 3 #was: 6
+			industrial_complex = 1
+			air_base = 5
+
+
+			# Grand Coulee Dam
+			#10327 = { dam = 1 }
+
+		}
+
+		victory_points = {
+			1690 1 # Spokane
+		}
+
+	}
+
+	provinces = {
+		10693 1690 10327 4747 12673
+	}
+
+	local_supplies = 0.0 
+}

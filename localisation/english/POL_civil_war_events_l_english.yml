@@ -1,0 +1,13 @@
+﻿l_english:
+ # tymczasowa lokalizacja wojny domowej w Polsce (events/POL_events.txt, common/ideas/PolskaWojna.txt)
+
+ POL_civil_war.1.t: "Poland Falls Apart"
+ POL_civil_war.1.d: "It finally happened. Warsaw stopped answering the phone, the government fled to a bunker nobody knew about, and in a single afternoon the country split into five pieces. [WSC.GetName], [BOR.GetName], [ZUL.GetName], [PLA.GetName] and [PKP.GetName] all claim to be the one true Poland.\n\nThe neighbours are watching closely. Some with fear, some with popcorn, and some with a warehouse full of rifles."
+ POL_civil_war.1.a: "Its fucked up man"
+
+ POL_civil_war.2.t: "Everyone Against Everyone"
+ POL_civil_war.2.d: "The negotiations lasted exactly eleven minutes. Then somebody insulted somebody's mother on a Discord server and every faction declared war on every other faction at the same time.\n\nHistorians are already calling it the most Polish war in history."
+ POL_civil_war.2.a: "zadyma time"
+
+ POL_war: "Polish Civil War"
+ POL_war_desc: "Every soldier knows the war is for the whole of Poland. Nobody knows how to win it, so nobody plans to surrender."

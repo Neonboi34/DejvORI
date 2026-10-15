@@ -1,0 +1,32 @@
+
+state={
+	id=1133
+	name="STATE_1133"
+	manpower = 8510651
+
+	resources = {
+		steel = 6 #initial distribution = with infra 111.6 / 1280 total
+	}
+
+	state_category = megalopolis
+
+	history={
+		owner = USA
+		buildings = {
+			infrastructure = 5 #was: 7
+			arms_factory = 3
+			industrial_complex = 8
+			air_base = 5
+		}
+		add_core_of = USA
+		victory_points = {
+			9450 35.0
+		}
+
+	}
+
+	provinces={
+		9450
+	}
+	local_supplies=0.0 
+}

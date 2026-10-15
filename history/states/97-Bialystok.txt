@@ -1,0 +1,35 @@
+state={
+	id=97
+	name="STATE_97"
+
+		resources={
+		steel=8
+	}
+
+	history={
+		owner = ORI
+		victory_points = {
+			11301 30
+		}
+
+		
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 1
+			air_base = 3
+
+		}
+		add_core_of = ORI
+		add_core_of = BLR
+
+	}
+
+	provinces={
+		11301
+	}
+	manpower=41572000
+	buildings_max_level_factor=1.000
+	state_category=large_city
+
+	local_supplies=5.0 
+}

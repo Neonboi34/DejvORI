@@ -1,0 +1,14 @@
+focus_tree = {
+	id = danzing_focus
+
+	country = {
+		base = 0
+		modifier = {
+			add = 100
+			original_tag = DNZ
+		}
+	}
+
+	continuous_focus_position = { x = 0 y = 1000 }
+
+}

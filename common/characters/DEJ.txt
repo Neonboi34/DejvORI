@@ -1,0 +1,154 @@
+
+characters = {
+    DEJ_dejv_davide_de_sena = {
+        name = DEJ_dejv_davide_de_sena
+        portraits = {
+            civilian = {
+                large = GFX_portrait_Dejv
+            }
+        }
+
+        country_leader = {
+            ideology = despotism
+            traits = {
+                dictator
+                great_war_hero
+                inexperienced_imperialist
+                basileus
+            }
+            expire = "2150.1.1"
+        }
+    }
+
+DEJ_Bart_Simpson = {
+	name = "Bart Simpson"
+	portraits = {
+		army = {
+            large = "gfx/leaders/DEJ/dejv_bart_large.dds"
+            small = "gfx/leaders/DEJ/dejv_bart_small.dds"
+		}
+	}
+
+	advisor = {
+		slot = army_chief
+		idea_token = bart_simpson
+		traits = {
+			army_chief_defensive_2
+		}
+		cost = 50
+		ai_will_do = {
+			base = 1.000
+		}
+	}
+
+	corps_commander = {
+		traits = { old_guard trait_cautious politically_connected defensive_doctrine }
+		skill = 3
+		attack_skill = 2
+		defense_skill = 3
+		planning_skill = 2
+		logistics_skill = 3
+		legacy_id = 0
+		}
+		#expire = "1950.1.1" # wyłączone: expire działa tylko w country_leader
+	}
+
+DEJ_Dako = {
+	name = "Dako"
+	portraits = {
+		army = {
+            large = "gfx/leaders/DEJ/dejv_dako_large.dds"
+            small = "gfx/leaders/DEJ/dejv_dako_small.dds"
+		}
+	}
+
+	advisor = {
+		slot = army_chief
+		idea_token = dako
+		traits = {
+			army_chief_offensive_2
+		}
+		cost = 100
+		ai_will_do = {
+			base = 1.000
+		}
+	}
+
+	corps_commander = {
+		traits = { old_guard trait_cautious politically_connected defensive_doctrine }
+		skill = 3
+		attack_skill = 5
+		defense_skill = 1
+		planning_skill = 2
+		logistics_skill = 1
+		legacy_id = 0
+		}
+		#expire = "1950.1.1" # wyłączone: expire działa tylko w country_leader
+	}
+
+	DEJ_Einstein = {
+	name = "Albert Einstein"
+	portraits = {
+		army = {
+            large = "gfx/leaders/DEJ/dejv_albert_einstein_large.dds"
+            small = "gfx/leaders/DEJ/dejv_albert_einstein_small.dds"
+		}
+	}
+
+	advisor = {
+		slot = army_chief
+		idea_token = Einstein
+		traits = {
+			army_chief_offensive_2
+		}
+		cost = 100
+		ai_will_do = {
+			base = 1.000
+		}
+	}
+
+	corps_commander = {
+		traits = { old_guard trait_cautious politically_connected defensive_doctrine }
+		skill = 3
+		attack_skill = 1
+		defense_skill = 1
+		planning_skill = 5
+		logistics_skill = 5
+		legacy_id = 0
+		}
+		#expire = "1950.1.1" # wyłączone: expire działa tylko w country_leader
+	}
+
+	DEJ_Kisser = {
+	name = "Boy Kisser"
+	portraits = {
+		army = {
+            large = "gfx/leaders/DEJ/dejv_bojocalownikov_large.dds"
+            small = "gfx/leaders/DEJ/dejv_bojocalownikov_small.dds"
+		}
+	}
+
+	advisor = {
+		slot = army_chief
+		idea_token = Kisser
+		traits = {
+			army_chief_offensive_2
+		}
+		cost = 100
+		ai_will_do = {
+			base = 1.000
+		}
+	}
+
+	corps_commander = {
+		traits = { old_guard trait_cautious politically_connected defensive_doctrine }
+		skill = 3
+		attack_skill = 1
+		defense_skill = 1
+		planning_skill = 2
+		logistics_skill = 1
+		legacy_id = 0
+		}
+		#expire = "1950.1.1" # wyłączone: expire działa tylko w country_leader
+	}
+}

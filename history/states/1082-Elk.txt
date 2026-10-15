@@ -1,0 +1,28 @@
+state = {
+	id = 1082
+	name = "STATE_1082"
+	manpower = 2105000
+	state_category = town
+
+	history = {
+
+		owner = DEJ
+		add_core_of = DEJ
+		add_core_of = PRE
+
+		victory_points = {
+			11386 3 # Lyck
+		}
+		
+		buildings = {
+			infrastructure = 3
+		}
+		
+	}
+
+	provinces={
+		11386 
+	}
+
+	local_supplies=12.0 
+}

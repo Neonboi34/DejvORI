@@ -1,0 +1,569 @@
+add_namespace = Fabularne
+add_namespace = YUG_civil_war
+add_namespace = ROM_civil_war
+add_namespace = YUG_civil_war_news
+
+news_event = {
+	id = Fabularne.1
+	title = Fabularne.1.t
+	desc = Fabularne.1.d
+	picture = GFX_country_event_random_15
+	is_triggered_only = yes
+
+	option = {
+		name = Fabularne.1.a
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = Fabularne.1.b
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = Fabularne.1.c
+		ai_chance = { base = 100 }
+	}
+}
+
+news_event = {
+	id = YUG_civil_war_news.1
+	title = YUG_civil_war_news.1.t
+	desc = YUG_civil_war_news.1.d
+	picture = GFX_news_event_balkan_war
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = YUG_civil_war_news.1.a
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = YUG_civil_war_news.1.b
+		ai_chance = { base = 100 }
+	}
+}
+
+news_event = {
+	id = YUG_civil_war_news.2
+	title = YUG_civil_war_news.2.t
+	desc = YUG_civil_war_news.2.d
+	picture = GFX_news_event_serbian_war
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = YUG_civil_war_news.2.a
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = YUG_civil_war_news.2.b
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	id = YUG_civil_war.1
+	title = YUG_civil_war.1.t
+	desc = YUG_civil_war.1.d
+	picture = GFX_news_event_battle_for_the_bosporus
+	major = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = YUG_civil_war.1.a
+		set_global_flag  = yugo_breakup_MOD
+
+		news_event = {
+		id = YUG_civil_war_news.1
+		random_hours = 3
+	}
+
+		801 = {
+		add_claim_by = TUK
+		add_claim_by = ALB
+		add_claim_by = MAC
+		add_core_of = BUL
+		}
+		212 = {
+		add_claim_by = TUK
+		add_claim_by = BUL
+		add_claim_by = ALB
+		add_claim_by = MAC
+		add_core_of = TUK
+		}
+		211 = {
+		add_claim_by = TUK
+		add_claim_by = BUL
+		add_claim_by = ALB
+		add_claim_by = MAC
+		add_core_of = TUK
+		}
+		77 = {
+		add_claim_by = TUK
+		add_claim_by = ALB
+		add_claim_by = MAC
+		add_core_of = BUL
+		}
+		971 = {
+		add_claim_by = TUK
+		add_claim_by = ALB
+		add_claim_by = MAC
+		add_core_of = BUL
+		}
+		44 = {
+		add_claim_by = TUK
+		add_claim_by = BUL
+		add_claim_by = MAC
+		add_core_of = ALB
+		}
+		934 = {
+		add_claim_by = TUK
+		add_claim_by = BUL
+		add_claim_by = MAC
+		add_core_of = ALB
+		}
+		802 = {
+		add_claim_by = TUK
+		add_claim_by = BUL
+		add_claim_by = MAC
+		add_core_of = ALB
+		}
+		970 = {
+		add_claim_by = TUK
+		add_claim_by = BUL
+		add_claim_by = MAC
+		add_core_of = ALB
+		}
+		106 = {
+		add_claim_by = TUK
+		add_claim_by = ALB
+		add_claim_by = MAC
+		add_core_of = MAC
+		}
+		803 = {
+		add_claim_by = TUK
+		add_claim_by = ALB
+		add_claim_by = MAC
+		add_core_of = MAC
+		}
+		48 = {
+		add_claim_by = TUK
+		add_claim_by = ALB
+		add_claim_by = BUL
+		add_core_of = MAC
+		}
+		1118 = {
+		add_claim_by = TUK
+		add_claim_by = ALB
+		add_claim_by = MAC
+		add_core_of = BUL
+		}
+		release = MAC
+		release = BUL
+		release = ALB
+		release = TUK
+
+		BUL = {
+		transfer_state = 971
+		set_state_owner = 971
+    }
+		ALB = {
+		load_oob = "ALB_2026"
+		add_ideas = POL_war
+        add_manpower = 100000
+		}
+		BUL = {
+		add_ideas =	Bulgarian_war_chaos
+		load_oob = "BUL_2026"
+		add_ideas = POL_war
+        add_manpower = 100000
+		}
+		MAC = {
+		load_oob = "MAC_2026"
+		add_ideas = POL_war
+        add_manpower = 100000
+		}
+		TUK = {
+		load_oob = "TUK_2026"
+		add_ideas = POL_war
+        add_manpower = 100000
+		}
+		YUG = {
+	country_event = {
+    id = YUG_civil_war.2
+    days = 10
+    random_days = 3
+    trigger_for = controller
+			}
+		}
+		ai_chance = { base = 100 }
+	}
+	}
+
+country_event = {
+	id = YUG_civil_war.2
+	title = YUG_civil_war.2.t
+	desc = YUG_civil_war.2.d
+	picture = GFX_news_event_battle_for_the_bosporus
+	major = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = YUG_civil_war.2.a
+		set_global_flag  = yugo_breakup_1_MOD
+
+		news_event = {
+		id = YUG_civil_war_news.2
+		random_hours = 3
+	}
+
+
+		BEL = {
+		end_puppet = YUG
+		}
+		YUG = {
+		add_ideas = YUG_defend_1
+		}
+		SER = {
+	transfer_state = 108
+	transfer_state = 107
+	transfer_state = 1110
+	transfer_state = 105
+	transfer_state = 764
+	set_state_owner = 108
+	set_state_owner = 107
+	set_state_owner = 1110
+	set_state_owner = 105
+	set_state_owner = 764
+	load_oob = "SER_2026"
+    }
+
+    YUG = {
+	country_event = {
+    id = YUG_civil_war.3
+    days = 3
+    random_days = 2
+    trigger_for = controller
+			}
+		}
+	add_threat = 0.025
+
+		ai_chance = { base = 100 }
+}
+	}
+
+country_event = {
+	id = YUG_civil_war.3
+	title = YUG_civil_war.3.t
+	desc = YUG_civil_war.3.d
+	picture = GFX_news_event_battle_for_the_bosporus
+	major = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = YUG_civil_war.3.a
+		SER = {
+		add_ideas = SER_war
+		}
+		set_global_flag  = yugo_breakup_WAR_MOD
+		ALB = {
+		declare_war_on = {
+		target = MAC
+		type = annex_everything
+		}
+		declare_war_on = {
+		target = BUL
+		type = annex_everything
+		}
+		declare_war_on = {
+		target = TUK
+		type = annex_everything
+		}
+    }
+		MAC = {
+		declare_war_on = {
+		target = ALB
+		type = annex_everything
+		}
+		declare_war_on = {
+		target = BUL
+		type = annex_everything
+		}
+		declare_war_on = {
+		target = TUK
+		type = annex_everything
+		}
+    }
+		BUL = {
+		declare_war_on = {
+		target = MAC
+		type = annex_everything
+		}
+		declare_war_on = {
+		target = ALB
+		type = annex_everything
+		}
+		declare_war_on = {
+		target = TUK
+		type = annex_everything
+		}
+    }
+		TUK = {
+		declare_war_on = {
+		target = MAC
+		type = annex_everything
+		}
+		declare_war_on = {
+		target = ALB
+		type = annex_everything
+		}
+		declare_war_on = {
+		target = ALB
+		type = annex_everything
+		}
+    }
+
+	ROM = {
+	country_event = {
+    id = ROM_civil_war.1
+    days = 2
+    random_days = 4
+    trigger_for = controller
+			}
+		}
+		ai_chance = { base = 100 }
+}
+	}
+
+country_event = {
+	id = ROM_civil_war.1
+	title = ROM_civil_war.1.t
+	desc = ROM_civil_war.1.d
+	picture = GFX_news_event_battle_for_the_bosporus
+	major = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ROM_civil_war.1.a
+		set_global_flag  = rom_breakup_MOD
+		ROM = {
+		release = TRA
+		release = MOL
+	}
+	TRA = {
+	add_ideas = ROM_civil_war
+	load_oob = "TRA_2026"
+	}
+	MOL = {
+	add_ideas = ROM_civil_war
+	transfer_state = 79
+	set_state_owner = 79
+	load_oob = "MOL_2026"
+	}
+	ROM = {
+	add_ideas = ROM_civil_war
+	country_event = {
+    id = ROM_civil_war.2
+    days = 3
+    random_days = 4
+    trigger_for = controller
+			}
+		}
+		ai_chance = { base = 100 }
+}
+	}
+
+country_event = {
+	id = ROM_civil_war.2
+	title = ROM_civil_war.2.t
+	desc = ROM_civil_war.2.d
+	picture = GFX_news_event_battle_for_the_bosporus
+	major = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ROM_civil_war.2.a
+		set_global_flag  = rom_breakup_1_MOD
+	ROM = {
+	load_oob = "ROM_2026"
+	}
+	CIG = {
+	transfer_state = 46
+	set_state_owner = 46
+	transfer_state = 1115
+	set_state_owner = 1115
+	load_oob = "CIG_2026"
+	add_ideas = ROM_civil_war
+	}
+		46 = {
+		add_claim_by = TRA
+		add_claim_by = ORL
+		add_claim_by = BUL
+		add_core_of = CIG
+		}
+		1115 = {
+		add_claim_by = TRA
+		add_claim_by = ORL
+		add_claim_by = BUL
+		add_core_of = CIG
+		}
+
+		TRA = {
+	transfer_state = 1112
+	set_state_owner = 1112
+	}
+	1112 = {
+	add_claim_by = TRA
+	add_claim_by = CIG
+	add_claim_by = BUL
+	}
+
+		BUC = {
+	transfer_state = 80
+	set_state_owner = 80
+	add_ideas = ROM_civil_war
+	}
+
+	EHU = {
+	transfer_state = 154
+	set_state_owner = 154
+	transfer_state = 73
+	set_state_owner = 73
+	load_oob = "EHU_2026"
+	add_ideas = ROM_civil_war
+	}
+		154 = {
+		add_claim_by = TRA
+		add_core_of = EHU
+		}
+		73 = {
+		add_claim_by = TRA
+		add_core_of = EHU
+		}
+
+	ORL = {
+	transfer_state = 81
+	set_state_owner = 81
+	transfer_state = 1113
+	set_state_owner = 1113
+	load_oob = "ORL_2026"
+	add_ideas = ROM_civil_war
+	}
+		81 = {
+		add_claim_by = TRA
+		add_claim_by = CIG
+		add_claim_by = BUL
+		add_core_of = ORL
+		}
+		1113 = {
+		add_claim_by = TRA
+		add_claim_by = CIG
+		add_claim_by = BUL
+		add_core_of = ORL
+		}
+
+		76 = {
+		add_claim_by = CIG
+		add_claim_by = ORL
+		add_claim_by = EHU
+		add_core_of = EHU
+		}
+
+		83 = {
+		add_claim_by = CIG
+		add_claim_by = ORL
+		add_claim_by = EHU
+		add_core_of = EHU
+		}
+
+		84 = {
+		add_claim_by = CIG
+		add_claim_by = ORL
+		add_claim_by = EHU
+		}
+
+		82 = {
+		add_claim_by = CIG
+		add_claim_by = ORL
+		add_claim_by = EHU
+		}
+
+		1112 = {
+		add_claim_by = CIG
+		add_claim_by = ORL
+		}
+
+		80 = {
+		add_core_of = EHU
+		}
+
+    ROM = {
+	country_event = {
+    id = ROM_civil_war.3
+    days = 3
+    random_days = 2
+    trigger_for = controller
+			}
+		}
+		ai_chance = { base = 100 }
+	}
+	}
+
+country_event = {
+	id = ROM_civil_war.3
+	title = ROM_civil_war.3.t
+	desc = ROM_civil_war.3.d
+	picture = GFX_news_event_battle_for_the_bosporus
+	major = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ROM_civil_war.3.a
+		set_global_flag  = rom_breakup_WAR_MOD
+	ORL = {
+		declare_war_on = {
+		target = CIG
+		type = annex_everything
+		}
+		declare_war_on = {
+		target = TRA
+		type = annex_everything
+		}
+	}
+	CIG = {
+	declare_war_on = {
+		target = ORL
+		type = annex_everything
+		}
+	declare_war_on = {
+		target = TRA
+		type = annex_everything
+		}
+	}
+	TRA = {
+	declare_war_on = {
+		target = CIG
+		type = annex_everything
+		}
+	declare_war_on = {
+		target = ORL
+		type = annex_everything
+		}
+	}
+	EHU = {
+	declare_war_on = {
+		target = TRA
+		type = annex_everything
+		}
+	}
+	add_threat = 0.03
+		ai_chance = { base = 100 }
+}
+	}
+
+

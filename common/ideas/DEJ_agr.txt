@@ -1,0 +1,120 @@
+# ============================================================
+# FILE: common/ideas/DEJ_agr.txt
+# ============================================================
+
+ideas = {
+	country = {
+		DEJ_agr = {
+			picture = generic_purge
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				original_tag = DEJ
+			}
+			modifier = {
+				army_attack_against_major_factor = 0.15
+				army_infantry_attack_factor = 0.10
+				army_artillery_attack_factor = 0.10
+			}
+			ai_will_do = { factor = 1 }
+		}
+			DEJ_pos1 = {
+					picture = eng_imperial_conscription
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+					modifier = {
+					recruitable_population = 0.03
+					land_mastery_gain_factor = 0.20
+					initiative_factor = 0.1
+					army_attack_factor = 0.10
+					max_dig_in_factor = -0.2
+					}
+					ai_will_do = { factor = 1 }
+				}
+
+			DEJ_pos2 = {
+					picture = generic_research_bonus
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+					modifier = {
+					research_speed_factor = 0.1
+					}
+					ai_will_do = { factor = 1 }
+				}
+
+			DEJ_pos3 = {
+					picture = generic_intel_bonus
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+					modifier = {
+					army_core_attack_factor = 0.1
+					war_support_factor = 0.10
+					annex_cost_factor = -0.25
+					}
+					ai_will_do = { factor = 1 }
+				}
+
+			DEJ_pos4 = {
+					picture = generic_political_support
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+					modifier = {
+					political_power_gain = 0.1
+					stability_factor = 0.05
+					drift_defence_factor = 0.3
+					production_speed_buildings_factor = 0.1
+					}
+					ai_will_do = { factor = 1 }
+				}
+
+			DEJ_pos5 = {
+					picture = generic_victors_of_ww1
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+					modifier = {
+					conscription = 0.005
+					army_morale_factor = 0.10
+				    army_org_factor = 0.03
+					annex_cost_factor = -0.25
+					}
+					ai_will_do = { factor = 1 }
+				}
+
+			DEJ_pos6 = {
+					picture = generic_victors_of_ww1
+					allowed_civil_war = { always = yes }
+					cost = 0
+					removal_cost = -1
+					allowed = {
+						original_tag = DEJ
+					}
+					modifier = {
+					acclimatization_cold_climate_gain_factor = 0.2
+					}
+					ai_will_do = { factor = 1 }
+				}
+	}
+}
+
+# ============================================================

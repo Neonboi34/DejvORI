@@ -1,0 +1,28 @@
+state = {
+	id = 1083
+	name = "STATE_1083"
+	manpower = 6700000
+	state_category = town
+
+	history = {
+
+		owner = DEJ
+		add_core_of = DEJ
+		add_core_of = PRE
+
+		victory_points = {
+			9327 25 # Olecko
+		}
+		
+		buildings = {
+			infrastructure = 3
+		}
+		
+	}
+
+	provinces={
+		9327
+	}
+
+	local_supplies=12.0 
+}

@@ -1,0 +1,16 @@
+
+characters = {
+    NSP_nsp = {
+        name = NSP_nsp
+        portraits = {
+            civilian = {
+                large = GFX_portrait_NSP_nsp
+            }
+        }
+
+        country_leader = {
+            ideology = emperor_fascism
+            expire = "1950.1.1"
+        }
+    }
+}

@@ -1,0 +1,13 @@
+on_actions = {
+    on_startup = {
+        effect = {
+        USA = {
+            country_event = {
+                id = USA_civil_war.1
+                days = 1034 # listopad 2028
+                random_days = 29
+                }
+            }
+        }
+    }
+}

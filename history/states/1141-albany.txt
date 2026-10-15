@@ -1,0 +1,25 @@
+state={
+	id=1141
+	name="STATE_1141"
+
+	state_category = town
+
+	history={
+		owner = USA
+		buildings = {
+			infrastructure = 4
+		}
+		add_core_of = USA
+		victory_points = {
+			9673 3 
+		}
+	}
+
+	provinces={
+		1436 9693 9673 11660 706 9774 3894 
+	}
+	manpower=2753638
+	buildings_max_level_factor=1.000
+
+	local_supplies=0.0 
+}

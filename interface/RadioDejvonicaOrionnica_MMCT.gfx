@@ -1,0 +1,7 @@
+spriteTypes = {
+    spriteType = {
+      name = "GFX_radio_station_cover_RadioDejvonicaOrionnica_MMCT"
+      textureFile = "gfx/radio_station_cover_RadioDejvonicaOrionnica_MMCT.dds"
+      noOfFrames = 2
+    }
+}

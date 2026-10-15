@@ -1,0 +1,205 @@
+bookmarks = {
+	bookmark = {
+		name = "GATHERING_STORM_NAME"
+		desc = "GATHERING_STORM_DESC"
+		date = 2026.1.1.12
+		picture = "GFX_select_date_1936"
+		default_country = "DEJ"
+		default = yes
+
+		filters = { new_content continent }
+		# filters can also contain 'label'
+		# in that case the countries below can have 'label = { label_1 }' or 'label = { label_1 label_2 }'
+		# all these labels will be gathered and displayed as filter buttons
+
+		# sort_unplayed_first = no            # defaults to yes: countries with unplayed content are listed first
+		# include_majors_in_minor_list = no   # defaults to yes: when a filter is active, majors also show in the mini list
+		# apply_filter_to_majors = yes        # defaults to no: when yes, the major row also respects the filter (only majors matching it are shown)
+		# apply_filter_to_other_country = yes # defaults to no: by default the "other" (---) entry is always shown; when yes it respects the filter too
+		# label_order = { label_1 label_2 }   # optional: forces the label filter button order; a warning is logged for
+		#                                     # any label used by a country that is missing from this list
+		# scrollable_country_list = yes       # defaults to no: scroll the minor list with its vertical scrollbar instead of the overflow dropdown
+
+		"DEJ"={
+			history = "DEJ_GATHERING_STORM_DESC"
+			ideology = neutrality
+			version = base_game
+			ideas = {
+				DEJ_neg1
+			}
+			focuses = {
+				NSP_is_no_more
+				DEJ_focus_78
+				DEJ_focus_52
+			}
+		}
+		"ORI"={
+			history = "ORI_GATHERING_STORM_DESC"
+			ideology = democratic
+			version = base_game
+			ideas = {
+			}
+			focuses = {
+			}
+		}
+		"EUR"={
+			history = "ORI_GATHERING_STORM_DESC"
+			ideology = democratic
+			version = base_game
+			ideas = {
+			}
+			focuses = {
+			}
+		}
+		"BEL"={
+			history = "ORI_GATHERING_STORM_DESC"
+			ideology = democratic
+			version = base_game
+			ideas = {
+			}
+			focuses = {
+			}
+		}
+		"SUW"={
+			history = "ORI_GATHERING_STORM_DESC"
+			ideology = democratic
+			version = base_game
+			ideas = {
+			}
+			focuses = {
+			}
+		}
+		"ONY"={
+			history = "ORI_GATHERING_STORM_DESC"
+			ideology = neutrality
+			version = base_game
+			ideas = {
+			}
+			focuses = {
+			}
+		}
+		"TAR"={
+			history = "ORI_GATHERING_STORM_DESC"
+			ideology = neutrality
+			version = base_game
+			ideas = {
+			}
+			focuses = {
+			}
+		}
+		"SOV"={
+			history = "ORI_GATHERING_STORM_DESC"
+			ideology = democratic
+			version = base_game
+			ideas = {
+			}
+			focuses = {
+			}
+		}
+		"RYP"={
+			minor = yes
+			history = "ORI_GATHERING_STORM_DESC"
+			ideology = democratic
+			version = base_game
+			ideas = {
+			}
+			focuses = {
+			}
+		}
+		"UKS"={
+			minor = yes
+			history = "ORI_GATHERING_STORM_DESC"
+			ideology = democratic
+			version = base_game
+			ideas = {
+			}
+			focuses = {
+			}
+		}
+		"UKR"={
+			minor = yes
+			history = "ORI_GATHERING_STORM_DESC"
+			ideology = communism
+			version = base_game
+			ideas = {
+			}
+			focuses = {
+			}
+		}
+		"POL"={
+			minor = yes
+			history = "ORI_GATHERING_STORM_DESC"
+			ideology = neutrality
+			version = base_game
+			ideas = {
+			}
+			focuses = {
+			}
+		}
+		"NSP"={
+			minor = yes
+			history = "ORI_GATHERING_STORM_DESC"
+			ideology = fascism
+			version = base_game
+			ideas = {
+			}
+			focuses = {
+			}
+		}
+		"YUG"={
+			minor = yes
+			history = "ORI_GATHERING_STORM_DESC"
+			ideology = democratic
+			version = base_game
+			ideas = {
+			}
+			focuses = {
+			}
+		}
+		"CHI"={
+			minor = yes
+			history = "ORI_GATHERING_STORM_DESC"
+			ideology = neutrality
+			version = base_game
+			ideas = {
+			}
+			focuses = {
+			}
+		}
+		"USA"={
+			minor = yes
+			history = "ORI_GATHERING_STORM_DESC"
+			ideology = democratic
+			version = base_game
+			ideas = {
+			}
+			focuses = {
+			}
+		}
+		"AUS"={
+			minor = yes
+			history = "ORI_GATHERING_STORM_DESC"
+			ideology = democratic
+			version = base_game
+			ideas = {
+			}
+			focuses = {
+			}
+		}
+		"AZR"={
+			minor = yes
+			history = "ORI_GATHERING_STORM_DESC"
+			ideology = democratic
+			version = base_game
+			ideas = {
+			}
+			focuses = {
+			}
+		}
+
+		effect = {
+			randomize_weather = 22345 # <- Obligatory in every bookmark !
+			#123 = { rain_light = yes }
+		}
+	}
+}

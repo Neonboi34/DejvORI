@@ -1,0 +1,175 @@
+ori_help_against_dejvonia = {
+	allowed = {
+		original_tag = ORI
+	}
+	enable = {
+		OR = {
+			DEJ = { has_war_with = ORI }
+			DEJ = { has_war_with = RYP }
+			DEJ = { has_war_with = SUW }
+			}
+		country_exists = DEJ
+	}
+	abort = {
+		NOT = { country_exists = DEJ }
+	}
+
+	ai_strategy = {
+		type = befriend
+		id = RYP
+		value = 200
+	}
+	ai_strategy = {
+		type = alliance
+		id = RYP
+		value = 200
+	}
+	ai_strategy = {
+		type = befriend
+		id = SUW
+		value = 200
+	}
+	ai_strategy = {
+		type = alliance
+		id = SUW
+		value = 200
+	}
+}
+
+
+ORI_defend_ryp = {
+	allowed = {
+		original_tag = ORI
+	}
+	enable = {
+		OR = {
+			DEJ = { has_war_with = ORI }
+			DEJ = { has_war_with = RYP }
+			DEJ = { has_war_with = SUW }
+			}
+		country_exists = DEJ
+	}
+	abort = {
+		NOT = { country_exists = DEJ }
+	}
+
+	ai_strategy = {
+		type = force_defend_ally_borders
+		id = RYP
+		value = 100
+	}
+
+	ai_strategy = {
+    type = protect
+    id = RYP
+    value = 100
+	}
+}
+
+baddies_avoid_joining_DEJ = {
+
+	allowed = {
+		OR = {
+			original_tag = ORI
+			original_tag = RYP
+			original_tag = EUR
+			original_tag = SUW
+		}
+	}
+
+	enable = {
+		DEJ = { is_ai = yes }
+	}
+	abort = {
+		DEJ = { is_ai = no }
+	}
+
+	ai_strategy = {
+		type = alliance
+		id = DEJ
+		value = -400
+	}
+}
+
+ORI_save_good_guys = {
+
+	allowed = {
+			original_tag = ORI
+	}
+
+	enable = {
+    country_exists = DEJ
+    NOT = {
+		DEJ = {
+    has_government = ROOT
+		}
+	}
+}
+	abort = {
+		OR = {
+			NOT = { country_exists = DEJ }
+			DEJ = { has_government = ROOT }
+		}
+	}
+
+	ai_strategy = {
+		type = support
+		id = RYP
+		value = 400
+	}
+
+	ai_strategy = {
+		type = support
+		id = SUW
+		value = 400
+	}
+}
+
+ORI_careful_with_DEJ = {
+
+	allowed = {
+			original_tag = ORI
+	}
+
+	enable = {
+		ORI = {
+		is_ally_with = RYP
+		is_ally_with = SUW
+		}
+	}
+	abort = {
+		OR = {
+			NOT = { is_ally_with = RYP }
+			NOT = { is_ally_with = SUW }
+		}
+	}
+
+	ai_strategy = {
+    type = contain
+    id = DEJ
+    value = 1000
+	}
+
+	ai_strategy = {
+    type = invade
+    id = DEJ
+    value = -100
+}
+
+	ai_strategy = {
+    type = put_unit_buffers
+    ratio = 0.2
+    states = {
+        97
+        1101
+        1089
+    }
+    subtract_fronts_from_need = yes
+}
+
+	ai_strategy = {
+    type = theatre_distribution_demand_increase
+    value = 10
+    id = 97
+}
+}

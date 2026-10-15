@@ -1,0 +1,83 @@
+EU_dont_send_troops_on_borders_allies = {
+	allowed = {
+		has_idea = Europa_union
+	}
+	enable = {
+		has_idea = Europa_union
+	}
+	abort = {
+		has_war_with = SOV
+	}
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = YUG
+		value = 10
+	}
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = ROM
+		value = 10
+	}
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = HUN
+		value = 10
+	}
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = EHU
+		value = 10
+	}
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = BUL
+		value = 10
+	}
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = ALB
+		value = 10
+	}
+}
+
+EU_help_balkans = {
+	allowed = {
+		has_global_flag = yugo_breakup_WAR_MOD
+	}
+	enable = {
+		has_global_flag = yugo_breakup_WAR_MOD
+	}
+	abort = {
+		has_war_with = SOV
+	}
+
+	ai_strategy = {
+    type = send_lend_lease_desire
+    id = BUL
+    value = 100
+}
+
+	ai_strategy = {
+		type = support
+		id = YUG
+		value = 100
+	}
+
+	ai_strategy = {
+		type = support
+		id = BUL
+		value = 100
+	}
+
+	ai_strategy = {
+		type = support
+		id = ALB
+		value = 100
+	}
+}

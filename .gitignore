@@ -1,0 +1,8 @@
+# Muzyka poza repo (za duża)
+music/
+
+# Śmieci systemowe i edytorów
+Thumbs.db
+desktop.ini
+.vscode/
+*.tmp

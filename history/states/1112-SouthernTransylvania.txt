@@ -1,0 +1,26 @@
+state = {
+	id = 1112
+	name = "STATE_1112"
+	manpower = 28108
+	state_category = rural
+
+	history = {
+
+		owner = ROM
+		add_core_of = ROM
+		
+
+		buildings = {
+			infrastructure = 1
+			industrial_complex = 2
+			air_base = 2
+		}
+		
+	}
+
+	provinces={
+		6695 660 11619 11655 11672
+	}
+
+	local_supplies=12.0 
+}

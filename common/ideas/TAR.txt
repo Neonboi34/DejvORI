@@ -1,0 +1,158 @@
+# Idee Tarnowa (testowe drzewko Borsuk)
+
+ideas = {
+	country = {
+		# startowa, zamieniana fokusami TAR_grand_vernissage i TAR_ask_someone_with_a_map
+		TAR_confused_artist = {
+			picture = gre_political_instability
+			allowed = {
+				original_tag = TAR
+			}
+			modifier = {
+				political_power_factor = -0.15
+				research_speed_factor = -0.05
+				stability_factor = 0.05
+			}
+		}
+
+		TAR_confused_artist_2 = {
+			picture = gre_political_instability
+			allowed = {
+				original_tag = TAR
+			}
+			modifier = {
+				political_power_factor = -0.05
+				stability_factor = 0.05
+			}
+		}
+
+		TAR_curator_of_the_state = {
+			picture = AST_australian_culture_investments
+			allowed = {
+				original_tag = TAR
+			}
+			modifier = {
+				political_power_factor = 0.10
+				stability_factor = 0.05
+				war_support_factor = 0.05
+			}
+		}
+
+		TAR_fine_arts_academy = {
+			picture = generic_research_bonus
+			allowed = {
+				original_tag = TAR
+			}
+			modifier = {
+				research_speed_factor = 0.05
+			}
+		}
+
+		# zamiennik akademii po fokusie TAR_buy_an_actual_license
+		TAR_fine_arts_academy_2 = {
+			picture = generic_research_bonus
+			allowed = {
+				original_tag = TAR
+			}
+			modifier = {
+				research_speed_factor = 0.08
+			}
+		}
+
+		TAR_merch_economy = {
+			picture = generic_production_bonus
+			allowed = {
+				original_tag = TAR
+			}
+			modifier = {
+				consumer_goods_factor = -0.03
+				production_speed_buildings_factor = 0.05
+			}
+		}
+
+		TAR_japan_week = {
+			picture = CHI_new_culture_movement
+			allowed = {
+				original_tag = TAR
+			}
+			modifier = {
+				stability_factor = 0.05
+				consumer_goods_factor = -0.03
+			}
+		}
+
+		TAR_badger_infantry = {
+			picture = generic_infantry_bonus
+			allowed = {
+				original_tag = TAR
+			}
+			modifier = {
+				army_org_factor = 0.05
+				army_defence_factor = 0.05
+				conscription = 0.01
+			}
+		}
+
+		TAR_onyx_alert = {
+			picture = generic_fortify_the_borders
+			allowed = {
+				original_tag = TAR
+			}
+			modifier = {
+				war_support_factor = 0.10
+				army_defence_factor = 0.05
+				production_speed_bunker_factor = 0.25
+			}
+		}
+
+		# czasowe, z drzewka wojny z Onyxem
+		TAR_badger_offensive = {
+			picture = generic_morale_bonus
+			allowed = {
+				original_tag = TAR
+			}
+			modifier = {
+				army_attack_factor = 0.10
+				army_morale_factor = 0.10
+			}
+		}
+
+		TAR_final_brushstroke_idea = {
+			picture = generic_infantry_bonus
+			allowed = {
+				original_tag = TAR
+			}
+			modifier = {
+				army_attack_factor = 0.15
+				breakthrough_factor = 0.10
+			}
+		}
+
+		# po aneksji Bobsuki, zdejmowana fokusem TAR_one_big_burrow
+		TAR_bobsuki_integration = {
+			picture = gre_political_instability
+			allowed = {
+				original_tag = TAR
+			}
+			modifier = {
+				stability_factor = -0.10
+				political_power_factor = -0.10
+			}
+		}
+
+		# dla Bobsuki, dawana fokusem TAR_art_of_war_for_bobsuki
+		TAR_badger_aid_BOR = {
+			picture = generic_morale_bonus
+			allowed = {
+				original_tag = BOR
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			modifier = {
+				army_defence_factor = 0.10
+				army_org_factor = 0.05
+			}
+		}
+	}
+}

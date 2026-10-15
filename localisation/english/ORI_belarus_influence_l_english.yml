@@ -1,0 +1,103 @@
+﻿l_english:
+
+  # ============================================================
+  # CATEGORY
+  # ============================================================
+
+  ORI_BELARUS_INFLUENCE_CATEGORY:0 "Struggle for Belarus"
+
+  ORI_BELARUS_INFLUENCE_CATEGORY_desc:0 "Oritopia, Belarus and Russia compete for political influence over Belarus."
+
+
+  # ============================================================
+  # GUI
+  # ============================================================
+
+  ORI_BELARUS_INFLUENCE_TITLE:0 "STRUGGLE FOR BELARUS"
+
+  ORI_BELARUS_INFLUENCE_STATUS:0 "Oritopia Influence: [?global.ori_belarus_influence|0]%"
+
+  BLS_BELARUS_INFLUENCE_STATUS:0 "Belarusian Influence: [?global.bls_belarus_influence|0]%"
+
+  SOV_BELARUS_INFLUENCE_STATUS:0 "Cyberian Influence: [?global.sov_belarus_influence|0]%"
+
+  ORI_BELARUS_INFLUENCE_TOTAL:0 "Total Influence: [?global.ori_belarus_influence|0]% + [?global.bls_belarus_influence|0]% + [?global.sov_belarus_influence|0]% = 100%"
+
+
+  # ============================================================
+  # ORITOPIA DECISIONS
+  # ============================================================
+
+  ORI_expand_belarus_influence:0 "Expand Oritopian Influence"
+
+  ORI_expand_belarus_influence_desc:0 "Use political and diplomatic pressure to increase Oritopia's influence in Belarus by 5 percentage points."
+
+
+  ORI_counter_russian_influence_small:0 "Counter Cyberian Influence"
+  ORI_counter_russian_influence_big:0 "Mass Counter Cyberian Influence"
+
+  ORI_counter_russian_influence_desc:0 "Challenge Cyberian influence networks in Belarus, transferring 5 percentage points of influence from Russia to Oritopia."
+
+  ORI_invest_influence:0 "Spend influence"
+
+
+  # ============================================================
+  # RUSSIA DECISIONS
+  # ===========================================================
+
+  SOV_expand_belarus_influence:0 "Expand Cyberian Influence"
+
+  SOV_expand_belarus_influence_desc:0 "Use political and diplomatic pressure to increase Russia's influence in Belarus by 5 percentage points."
+
+
+  SOV_counter_oritopian_influence:0 "Counter Oritopian Influence"
+
+  SOV_counter_oritopian_influence_desc:0 "Challenge Oritopian influence networks in Belarus, transferring 5 percentage points of influence from Oritopia to Russia."
+
+
+  # ============================================================
+  # BELARUS DECISIONS
+  # ============================================================
+
+  BLS_reassert_belarusian_influence_from_ori:0 "Reassert Independence from Oritopia"
+
+  BLS_reassert_belarusian_influence_from_ori_desc:0 "Push back against Oritopian influence and restore 5 percentage points of Belarusian influence."
+
+
+  BLS_reassert_belarusian_influence_from_sov:0 "Reassert Independence from Russia"
+
+  BLS_reassert_belarusian_influence_from_sov_desc:0 "Push back against Cyberian influence and restore 5 percentage points of Belarusian influence."
+
+  # =============================================================
+
+  bls_iflu_ORI_SOJ_25: "§YOri's influence in Belarus must be AT LEAST §!25%!\n"
+  bls_iflu_ORI_SOJ_50: "§YOri's influence in Belarus must be AT LEAST §!50%!\n"
+
+  # ============================================================
+  # RUSSIA - INVASION OF BELARUS
+  # ============================================================
+
+  SOV_invade_BLS:0 "Invade Belarus"
+
+  SOV_invade_BLS_desc:0 "Cyberian influence over Belarus is overwhelming. Move beyond political pressure and annex the country by force."
+
+  # =============================================================
+  # TOOLTIPS (v2 - show who gains / who loses)
+  # =============================================================
+
+  ORI_expand_belarus_influence_TT:0 "§YOritopian§! influence §G+5%§!\n§YBelarusian§! influence §R-5%§!\n"
+  ORI_counter_russian_influence_small_TT:0 "§YOritopian§! influence §G+5%§!\n§YRussian§! influence §R-5%§!\n"
+  ORI_counter_russian_influence_big_TT:0 "§YOritopian§! influence §G+10%§!\n§YRussian§! influence §R-10%§!\n"
+  SOV_expand_belarus_influence_TT:0 "§YRussian§! influence §G+5%§!\n§YBelarusian§! influence §R-5%§!\n"
+  SOV_counter_oritopian_influence_TT:0 "§YRussian§! influence §G+5%§!\n§YOritopian§! influence §R-5%§!\n"
+  SOV_invade_belarus_TT:0 "§YCyberTropia§! will §Rinvade§! §YBelarus§!\n"
+  BLS_reassert_belarusian_influence_from_ori_TT:0 "§YBelarusian§! influence §G+5%§!\n§YOritopian§! influence §R-5%§!\n"
+  BLS_reassert_belarusian_influence_from_sov_TT:0 "§YBelarusian§! influence §G+5%§!\n§YRussian§! influence §R-5%§!\n"
+
+  BLS_INF_REQ_BLS_TT:0 "Belarusian influence is at least §Y5%§!"
+  BLS_INF_REQ_ORI_TT:0 "Oritopian influence is at least §Y5%§!"
+  BLS_INF_REQ_SOV_small_TT:0 "Cyberian influence is at least §Y5%§!"
+  BLS_INF_REQ_SOV_big_TT:0 "Cyberian influence is at least §Y10%§!"
+  BLS_INF_REQ_SOV_2_TT:0 "Russian influence is at least §Y50%§!"
+
+  ORI_invest_influence_TT:0 "§YLet use our influence in Belarus to import milk from them in lowass prices§!"

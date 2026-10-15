@@ -1,0 +1,215 @@
+ideas = {
+	country = {
+		USA_civil_war = {
+			picture = SPR_subvert_soviet_control
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				original_tag = CHG
+				original_tag = FED
+				original_tag = CAS
+				original_tag = CAL
+				original_tag = SAN
+				original_tag = LEG
+				original_tag = ADT
+				original_tag = MID
+				original_tag = TEX
+				original_tag = KET
+				original_tag = NFR
+				original_tag = WEE
+				original_tag = FLO
+				original_tag = CSA
+				original_tag = DET
+				original_tag = ALM
+				original_tag = NWE
+				original_tag = NEY
+				original_tag = VER
+				original_tag = CHV
+				original_tag = FRG
+				original_tag = HRD
+				original_tag = IRF
+				original_tag = KAP
+				original_tag = NRU
+				original_tag = TFC
+			}
+			modifier = {
+				industry_repair_factor = -0.65
+			    surrender_limit = 1
+			    equipment_capture = 0.5
+			    ai_focus_aggressive_factor = 0.5
+			    conscription = 0.05
+			    experience_gain_army_factor = 0.25
+			    weekly_manpower = 400
+				planning_speed = 0.35
+				offence = -0.1
+				defence = -0.1
+				army_org_factor = -0.25
+				max_dig_in_factor = -0.4
+				compliance_gain = 0.1
+				breakthrough_factor = 0.05
+			}
+			ai_will_do = { factor = 1 }
+		}
+
+		USA_civil_war_minor = {
+			picture = SPR_subvert_soviet_control
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				original_tag = CHG
+				original_tag = FED
+				original_tag = CAS
+				original_tag = CAL
+				original_tag = SAN
+				original_tag = LEG
+				original_tag = ADT
+				original_tag = MID
+				original_tag = TEX
+				original_tag = KET
+				original_tag = NFR
+				original_tag = WEE
+				original_tag = FLO
+				original_tag = CSA
+				original_tag = DET
+				original_tag = ALM
+				original_tag = NWE
+				original_tag = NEY
+				original_tag = VER
+				original_tag = CHV
+				original_tag = FRG
+				original_tag = HRD
+				original_tag = IRF
+				original_tag = KAP
+				original_tag = NRU
+				original_tag = TFC
+			}
+			modifier = {
+				industry_repair_factor = -0.65
+			    surrender_limit = 1
+			    equipment_capture = 0.5
+			    ai_focus_aggressive_factor = 0.5
+			    conscription = 0.05
+			    experience_gain_army_factor = 0.25
+			    weekly_manpower = 800
+				planning_speed = 0.35
+				offence = -0.25
+				defence = -0.25
+				army_org_factor = -0.25
+				max_dig_in_factor = -0.5
+			}
+			ai_will_do = { factor = 1 }
+		}
+		USA_civil_war_NE_chaos = {
+			picture = SPR_subvert_soviet_control
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				original_tag = NWE
+				original_tag = VER
+				original_tag = ALM
+				original_tag = NEY
+				original_tag = CHV
+				original_tag = FRG
+				original_tag = HRD
+				original_tag = IRF
+				original_tag = KAP
+				original_tag = NRU
+			}
+			modifier = {
+				offence = 0.15
+				defence = -0.15
+				army_speed_factor = 0.3
+				breakthrough_factor = 0.25
+				max_dig_in_factor = -0.75
+				dig_in_speed_factor = -0.5
+				army_org_regain = 0.25 # bylo recover_org_factor (nie istnieje)
+				land_reinforce_rate = 0.04
+				training_time_factor = -0.4
+				ai_focus_aggressive_factor = 2.0 # agresja AI
+			}
+			ai_will_do = { factor = 1 }
+		}
+
+		USA_civil_war_IRF_iron_armor = {
+			picture = generic_tank_manufacturer_1
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				original_tag = IRF
+			}
+			modifier = {
+				army_armor_attack_factor = 0.1
+				army_armor_defence_factor = 0.05
+				army_armor_speed_factor = 0.05
+			}
+			ai_will_do = { factor = 1 }
+		}
+
+		USA_civil_war_NE_surge = {
+			picture = SPR_subvert_soviet_control
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				original_tag = NWE
+				original_tag = VER
+				original_tag = ALM
+				original_tag = NEY
+				original_tag = CHV
+				original_tag = FRG
+				original_tag = HRD
+				original_tag = IRF
+				original_tag = KAP
+				original_tag = NRU
+			}
+			modifier = {
+				offence = 0.25
+				breakthrough_factor = 0.3
+				army_speed_factor = 0.25
+				army_org_factor = 0.15
+			}
+			ai_will_do = { factor = 1 }
+		}
+
+			USA_civil_war_FED_start = {
+			picture = SPR_subvert_soviet_control
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				original_tag = FED
+			}
+			modifier = {
+				industry_repair_factor = -0.65
+			    surrender_limit = 1
+			    ai_focus_defense_factor = 0.5
+			    weekly_manpower = -2000
+				planning_speed = 0.35
+				offence = 0.1
+				defence = -0.25
+				army_org_factor = -0.25
+			}
+			ai_will_do = { factor = 1 }
+		}
+
+		USA_civil_war_CSA = {
+			picture = AST_wool_agreement
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				original_tag = CSA
+			}
+			modifier = {
+				army_speed_factor = 0.2
+				breakthrough_factor = 0.1
+				stability_weekly = -0.01
+			}
+			ai_will_do = { factor = 1 }
+		}
+	}
+}

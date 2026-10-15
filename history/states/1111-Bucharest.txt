@@ -1,0 +1,29 @@
+state = {
+	id = 1111
+	name = "STATE_1111"
+	manpower = 1208108
+	state_category = city
+
+	history = {
+
+		owner = ROM
+		add_core_of = ROM
+		
+		victory_points = {
+			9617 20
+		}
+
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 2
+			air_base = 2
+		}
+		
+	}
+
+	provinces={
+		9617
+	}
+
+	local_supplies=12.0 
+}

@@ -1,0 +1,31 @@
+state = {
+	id = 1087
+	name = "STATE_1087"
+	manpower = 1667000
+	state_category = town
+
+	history = {
+
+		owner = NSE
+		add_core_of = NSE
+
+		victory_points = {
+			3295 5 # Torun
+		}
+
+		victory_points = {
+			13433 3 # Grudziadzwschod
+		}
+		
+		buildings = {
+			infrastructure = 3
+		}
+		
+	}
+
+	provinces={
+		3295 6347 13431 13433
+	}
+
+	local_supplies=12.0 
+}

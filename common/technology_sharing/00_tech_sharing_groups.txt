@@ -1,0 +1,15 @@
+
+ technology_sharing_group = {
+
+	id = ori_research
+	name = ori_research_name
+	desc = ori_research_desc
+	picture = GFX_commonwealth_research
+    
+	research_sharing_per_country_bonus = 0.2
+
+    available = {
+        is_in_faction_with = ORI
+    }
+
+}

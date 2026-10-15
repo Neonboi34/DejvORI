@@ -1,0 +1,68 @@
+# Wojna domowa w Polsce: wsparcie z zewnątrz
+# Każdy kraj widzi tylko swoją kategorię. Później dojdzie wspólne okno dla uczestników wojny proxy.
+
+POL_cw_DEJ = {
+	icon = GFX_decision_category_power_struggle
+	priority = 90
+	allowed = {
+		original_tag = DEJ
+	}
+	visible = {
+		has_global_flag = poland_civil_war_weapons_MOD
+	}
+}
+
+POL_cw_ORI = {
+	icon = GFX_decision_category_power_struggle
+	priority = 90
+	allowed = {
+		original_tag = ORI
+	}
+	visible = {
+		has_global_flag = poland_civil_war_weapons_MOD
+	}
+}
+
+POL_cw_EUR = {
+	icon = GFX_decision_category_power_struggle
+	priority = 90
+	allowed = {
+		original_tag = EUR
+	}
+	visible = {
+		has_global_flag = poland_civil_war_weapons_MOD
+	}
+}
+
+POL_cw_TAR = {
+	icon = GFX_decision_category_power_struggle
+	priority = 90
+	allowed = {
+		original_tag = TAR
+	}
+	visible = {
+		has_global_flag = poland_civil_war_weapons_MOD
+	}
+}
+
+POL_cw_ONY = {
+	icon = GFX_decision_category_power_struggle
+	priority = 90
+	allowed = {
+		original_tag = ONY
+	}
+	visible = {
+		has_global_flag = poland_civil_war_weapons_MOD
+	}
+}
+
+POL_cw_SOV = {
+	icon = GFX_decision_category_power_struggle
+	priority = 90
+	allowed = {
+		original_tag = SOV
+	}
+	visible = {
+		has_global_flag = poland_civil_war_weapons_MOD
+	}
+}

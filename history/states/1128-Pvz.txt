@@ -1,0 +1,33 @@
+
+state={
+	id=1128
+	name="STATE_1128"
+	manpower = 6039
+	
+	state_category = rural
+	
+	resources={
+		oil=1 # was: 100 #2025-12-12: was: 60
+		aluminium=1 # was: 32
+	}
+
+
+	history={
+		owner = USA
+		buildings = {
+			infrastructure = 2
+			air_base = 2
+		}
+		add_core_of = USA
+		victory_points = {
+			12624 1
+		}
+
+	}
+
+	provinces={
+		12624
+	}
+
+	local_supplies=0.0 
+}

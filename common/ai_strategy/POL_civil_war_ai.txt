@@ -1,0 +1,271 @@
+# Wojna domowa w Polsce: każda frakcja w pełni skupia się na aneksji pozostałych
+
+POL_civil_war_hunt_PLA = {
+	enable = {
+		original_tag = PLA
+		has_global_flag = poland_civil_war_weapons_MOD
+	}
+	abort = {
+		NOT = { has_global_flag = poland_civil_war_weapons_MOD }
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "WSC"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "WSC"
+		value = 150
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "ZUL"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "ZUL"
+		value = 150
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "PKP"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "PKP"
+		value = 150
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "BOR"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "BOR"
+		value = 150
+	}
+}
+
+POL_civil_war_hunt_WSC = {
+	enable = {
+		original_tag = WSC
+		has_global_flag = poland_civil_war_weapons_MOD
+	}
+	abort = {
+		NOT = { has_global_flag = poland_civil_war_weapons_MOD }
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "PLA"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "PLA"
+		value = 150
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "ZUL"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "ZUL"
+		value = 150
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "PKP"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "PKP"
+		value = 150
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "BOR"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "BOR"
+		value = 150
+	}
+}
+
+POL_civil_war_hunt_ZUL = {
+	enable = {
+		original_tag = ZUL
+		has_global_flag = poland_civil_war_weapons_MOD
+	}
+	abort = {
+		NOT = { has_global_flag = poland_civil_war_weapons_MOD }
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "PLA"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "PLA"
+		value = 150
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "WSC"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "WSC"
+		value = 150
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "PKP"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "PKP"
+		value = 150
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "BOR"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "BOR"
+		value = 150
+	}
+}
+
+POL_civil_war_hunt_PKP = {
+	enable = {
+		original_tag = PKP
+		has_global_flag = poland_civil_war_weapons_MOD
+	}
+	abort = {
+		NOT = { has_global_flag = poland_civil_war_weapons_MOD }
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "PLA"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "PLA"
+		value = 150
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "WSC"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "WSC"
+		value = 150
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "ZUL"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "ZUL"
+		value = 150
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "BOR"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "BOR"
+		value = 150
+	}
+}
+
+POL_civil_war_hunt_BOR = {
+	enable = {
+		original_tag = BOR
+		has_global_flag = poland_civil_war_weapons_MOD
+	}
+	abort = {
+		NOT = { has_global_flag = poland_civil_war_weapons_MOD }
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "PLA"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "PLA"
+		value = 150
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "WSC"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "WSC"
+		value = 150
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "ZUL"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "ZUL"
+		value = 150
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "PKP"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "PKP"
+		value = 150
+	}
+}

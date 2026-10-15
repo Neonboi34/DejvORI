@@ -1,0 +1,18 @@
+
+characters = {
+    EUR_Aurelia = {
+        name = EUR_aurelia
+        portraits = {
+            civilian = {
+                large = GFX_portrait_Aurelia
+            }
+        }
+
+        country_leader = {
+            ideology = socialism
+            traits = {
+            }
+            expire = "2150.1.1"
+        }
+    }
+}

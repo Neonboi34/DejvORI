@@ -1,0 +1,33 @@
+state = {
+	id = 1117
+	name = "STATE_1117"
+	manpower = 448417
+	
+	state_category = town
+
+	history = {
+
+		owner = EUR
+		add_core_of = EUR
+
+		victory_points = {
+			6282 5 # Stettin
+		}
+
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 1
+			6282 = {
+				naval_base = 4 # przeniesione ze stanu 63
+			}
+			air_base = 3
+		}
+		
+	}
+
+	provinces = {
+		6282
+	}
+
+	local_supplies = 7.0 
+}

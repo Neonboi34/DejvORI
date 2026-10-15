@@ -1,0 +1,40 @@
+spriteTypes = {
+    spriteType = {
+        name = "GFX_portrait_Dejv"
+        texturefile = "gfx/leaders/DEJ/GFX_portrait_Dejv.dds"
+    }
+	   spriteType = {
+        name = "GFX_portrait_Ori"
+        texturefile = "gfx/leaders/ORI/GFX_portrait_Ori.dds"
+    }
+	   spriteType = {
+        name = "GFX_portrait_NSP_nsp"
+        texturefile = "gfx/leaders/NSP/GFX_portrait_NSP_nsp.dds"
+    }
+	   spriteType = {
+        name = "GFX_portrait_NSP"
+        texturefile = "gfx/leaders/NSP/nsp_elgokingo_large.dds"
+    }
+	
+	spriteType = {
+        name = "GFX_portrait_Onyx"
+        texturefile = "gfx/leaders/ONY/GFX_portrait_Onyx.dds"
+    }
+	
+	spriteType = {
+        name = "GFX_portrait_Bartek"
+        texturefile = "gfx/leaders/BEL/GFX_portrait_Bartek.dds"
+    }
+	
+	spriteType = {
+        name = "GFX_portrait_Aurelia"
+        texturefile = "gfx/leaders/EUR/GFX_portrait_Aurelia.dds"
+    }
+
+	# tymczasowy portret (zdjęcie borsuka z Wikimedia Commons)
+	spriteType = {
+        name = "GFX_portrait_Borsuk"
+        texturefile = "gfx/leaders/TAR/GFX_portrait_Borsuk.dds"
+    }
+
+}

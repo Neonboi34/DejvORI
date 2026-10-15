@@ -1,0 +1,18 @@
+
+characters = {
+    BEL_Bartek = {
+        name = BEL_bartek
+        portraits = {
+            civilian = {
+                large = GFX_portrait_Bartek
+            }
+        }
+
+        country_leader = {
+            ideology = socialism
+            traits = {
+            }
+            expire = "2150.1.1"
+        }
+    }
+}

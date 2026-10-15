@@ -1,0 +1,24 @@
+state = {
+	id = 1107
+	name = "STATE_1107"
+	manpower = 821108
+	state_category = city
+
+	history = {
+
+		owner = NSE
+		add_core_of = NSE
+
+		
+		buildings = {
+			infrastructure = 3
+		}
+		
+	}
+
+	provinces={
+		3380 13429
+	}
+
+	local_supplies=12.0 
+}

@@ -1,0 +1,21 @@
+on_actions = {
+
+	on_startup = {
+
+		effect = {
+
+			# on_startup fires for every country, so only initialise once.
+			if = {
+				limit = {
+					NOT = { has_global_flag = ori_belarus_influence_initialized }
+				}
+
+				set_variable = { global.ori_belarus_influence = 0 }   # Oritopia starts with 0%
+				set_variable = { global.sov_belarus_influence = 0 }   # Russia starts with 0%
+				set_variable = { global.bls_belarus_influence = 100 } # Belarus starts with 100%
+
+				set_global_flag = ori_belarus_influence_initialized
+			}
+		}
+	}
+}

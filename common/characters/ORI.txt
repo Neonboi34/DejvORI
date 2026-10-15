@@ -1,0 +1,22 @@
+
+characters = {
+    ORI_orizianka = {
+        name = ORI_ori
+        portraits = {
+            civilian = {
+                large = GFX_portrait_Ori
+            }
+        }
+
+        country_leader = {
+            ideology = socialism
+            traits = {
+                smooth_talking_charmer
+                tenacious_negotiator
+                popular_queen
+                likes_mexico
+            }
+            expire = "2150.1.1"
+        }
+    }
+}

@@ -1,0 +1,292 @@
+add_namespace = POL_civil_war
+
+country_event = {
+	id = POL_civil_war.1
+	title = POL_civil_war.1.t
+	desc = POL_civil_war.1.d
+	picture = GFX_news_event_battle_for_the_bosporus
+	major = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = POL_civil_war.1.a
+		set_global_flag  = poland_civil_war_MOD
+		10 = {
+		add_core_of = WSC
+		}
+		90 = {
+		add_core_of = BOR
+		}
+		98 = {
+		add_core_of = ZUL
+		}
+		87 = {
+		add_core_of = WSC
+		}
+		1102 = {
+		add_core_of = PLA
+		}
+		1103 = {
+		add_core_of = PKP
+		}
+		1104 = {
+		add_core_of = WSC
+		}
+		1116 = {
+		add_core_of = WSC
+		}
+		release = WSC
+		release = BOR
+		release = ZUL
+        release = PLA
+        release = PKP
+
+		PKP = {
+		add_ideas = POL_war
+        load_oob = "PKP_2026"
+        add_manpower = 320000
+        }
+        WSC = {
+        add_ideas = POL_war
+        load_oob = "WSC_2026"
+        add_manpower = 850000
+        }
+        BOR = {
+        add_ideas = POL_war
+        load_oob = "BOR_2026"
+        add_manpower = 550000
+        }
+        ZUL = {
+		add_ideas = POL_war
+        load_oob = "ZUL_2026"
+        add_manpower = 100000
+        }
+        PLA = {
+        add_ideas = POL_war
+        load_oob = "PLA_2026"
+        add_manpower = 480000
+        }
+
+        DNZ = {
+        transfer_state = 1098
+        }
+		ai_chance = { base = 100 }
+    }
+	}
+
+country_event = {
+	id = POL_civil_war.2
+	title = POL_civil_war.2.t
+	desc = POL_civil_war.2.d
+	picture = GFX_news_event_battle_for_the_bosporus
+	major = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = POL_civil_war.2.a # było .1.a (klucz z eventu 1)
+
+		set_global_flag = poland_civil_war_weapons_MOD
+
+		90 = {
+			add_core_of = WSC
+		}
+		1103 = {
+			add_core_of = WSC
+		}
+		98 = {
+			add_core_of = WSC
+		}
+		1102 = {
+			add_core_of = WSC
+		}
+
+		WSC = {
+			declare_war_on = {
+				target = PKP
+				type = annex_everything
+			}
+			declare_war_on = {
+				target = BOR
+				type = annex_everything
+			}
+			declare_war_on = {
+				target = ZUL
+				type = annex_everything
+			}
+			declare_war_on = {
+				target = PLA
+				type = annex_everything
+			}
+		}
+
+		87 = {
+			add_core_of = PKP
+		}
+		10 = {
+			add_core_of = PKP
+		}
+		1104 = {
+			add_core_of = PKP
+		}
+		90 = {
+			add_core_of = PKP
+		}
+		98 = {
+			add_core_of = PKP
+		}
+		1102 = {
+			add_core_of = PKP
+		}
+		1116 = {
+			add_core_of = PKP
+		}
+
+		PKP = {
+			declare_war_on = {
+				target = WSC
+				type = annex_everything
+			}
+			declare_war_on = {
+				target = BOR
+				type = annex_everything
+			}
+			declare_war_on = {
+				target = ZUL
+				type = annex_everything
+			}
+			declare_war_on = {
+				target = PLA
+				type = annex_everything
+			}
+		}
+
+		87 = {
+			add_core_of = BOR
+		}
+		10 = {
+			add_core_of = BOR
+		}
+		1104 = {
+			add_core_of = BOR
+		}
+		1103 = {
+			add_core_of = BOR
+		}
+		98 = {
+			add_core_of = BOR
+		}
+		1102 = {
+			add_core_of = BOR
+		}
+		1116 = {
+			add_core_of = BOR
+		}
+
+		BOR = {
+			declare_war_on = {
+				target = WSC
+				type = annex_everything
+			}
+			declare_war_on = {
+				target = PKP
+				type = annex_everything
+			}
+			declare_war_on = {
+				target = ZUL
+				type = annex_everything
+			}
+			declare_war_on = {
+				target = PLA
+				type = annex_everything
+			}
+		}
+
+		87 = {
+			add_core_of = ZUL
+		}
+		10 = {
+			add_core_of = ZUL
+		}
+		1104 = {
+			add_core_of = ZUL
+		}
+		90 = {
+			add_core_of = ZUL
+		}
+		1103 = {
+			add_core_of = ZUL
+		}
+		1102 = {
+			add_core_of = ZUL
+		}
+		1116 = {
+			add_core_of = ZUL
+		}
+
+		ZUL = {
+			declare_war_on = {
+				target = WSC
+				type = annex_everything
+			}
+			declare_war_on = {
+				target = BOR
+				type = annex_everything
+			}
+			declare_war_on = {
+				target = PKP
+				type = annex_everything
+			}
+			declare_war_on = {
+				target = PLA
+				type = annex_everything
+			}
+		}
+
+		87 = {
+			add_core_of = PLA
+		}
+		10 = {
+			add_core_of = PLA
+		}
+		1104 = {
+			add_core_of = PLA
+		}
+		90 = {
+			add_core_of = PLA
+		}
+		1103 = {
+			add_core_of = PLA
+		}
+		98 = {
+			add_core_of = PLA
+		}
+		1116 = {
+			add_core_of = PLA
+		}
+
+		PLA = {
+			declare_war_on = {
+				target = WSC
+				type = annex_everything
+			}
+			declare_war_on = {
+				target = BOR
+				type = annex_everything
+			}
+			declare_war_on = {
+				target = ZUL
+				type = annex_everything
+			}
+			declare_war_on = {
+				target = PKP
+				type = annex_everything
+			}
+		}
+
+		ai_chance = {
+			base = 100
+		}
+	}
+}

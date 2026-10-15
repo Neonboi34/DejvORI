@@ -1,0 +1,18 @@
+ORI_BELARUS_INFLUENCE_CATEGORY = {
+
+    icon = generic_political_discourse
+
+    priority = 100
+
+    visible_when_empty = yes
+
+    visible = {
+        OR = {
+            tag = ORI
+            tag = BLS
+            tag = SOV
+        }
+    }
+
+    scripted_gui = ORI_belarus_influence_gui
+}

@@ -1,0 +1,1310 @@
+
+
+DEJ_zachod = {
+
+	DEJ_zachod1 = {
+			icon = GFX_decision_gre_investment_decisions
+
+		allowed = {
+			tag = DEJ
+		}
+
+		available = {
+		controls_state = 1087
+		controls_state = 1108
+		controls_state = 1107
+			has_completed_focus = DEJ_focus_105
+			1107 = { compliance < 85	}
+			1108 = { compliance < 85	}
+			1087 = { compliance < 85	}
+			NOT = {
+				OR = {
+			has_country_flag = doing_DEJ_zachod2
+			has_country_flag = doing_DEJ_zachod3
+			has_country_flag = doing_DEJ_zachod4
+				}
+			}
+		}
+
+		cost = 25
+		days_remove = 28
+		fire_only_once = yes
+
+		complete_effect = {
+		set_country_flag = doing_DEJ_zachod1
+		}
+
+		remove_effect = {
+		clr_country_flag = doing_DEJ_zachod1
+		set_country_flag = DEJ_zachod1_done
+		1107 = {
+		add_compliance = 15
+			}
+		1087 = {
+		add_compliance = 15
+			}
+		1108 = {
+		add_compliance = 15
+			}
+		}
+
+		ai_will_do = {
+			base = 40
+			}
+		}
+
+		DEJ_zachod2 = {
+			icon = GFX_decision_generic_wreckers
+
+		allowed = {
+			tag = DEJ
+		}
+
+		available = {
+		controls_state = 1087
+		controls_state = 1108
+		controls_state = 1107
+			has_completed_focus = DEJ_focus_105
+			1107 = { compliance < 85	}
+			1108 = { compliance < 85	}
+			1087 = { compliance < 85	}
+			NOT = {
+				OR = {
+			has_country_flag = doing_DEJ_zachod1
+			has_country_flag = doing_DEJ_zachod3
+			has_country_flag = doing_DEJ_zachod4
+				}
+			}
+		}
+
+		cost = 25
+		days_remove = 28
+		fire_only_once = yes
+
+		complete_effect = {
+		set_country_flag = doing_DEJ_zachod2
+		}
+
+		remove_effect = {
+		clr_country_flag = doing_DEJ_zachod2
+		set_country_flag = DEJ_zachod2_done
+		1107 = {
+		add_compliance = 15
+			}
+		1087 = {
+		add_compliance = 15
+			}
+		1108 = {
+		add_compliance = 15
+			}
+		}
+
+		ai_will_do = {
+			base = 40
+			}
+		}
+
+		DEJ_zachod3 = {
+			icon = GFX_decision_generic_forestry
+
+		allowed = {
+			tag = DEJ
+		}
+
+		available = {
+		controls_state = 1087
+		controls_state = 1108
+		controls_state = 1107
+			has_completed_focus = DEJ_focus_105
+			1107 = { compliance < 85	}
+			1108 = { compliance < 85	}
+			1087 = { compliance < 85	}
+			NOT = {
+				OR = {
+			has_country_flag = doing_DEJ_zachod1
+			has_country_flag = doing_DEJ_zachod2
+			has_country_flag = doing_DEJ_zachod4
+				}
+			}
+		}
+
+		cost = 25
+		days_remove = 28
+		fire_only_once = yes
+
+		complete_effect = {
+		set_country_flag = doing_DEJ_zachod3
+		}
+
+		remove_effect = {
+		clr_country_flag = doing_DEJ_zachod3
+		set_country_flag = DEJ_zachod3_done
+		1107 = {
+		add_compliance = 15
+			}
+		1087 = {
+		add_compliance = 15
+			}
+		1108 = {
+		add_compliance = 15
+			}
+		}
+
+		ai_will_do = {
+			base = 40
+			}
+		}
+
+		DEJ_zachod4 = {
+			icon = GFX_decision_hol_attract_foreign_investors
+
+		allowed = {
+			tag = DEJ
+		}
+
+		available = {
+		controls_state = 1087
+		controls_state = 1108
+		controls_state = 1107
+			has_completed_focus = DEJ_focus_105
+			1107 = { compliance < 85	}
+			1108 = { compliance < 85	}
+			1087 = { compliance < 85	}
+			NOT = {
+				OR = {
+			has_country_flag = doing_DEJ_zachod1
+			has_country_flag = doing_DEJ_zachod2
+			has_country_flag = doing_DEJ_zachod3
+				}
+			}
+		}
+
+		cost = 25
+		days_remove = 28
+		fire_only_once = yes
+
+		complete_effect = {
+		set_country_flag = doing_DEJ_zachod4
+		}
+
+		remove_effect = {
+		clr_country_flag = doing_DEJ_zachod4
+		set_country_flag = DEJ_zachod4_done
+		1107 = {
+		add_compliance = 15
+			}
+		1087 = {
+		add_compliance = 15
+			}
+		1108 = {
+		add_compliance = 15
+			}
+		}
+
+		ai_will_do = {
+			base = 40
+			}
+		}
+	}
+DEJ_great_war = {
+
+	DEJ_great_war1 = {
+		icon = GFX_decision_hol_draw_up_staff_plans
+
+		allowed = {
+			tag = DEJ
+		}
+
+		available = {
+			country_exists = ORI
+			has_war_with = ORI
+			NOT = {
+				has_country_flag = DEJ_great_war2_plan_set
+				}
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		remove_effect = {
+			set_country_flag = DEJ_great_war1_plan_set
+			add_timed_idea = {
+				idea = DEJ_ope1
+				days = 20
+			}
+		}
+
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	DEJ_great_war2 = {
+		icon = GFX_decision_hol_draw_up_staff_plans
+
+		allowed = {
+			tag = DEJ
+		}
+
+		available = {
+			country_exists = ORI
+			has_war_with = ORI
+			NOT = {
+				has_country_flag = DEJ_great_war1_plan_set
+			}
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		remove_effect = {
+			set_country_flag = DEJ_great_war2_plan_set
+			add_timed_idea = {
+				idea = DEJ_ope2
+				days = 20
+			}
+		}
+
+		ai_will_do = {
+			base = 60
+		}
+	}
+}
+DEJ_influence = {
+
+	DEJ_influence1 = {
+		icon = GFX_decision_generic_nationalism
+
+		allowed = {
+			tag = DEJ
+		}
+
+		available = {
+			country_exists = LIT
+			LIT = {
+				is_puppet_of = DEJ
+			}
+					has_country_flag = baltic_pacified
+				}
+
+		cost = 25
+		fire_only_once = yes
+
+		remove_effect = {
+			set_country_flag = DEJ_baltic_invested1
+			LIT = {
+				add_ideas = BAL_fac
+		}
+	}
+
+		ai_will_do = {
+			base = 40
+		}
+	}
+}
+
+DEJ_rebuild = {
+
+	DEJ_rebuild1 = {
+		icon = GFX_decision_ger_mefo_bills
+
+		allowed = {
+			tag = DEJ
+		}
+
+		available = {
+			controls_state = 1087
+				NOT = {
+					country_exists = NSP
+					country_exists = NSE
+				}
+			NOT = {
+				OR = {
+					has_country_flag = doing_DEJ_rebuild2
+					has_country_flag = doing_DEJ_rebuild3
+					has_country_flag = doing_DEJ_rebuild4
+					has_country_flag = doing_DEJ_rebuild5
+				}
+			}
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 1087
+			}
+		}
+
+		cost = 25
+		days_remove = 125
+		fire_only_once = yes
+
+		complete_effect = {
+			set_country_flag = doing_DEJ_rebuild1
+		}
+
+		remove_effect = {
+			if = {
+				limit = {
+					has_idea = DEJ_reb4
+				}
+				remove_ideas = DEJ_reb4
+				add_ideas = DEJ_reb5
+			}
+			else_if = {
+				limit = {
+					has_idea = DEJ_reb3
+				}
+				remove_ideas = DEJ_reb3
+				add_ideas = DEJ_reb4
+			}
+			else_if = {
+				limit = {
+					has_idea = DEJ_reb2
+				}
+				remove_ideas = DEJ_reb2
+				add_ideas = DEJ_reb3
+			}
+			else_if = {
+				limit = {
+					has_idea = DEJ_reb1
+				}
+				remove_ideas = DEJ_reb1
+				add_ideas = DEJ_reb2
+			}
+			else = {
+				add_ideas = DEJ_reb1
+			}
+			clr_country_flag = doing_DEJ_rebuild1
+			set_country_flag = DEJ_rebuild1_done
+			1087 = {
+				add_resource = {
+					type = steel
+					amount = 4
+				}
+			}
+			add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	DEJ_rebuild2 = {
+		icon = GFX_decision_generic_merge_plant_materiel
+
+		allowed = {
+			tag = DEJ
+		}
+
+		available = {
+			controls_state = 1082
+			NOT = {
+				country_exists = NSP
+				country_exists = NSE
+			}
+			NOT = {
+				OR = {
+					has_country_flag = doing_DEJ_rebuild1
+					has_country_flag = doing_DEJ_rebuild3
+					has_country_flag = doing_DEJ_rebuild4
+					has_country_flag = doing_DEJ_rebuild5
+				}
+			}
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 1082
+			}
+		}
+
+		cost = 25
+		days_remove = 125
+		fire_only_once = yes
+
+		complete_effect = {
+			set_country_flag = doing_DEJ_rebuild2
+		}
+
+		remove_effect = {
+			if = {
+				limit = {
+					has_idea = DEJ_reb4
+				}
+				remove_ideas = DEJ_reb4
+				add_ideas = DEJ_reb5
+			}
+			else_if = {
+				limit = {
+					has_idea = DEJ_reb3
+				}
+				remove_ideas = DEJ_reb3
+				add_ideas = DEJ_reb4
+			}
+			else_if = {
+				limit = {
+					has_idea = DEJ_reb2
+				}
+				remove_ideas = DEJ_reb2
+				add_ideas = DEJ_reb3
+			}
+			else_if = {
+				limit = {
+					has_idea = DEJ_reb1
+				}
+				remove_ideas = DEJ_reb1
+				add_ideas = DEJ_reb2
+			}
+			else = {
+				add_ideas = DEJ_reb1
+			}
+			clr_country_flag = doing_DEJ_rebuild2
+			set_country_flag = DEJ_rebuild2_done
+			1082 = {
+				if = { limit = { is_owned_by = ROOT } # tylko własny stan (inaczej budynki dostałby właściciel)
+				add_resource = {
+					type = steel
+					amount = 4
+				}
+				#limit = { # wyłączone: limit nie działa w bloku stanu
+					#is_fully_controlled_by = ROOT
+					#free_building_slots = {
+						#building = industrial_complex
+						#size > 0
+						#include_locked = yes
+					#}
+				#}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	DEJ_rebuild3 = {
+		icon = GFX_decision_ger_military_buildup
+
+		allowed = {
+			tag = DEJ
+		}
+
+		available = {
+			controls_state = 1083
+			NOT = {
+				country_exists = NSP
+				country_exists = NSE
+			}
+			NOT = {
+				OR = {
+					has_country_flag = doing_DEJ_rebuild1
+					has_country_flag = doing_DEJ_rebuild2
+					has_country_flag = doing_DEJ_rebuild4
+					has_country_flag = doing_DEJ_rebuild5
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 1083
+			}
+		}
+
+		cost = 25
+		days_remove = 125
+		fire_only_once = yes
+
+		complete_effect = {
+			set_country_flag = doing_DEJ_rebuild3
+		}
+
+		remove_effect = {
+			if = {
+				limit = {
+					has_idea = DEJ_reb4
+				}
+				remove_ideas = DEJ_reb4
+				add_ideas = DEJ_reb5
+			}
+			else_if = {
+				limit = {
+					has_idea = DEJ_reb3
+				}
+				remove_ideas = DEJ_reb3
+				add_ideas = DEJ_reb4
+			}
+			else_if = {
+				limit = {
+					has_idea = DEJ_reb2
+				}
+				remove_ideas = DEJ_reb2
+				add_ideas = DEJ_reb3
+			}
+			else_if = {
+				limit = {
+					has_idea = DEJ_reb1
+				}
+				remove_ideas = DEJ_reb1
+				add_ideas = DEJ_reb2
+			}
+			else = {
+				add_ideas = DEJ_reb1
+			}
+			clr_country_flag = doing_DEJ_rebuild3
+			set_country_flag = DEJ_rebuild3_done
+			1083 = {
+				if = { limit = { is_owned_by = ROOT } # tylko własny stan (inaczej budynki dostałby właściciel)
+				add_resource = {
+					type = steel
+					amount = 4
+				}
+				#limit = { # wyłączone: limit nie działa w bloku stanu
+					#is_fully_controlled_by = ROOT
+					#free_building_slots = {
+						#building = industrial_complex
+						#size > 0
+						#include_locked = yes
+					#}
+				#}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	DEJ_rebuild4 = {
+		icon = GFX_decision_steel
+
+		allowed = {
+			tag = DEJ
+		}
+
+		available = {
+			controls_state = 1084
+			NOT = {
+				country_exists = NSP
+				country_exists = NSE
+			}
+			NOT = {
+				OR = {
+					has_country_flag = doing_DEJ_rebuild2
+					has_country_flag = doing_DEJ_rebuild3
+					has_country_flag = doing_DEJ_rebuild1
+					has_country_flag = doing_DEJ_rebuild5
+				}
+			}
+		}
+
+		cost = 25
+		days_remove = 125
+		fire_only_once = yes
+
+		complete_effect = {
+			set_country_flag = doing_DEJ_rebuild4
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 5
+			}
+		}
+
+		remove_effect = {
+			if = {
+				limit = {
+					has_idea = DEJ_reb4
+				}
+				remove_ideas = DEJ_reb4
+				add_ideas = DEJ_reb5
+			}
+			else_if = {
+				limit = {
+					has_idea = DEJ_reb3
+				}
+				remove_ideas = DEJ_reb3
+				add_ideas = DEJ_reb4
+			}
+			else_if = {
+				limit = {
+					has_idea = DEJ_reb2
+				}
+				remove_ideas = DEJ_reb2
+				add_ideas = DEJ_reb3
+			}
+			else_if = {
+				limit = {
+					has_idea = DEJ_reb1
+				}
+				remove_ideas = DEJ_reb1
+				add_ideas = DEJ_reb2
+			}
+			else = {
+				add_ideas = DEJ_reb1
+			}
+			clr_country_flag = doing_DEJ_rebuild4
+			set_country_flag = DEJ_rebuild4_done
+			5 = {
+				if = { limit = { is_owned_by = ROOT } # tylko własny stan (inaczej budynki dostałby właściciel)
+				add_resource = {
+					type = steel
+					amount = 8
+				}
+					#limit = { # wyłączone: limit nie działa w bloku stanu
+						#is_fully_controlled_by = ROOT
+						#free_building_slots = {
+							#building = industrial_complex
+							#size > 0
+							#include_locked = yes
+						#}
+					#}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+
+	DEJ_rebuild5 = {
+		icon = GFX_decision_tungsten
+
+		allowed = {
+			tag = DEJ
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 1084
+			}
+		}
+
+		available = {
+			controls_state = 1084
+			NOT = {
+				country_exists = NSP
+				country_exists = NSE
+			}
+			NOT = {
+				OR = {
+					has_country_flag = doing_DEJ_rebuild2
+					has_country_flag = doing_DEJ_rebuild3
+					has_country_flag = doing_DEJ_rebuild4
+					has_country_flag = doing_DEJ_rebuild1
+				}
+			}
+		}
+
+		cost = 25
+		days_remove = 125
+		fire_only_once = yes
+
+		complete_effect = {
+			set_country_flag = doing_DEJ_rebuild5
+		}
+
+		remove_effect = {
+			if = {
+				limit = {
+					has_idea = DEJ_reb4
+				}
+				remove_ideas = DEJ_reb4
+				add_ideas = DEJ_reb5
+			}
+			else_if = {
+				limit = {
+					has_idea = DEJ_reb3
+				}
+				remove_ideas = DEJ_reb3
+				add_ideas = DEJ_reb4
+			}
+			else_if = {
+				limit = {
+					has_idea = DEJ_reb2
+				}
+				remove_ideas = DEJ_reb2
+				add_ideas = DEJ_reb3
+			}
+			else_if = {
+				limit = {
+					has_idea = DEJ_reb1
+				}
+				remove_ideas = DEJ_reb1
+				add_ideas = DEJ_reb2
+			}
+			else = {
+				add_ideas = DEJ_reb1
+			}
+			clr_country_flag = doing_DEJ_rebuild5
+			set_country_flag = DEJ_rebuild5_done
+			1084 = {
+				add_resource = {
+					type = tungsten
+					amount = 4
+				}
+				add_resource = {
+					type = steel
+					amount = 6
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 40
+		}
+	}
+}
+
+DEJ_stability = {
+
+	DEJ_stability1 = {
+			icon = GFX_decision_oppression
+
+		allowed = {
+			tag = DEJ
+		}
+
+		available = {
+		controls_state = 763
+			has_completed_focus = DEJ_focus_76
+			763 = { compliance < 85	}
+			NOT = {
+			country_exists = NSP
+				OR = {
+			has_country_flag = doing_DEJ_stability2
+			has_country_flag = doing_DEJ_stability3
+				}
+			}
+		}
+
+		cost = 25
+		days_remove = 28
+		fire_only_once = yes
+
+		complete_effect = {
+		set_country_flag = doing_DEJ_stability1
+		}
+
+		remove_effect = {
+		clr_country_flag = doing_DEJ_stability1
+		set_country_flag = DEJ_stability1_done
+				763 = {
+				add_resource = {
+				type = steel
+				amount = 4
+				}
+		add_compliance = 15
+			}
+		}
+
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	DEJ_stability2 = {
+			icon = GFX_decision_gre_paying_ifc_debt
+
+		allowed = {
+			tag = DEJ
+		}
+
+		available = {
+		controls_state = 763
+			has_completed_focus = DEJ_focus_76
+			763 = { compliance < 85	}
+			NOT = {
+			country_exists = NSP
+				OR = {
+			has_country_flag = doing_DEJ_stability1
+			has_country_flag = doing_DEJ_stability3
+				}
+			}
+		}
+
+		cost = 25
+		days_remove = 28
+		fire_only_once = yes
+
+		complete_effect = {
+		set_country_flag = doing_DEJ_stability2
+		}
+
+		remove_effect = {
+		clr_country_flag = doing_DEJ_stability2
+		 set_country_flag = DEJ_stability2_done
+				763 = {
+					if = { limit = { is_owned_by = ROOT } # tylko własny stan (inaczej budynki dostałby właściciel)
+						#limit = { # wyłączone: limit nie działa w bloku stanu
+					#free_building_slots = {
+						#building = industrial_complex
+						#size > 0
+						#include_locked = yes
+					#}
+				#}
+				#random_select_amount = 2 # wyłączone: nie działa w bloku stanu
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_compliance = 15
+					}
+			}
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+		DEJ_stability3 = {
+			icon = GFX_decision_SWI_dismiss_council
+
+		allowed = {
+			tag = DEJ
+		}
+
+		available = {
+			controls_state = 763
+			has_completed_focus = DEJ_focus_76
+			763 = { compliance < 85	}
+			NOT = {
+			country_exists = NSP
+				OR = {
+			has_country_flag = doing_DEJ_stability2
+			has_country_flag = doing_DEJ_stability1
+				}
+			}
+		}
+
+		cost = 25
+		days_remove = 28
+		fire_only_once = yes
+
+		complete_effect = {
+		set_country_flag = doing_DEJ_stability3
+	}
+		remove_effect = {
+		clr_country_flag = doing_DEJ_stability3
+		set_country_flag = DEJ_stability3_done
+		763 = {
+		add_compliance = 15
+		}
+		add_stability = 0.05
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+}
+
+DEJ_nsp_war = {
+
+		DEJ_war_win = {
+			icon = GFX_decision_SWI_dismiss_council
+
+		allowed = {
+			tag = DEJ
+		}
+
+		available = {
+			controls_state = 763
+			controls_state = 1087
+			NOT = {
+				OR = {
+			country_exists = NSP
+			country_exists = NSE
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		complete_effect = {
+		set_country_flag = DEJ_won_dejvonian_war
+}
+		ai_will_do = {
+			base = 100000
+		}
+	}
+
+	NSPinfiltration = {
+		icon = GFX_decision_category_border_conflicts
+		on_map_mode = map_and_decisions_view
+		icon = GFX_decisions_generic_sabotage
+		highlight_states = {
+		    highlight_state_targets = {
+			state = 1086
+			state = 1085
+		}
+	}
+		days_mission_timeout = 14
+		allowed = { original_tag = DEJ } # bez tego misje dostawal kazdy kraj
+		activation = {
+			country_exists = NSP
+			    has_war = no
+		}
+		available = {
+       		OR = {
+			has_war = yes
+       		NOT = {
+       		country_exists = NSP
+       		}
+		}
+	}
+		#cost = 25 # misje nie obsluguja cost (error.log)
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision NSPinfiltration"
+		}
+		timeout_effect = {
+			NSP = {
+			add_political_power = 100
+			if = {
+				limit = {
+					NSP = {
+			NOT = {
+			controls_state = 1085
+			controls_state = 1086
+			}
+		}
+	}
+	random_list = {
+    10 = {
+        set_state_owner = 1086
+    }
+    10 = {
+        set_state_owner = 1085
+		}
+	}
+}
+		else_if = {
+			limit = {
+			NSP = {
+		controls_state = 1085
+			NOT = {
+		controls_state = 1086
+			}
+		}
+	}
+	set_state_owner = 1086
+}
+
+		else_if = {
+			limit = {
+			NSP = {
+		controls_state = 1086
+			NOT = {
+		controls_state = 1085
+			}
+		}
+	}
+	set_state_owner = 1085
+	}
+
+		else_if = {
+			limit = {
+			NSP = {
+		controls_state = 1085
+		controls_state = 1086
+			}
+		}
+	add_stability = 0.1
+	add_war_support = 0.1
+					}
+			    }
+		}
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	NSPwar = {
+		icon = GFX_decision_category_NOR_fascist_deploy_prep
+		on_map_mode = map_and_decisions_view
+		days_mission_timeout = 60
+		allowed = { original_tag = DEJ } # bez tego misje dostawal kazdy kraj
+		activation = {
+			country_exists = NSP
+			    has_war = no
+		}
+		available = {
+       		OR = {
+			has_war = yes
+       		NOT = {
+       		country_exists = NSP
+       		}
+		}
+	}
+		#cost = 25 # misje nie obsluguja cost (error.log)
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision Finalwar"
+		}
+		timeout_effect = {
+		DEJ = {
+		if = {
+			limit = { NOT = { has_war_with = NSP } }
+		declare_war_on = {
+    target = NSP
+    type = annex_everything
+			}
+		}
+	country_event = {
+    id = DEJ_random.3
+    hours = 27
+		}
+	country_event = {
+    id = DEJ_random.4
+    days = 5
+		}
+	country_event = {
+    id = DEJ_random.5
+    days = 9
+		}
+	}
+}
+		ai_will_do = {
+			base = 0
+		}
+	}
+}
+
+DEJ_protectorates = {
+
+	DEJ_podlasie_protectorate = {
+		icon = GFX_decision_generic_monarchy
+		available = {
+			has_government = neutrality
+			has_completed_focus = DEJ_focus_81
+			ORI = {
+				OR = {
+					is_subject_of = ROOT
+					has_capitulated = yes
+					exists = no
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DEJ_controls_podlasie_region_tt
+				97 = { is_owned_and_controlled_by = ROOT }
+				OR = {
+					1089 = { is_owned_and_controlled_by = ROOT }
+					1088 = { is_owned_and_controlled_by = ROOT }
+					1091 = { is_owned_and_controlled_by = ROOT }
+					1092 = { is_owned_and_controlled_by = ROOT }
+					1093 = { is_owned_and_controlled_by = ROOT }
+					1094 = { is_owned_and_controlled_by = ROOT }
+					1100 = { is_owned_and_controlled_by = ROOT }
+					any_owned_state = {
+							region = 39
+						is_fully_controlled_by = ROOT
+					}
+				}
+				NOT = {
+					has_country_flag = released_podlasie_puppet
+				}
+			}
+			NOT = {
+				ORI = { exists = yes }
+			}
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 97
+				state = 1089
+				state = 1088
+				state = 1091
+				state = 1092
+				state = 1093
+				state = 1094
+				state = 1100
+			}
+			highlight_color_while_active = 3
+			highlight_color_before_active = 2
+		}
+
+		cancel_trigger = {
+			OR = {
+				ORI = { exists = yes }
+				97 = { NOT = { is_owned_and_controlled_by = ROOT } }
+			}
+		}
+
+        cost = 25
+		days_remove = 7
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		visible = {
+			has_government = neutrality
+			has_completed_focus = DEJ_focus_76
+			NOT = {
+				has_country_flag = released_podlasie_puppet
+			}
+			NOT = {
+				POD = { exists = yes }
+			}
+		}
+		modifier = {
+			political_power_gain = -0.15
+		}
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove DEJ_podlasie_protectorate"
+			country_event = DEJ_PUP.1
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision DEJ_podlasie_protectorate"
+			#hidden_effect = {
+			#	add_political_power = -50
+			#	add_manpower = -20000
+			#}
+		}
+	}
+
+DEJ_baltic_protectorate = {
+		icon = GFX_decision_generic_monarchy
+		available = {
+			has_government = neutrality
+			has_completed_focus = DEJ_focus_94
+			LIT = {
+				OR = {
+					is_subject_of = ROOT
+					has_capitulated = yes
+					exists = no
+				}
+			}
+			LAT = {
+				OR = {
+					is_subject_of = ROOT
+					has_capitulated = yes
+					exists = no
+				}
+			}
+			EST = {
+				OR = {
+					is_subject_of = ROOT
+					has_capitulated = yes
+					exists = no
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DEJ_controls_baltic_region_tt
+				784 = { is_owned_and_controlled_by = ROOT }
+				OR = {
+					784 = { is_owned_and_controlled_by = ROOT }
+					814 = { is_owned_and_controlled_by = ROOT }
+					815 = { is_owned_and_controlled_by = ROOT }
+					11 = { is_owned_and_controlled_by = ROOT }
+					189 = { is_owned_and_controlled_by = ROOT }
+					190 = { is_owned_and_controlled_by = ROOT }
+					809 = { is_owned_and_controlled_by = ROOT }
+					808 = { is_owned_and_controlled_by = ROOT }
+					810 = { is_owned_and_controlled_by = ROOT }
+					12 = { is_owned_and_controlled_by = ROOT }
+					191 = { is_owned_and_controlled_by = ROOT }
+					13 = { is_owned_and_controlled_by = ROOT }
+					813 = { is_owned_and_controlled_by = ROOT }
+					812 = { is_owned_and_controlled_by = ROOT }
+					811 = { is_owned_and_controlled_by = ROOT }
+					any_owned_state = {
+							region = 37
+						is_fully_controlled_by = ROOT
+					}
+				}
+				NOT = {
+					has_country_flag = released_baltic_puppet
+				}
+			}
+			NOT = {
+				LIT = { exists = yes }
+			}
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 784
+				state = 814
+				state = 815
+				state = 11
+				state = 189
+				state = 190
+				state = 809
+				state = 808
+				state = 810
+				state = 12
+				state = 191
+				state = 13
+				state = 813
+				state = 812
+				state = 811
+			}
+			highlight_color_while_active = 3
+			highlight_color_before_active = 2
+		}
+
+		cancel_trigger = {
+			OR = {
+				LIT = { exists = yes }
+				784 = { NOT = { is_owned_and_controlled_by = ROOT } }
+			}
+		}
+
+        cost = 25
+		days_remove = 7
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		visible = {
+			has_government = neutrality
+			has_completed_focus = DEJ_focus_76
+			NOT = {
+				has_country_flag = released_baltic_puppet
+			}
+			NOT = {
+				LIT = { exists = yes }
+			}
+		}
+		modifier = {
+			political_power_gain = -0.15
+		}
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove DEJ_baltic_protectorate"
+			country_event = DEJ_PUP.2
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision DEJ_baltic_protectorate"
+			#hidden_effect = {
+			#	add_political_power = -50
+			#	add_manpower = -20000
+			#}
+		}
+	}
+}

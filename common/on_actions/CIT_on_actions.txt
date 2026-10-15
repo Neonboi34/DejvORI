@@ -1,0 +1,164 @@
+on_actions = {
+    on_state_control_changed = {
+        effect = {
+
+            # DEJ takes state 763 from NSP
+            if = {
+                limit = {
+                    FROM.FROM = { state = 763 }
+                }
+
+                if = {
+                    limit = {
+                        tag = DEJ
+                        FROM = { tag = NSP }
+                    }
+
+                    news_event = DEJ_miasto.1
+
+                    FROM.FROM = {
+                        set_state_name = STATE_736_DEJ
+                        set_province_name = {
+                            id = 6332
+                            name = DEJ_VICTORY_POINTS_6332
+                        }
+                    }
+                }
+                else = {
+                    FROM.FROM = {
+                        reset_state_name = yes
+                        reset_province_name = 6332
+                    }
+                }
+            }
+
+            # ORI takes state 1083 from DEJ
+            if = {
+                limit = {
+                    FROM.FROM = { state = 1083 }
+                }
+
+                if = {
+                    limit = {
+                        tag = ORI
+                        FROM = { tag = DEJ }
+                    }
+
+                    news_event = ORI_miasto.1
+                }
+                else = {
+                    FROM.FROM = {
+                        reset_state_name = yes
+                        reset_province_name = 9327
+                    }
+                }
+            }
+            # DEJ takes bialystok
+            if = {
+                limit = {
+                    FROM.FROM = { state = 97 }
+                }
+
+                if = {
+                    limit = {
+                        tag = DEJ
+                        FROM = { tag = ORI }
+                    }
+
+                    news_event = DEJ_miasto.2
+                }
+                else = {
+                    FROM.FROM = {
+                        reset_state_name = yes
+                        reset_province_name = 11301
+                    }
+                }
+            }
+            # DEJ takes suwalki
+            if = {
+                limit = {
+                    FROM.FROM = { state = 1090 }
+                }
+
+                if = {
+                    limit = {
+                        tag = DEJ
+                        FROM = { tag = SUW }
+                    }
+
+                    news_event = ORI_miasto.2
+                }
+                else = {
+                    FROM.FROM = {
+                        reset_state_name = yes
+                        reset_province_name = 3254
+                    }
+                }
+            }
+            # DEJ takes augustow
+            if = {
+                limit = {
+                    FROM.FROM = { state = 1089 }
+                }
+
+                if = {
+                    limit = {
+                        tag = DEJ
+                        FROM = { tag = ORI }
+                    }
+
+                    news_event = ORI_miasto.3
+                }
+                else = {
+                    FROM.FROM = {
+                        reset_state_name = yes
+                        reset_province_name = 3254
+                    }
+                }
+            }
+
+            # DEJ takes hajnowka
+            if = {
+                limit = {
+                    FROM.FROM = { state = 1088 }
+                }
+
+                if = {
+                    limit = {
+                        tag = DEJ
+                        FROM = { tag = ORI }
+                    }
+
+                    news_event = ORI_miasto.4
+                }
+                else = {
+                    FROM.FROM = {
+                        reset_state_name = yes
+                        reset_province_name = 3254
+                    }
+                }
+            }
+            # DEJ takes minsk
+            if = {
+                limit = {
+                    FROM.FROM = { state = 206 }
+                }
+
+                if = {
+                    limit = {
+                        tag = DEJ
+                        FROM = { tag = ORI }
+                    }
+
+                    news_event = ORI_miasto.5
+                }
+                else = {
+                    FROM.FROM = {
+                        reset_state_name = yes
+                        reset_province_name = 3254
+                    }
+                }
+            }
+        }
+    }
+}

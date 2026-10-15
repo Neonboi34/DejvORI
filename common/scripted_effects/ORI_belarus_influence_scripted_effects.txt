@@ -1,0 +1,33 @@
+# Keeps Belarus influence valid: every value 0-100, total always 100.
+# Console fix for old saves:  effect = BLS_repair_belarus_influence
+BLS_repair_belarus_influence = {
+
+	clamp_variable = {
+		var = global.ori_belarus_influence
+		min = 0
+		max = 100
+	}
+
+	clamp_variable = {
+		var = global.sov_belarus_influence
+		min = 0
+		max = 100
+	}
+
+	# If ORI + SOV is somehow above 100, trim Russia (Oritopia is the player-facing side).
+	set_temp_variable = { bls_total = global.ori_belarus_influence }
+	add_to_temp_variable = { bls_total = global.sov_belarus_influence }
+
+	if = {
+		limit = {
+			check_variable = { bls_total > 100 }
+		}
+		subtract_from_temp_variable = { bls_total = 100 }
+		subtract_from_variable = { global.sov_belarus_influence = bls_total }
+	}
+
+	# Belarus is always whatever is left over.
+	set_variable = { global.bls_belarus_influence = 100 }
+	subtract_from_variable = { global.bls_belarus_influence = global.ori_belarus_influence }
+	subtract_from_variable = { global.bls_belarus_influence = global.sov_belarus_influence }
+}

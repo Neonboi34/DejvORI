@@ -1,0 +1,9 @@
+EUR_anx = {
+	icon = GFX_decision_category_generic_crisis
+	allowed = {
+		always = yes
+	}
+	visible = {
+		always = yes
+		}
+	}

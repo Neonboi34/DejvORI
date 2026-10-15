@@ -1,0 +1,12 @@
+on_actions = {
+    on_startup = {
+        effect = {
+        EUR = {
+            country_event = {
+                id = EUR_crisis.1
+                days = 940
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,44 @@
+state = {
+	id = 1120
+	name = "STATE_1120"
+	manpower = 156226
+
+	resources = {
+		steel = 3 #was 32 #was 50 # was: 110
+		aluminium = 4 # was: 38
+		coal = 7 # initial distribution / 660 total
+	}
+	
+	state_category = rural
+
+	history = {
+
+		owner = EUR
+		add_core_of = EUR
+		add_core_of = SIL
+
+
+		victory_points = {
+			3438 3 # Glogow
+		}
+
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 1
+			air_base = 6
+		}
+
+		2026.1.1 = {
+			buildings = {
+				air_base = 5
+				arms_factory = 1
+			}
+		}
+	}
+
+	provinces = {
+		3572 3438 6595 11517 6534
+	}
+
+	local_supplies = 10.0 
+}

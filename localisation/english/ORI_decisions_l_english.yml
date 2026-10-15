@@ -1,0 +1,36 @@
+﻿l_english:
+ # tymczasowa lokalizacja decyzji ORI (common/decisions/ORI_decisions.txt)
+
+ ORI_war: "Oritopian War Effort"
+ ORI_war_desc: "The war ministry of Białystok is open for business. Mostly."
+ ORI_war_decision_1: "War Decision (WIP)"
+ ORI_war_decision_1_desc: "Placeholder. Somebody in the ministry will figure out what this does."
+
+ ORI_soj: "Alliance of Oritopia"
+ ORI_soj_desc: "Oritopia gathers the free nations of the region before Dejvonia or CyberEntropia gathers them first."
+ ORI_invoke_the_alliance_of_oritopia: "Invoke the Alliance of Oritopia"
+ ORI_invoke_the_alliance_of_oritopia_desc: "Invite Suwałki and Rypin to our faction. Democracy is better in a group."
+ ORI_annex_BLS: "Bring Belarus Home"
+ ORI_annex_BLS_desc: "Our influence in Belarus is big enough. Time to make it official and annex them."
+
+ ORI_bop: "Białystok Struggle"
+ ORI_bop_desc: "Ori or Hajnówka. The city can't have both, and both sides know it."
+ ORI_support_right_side_test: "§R(DEBUG)§! Push to Hajnówka"
+ ORI_support_right_side_test_desc: "Test decision. Moves the balance hard towards Hajnówka. Players only."
+ ORI_support_left_side_test: "§R(DEBUG)§! Push to Ori"
+ ORI_support_left_side_test_desc: "Test decision. Moves the balance hard towards Ori. Players only."
+ ORI_elections_timer: "Białystok Elections"
+ ORI_elections_timer_desc: "When the countdown ends, whoever leads the struggle wins the elections."
+ ORI_support_left_side_unlock1: "Mobilise Ori's Base"
+ ORI_support_left_side_unlock1_desc: "Ori's supporters are ready to hit the streets. Moves the balance towards Ori."
+
+ ORI_shop: "Oritopian Industry"
+ ORI_shop_desc: "Orizianka opened the shop. Now we just need something to sell."
+ ORI_shop_build: "Build an Arms Factory"
+ ORI_shop_build_desc: "Build one military factory in one of our core states."
+ ORI_shop_build1: "Expand Industrial Zones"
+ ORI_shop_build1_desc: "Add two building slots in one of our states."
+ ORI_shop_build2: "Construction Boom"
+ ORI_shop_build2_desc: "Everyone in Białystok is suddenly a construction worker. Faster building for 90 days."
+ ORI_shop_build3: "Industrial Push"
+ ORI_shop_build3_desc: "Fewer consumer goods, more factory output. Lasts 60 days."

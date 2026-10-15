@@ -1,0 +1,42 @@
+
+state={
+	id=1129
+	name="STATE_1129"
+	manpower = 12134712
+	
+	
+	state_category = metropolis
+	
+	resources={
+		oil=67 # was: 580 #2025-12-12: was: 320
+		aluminium=30 # was: 96
+		coal = 32 # initial distribution = with infra 35.2 / 1280 total
+	}
+
+
+	history={
+		owner = USA
+		buildings = {
+			infrastructure = 5 #was: 6
+			industrial_complex = 9
+			air_base = 3
+			10337 = {
+				naval_base = 3
+			}
+		}
+		add_core_of = USA
+		victory_points = {
+			10337 10
+		}
+		victory_points = {
+			3960 10 
+		}
+
+	}
+
+	provinces={
+		 1500 10337 12486 7628 10504 805 4577 10861 10778 6968 5001 9829 3960 2082 9920 5085 3875
+	}
+
+	local_supplies=9.0 
+}

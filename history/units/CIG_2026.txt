@@ -1,0 +1,146 @@
+﻿division_template = {
+	name = "Cigani Army"
+	division_names_group = ALB_INF_01
+
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 2 y = 1 }
+		infantry = { x = 2 y = 2 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+	}
+}
+
+units = {
+	division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 3663
+		division_template = "Cigani Army"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1
+
+	}
+	division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 3663
+		division_template = "Cigani Army"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1
+
+	}
+		division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 11603
+		division_template = "Cigani Army"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1
+
+	}
+		division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 11603
+		division_template = "Cigani Army"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1
+
+	}
+		division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 11603
+		division_template = "Cigani Army"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1
+
+	}
+			division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 11603
+		division_template = "Cigani Army"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1
+
+	}
+			division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 11603
+		division_template = "Cigani Army"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1
+
+	}
+		division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 11652
+		division_template = "Cigani Army"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1
+
+	}
+			division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 11652
+		division_template = "Cigani Army"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.2
+
+	}
+				division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 11652
+		division_template = "Cigani Army"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.2
+
+	}
+				division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 11652
+		division_template = "Cigani Army"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.2
+
+	}
+
+
+
+}
