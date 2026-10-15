@@ -1,4 +1,4 @@
-# CyberEntropia (SOV): drzewko Entropii, generowane przez Documents\ibuki modding\generatory\gen_focus.py (zmiany rób tam)
+# CyberEntropia (SOV): drzewko Entropii, generowane przez Documents/ibuki modding/generatory/gen_focus.py (zmiany rób tam)
 focus_tree = {
 	id = CBE_focus_tree
 
