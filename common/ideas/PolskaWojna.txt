@@ -41,7 +41,7 @@ ideas = {
 				army_org_regain = 0.25
 				land_reinforce_rate = 0.04
 				training_time_factor = -0.4
-				surrender_limit = -0.4 # POL_war daje +1, przez to wojna stała w miejscu
+				#surrender_limit = -0.4 # wyłączone: autor chce pełne +100% z POL_war
 				ai_focus_aggressive_factor = 1.5
 			}
 		}
