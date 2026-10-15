@@ -251,8 +251,11 @@ country_event = {
 					gwtank_chassis = 1
 					basic_medium_tank_chassis = 1
 				}
+				# projekty z działami, sam chassis ma 0 ataku
+				USA_create_tank_designs = yes
 				add_equipment_to_stockpile = {
 					type = medium_tank_chassis_1
+					variant_name = "M28 Liberty"
 					amount = 300
 					producer = IRF
 				}
@@ -456,15 +459,22 @@ country_event = {
 			}
 		}
 		FED = {
-			add_equipment_to_stockpile = {
-				type = medium_tank_chassis_1
-				amount = 700
-				producer = FED
-			}
-			add_equipment_to_stockpile = {
-				type = light_tank_chassis_1
-				amount = 300
-				producer = FED
+			# projekty z działami, sam chassis ma 0 ataku
+			USA_create_tank_designs = yes
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				add_equipment_to_stockpile = {
+					type = medium_tank_chassis_1
+					variant_name = "M28 Liberty"
+					amount = 700
+					producer = FED
+				}
+				add_equipment_to_stockpile = {
+					type = light_tank_chassis_1
+					variant_name = "M28 Bulldog"
+					amount = 300
+					producer = FED
+				}
 			}
 		}
 		MID = { load_oob = "MID_civil_war" }

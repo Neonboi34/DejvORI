@@ -352,6 +352,7 @@ units = {
 		location = 3957
 		division_template = "Freedoners" 	
 		start_experience_factor = 1
+		force_equipment_variants = { medium_tank_chassis_1 = { owner = FED version_name = "M28 Liberty" } light_tank_chassis_1 = { owner = FED version_name = "M28 Bulldog" } } # projekt z działem (NSB)
 	}
 
 

@@ -78,6 +78,7 @@ units = {
 		division_template = "Iron Armored Division"
 		start_experience_factor = 0.17
 		start_equipment_factor = 0.85
+		force_equipment_variants = { medium_tank_chassis_1 = { owner = IRF version_name = "M28 Liberty" } } # projekt z działem (NSB)
 	}
 
 	division = {
@@ -89,6 +90,7 @@ units = {
 		division_template = "Iron Armored Division"
 		start_experience_factor = 0.17
 		start_equipment_factor = 0.85
+		force_equipment_variants = { medium_tank_chassis_1 = { owner = IRF version_name = "M28 Liberty" } } # projekt z działem (NSB)
 	}
 
 	division = {
