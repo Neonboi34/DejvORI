@@ -232,8 +232,23 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_10"
-			# TODO: add effects
+			every_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				random_select_amount = 2
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
 		}
 
 		ai_will_do = {
@@ -291,8 +306,23 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_13"
-			# TODO: add effects
+			every_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				random_select_amount = 2
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
 		}
 
 		ai_will_do = {
@@ -310,8 +340,23 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_14"
-			# TODO: add effects
+			every_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				random_select_amount = 2
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
 		}
 
 		ai_will_do = {
@@ -330,8 +375,24 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_18"
-			# TODO: add effects
+			every_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				random_select_amount = 3
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			army_experience = 15
 		}
 
 		ai_will_do = {
@@ -495,15 +556,29 @@ focus_tree = {
 		y = 3
 		cost = 10
 		prerequisite = { focus = EUR_focus_21 }
+		available = {
+			has_political_power > 30
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_23"
-			# TODO: add effects
+			add_political_power = -30
+			PLA = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 600
+					producer = EUR
+				}
+				add_equipment_to_stockpile = {
+					type = motorized_equipment
+					amount = 100
+					producer = EUR
+				}
+			}
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 100
 		}
 	}
 
@@ -514,15 +589,21 @@ focus_tree = {
 		y = 4
 		cost = 10
 		prerequisite = { focus = EUR_focus_22 }
+		available = {
+			has_political_power > 30
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_24"
-			# TODO: add effects
+			add_political_power = -30
+			PLA = {
+				add_manpower = 8000
+				army_experience = 10
+			}
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 100
 		}
 	}
 
@@ -533,15 +614,27 @@ focus_tree = {
 		y = 4
 		cost = 10
 		prerequisite = { focus = EUR_focus_23 }
+		available = {
+			has_political_power > 30
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_25"
-			# TODO: add effects
+			add_political_power = -30
+			PLA = {
+				capital_scope = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 100
 		}
 	}
 
@@ -849,8 +942,14 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_41"
-			# TODO: add effects
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 1
+					instant_build = yes
+				}
+			}
 		}
 
 		ai_will_do = {
@@ -869,8 +968,21 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_42"
-			# TODO: add effects
+			every_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+					}
+				}
+				random_select_amount = 3
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
 		}
 
 		ai_will_do = {
@@ -885,15 +997,25 @@ focus_tree = {
 		y = 5
 		cost = 10
 		prerequisite = { focus = EUR_focus_24 }
+		available = {
+			has_political_power > 30
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_43"
-			# TODO: add effects
+			add_political_power = -30
+			PLA = {
+				add_war_support = 0.05
+				add_equipment_to_stockpile = {
+					type = artillery_equipment
+					amount = 100
+					producer = EUR
+				}
+			}
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 100
 		}
 	}
 
@@ -904,15 +1026,26 @@ focus_tree = {
 		y = 5
 		cost = 10
 		prerequisite = { focus = EUR_focus_25 }
+		available = {
+			has_political_power > 30
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_44"
-			# TODO: add effects
+			add_political_power = -30
+			PLA = {
+				add_stability = 0.05
+				add_political_power = 50
+				add_equipment_to_stockpile = {
+					type = support_equipment
+					amount = 100
+					producer = EUR
+				}
+			}
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 100
 		}
 	}
 
@@ -926,8 +1059,12 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_45"
-			# TODO: add effects
+			add_tech_bonus = {
+				name = EUR_focus_45
+				bonus = 0.5
+				uses = 2
+				category = industry
+			}
 		}
 
 		ai_will_do = {
@@ -946,8 +1083,12 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_46"
-			# TODO: add effects
+			add_tech_bonus = {
+				name = EUR_focus_46
+				bonus = 0.5
+				uses = 2
+				category = electronics
+			}
 		}
 
 		ai_will_do = {
@@ -965,8 +1106,12 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_47"
-			# TODO: add effects
+			capital_scope = {
+				add_resource = {
+					type = steel
+					amount = 8
+				}
+			}
 		}
 
 		ai_will_do = {
@@ -984,8 +1129,23 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_48"
-			# TODO: add effects
+			every_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				random_select_amount = 2
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
 		}
 
 		ai_will_do = {
@@ -1003,8 +1163,12 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_49"
-			# TODO: add effects
+			add_tech_bonus = {
+				name = EUR_focus_49
+				bonus = 0.75
+				uses = 1
+				category = industry
+			}
 		}
 
 		ai_will_do = {
@@ -1022,8 +1186,12 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_50"
-			# TODO: add effects
+			capital_scope = {
+				add_resource = {
+					type = aluminium
+					amount = 8
+				}
+			}
 		}
 
 		ai_will_do = {
@@ -1041,8 +1209,23 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_51"
-			# TODO: add effects
+			every_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				random_select_amount = 2
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
 		}
 
 		ai_will_do = {
@@ -1061,8 +1244,25 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_52"
-			# TODO: add effects
+			every_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				random_select_amount = 3
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_stability = 0.05
+			add_political_power = 50
 		}
 
 		ai_will_do = {
@@ -1080,8 +1280,14 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_53"
-			# TODO: add effects
+			capital_scope = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
 		}
 
 		ai_will_do = {
@@ -1099,8 +1305,23 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_54"
-			# TODO: add effects
+			every_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				random_select_amount = 2
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
 		}
 
 		ai_will_do = {
@@ -1118,8 +1339,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus EUR_focus_55"
-			# TODO: add effects
+			add_research_slot = 1
 		}
 
 		ai_will_do = {
