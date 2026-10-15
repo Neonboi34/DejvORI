@@ -1,5 +1,7 @@
 ﻿capital = 282 # Tokyo/Kanto
 
+OOB = "JAP_2026" # tylko szablony
+
 # Starting Stats
 set_stability = 0.2 # Was one of the countries in roughest internal shape at this point in time, coup happens not even 2 months into the game
 set_war_support = 0.6 # Was 0.8, but will make you have to scale up with Militarism a bit
