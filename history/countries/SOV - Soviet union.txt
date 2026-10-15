@@ -125,3 +125,24 @@ if = {
 		basic_heavy_tank = 1
 	}
 }
+
+# CyberEntropia: rząd Entropii (wcześniej brak set_politics)
+set_politics = {
+	ruling_party = neutrality
+	last_election = "2020.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 70
+	communism = 15
+	democratic = 10
+	fascism = 5
+}
+
+recruit_character = SOV_Entropia
+
+add_ideas = {
+	CBE_steam_and_fibre
+	CBE_unpatched_kernel_1
+}

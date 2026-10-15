@@ -1,0 +1,16 @@
+opinion_modifiers = {
+	# wymiana kulturalna z Krakowem (CBE.30)
+	CBE_krakow_exchange = {
+		value = 30
+		decay = 0.5
+	}
+	# Kraków odrzucił ofertę (CBE.30, CBE.31)
+	CBE_left_on_read = {
+		value = -15
+		decay = 0.5
+	}
+	# fokus CBE_free_as_in_freedom
+	CBE_free_software = {
+		value = 25
+	}
+}

@@ -1,0 +1,1575 @@
+# CyberEntropia (SOV): drzewko Entropii, generowane przez Documents\ibuki modding\generatory\gen_focus.py (zmiany rób tam)
+focus_tree = {
+	id = CBE_focus_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			original_tag = SOV
+		}
+	}
+
+	default = no
+	continuous_focus_position = { x = 50 y = 1200 }
+
+	focus = {
+		id = CBE_boot_sequence
+		icon = GFX_goal_generic_political_pressure
+		x = 3
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_political_power = 50
+		add_stability = 0.03
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_read_the_manual
+		icon = GFX_focus_generic_self_management
+		x = 2
+		y = 1
+		cost = 7
+		prerequisite = { focus = CBE_boot_sequence }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		swap_ideas = {
+			remove_idea = CBE_unpatched_kernel_1
+			add_idea = CBE_unpatched_kernel_2
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_quiet_administration
+		icon = GFX_goal_generic_consumer_goods
+		x = 4
+		y = 1
+		cost = 7
+		prerequisite = { focus = CBE_boot_sequence }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_country_leader_trait = CBE_quiet_sysadmin
+		add_stability = 0.05
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_uptime_doctrine
+		icon = GFX_goal_generic_scientific_exchange
+		x = 3
+		y = 2
+		cost = 7
+		prerequisite = { focus = CBE_read_the_manual }
+		prerequisite = { focus = CBE_quiet_administration }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		set_country_flag = CBE_uptime_flag
+		add_dynamic_modifier = { modifier = CBE_uptime_modifier }
+		CBE_update_uptime = yes
+		custom_effect_tooltip = CBE_uptime_doctrine_tt
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_mandatory_backups
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 2
+		y = 3
+		cost = 7
+		prerequisite = { focus = CBE_uptime_doctrine }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		set_country_flag = CBE_backups_flag
+		add_stability = 0.03
+		custom_effect_tooltip = CBE_mandatory_backups_tt
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_cron_jobs_of_state
+		icon = GFX_focus_generic_industrial_experts
+		x = 4
+		y = 3
+		cost = 7
+		prerequisite = { focus = CBE_uptime_doctrine }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_political_power = 75
+		add_to_variable = { CBE_uptime = 10 }
+		CBE_update_uptime = yes
+		custom_effect_tooltip = CBE_uptime_plus_10_tt
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_panic_drill
+		icon = GFX_goal_generic_army_doctrines
+		x = 0
+		y = 4
+		cost = 7
+		prerequisite = { focus = CBE_mandatory_backups }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_to_variable = { CBE_uptime = 20 }
+		CBE_update_uptime = yes
+		custom_effect_tooltip = CBE_uptime_plus_20_tt
+		add_political_power = 30
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_root_access
+		icon = GFX_goal_generic_major_alliance
+		x = 2
+		y = 4
+		cost = 7
+		prerequisite = { focus = CBE_mandatory_backups focus = CBE_cron_jobs_of_state }
+		mutually_exclusive = { focus = CBE_open_source_state }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_ideas = CBE_root_access_idea
+		set_country_flag = CBE_root_access_flag
+		custom_effect_tooltip = CBE_root_access_tt
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_open_source_state
+		icon = GFX_focus_generic_support_the_left_right
+		x = 4
+		y = 4
+		cost = 7
+		prerequisite = { focus = CBE_mandatory_backups focus = CBE_cron_jobs_of_state }
+		mutually_exclusive = { focus = CBE_root_access }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_ideas = CBE_open_source_state_idea
+		set_country_flag = CBE_open_source_flag
+		custom_effect_tooltip = CBE_open_source_tt
+		}
+
+		ai_will_do = {
+			base = 15
+		}
+	}
+
+	focus = {
+		id = CBE_long_term_support
+		icon = GFX_goal_generic_national_unity
+		x = 3
+		y = 5
+		cost = 10
+		prerequisite = { focus = CBE_root_access focus = CBE_open_source_state }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		if = {
+			limit = { has_idea = CBE_unpatched_kernel_1 }
+			remove_ideas = CBE_unpatched_kernel_1
+		}
+		if = {
+			limit = { has_idea = CBE_unpatched_kernel_2 }
+			remove_ideas = CBE_unpatched_kernel_2
+		}
+		add_ideas = CBE_lts_release
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_no_systemd_in_my_country
+		icon = GFX_focus_generic_crush_the_military
+		x = 3
+		y = 6
+		cost = 7
+		prerequisite = { focus = CBE_long_term_support }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		country_event = { id = CBE.3 }
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_entropy_is_order
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 3
+		y = 7
+		cost = 10
+		prerequisite = { focus = CBE_no_systemd_in_my_country }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_ideas = CBE_entropy_is_order_idea
+		add_stability = 0.05
+		country_event = { id = CBE.4 }
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_steam_and_silicon
+		icon = GFX_goal_generic_production
+		x = 10
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+		capital_scope = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+		add_tech_bonus = {
+			name = CBE_steam_and_silicon
+			bonus = 0.5
+			uses = 1
+			category = industry
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_boilers_for_data_centers
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 9
+		y = 1
+		cost = 7
+		prerequisite = { focus = CBE_steam_and_silicon }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+		every_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+			}
+			random_select_amount = 2
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_fibre_through_the_taiga
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 11
+		y = 1
+		cost = 7
+		prerequisite = { focus = CBE_steam_and_silicon }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+		every_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				free_building_slots = {
+					building = infrastructure
+					size > 0
+				}
+			}
+			random_select_amount = 3
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+			}
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_coal_powered_cloud
+		icon = GFX_focus_generic_coal_mining
+		x = 8
+		y = 2
+		cost = 7
+		prerequisite = { focus = CBE_boilers_for_data_centers }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+		capital_scope = {
+			add_resource = {
+				type = steel
+				amount = 8
+			}
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_mirror_servers_in_siberia
+		icon = GFX_focus_research
+		x = 10
+		y = 2
+		cost = 7
+		prerequisite = { focus = CBE_boilers_for_data_centers }
+		prerequisite = { focus = CBE_fibre_through_the_taiga }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+		add_tech_bonus = {
+			name = CBE_mirror_servers
+			bonus = 1.0
+			uses = 1
+			category = computing_tech
+		}
+		add_tech_bonus = {
+			name = CBE_mirror_servers_2
+			bonus = 0.5
+			uses = 1
+			category = electronics
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_samovar_industrial_complex
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 12
+		y = 2
+		cost = 7
+		prerequisite = { focus = CBE_fibre_through_the_taiga }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+		every_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				free_building_slots = {
+					building = arms_factory
+					size > 0
+					include_locked = yes
+				}
+			}
+			random_select_amount = 2
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_compile_from_source
+		icon = GFX_focus_generic_modernize_industry
+		x = 9
+		y = 3
+		cost = 7
+		prerequisite = { focus = CBE_coal_powered_cloud focus = CBE_mirror_servers_in_siberia }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+		add_ideas = CBE_compiled_from_source
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_state_package_manager
+		icon = GFX_goal_generic_construct_civilian
+		x = 11
+		y = 3
+		cost = 7
+		prerequisite = { focus = CBE_mirror_servers_in_siberia focus = CBE_samovar_industrial_complex }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+		every_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+			}
+			random_select_amount = 2
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+		add_political_power = 25
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_overclock_the_academy
+		icon = GFX_goal_generic_radar
+		x = 13
+		y = 4
+		cost = 7
+		prerequisite = { focus = CBE_state_package_manager }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+		add_tech_bonus = {
+			name = CBE_overclock
+			bonus = 0.75
+			uses = 2
+			category = electronics
+			category = radar_tech
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_steampunk_academy
+		icon = GFX_focus_generic_industrial_experts
+		x = 10
+		y = 4
+		cost = 10
+		prerequisite = { focus = CBE_compile_from_source }
+		prerequisite = { focus = CBE_state_package_manager }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+		add_research_slot = 1
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_rolling_release_economy
+		icon = GFX_goal_generic_construction
+		x = 9
+		y = 5
+		cost = 7
+		prerequisite = { focus = CBE_steampunk_academy }
+		mutually_exclusive = { focus = CBE_stable_release_economy }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+		add_ideas = CBE_rolling_release
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_stable_release_economy
+		icon = GFX_goal_generic_construction2
+		x = 11
+		y = 5
+		cost = 7
+		prerequisite = { focus = CBE_steampunk_academy }
+		mutually_exclusive = { focus = CBE_rolling_release_economy }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+		add_ideas = CBE_stable_release
+		}
+
+		ai_will_do = {
+			base = 15
+		}
+	}
+
+	focus = {
+		id = CBE_cyber_five_year_plan
+		icon = GFX_focus_generic_industry_3
+		x = 10
+		y = 6
+		cost = 10
+		prerequisite = { focus = CBE_rolling_release_economy focus = CBE_stable_release_economy }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+		every_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+			}
+			random_select_amount = 3
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+		every_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				free_building_slots = {
+					building = arms_factory
+					size > 0
+					include_locked = yes
+				}
+			}
+			random_select_amount = 2
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_parovoz_army
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 18
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+		army_experience = 25
+		add_doctrine_cost_reduction = {
+			name = CBE_parovoz_army
+			cost_reduction = 0.5
+			uses = 1
+			category = land_doctrine
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_steam_tank_works
+		icon = GFX_goal_generic_army_tanks
+		x = 17
+		y = 1
+		cost = 7
+		prerequisite = { focus = CBE_parovoz_army }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+		add_tech_bonus = {
+			name = CBE_steam_tanks
+			bonus = 0.5
+			uses = 2
+			category = armor
+		}
+		capital_scope = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_drone_operators_from_the_forum
+		icon = GFX_goal_generic_air_fighter
+		x = 19
+		y = 1
+		cost = 7
+		prerequisite = { focus = CBE_parovoz_army }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+		add_ideas = CBE_forum_drone_operators
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_commissar_sysadmins
+		icon = GFX_focus_generic_military_mission
+		x = 16
+		y = 2
+		cost = 7
+		prerequisite = { focus = CBE_steam_tank_works }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+		add_ideas = CBE_commissar_sysadmins_idea
+		custom_effect_tooltip = CBE_unlock_commissars_tt
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_mass_assault_with_ping
+		icon = GFX_goal_generic_army_doctrines
+		x = 18
+		y = 2
+		cost = 7
+		prerequisite = { focus = CBE_steam_tank_works }
+		prerequisite = { focus = CBE_drone_operators_from_the_forum }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+		add_doctrine_cost_reduction = {
+			name = CBE_mass_assault_ping
+			cost_reduction = 0.5
+			uses = 2
+			category = land_doctrine
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_railway_troops
+		icon = GFX_focus_generic_steel
+		x = 20
+		y = 2
+		cost = 7
+		prerequisite = { focus = CBE_drone_operators_from_the_forum }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+		add_tech_bonus = {
+			name = CBE_railway_troops
+			bonus = 0.5
+			uses = 2
+			category = train_tech
+			category = logistics_tech
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_vk_recruitment_campaign
+		icon = GFX_goal_generic_propaganda
+		x = 15
+		y = 3
+		cost = 7
+		prerequisite = { focus = CBE_commissar_sysadmins }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+		add_ideas = CBE_vk_recruitment
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_steam_artillery
+		icon = GFX_goal_generic_army_artillery
+		x = 17
+		y = 3
+		cost = 7
+		prerequisite = { focus = CBE_commissar_sysadmins focus = CBE_mass_assault_with_ping }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+		add_tech_bonus = {
+			name = CBE_steam_artillery
+			bonus = 0.5
+			uses = 2
+			category = artillery
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_winter_is_a_feature
+		icon = GFX_goal_generic_defence
+		x = 19
+		y = 3
+		cost = 7
+		prerequisite = { focus = CBE_mass_assault_with_ping focus = CBE_railway_troops }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+		add_ideas = CBE_winter_is_a_feature_idea
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_strategic_reserve_of_boilers
+		icon = GFX_focus_generic_military_industry
+		x = 18
+		y = 4
+		cost = 10
+		prerequisite = { focus = CBE_steam_artillery }
+		prerequisite = { focus = CBE_winter_is_a_feature }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+		every_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				free_building_slots = {
+					building = arms_factory
+					size > 0
+					include_locked = yes
+				}
+			}
+			random_select_amount = 2
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+		army_experience = 15
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_red_team_doctrine
+		icon = GFX_focus_generic_army_doctrines_2
+		x = 17
+		y = 5
+		cost = 7
+		prerequisite = { focus = CBE_strategic_reserve_of_boilers }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+		add_ideas = CBE_red_team_doctrine_idea
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_great_firewall_of_the_east
+		icon = GFX_goal_generic_secret_weapon
+		x = 19
+		y = 5
+		cost = 7
+		prerequisite = { focus = CBE_strategic_reserve_of_boilers }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+		add_ideas = CBE_great_firewall
+		add_tech_bonus = {
+			name = CBE_firewall
+			bonus = 0.5
+			uses = 1
+			category = encryption_tech
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_repository_of_republics
+		icon = GFX_goal_generic_major_alliance
+		x = 25
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		set_country_flag = CBE_repository_flag
+		custom_effect_tooltip = CBE_unlock_repository_tt
+		hidden_effect = {
+			add_to_variable = { CBE_ctrl_UKS = 5 }
+			add_to_variable = { CBE_ctrl_BLS = 5 }
+			CBE_repo_clamp = yes
+		}
+		custom_effect_tooltip = CBE_repo_both_plus_5_tt
+		}
+
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	focus = {
+		id = CBE_kyiv_branch
+		icon = GFX_focus_generic_support_the_left_right
+		x = 23
+		y = 1
+		cost = 7
+		prerequisite = { focus = CBE_repository_of_republics }
+		bypass = {
+			NOT = { country_exists = UKS }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		custom_effect_tooltip = CBE_ctrl_UKS_plus_10_tt
+		hidden_effect = {
+			set_temp_variable = { cbe_dc = 10 }
+			set_temp_variable = { cbe_dd = 0 }
+			CBE_repo_apply_UKS = yes
+		}
+		UKS = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_dependency_resolution
+		icon = GFX_goal_generic_trade
+		x = 25
+		y = 1
+		cost = 7
+		prerequisite = { focus = CBE_repository_of_republics }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		custom_effect_tooltip = CBE_dis_both_minus_10_tt
+		hidden_effect = {
+			set_temp_variable = { cbe_dc = 0 }
+			set_temp_variable = { cbe_dd = -10 }
+			CBE_repo_apply_UKS = yes
+		}
+		hidden_effect = {
+			set_temp_variable = { cbe_dc = 0 }
+			set_temp_variable = { cbe_dd = -10 }
+			CBE_repo_apply_BLS = yes
+		}
+		custom_effect_tooltip = CBE_unlock_subsidies_tt
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_minsk_branch
+		icon = GFX_focus_generic_hydroelectric_energy
+		x = 27
+		y = 1
+		cost = 7
+		prerequisite = { focus = CBE_repository_of_republics }
+		bypass = {
+			NOT = { country_exists = BLS }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		custom_effect_tooltip = CBE_ctrl_BLS_plus_10_tt
+		hidden_effect = {
+			set_temp_variable = { cbe_dc = 10 }
+			set_temp_variable = { cbe_dd = 0 }
+			CBE_repo_apply_BLS = yes
+		}
+		if = {
+			limit = {
+				country_exists = BLS
+				check_variable = { global.bls_belarus_influence > 4 }
+			}
+			custom_effect_tooltip = CBE_belarus_plus_5_from_bls_tt
+			add_to_variable = { global.sov_belarus_influence = 5 }
+			add_to_variable = { global.bls_belarus_influence = -5 }
+			CBE_belarus_repair = yes
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_galician_problem
+		icon = GFX_focus_generic_army_attack
+		x = 22
+		y = 2
+		cost = 7
+		prerequisite = { focus = CBE_kyiv_branch }
+		available = {
+			country_exists = UKR
+		}
+		bypass = {
+			NOT = { country_exists = UKR }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		set_country_flag = CBE_escalation_flag
+		custom_effect_tooltip = CBE_unlock_escalation_tt
+		UKS = { army_experience = 10 }
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_terms_of_service
+		icon = GFX_goal_generic_forceful_treaty
+		x = 24
+		y = 2
+		cost = 7
+		prerequisite = { focus = CBE_dependency_resolution }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		set_country_flag = CBE_tos_flag
+		custom_effect_tooltip = CBE_unlock_tos_tt
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_telegram_channels_of_minsk
+		icon = GFX_goal_generic_propaganda
+		x = 27
+		y = 2
+		cost = 7
+		prerequisite = { focus = CBE_minsk_branch }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		custom_effect_tooltip = CBE_unlock_telegram_tt
+		if = {
+			limit = {
+				country_exists = BLS
+				check_variable = { global.bls_belarus_influence > 4 }
+			}
+			custom_effect_tooltip = CBE_belarus_plus_5_from_bls_tt
+			add_to_variable = { global.sov_belarus_influence = 5 }
+			add_to_variable = { global.bls_belarus_influence = -5 }
+			CBE_belarus_repair = yes
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_proxy_patch_notes
+		icon = GFX_goal_generic_small_arms
+		x = 22
+		y = 3
+		cost = 7
+		prerequisite = { focus = CBE_galician_problem }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		if = {
+			limit = { country_exists = UKS }
+			UKS = { army_experience = 15 }
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 1000
+				target = UKS
+			}
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_sysadmins_without_borders
+		icon = GFX_focus_generic_military_mission
+		x = 25
+		y = 3
+		cost = 7
+		prerequisite = { focus = CBE_terms_of_service }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		set_country_flag = CBE_halved_decay_flag
+		custom_effect_tooltip = CBE_halved_decay_tt
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_belarusian_potato_protocol
+		icon = GFX_focus_generic_farmland
+		x = 27
+		y = 3
+		cost = 7
+		prerequisite = { focus = CBE_telegram_channels_of_minsk }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		if = {
+			limit = {
+				country_exists = BLS
+				check_variable = { global.ori_belarus_influence > 4 }
+			}
+			custom_effect_tooltip = CBE_belarus_plus_5_from_ori_tt
+			add_to_variable = { global.sov_belarus_influence = 5 }
+			add_to_variable = { global.ori_belarus_influence = -5 }
+			CBE_belarus_repair = yes
+		}
+		custom_effect_tooltip = CBE_ctrl_BLS_plus_5_tt
+		hidden_effect = {
+			set_temp_variable = { cbe_dc = 5 }
+			set_temp_variable = { cbe_dd = 0 }
+			CBE_repo_apply_BLS = yes
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_special_network_operation
+		icon = GFX_focus_generic_combined_arms
+		x = 22
+		y = 4
+		cost = 10
+		prerequisite = { focus = CBE_proxy_patch_notes }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		custom_effect_tooltip = CBE_unlock_sno_tt
+		add_war_support = 0.05
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_merge_upstream
+		icon = GFX_goal_generic_national_unity
+		x = 25
+		y = 4
+		cost = 10
+		prerequisite = { focus = CBE_sysadmins_without_borders }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		set_country_flag = CBE_merge_flag
+		custom_effect_tooltip = CBE_unlock_merge_tt
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_wallpaper_of_wawel
+		icon = GFX_focus_generic_self_management
+		x = 31
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.02
+		country_event = { id = CBE.10 }
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_a_message_from_trim
+		icon = GFX_goal_generic_scientific_exchange
+		x = 30
+		y = 1
+		cost = 7
+		prerequisite = { focus = CBE_wallpaper_of_wawel }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		country_event = { id = CBE.20 }
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_the_obwarzanek_question
+		icon = GFX_goal_generic_consumer_goods
+		x = 32
+		y = 1
+		cost = 7
+		prerequisite = { focus = CBE_wallpaper_of_wawel }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_ideas = CBE_obwarzanek_rations
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_trims_network
+		icon = GFX_focus_generic_secret_agent_operative
+		x = 29
+		y = 2
+		cost = 7
+		prerequisite = { focus = CBE_a_message_from_trim }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		if = {
+			limit = { country_exists = ORI }
+			add_intel = {
+				target = ORI
+				civilian_intel = 2
+			}
+		}
+		custom_effect_tooltip = CBE_unlock_bialystok_reports_tt
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_cultural_exchange_with_krakow
+		icon = GFX_goal_support_democracy
+		x = 32
+		y = 2
+		cost = 7
+		prerequisite = { focus = CBE_the_obwarzanek_question }
+		available = {
+			country_exists = ONY
+			NOT = { has_war_with = ONY }
+		}
+		bypass = {
+			NOT = { country_exists = ONY }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		ONY = { country_event = { id = CBE.30 days = 2 } }
+		custom_effect_tooltip = CBE_cultural_exchange_tt
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_visa_application
+		icon = GFX_goal_generic_forceful_treaty
+		x = 31
+		y = 3
+		cost = 7
+		prerequisite = { focus = CBE_a_message_from_trim }
+		prerequisite = { focus = CBE_cultural_exchange_with_krakow }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		country_event = { id = CBE.11 }
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_dragon_of_wawel_initiative
+		icon = GFX_goal_generic_secret_weapon
+		x = 29
+		y = 3
+		cost = 7
+		prerequisite = { focus = CBE_trims_network }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+		add_tech_bonus = {
+			name = CBE_dragon_of_wawel
+			bonus = 0.75
+			uses = 1
+			category = rocketry
+			category = jet_technology
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_pull_request_to_krakow
+		icon = GFX_goal_generic_major_alliance
+		x = 30
+		y = 4
+		cost = 7
+		prerequisite = { focus = CBE_visa_application }
+		mutually_exclusive = { focus = CBE_restore_order_in_the_old_town }
+		available = {
+			country_exists = ONY
+			ONY = { is_subject = no }
+			NOT = { has_war_with = ONY }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		ONY = { country_event = { id = CBE.31 days = 2 } }
+		custom_effect_tooltip = CBE_pull_request_tt
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	focus = {
+		id = CBE_restore_order_in_the_old_town
+		icon = GFX_focus_generic_army_attack
+		x = 32
+		y = 4
+		cost = 7
+		prerequisite = { focus = CBE_visa_application }
+		mutually_exclusive = { focus = CBE_pull_request_to_krakow }
+		available = {
+			country_exists = ONY
+			custom_trigger_tooltip = {
+				tooltip = CBE_krakow_chaos_tt
+				ONY = {
+					OR = {
+						has_war = yes
+						has_stability < 0.3
+					}
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		88 = { add_claim_by = ROOT }
+		create_wargoal = {
+			type = annex_everything
+			target = ONY
+		}
+		}
+
+		ai_will_do = {
+			base = 5
+		}
+	}
+
+	focus = {
+		id = CBE_home_sweet_home
+		icon = GFX_goal_generic_national_unity
+		x = 31
+		y = 5
+		cost = 10
+		prerequisite = { focus = CBE_pull_request_to_krakow focus = CBE_restore_order_in_the_old_town }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = CBE_home_req_tt
+				88 = {
+					OR = {
+						is_controlled_by = ROOT
+						owner = { is_subject_of = ROOT }
+					}
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_ideas = CBE_home_at_last
+		add_country_leader_trait = CBE_came_home
+		news_event = { id = CBE_news.6 hours = 6 }
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_open_source_diplomacy
+		icon = GFX_goal_generic_trade
+		x = 36
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_ideas = CBE_open_source_diplomacy_idea
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_free_as_in_freedom
+		icon = GFX_goal_support_democracy
+		x = 35
+		y = 1
+		cost = 7
+		prerequisite = { focus = CBE_open_source_diplomacy }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		if = {
+			limit = { country_exists = UKS }
+			add_opinion_modifier = { target = UKS modifier = CBE_free_software }
+			reverse_add_opinion_modifier = { target = UKS modifier = CBE_free_software }
+		}
+		if = {
+			limit = { country_exists = BLS }
+			add_opinion_modifier = { target = BLS modifier = CBE_free_software }
+			reverse_add_opinion_modifier = { target = BLS modifier = CBE_free_software }
+		}
+		custom_effect_tooltip = CBE_dis_both_minus_5_tt
+		hidden_effect = {
+			set_temp_variable = { cbe_dc = 0 }
+			set_temp_variable = { cbe_dd = -5 }
+			CBE_repo_apply_UKS = yes
+		}
+		hidden_effect = {
+			set_temp_variable = { cbe_dc = 0 }
+			set_temp_variable = { cbe_dd = -5 }
+			CBE_repo_apply_BLS = yes
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_long_term_support_contracts
+		icon = GFX_goal_generic_defence
+		x = 37
+		y = 1
+		cost = 7
+		prerequisite = { focus = CBE_open_source_diplomacy }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		if = {
+			limit = {
+				country_exists = UKS
+				UKS = { is_subject = no }
+			}
+			give_guarantee = UKS
+		}
+		if = {
+			limit = {
+				country_exists = BLS
+				BLS = { is_subject = no }
+			}
+			give_guarantee = BLS
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_linux_on_every_desktop
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 36
+		y = 2
+		cost = 10
+		prerequisite = { focus = CBE_free_as_in_freedom }
+		prerequisite = { focus = CBE_long_term_support_contracts }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		every_neighbor_country = {
+			add_opinion_modifier = { target = ROOT modifier = CBE_free_software }
+		}
+		add_political_power = 100
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+}

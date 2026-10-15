@@ -106,6 +106,7 @@ ORI_annex_BLS = {
             # BLS still exists
             AND = {
                 country_exists = BLS
+                BLS = { is_subject = no } # marionetki CyberEntropii nie da się anektować decyzją
 
                 NOT = {
                     country_exists = BLR

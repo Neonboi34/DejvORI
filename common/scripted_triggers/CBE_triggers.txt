@@ -1,0 +1,7 @@
+# wojna UKR z UKS, w którą CyberEntropia może się mieszać (drabinka eskalacji)
+CBE_proxy_war_running = {
+	country_exists = UKS
+	country_exists = UKR
+	UKS = { has_war_with = UKR }
+	NOT = { has_war_with = UKS }
+}

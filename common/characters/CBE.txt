@@ -1,0 +1,18 @@
+characters = {
+	SOV_Entropia = {
+		name = SOV_entropia
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SOV/Portrait_Soviet_Generic_1.dds" # tymczasowy, do podmiany
+			}
+		}
+
+		country_leader = {
+			ideology = despotism
+			traits = {
+				CBE_root_user
+			}
+			expire = "2150.1.1"
+		}
+	}
+}

@@ -1,0 +1,30 @@
+# status republik w GUI Repozytorium
+defined_text = {
+	name = CBE_GetStatusUKS
+	text = {
+		trigger = { NOT = { country_exists = UKS } }
+		localization_key = CBE_status_gone
+	}
+	text = {
+		trigger = { UKS = { is_subject_of = SOV } }
+		localization_key = CBE_status_puppet
+	}
+	text = {
+		localization_key = CBE_status_independent
+	}
+}
+
+defined_text = {
+	name = CBE_GetStatusBLS
+	text = {
+		trigger = { NOT = { country_exists = BLS } }
+		localization_key = CBE_status_gone
+	}
+	text = {
+		trigger = { BLS = { is_subject_of = SOV } }
+		localization_key = CBE_status_puppet
+	}
+	text = {
+		localization_key = CBE_status_independent
+	}
+}

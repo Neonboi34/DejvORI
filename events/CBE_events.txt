@@ -1,0 +1,685 @@
+add_namespace = CBE
+add_namespace = CBE_news
+
+# ===== CyberEntropia (SOV): eventy Entropii =====
+
+# intro (on_startup)
+country_event = {
+	id = CBE.1
+	title = CBE.1.t
+	desc = CBE.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = CBE.1.a
+		add_political_power = 25
+	}
+}
+
+# kernel panic (CBE_uptime_monthly)
+country_event = {
+	id = CBE.2
+	title = CBE.2.t
+	desc = CBE.2.d
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = { flag = CBE_kernel_panic_cooldown days = 180 }
+		}
+	}
+
+	option = {
+		name = CBE.2.a
+		custom_effect_tooltip = CBE_uptime_reset_tt
+		set_variable = { CBE_uptime = 0 }
+		CBE_update_uptime = yes
+		add_stability = -0.03
+		ai_chance = { base = 30 }
+	}
+	option = {
+		name = CBE.2.b
+		custom_effect_tooltip = CBE_uptime_half_tt
+		multiply_variable = { CBE_uptime = 0.5 }
+		CBE_update_uptime = yes
+		add_political_power = -25
+		ai_chance = { base = 40 }
+	}
+	option = {
+		name = CBE.2.c
+		custom_effect_tooltip = CBE_uptime_minus_30_tt
+		subtract_from_variable = { CBE_uptime = 30 }
+		CBE_update_uptime = yes
+		add_war_support = -0.02
+		ai_chance = { base = 30 }
+	}
+}
+
+# wojny o init (fokus CBE_no_systemd_in_my_country)
+country_event = {
+	id = CBE.3
+	title = CBE.3.t
+	desc = CBE.3.d
+	picture = GFX_report_event_worker_protests
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = CBE.3.a
+		add_stability = 0.05
+		add_political_power = -50
+		ai_chance = { base = 25 }
+	}
+	option = {
+		name = CBE.3.b
+		add_stability = 0.03
+		add_political_power = 25
+		ai_chance = { base = 40 }
+	}
+	option = {
+		name = CBE.3.c
+		add_political_power = 75
+		add_stability = -0.02
+		ai_chance = { base = 25 }
+	}
+	option = {
+		name = CBE.3.e
+		trigger = { has_country_flag = CBE_open_source_flag }
+		add_stability = 0.04
+		add_political_power = 10
+		ai_chance = { base = 30 }
+	}
+}
+
+# Entropy Is Order (fokus końcowy polityki)
+country_event = {
+	id = CBE.4
+	title = CBE.4.t
+	desc = CBE.4.d
+	picture = GFX_report_event_soviet_purge_speech
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = CBE.4.a
+		add_war_support = 0.03
+	}
+}
+
+# ===== Kraków =====
+
+# tapeta z Wawelem
+country_event = {
+	id = CBE.10
+	title = CBE.10.t
+	desc = CBE.10.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = CBE.10.a
+		add_political_power = 30
+		ai_chance = { base = 90 }
+	}
+	option = {
+		name = CBE.10.b
+		add_stability = 0.02
+		add_political_power = -10
+		ai_chance = { base = 10 }
+	}
+}
+
+# wniosek wizowy (fokus CBE_visa_application)
+country_event = {
+	id = CBE.11
+	title = CBE.11.t
+	desc = CBE.11.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = CBE.11.a
+		custom_effect_tooltip = CBE_visa_honest_tt
+		hidden_effect = {
+			random_list = {
+				40 = { country_event = { id = CBE.12 days = 14 } }
+				60 = { country_event = { id = CBE.13 days = 14 } }
+			}
+		}
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = CBE.11.b
+		custom_effect_tooltip = CBE_visa_fake_tt
+		add_stability = -0.02
+		hidden_effect = {
+			random_list = {
+				60 = { country_event = { id = CBE.12 days = 14 } }
+				40 = { country_event = { id = CBE.13 days = 14 } }
+			}
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+# wiza przyznana
+country_event = {
+	id = CBE.12
+	title = CBE.12.t
+	desc = CBE.12.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = CBE.12.a
+		set_country_flag = CBE_visited_krakow
+		add_stability = 0.05
+		if = {
+			limit = { country_exists = ONY }
+			add_intel = {
+				target = ONY
+				civilian_intel = 3
+				army_intel = 1
+			}
+		}
+	}
+}
+
+# wiza odrzucona
+country_event = {
+	id = CBE.13
+	title = CBE.13.t
+	desc = CBE.13.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = CBE.13.a
+		add_timed_idea = { idea = CBE_visa_denied days = 180 }
+	}
+}
+
+# ===== Trim =====
+
+# pierwsza wiadomość (fokus CBE_a_message_from_trim)
+country_event = {
+	id = CBE.20
+	title = CBE.20.t
+	desc = CBE.20.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = CBE.20.a
+		set_country_flag = CBE_trim_flag
+		custom_effect_tooltip = CBE_unlock_trim_tt
+		hidden_effect = { country_event = { id = CBE.21 days = 30 } }
+		ai_chance = { base = 70 }
+	}
+	option = {
+		name = CBE.20.b
+		set_country_flag = CBE_trim_flag
+		custom_effect_tooltip = CBE_unlock_trim_tt
+		add_political_power = 20
+		hidden_effect = { country_event = { id = CBE.21 days = 60 } }
+		ai_chance = { base = 30 }
+	}
+}
+
+# druga wiadomość: Trim proponuje współpracę
+country_event = {
+	id = CBE.21
+	title = CBE.21.t
+	desc = CBE.21.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = CBE.21.a
+		if = {
+			limit = { country_exists = ONY }
+			add_intel = {
+				target = ONY
+				civilian_intel = 2
+			}
+		}
+		add_political_power = 15
+	}
+}
+
+# plotki z Krakowa (raport Trima)
+country_event = {
+	id = CBE.22
+	title = CBE.22.t
+	desc = CBE.22.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+
+	option = {
+		name = CBE.22.a
+		add_political_power = 10
+	}
+}
+
+# kim jest Trim?
+country_event = {
+	id = CBE.23
+	title = CBE.23.t
+	desc = CBE.23.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = CBE.23.a
+		set_country_flag = CBE_trim_mystery
+		add_stability = 0.02
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = CBE.23.b
+		set_country_flag = CBE_trim_mystery
+		add_political_power = 25
+		ai_chance = { base = 40 }
+	}
+}
+
+# ===== ONY (Kraków) =====
+
+# oferta wymiany kulturalnej, dostaje ONY
+country_event = {
+	id = CBE.30
+	title = CBE.30.t
+	desc = CBE.30.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = CBE.30.a
+		add_opinion_modifier = { target = FROM modifier = CBE_krakow_exchange }
+		reverse_add_opinion_modifier = { target = FROM modifier = CBE_krakow_exchange }
+		add_political_power = 25
+		FROM = { country_event = { id = CBE.32 days = 2 } }
+		ai_chance = { base = 70 }
+	}
+	option = {
+		name = CBE.30.b
+		reverse_add_opinion_modifier = { target = FROM modifier = CBE_left_on_read }
+		FROM = { country_event = { id = CBE.33 days = 2 } }
+		ai_chance = { base = 30 }
+	}
+}
+
+# pull request do Krakowa, dostaje ONY
+country_event = {
+	id = CBE.31
+	title = CBE.31.t
+	desc = CBE.31.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = CBE.31.a
+		FROM = {
+			set_autonomy = {
+				target = ROOT
+				autonomy_state = autonomy_puppet
+				end_wars = no
+				end_civil_wars = no
+			}
+			country_event = { id = CBE.34 days = 1 }
+		}
+		ai_chance = {
+			base = 5
+			modifier = { factor = 10 surrender_progress > 0.3 }
+			modifier = { factor = 3 has_stability < 0.3 }
+			modifier = { factor = 3 has_opinion = { target = FROM value > 29 } }
+			modifier = { factor = 2 FROM = { has_country_flag = CBE_krakow_friend } }
+		}
+	}
+	option = {
+		name = CBE.31.b
+		reverse_add_opinion_modifier = { target = FROM modifier = CBE_left_on_read }
+		FROM = { country_event = { id = CBE.35 days = 1 } }
+		ai_chance = { base = 50 }
+	}
+}
+
+# wymiana przyjęta
+country_event = {
+	id = CBE.32
+	title = CBE.32.t
+	desc = CBE.32.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = CBE.32.a
+		set_country_flag = CBE_krakow_friend
+		add_stability = 0.02
+		add_political_power = 25
+	}
+}
+
+# Kraków nie odpisał
+country_event = {
+	id = CBE.33
+	title = CBE.33.t
+	desc = CBE.33.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = CBE.33.a
+		add_war_support = 0.02
+	}
+}
+
+# pull request zmergowany
+country_event = {
+	id = CBE.34
+	title = CBE.34.t
+	desc = CBE.34.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = CBE.34.a
+		add_stability = 0.05
+	}
+}
+
+# pull request odrzucony
+country_event = {
+	id = CBE.35
+	title = CBE.35.t
+	desc = CBE.35.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+
+	option = {
+		name = CBE.35.a
+		add_political_power = 25
+	}
+}
+
+# ===== Repozytorium Republik =====
+
+# twardy fork UKS (dysydencja 100)
+country_event = {
+	id = CBE.40
+	title = CBE.40.t
+	desc = CBE.40.d
+	picture = GFX_report_event_worker_protests
+	is_triggered_only = yes
+
+	option = {
+		name = CBE.40.a
+		if = {
+			limit = {
+				country_exists = UKS
+				UKS = { is_subject_of = ROOT }
+			}
+			end_puppet = UKS
+		}
+		custom_effect_tooltip = CBE_fork_UKS_tt
+		set_variable = { CBE_ctrl_UKS = 10 }
+		set_variable = { CBE_dis_UKS = 60 }
+		add_stability = -0.05
+	}
+}
+
+# Windows w Kijowie
+country_event = {
+	id = CBE.41
+	title = CBE.41.t
+	desc = CBE.41.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = CBE.41.a
+		add_political_power = -20
+		custom_effect_tooltip = CBE_ev41_a_tt
+		hidden_effect = {
+			set_temp_variable = { cbe_dc = 2 }
+			set_temp_variable = { cbe_dd = 4 }
+			CBE_repo_apply_UKS = yes
+		}
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = CBE.41.b
+		custom_effect_tooltip = CBE_ev41_b_tt
+		hidden_effect = {
+			set_temp_variable = { cbe_dc = 0 }
+			set_temp_variable = { cbe_dd = 8 }
+			CBE_repo_apply_UKS = yes
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# ziemniaczany urodzaj w Mińsku
+country_event = {
+	id = CBE.42
+	title = CBE.42.t
+	desc = CBE.42.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = {
+		name = CBE.42.a
+		custom_effect_tooltip = CBE_ev42_tt
+		hidden_effect = {
+			set_temp_variable = { cbe_dc = 4 }
+			set_temp_variable = { cbe_dd = -3 }
+			CBE_repo_apply_BLS = yes
+		}
+	}
+}
+
+# twardy fork BLS (dysydencja 100)
+country_event = {
+	id = CBE.45
+	title = CBE.45.t
+	desc = CBE.45.d
+	picture = GFX_report_event_worker_protests
+	is_triggered_only = yes
+
+	option = {
+		name = CBE.45.a
+		if = {
+			limit = {
+				country_exists = BLS
+				BLS = { is_subject_of = ROOT }
+			}
+			end_puppet = BLS
+		}
+		custom_effect_tooltip = CBE_fork_BLS_tt
+		set_variable = { CBE_ctrl_BLS = 10 }
+		set_variable = { CBE_dis_BLS = 60 }
+		add_stability = -0.05
+	}
+}
+
+# zalana serwerownia w Kijowie
+country_event = {
+	id = CBE.46
+	title = CBE.46.t
+	desc = CBE.46.d
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+
+	option = {
+		name = CBE.46.a
+		add_political_power = -30
+		custom_effect_tooltip = CBE_ev46_a_tt
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = CBE.46.b
+		custom_effect_tooltip = CBE_ev46_b_tt
+		hidden_effect = {
+			set_temp_variable = { cbe_dc = -5 }
+			set_temp_variable = { cbe_dd = 0 }
+			CBE_repo_apply_UKS = yes
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+# ===== eskalacja =====
+
+# Specjalna Operacja Sieciowa: Entropia się waha
+country_event = {
+	id = CBE.50
+	title = CBE.50.t
+	desc = CBE.50.d
+	picture = GFX_report_event_soviet_tanks
+	is_triggered_only = yes
+
+	option = {
+		name = CBE.50.a
+		set_variable = { CBE_escalation = 5 }
+		custom_effect_tooltip = CBE_esc_level_5_reached_tt
+		add_to_war = {
+			targeted_alliance = UKS
+			enemy = UKR
+			hostility_reason = asked_to_join
+		}
+		add_war_support = 0.05
+		hidden_effect = { news_event = { id = CBE_news.7 hours = 6 } }
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = CBE.50.b
+		set_country_flag = { flag = CBE_sno_refused days = 90 }
+		add_stability = 0.05
+		ai_chance = { base = 40 }
+	}
+}
+
+# ===== newsy =====
+
+news_event = {
+	id = CBE_news.1
+	title = CBE_news.1.t
+	desc = CBE_news.1.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = CBE_news.1.a
+		trigger = { NOT = { original_tag = SOV } }
+	}
+	option = {
+		name = CBE_news.1.b
+		trigger = { original_tag = SOV }
+	}
+}
+
+news_event = {
+	id = CBE_news.2
+	title = CBE_news.2.t
+	desc = CBE_news.2.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = CBE_news.2.a
+		trigger = { NOT = { original_tag = SOV } }
+	}
+	option = {
+		name = CBE_news.2.b
+		trigger = { original_tag = SOV }
+	}
+}
+
+news_event = {
+	id = CBE_news.3
+	title = CBE_news.3.t
+	desc = CBE_news.3.d
+	picture = GFX_news_event_generic_handshake
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = CBE_news.3.a
+	}
+}
+
+news_event = {
+	id = CBE_news.4
+	title = CBE_news.4.t
+	desc = CBE_news.4.d
+	picture = GFX_news_event_generic_handshake
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = CBE_news.4.a
+	}
+}
+
+news_event = {
+	id = CBE_news.5
+	title = CBE_news.5.t
+	desc = CBE_news.5.d
+	picture = GFX_news_event_journalists_speech
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = CBE_news.5.a
+		trigger = { NOT = { original_tag = UKR } }
+	}
+	option = {
+		name = CBE_news.5.b
+		trigger = { original_tag = UKR }
+		add_war_support = 0.05
+	}
+}
+
+news_event = {
+	id = CBE_news.6
+	title = CBE_news.6.t
+	desc = CBE_news.6.d
+	picture = GFX_news_event_generic_rally
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = CBE_news.6.a
+	}
+}
+
+news_event = {
+	id = CBE_news.7
+	title = CBE_news.7.t
+	desc = CBE_news.7.d
+	picture = GFX_news_event_soviet_soldiers_ruins
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = CBE_news.7.a
+		trigger = { NOT = { original_tag = UKR } }
+	}
+	option = {
+		name = CBE_news.7.b
+		trigger = { original_tag = UKR }
+		add_war_support = 0.05
+	}
+}

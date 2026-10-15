@@ -1,0 +1,62 @@
+# CyberEntropia (SOV)
+
+# krok 3 eskalacji: ochotnicy dla UKS w wojnie z UKR
+CBE_volunteers_UKS = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_idea = CBE_volunteer_sysadmins
+		CBE_proxy_war_running = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "UKS"
+		value = 400
+	}
+	ai_strategy = {
+		type = send_lend_lease_desire
+		id = "UKS"
+		value = 150
+	}
+}
+
+# Repozytorium: AI dba o republiki
+CBE_protect_republics = {
+	allowed = { original_tag = SOV }
+	enable = { has_country_flag = CBE_repository_flag }
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = protect
+		id = "UKS"
+		value = 100
+	}
+	ai_strategy = {
+		type = befriend
+		id = "UKS"
+		value = 100
+	}
+	ai_strategy = {
+		type = befriend
+		id = "BLS"
+		value = 60
+	}
+}
+
+# Kraków: Entropia chce się zaprzyjaźnić, nie podbić
+CBE_befriend_krakow = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_completed_focus = CBE_the_obwarzanek_question
+		country_exists = ONY
+		NOT = { has_war_with = ONY }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = befriend
+		id = "ONY"
+		value = 80
+	}
+}

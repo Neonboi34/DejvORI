@@ -1,0 +1,8 @@
+# Uptime CyberEntropii: rośnie co miesiąc, kernel panic go zeruje (CBE_on_actions)
+CBE_uptime_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_generic_industry
+
+	stability_factor = CBE_uptime_stab
+	political_power_factor = CBE_uptime_pp
+}

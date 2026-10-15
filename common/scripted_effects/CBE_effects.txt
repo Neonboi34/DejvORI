@@ -1,0 +1,165 @@
+# CyberEntropia (SOV): Repozytorium Republik, uptime i eskalacja
+# zmienne na SOV: CBE_ctrl_UKS / CBE_ctrl_BLS (kontrola 0-100), CBE_dis_UKS / CBE_dis_BLS (dysydencja 0-100),
+# CBE_uptime (0-100), CBE_escalation (0-5)
+
+CBE_init_variables = {
+	set_variable = { CBE_ctrl_UKS = 25 }
+	set_variable = { CBE_ctrl_BLS = 20 }
+	set_variable = { CBE_dis_UKS = 20 }
+	set_variable = { CBE_dis_BLS = 25 }
+	set_variable = { CBE_uptime = 0 }
+	set_variable = { CBE_uptime_stab = 0 }
+	set_variable = { CBE_uptime_pp = 0 }
+	set_variable = { CBE_escalation = 0 }
+	set_variable = { CBE_trim_reports = 0 }
+}
+
+CBE_repo_clamp = {
+	clamp_variable = { var = CBE_ctrl_UKS min = 0 max = 100 }
+	clamp_variable = { var = CBE_ctrl_BLS min = 0 max = 100 }
+	clamp_variable = { var = CBE_dis_UKS min = 0 max = 100 }
+	clamp_variable = { var = CBE_dis_BLS min = 0 max = 100 }
+}
+
+# wejście: temp cbe_dc (zmiana kontroli), cbe_dd (zmiana dysydencji)
+# Root Access: więcej kontroli i trochę więcej gniewu; Open Source: połowa nowego gniewu
+CBE_repo_modify_amounts = {
+	if = {
+		limit = { has_country_flag = CBE_root_access_flag }
+		if = {
+			limit = { check_variable = { cbe_dc > 0 } }
+			multiply_temp_variable = { cbe_dc = 1.5 }
+		}
+		if = {
+			limit = { check_variable = { cbe_dd > 0 } }
+			multiply_temp_variable = { cbe_dd = 1.25 }
+		}
+	}
+	if = {
+		limit = { has_country_flag = CBE_open_source_flag }
+		if = {
+			limit = { check_variable = { cbe_dd > 0 } }
+			multiply_temp_variable = { cbe_dd = 0.5 }
+		}
+	}
+}
+
+CBE_repo_apply_UKS = {
+	CBE_repo_modify_amounts = yes
+	add_to_variable = { CBE_ctrl_UKS = cbe_dc }
+	add_to_variable = { CBE_dis_UKS = cbe_dd }
+	CBE_repo_clamp = yes
+}
+
+CBE_repo_apply_BLS = {
+	CBE_repo_modify_amounts = yes
+	add_to_variable = { CBE_ctrl_BLS = cbe_dc }
+	add_to_variable = { CBE_dis_BLS = cbe_dd }
+	CBE_repo_clamp = yes
+}
+
+# miesięczny tick jednej republiki: kontrola spada o 1 + dysydencja/25, dysydencja stygnie o 1
+CBE_repo_monthly_UKS = {
+	if = {
+		limit = { country_exists = UKS }
+		set_temp_variable = { cbe_decay = CBE_dis_UKS }
+		divide_temp_variable = { cbe_decay = 25 }
+		add_to_temp_variable = { cbe_decay = 1 }
+		if = {
+			limit = { has_country_flag = CBE_halved_decay_flag }
+			multiply_temp_variable = { cbe_decay = 0.5 }
+		}
+		subtract_from_variable = { CBE_ctrl_UKS = cbe_decay }
+		subtract_from_variable = { CBE_dis_UKS = 1 }
+		CBE_repo_clamp = yes
+		if = {
+			limit = { check_variable = { CBE_dis_UKS > 99 } }
+			country_event = { id = CBE.40 days = 1 }
+		}
+	}
+}
+
+CBE_repo_monthly_BLS = {
+	if = {
+		limit = { country_exists = BLS }
+		set_temp_variable = { cbe_decay = CBE_dis_BLS }
+		divide_temp_variable = { cbe_decay = 25 }
+		add_to_temp_variable = { cbe_decay = 1 }
+		if = {
+			limit = { has_country_flag = CBE_halved_decay_flag }
+			multiply_temp_variable = { cbe_decay = 0.5 }
+		}
+		subtract_from_variable = { CBE_ctrl_BLS = cbe_decay }
+		subtract_from_variable = { CBE_dis_BLS = 1 }
+		CBE_repo_clamp = yes
+		if = {
+			limit = { check_variable = { CBE_dis_BLS > 99 } }
+			country_event = { id = CBE.45 days = 1 }
+		}
+	}
+}
+
+# uptime -> wartości dynamicznego modyfikatora (max +10% stabilności, +20% PP przy 100)
+CBE_update_uptime = {
+	clamp_variable = { var = CBE_uptime min = 0 max = 100 }
+	set_variable = { CBE_uptime_stab = CBE_uptime }
+	multiply_variable = { CBE_uptime_stab = 0.001 }
+	set_variable = { CBE_uptime_pp = CBE_uptime }
+	multiply_variable = { CBE_uptime_pp = 0.002 }
+}
+
+CBE_uptime_monthly = {
+	if = {
+		limit = { has_country_flag = CBE_uptime_flag }
+		add_to_variable = { CBE_uptime = 4 }
+		CBE_update_uptime = yes
+		# kernel panic: 3% na miesiąc przy uptime > 30, z backupami 1.5%
+		if = {
+			limit = {
+				check_variable = { CBE_uptime > 30 }
+				NOT = { has_country_flag = CBE_kernel_panic_cooldown }
+			}
+			if = {
+				limit = { has_country_flag = CBE_backups_flag }
+				random_list = {
+					15 = { country_event = { id = CBE.2 days = 3 } }
+					985 = { }
+				}
+			}
+			else = {
+				random_list = {
+					3 = { country_event = { id = CBE.2 days = 3 } }
+					97 = { }
+				}
+			}
+		}
+	}
+}
+
+# losowe zdarzenia w republikach (ok. 1 na 8 miesięcy)
+CBE_repo_random_events = {
+	if = {
+		limit = { has_country_flag = CBE_repository_flag }
+		random_list = {
+			4 = {
+				modifier = { factor = 0 NOT = { country_exists = UKS } }
+				country_event = { id = CBE.41 days = 2 }
+			}
+			4 = {
+				modifier = { factor = 0 NOT = { country_exists = BLS } }
+				country_event = { id = CBE.42 days = 2 }
+			}
+			4 = {
+				modifier = { factor = 0 NOT = { country_exists = UKS } }
+				country_event = { id = CBE.46 days = 2 }
+			}
+			88 = { }
+		}
+	}
+}
+
+CBE_belarus_repair = {
+	hidden_effect = {
+		BLS_repair_belarus_influence = yes
+	}
+}

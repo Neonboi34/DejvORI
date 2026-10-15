@@ -1,0 +1,694 @@
+# CyberEntropia (SOV): Repozytorium Republik, eskalacja z UKR, raporty Trima
+# kategorie w categories/CBE_categories.txt, zmienne w scripted_effects/CBE_effects.txt
+
+CBE_REPOSITORY_CATEGORY = {
+
+	# ===== UKS =====
+
+	CBE_push_update_UKS = {
+		icon = generic_political_discourse
+		cost = 25
+		days_re_enable = 30
+		available = {
+			country_exists = UKS
+			NOT = { has_war_with = UKS }
+		}
+		complete_effect = {
+			custom_effect_tooltip = CBE_push_update_UKS_tt
+			hidden_effect = {
+				set_temp_variable = { cbe_dc = 8 }
+				set_temp_variable = { cbe_dd = 6 }
+				CBE_repo_apply_UKS = yes
+			}
+		}
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 3 check_variable = { CBE_ctrl_UKS < 60 } }
+			modifier = { factor = 0.2 check_variable = { CBE_dis_UKS > 60 } }
+		}
+	}
+
+	CBE_steam_subsidies_UKS = {
+		icon = generic_consumer_goods
+		cost = 40
+		days_re_enable = 45
+		visible = {
+			has_completed_focus = CBE_dependency_resolution
+		}
+		available = {
+			country_exists = UKS
+			NOT = { has_war_with = UKS }
+		}
+		complete_effect = {
+			custom_effect_tooltip = CBE_steam_subsidies_UKS_tt
+			hidden_effect = {
+				set_temp_variable = { cbe_dc = 2 }
+				set_temp_variable = { cbe_dd = -10 }
+				CBE_repo_apply_UKS = yes
+			}
+		}
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 5 check_variable = { CBE_dis_UKS > 40 } }
+			modifier = { factor = 0.1 check_variable = { CBE_dis_UKS < 15 } }
+		}
+	}
+
+	CBE_deploy_commissars_UKS = {
+		icon = generic_police_action
+		cost = 50
+		days_re_enable = 60
+		visible = {
+			has_completed_focus = CBE_commissar_sysadmins
+		}
+		available = {
+			country_exists = UKS
+			NOT = { has_war_with = UKS }
+			has_army_experience > 9
+		}
+		complete_effect = {
+			custom_effect_tooltip = CBE_deploy_commissars_UKS_tt
+			hidden_effect = {
+				set_temp_variable = { cbe_dc = 12 }
+				set_temp_variable = { cbe_dd = 12 }
+				CBE_repo_apply_UKS = yes
+			}
+			army_experience = -10
+		}
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 0 check_variable = { CBE_dis_UKS > 50 } }
+		}
+	}
+
+	CBE_bribe_maintainers_UKS = {
+		icon = generic_fundraising
+		cost = 30
+		days_re_enable = 30
+		visible = {
+			has_completed_focus = CBE_sysadmins_without_borders
+		}
+		available = {
+			country_exists = UKS
+			NOT = { has_war_with = UKS }
+		}
+		complete_effect = {
+			custom_effect_tooltip = CBE_bribe_maintainers_UKS_tt
+			hidden_effect = {
+				set_temp_variable = { cbe_dc = 5 }
+				set_temp_variable = { cbe_dd = 2 }
+				CBE_repo_apply_UKS = yes
+			}
+		}
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 check_variable = { CBE_ctrl_UKS > 50 } }
+		}
+	}
+
+	CBE_joint_exercises_UKS = {
+		icon = generic_army_support
+		cost = 35
+		days_re_enable = 120
+		available = {
+			country_exists = UKS
+			NOT = { has_war_with = UKS }
+			custom_trigger_tooltip = {
+				tooltip = CBE_ctrl_UKS_40_tt
+				check_variable = { CBE_ctrl_UKS > 39 }
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = CBE_joint_exercises_UKS_tt
+			hidden_effect = {
+				set_temp_variable = { cbe_dc = 3 }
+				set_temp_variable = { cbe_dd = 3 }
+				CBE_repo_apply_UKS = yes
+			}
+			army_experience = 5
+			UKS = { army_experience = 5 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	CBE_sign_tos_UKS = {
+		icon = generic_break_treaty
+		cost = 100
+		days_re_enable = 180
+		visible = {
+			has_country_flag = CBE_tos_flag
+		}
+		available = {
+			country_exists = UKS
+			UKS = { is_subject = no }
+			NOT = { has_war_with = UKS }
+			custom_trigger_tooltip = {
+				tooltip = CBE_ctrl_UKS_60_tt
+				check_variable = { CBE_ctrl_UKS > 59 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = CBE_dis_UKS_40_tt
+				check_variable = { CBE_dis_UKS < 40 }
+			}
+		}
+		complete_effect = {
+			set_autonomy = {
+				target = UKS
+				autonomy_state = autonomy_puppet
+				end_wars = no
+				end_civil_wars = no
+			}
+			custom_effect_tooltip = CBE_sign_tos_tt
+			hidden_effect = {
+				set_temp_variable = { cbe_dc = 0 }
+				set_temp_variable = { cbe_dd = 15 }
+				CBE_repo_apply_UKS = yes
+				news_event = { id = CBE_news.1 hours = 6 }
+			}
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	CBE_merge_upstream_UKS = {
+		icon = generic_form_nation
+		cost = 150
+		fire_only_once = yes
+		visible = {
+			has_country_flag = CBE_merge_flag
+		}
+		available = {
+			country_exists = UKS
+			UKS = {
+				is_subject_of = ROOT
+				has_war = no
+			}
+			custom_trigger_tooltip = {
+				tooltip = CBE_ctrl_UKS_90_tt
+				check_variable = { CBE_ctrl_UKS > 89 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = CBE_dis_UKS_25_tt
+				check_variable = { CBE_dis_UKS < 25 }
+			}
+		}
+		complete_effect = {
+			annex_country = {
+				target = UKS
+				transfer_troops = yes
+			}
+			hidden_effect = {
+				news_event = { id = CBE_news.3 hours = 6 }
+			}
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	# ===== BLS =====
+
+	CBE_push_update_BLS = {
+		icon = generic_political_discourse
+		cost = 25
+		days_re_enable = 30
+		available = {
+			country_exists = BLS
+			NOT = { has_war_with = BLS }
+		}
+		complete_effect = {
+			custom_effect_tooltip = CBE_push_update_BLS_tt
+			hidden_effect = {
+				set_temp_variable = { cbe_dc = 8 }
+				set_temp_variable = { cbe_dd = 6 }
+				CBE_repo_apply_BLS = yes
+			}
+		}
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 3 check_variable = { CBE_ctrl_BLS < 60 } }
+			modifier = { factor = 0.2 check_variable = { CBE_dis_BLS > 60 } }
+		}
+	}
+
+	CBE_steam_subsidies_BLS = {
+		icon = generic_consumer_goods
+		cost = 40
+		days_re_enable = 45
+		visible = {
+			has_completed_focus = CBE_dependency_resolution
+		}
+		available = {
+			country_exists = BLS
+			NOT = { has_war_with = BLS }
+		}
+		complete_effect = {
+			custom_effect_tooltip = CBE_steam_subsidies_BLS_tt
+			hidden_effect = {
+				set_temp_variable = { cbe_dc = 2 }
+				set_temp_variable = { cbe_dd = -10 }
+				CBE_repo_apply_BLS = yes
+			}
+		}
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 5 check_variable = { CBE_dis_BLS > 40 } }
+			modifier = { factor = 0.1 check_variable = { CBE_dis_BLS < 15 } }
+		}
+	}
+
+	CBE_deploy_commissars_BLS = {
+		icon = generic_police_action
+		cost = 50
+		days_re_enable = 60
+		visible = {
+			has_completed_focus = CBE_commissar_sysadmins
+		}
+		available = {
+			country_exists = BLS
+			NOT = { has_war_with = BLS }
+			has_army_experience > 9
+		}
+		complete_effect = {
+			custom_effect_tooltip = CBE_deploy_commissars_BLS_tt
+			hidden_effect = {
+				set_temp_variable = { cbe_dc = 12 }
+				set_temp_variable = { cbe_dd = 12 }
+				CBE_repo_apply_BLS = yes
+			}
+			army_experience = -10
+		}
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 0 check_variable = { CBE_dis_BLS > 50 } }
+		}
+	}
+
+	CBE_bribe_maintainers_BLS = {
+		icon = generic_fundraising
+		cost = 30
+		days_re_enable = 30
+		visible = {
+			has_completed_focus = CBE_sysadmins_without_borders
+		}
+		available = {
+			country_exists = BLS
+			NOT = { has_war_with = BLS }
+		}
+		complete_effect = {
+			custom_effect_tooltip = CBE_bribe_maintainers_BLS_tt
+			hidden_effect = {
+				set_temp_variable = { cbe_dc = 5 }
+				set_temp_variable = { cbe_dd = 2 }
+				CBE_repo_apply_BLS = yes
+			}
+		}
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 check_variable = { CBE_ctrl_BLS > 50 } }
+		}
+	}
+
+	CBE_joint_exercises_BLS = {
+		icon = generic_army_support
+		cost = 35
+		days_re_enable = 120
+		available = {
+			country_exists = BLS
+			NOT = { has_war_with = BLS }
+			custom_trigger_tooltip = {
+				tooltip = CBE_ctrl_BLS_40_tt
+				check_variable = { CBE_ctrl_BLS > 39 }
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = CBE_joint_exercises_BLS_tt
+			hidden_effect = {
+				set_temp_variable = { cbe_dc = 3 }
+				set_temp_variable = { cbe_dd = 3 }
+				CBE_repo_apply_BLS = yes
+			}
+			army_experience = 5
+			BLS = { army_experience = 5 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	CBE_sign_tos_BLS = {
+		icon = generic_break_treaty
+		cost = 100
+		days_re_enable = 180
+		visible = {
+			has_country_flag = CBE_tos_flag
+		}
+		available = {
+			country_exists = BLS
+			BLS = { is_subject = no }
+			NOT = { has_war_with = BLS }
+			custom_trigger_tooltip = {
+				tooltip = CBE_ctrl_BLS_60_tt
+				check_variable = { CBE_ctrl_BLS > 59 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = CBE_dis_BLS_40_tt
+				check_variable = { CBE_dis_BLS < 40 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = CBE_sov_belarus_40_tt
+				check_variable = { global.sov_belarus_influence > 39 }
+			}
+		}
+		complete_effect = {
+			set_autonomy = {
+				target = BLS
+				autonomy_state = autonomy_puppet
+				end_wars = no
+				end_civil_wars = no
+			}
+			custom_effect_tooltip = CBE_sign_tos_tt
+			hidden_effect = {
+				set_temp_variable = { cbe_dc = 0 }
+				set_temp_variable = { cbe_dd = 15 }
+				CBE_repo_apply_BLS = yes
+				news_event = { id = CBE_news.2 hours = 6 }
+			}
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	CBE_merge_upstream_BLS = {
+		icon = generic_form_nation
+		cost = 150
+		fire_only_once = yes
+		visible = {
+			has_country_flag = CBE_merge_flag
+		}
+		available = {
+			country_exists = BLS
+			BLS = {
+				is_subject_of = ROOT
+				has_war = no
+			}
+			custom_trigger_tooltip = {
+				tooltip = CBE_ctrl_BLS_90_tt
+				check_variable = { CBE_ctrl_BLS > 89 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = CBE_dis_BLS_25_tt
+				check_variable = { CBE_dis_BLS < 25 }
+			}
+		}
+		complete_effect = {
+			annex_country = {
+				target = BLS
+				transfer_troops = yes
+			}
+			hidden_effect = {
+				news_event = { id = CBE_news.4 hours = 6 }
+			}
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+}
+
+CBE_ESCALATION_CATEGORY = {
+
+	CBE_esc_1_thoughts_and_prayers = {
+		icon = generic_civil_support
+		cost = 25
+		days_re_enable = 30
+		available = {
+			CBE_proxy_war_running = yes
+			custom_trigger_tooltip = {
+				tooltip = CBE_esc_level_0_tt
+				check_variable = { CBE_escalation = 0 }
+			}
+		}
+		complete_effect = {
+			set_variable = { CBE_escalation = 1 }
+			custom_effect_tooltip = CBE_esc_level_1_reached_tt
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 1500
+				target = UKS
+			}
+		}
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	CBE_esc_2_technical_advisors = {
+		icon = generic_army_support
+		cost = 40
+		days_re_enable = 30
+		available = {
+			CBE_proxy_war_running = yes
+			custom_trigger_tooltip = {
+				tooltip = CBE_esc_level_1_tt
+				check_variable = { CBE_escalation = 1 }
+			}
+		}
+		complete_effect = {
+			set_variable = { CBE_escalation = 2 }
+			custom_effect_tooltip = CBE_esc_level_2_reached_tt
+			UKS = {
+				add_timed_idea = { idea = CBE_cyber_advisors days = 180 }
+				army_experience = 10
+			}
+			add_named_threat = { threat = 1 name = CBE_threat_advisors }
+		}
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	CBE_esc_3_volunteer_sysadmins = {
+		icon = generic_military
+		cost = 50
+		days_re_enable = 30
+		available = {
+			CBE_proxy_war_running = yes
+			custom_trigger_tooltip = {
+				tooltip = CBE_esc_level_2_tt
+				check_variable = { CBE_escalation = 2 }
+			}
+		}
+		complete_effect = {
+			set_variable = { CBE_escalation = 3 }
+			custom_effect_tooltip = CBE_esc_level_3_reached_tt
+			set_rule = { can_send_volunteers = yes }
+			add_ideas = CBE_volunteer_sysadmins
+			hidden_effect = { news_event = { id = CBE_news.5 hours = 12 } }
+		}
+		ai_will_do = {
+			base = 15
+		}
+	}
+
+	CBE_esc_4_steam_artillery_lend_lease = {
+		icon = generic_tank
+		cost = 50
+		days_re_enable = 30
+		available = {
+			CBE_proxy_war_running = yes
+			custom_trigger_tooltip = {
+				tooltip = CBE_esc_level_3_tt
+				check_variable = { CBE_escalation = 3 }
+			}
+		}
+		complete_effect = {
+			set_variable = { CBE_escalation = 4 }
+			custom_effect_tooltip = CBE_esc_level_4_reached_tt
+			send_equipment = {
+				equipment = artillery_equipment
+				amount = 300
+				target = UKS
+			}
+			send_equipment = {
+				equipment = support_equipment
+				amount = 200
+				target = UKS
+			}
+			add_named_threat = { threat = 2 name = CBE_threat_lend_lease }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# krok 5 idzie przez event CBE.50 (Entropia się waha)
+	CBE_esc_5_special_network_operation = {
+		icon = generic_operation
+		cost = 100
+		days_re_enable = 60
+		visible = {
+			has_completed_focus = CBE_special_network_operation
+		}
+		available = {
+			CBE_proxy_war_running = yes
+			custom_trigger_tooltip = {
+				tooltip = CBE_esc_level_4_tt
+				check_variable = { CBE_escalation = 4 }
+			}
+			UKS = { surrender_progress > 0.2 }
+			NOT = { has_country_flag = CBE_sno_refused }
+		}
+		complete_effect = {
+			custom_effect_tooltip = CBE_esc_5_tt
+			country_event = { id = CBE.50 }
+		}
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 3 UKS = { surrender_progress > 0.4 } }
+		}
+	}
+
+	CBE_esc_deescalate = {
+		icon = generic_political_address
+		cost = 25
+		days_re_enable = 90
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = CBE_esc_can_deescalate_tt
+				check_variable = { CBE_escalation > 0 }
+				check_variable = { CBE_escalation < 5 }
+			}
+		}
+		complete_effect = {
+			set_variable = { CBE_escalation = 0 }
+			custom_effect_tooltip = CBE_esc_level_0_reached_tt
+			if = {
+				limit = { has_idea = CBE_volunteer_sysadmins }
+				remove_ideas = CBE_volunteer_sysadmins
+			}
+			add_stability = 0.05
+			add_political_power = 50
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_stability < 0.35 }
+		}
+	}
+}
+
+CBE_TRIM_CATEGORY = {
+
+	CBE_trim_krakow_report = {
+		icon = generic_intelligence_operation
+		cost = 20
+		days_re_enable = 90
+		available = {
+			country_exists = ONY
+		}
+		complete_effect = {
+			add_intel = {
+				target = ONY
+				civilian_intel = 3
+				army_intel = 2
+			}
+			add_to_variable = { CBE_trim_reports = 1 }
+			hidden_effect = {
+				random_list = {
+					35 = { country_event = { id = CBE.22 days = 2 } }
+					65 = { }
+				}
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+
+	CBE_trim_bialystok_report = {
+		icon = generic_intelligence_operation
+		cost = 25
+		days_re_enable = 90
+		visible = {
+			has_completed_focus = CBE_trims_network
+		}
+		available = {
+			country_exists = ORI
+		}
+		complete_effect = {
+			add_intel = {
+				target = ORI
+				civilian_intel = 3
+				army_intel = 2
+			}
+			add_to_variable = { CBE_trim_reports = 1 }
+			if = {
+				limit = {
+					country_exists = BLS
+					check_variable = { global.ori_belarus_influence > 2 }
+				}
+				custom_effect_tooltip = CBE_trim_bialystok_belarus_tt
+				add_to_variable = { global.sov_belarus_influence = 3 }
+				add_to_variable = { global.ori_belarus_influence = -3 }
+				CBE_belarus_repair = yes
+			}
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	CBE_trim_who_are_you = {
+		icon = generic_assassination
+		cost = 10
+		fire_only_once = yes
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = CBE_trim_reports_3_tt
+				check_variable = { CBE_trim_reports > 2 }
+			}
+		}
+		complete_effect = {
+			country_event = { id = CBE.23 }
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+}
+
+# dodatek do walki o Białoruś (kategoria z BLR_decisions.txt)
+ORI_BELARUS_INFLUENCE_CATEGORY = {
+
+	SOV_telegram_disinformation = {
+		icon = generic_speech
+		allowed = { tag = SOV }
+		visible = {
+			tag = SOV
+			has_completed_focus = CBE_telegram_channels_of_minsk
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = CBE_telegram_req_tt
+				check_variable = { global.ori_belarus_influence > 2 }
+				check_variable = { global.bls_belarus_influence > 1 }
+			}
+		}
+		cost = 50
+		days_re_enable = 90
+		complete_effect = {
+			custom_effect_tooltip = SOV_telegram_disinformation_tt
+			add_to_variable = { global.sov_belarus_influence = 5 }
+			add_to_variable = { global.ori_belarus_influence = -3 }
+			add_to_variable = { global.bls_belarus_influence = -2 }
+			CBE_belarus_repair = yes
+		}
+		ai_will_do = {
+			base = 30
+		}
+	}
+}

@@ -1,0 +1,27 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			# zmienne CyberEntropii, raz na grę
+			if = {
+				limit = { NOT = { has_global_flag = CBE_initialized } }
+				set_global_flag = CBE_initialized
+				SOV = {
+					CBE_init_variables = yes
+					country_event = { id = CBE.1 days = 2 }
+				}
+			}
+		}
+	}
+
+	on_monthly_SOV = {
+		effect = {
+			if = {
+				limit = { has_country_flag = CBE_repository_flag }
+				CBE_repo_monthly_UKS = yes
+				CBE_repo_monthly_BLS = yes
+			}
+			CBE_uptime_monthly = yes
+			CBE_repo_random_events = yes
+		}
+	}
+}

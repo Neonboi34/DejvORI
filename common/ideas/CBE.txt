@@ -1,0 +1,256 @@
+ideas = {
+	country = {
+		# CyberEntropia (SOV): idee startowe i z drzewka CBE
+
+		CBE_steam_and_fibre = {
+			picture = generic_production_bonus
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.05
+				industrial_capacity_factory = 0.05
+				consumer_goods_factor = 0.05
+			}
+		}
+
+		# łańcuch kernela: 1 -> 2 -> usunięte w CBE_long_term_support
+		CBE_unpatched_kernel_1 = {
+			picture = generic_disjointed_gov
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.10
+				political_power_factor = -0.15
+			}
+		}
+
+		CBE_unpatched_kernel_2 = {
+			picture = generic_disjointed_gov
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.05
+				political_power_factor = -0.05
+			}
+		}
+
+		CBE_root_access_idea = {
+			picture = generic_central_management
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.10
+				stability_factor = -0.03
+			}
+		}
+
+		CBE_open_source_state_idea = {
+			picture = generic_local_self_management
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				political_power_factor = -0.05
+			}
+		}
+
+		CBE_lts_release = {
+			picture = generic_pp_unity_bonus
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.10
+				political_power_gain = 0.15
+			}
+		}
+
+		CBE_entropy_is_order_idea = {
+			picture = generic_morale_bonus
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				war_support_factor = 0.05
+				research_speed_factor = 0.05
+				political_power_factor = 0.10
+			}
+		}
+
+		CBE_compiled_from_source = {
+			picture = generic_production_bonus
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_factory_max_efficiency_factor = 0.10
+				production_factory_start_efficiency_factor = -0.05
+			}
+		}
+
+		CBE_rolling_release = {
+			picture = generic_build_infrastructure
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.15
+				stability_factor = -0.05
+			}
+		}
+
+		CBE_stable_release = {
+			picture = generic_build_infrastructure
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.05
+				stability_factor = 0.05
+			}
+		}
+
+		CBE_forum_drone_operators = {
+			picture = generic_intel_bonus
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				recon_factor = 0.20
+				army_intel_factor = 0.15
+			}
+		}
+
+		CBE_commissar_sysadmins_idea = {
+			picture = generic_communist_army
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.05
+				command_power_gain_mult = 0.10
+			}
+		}
+
+		CBE_winter_is_a_feature_idea = {
+			picture = generic_fortify_the_borders
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				winter_attrition_factor = -0.30
+				attrition = -0.05
+			}
+		}
+
+		CBE_red_team_doctrine_idea = {
+			picture = generic_army_war_college
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.15
+				max_planning = 0.10
+			}
+		}
+
+		CBE_vk_recruitment = {
+			picture = generic_manpower_bonus
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription = 0.01
+				experience_gain_army = 0.05
+			}
+		}
+
+		CBE_obwarzanek_rations = {
+			picture = generic_goods_red_bonus
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.03
+				political_power_gain = 0.05
+			}
+		}
+
+		CBE_visa_denied = {
+			picture = generic_war_preparation
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.05
+				stability_factor = -0.02
+			}
+		}
+
+		CBE_home_at_last = {
+			picture = generic_pp_unity_bonus
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.10
+				political_power_factor = 0.10
+				war_support_factor = -0.05
+			}
+		}
+
+		CBE_open_source_diplomacy_idea = {
+			picture = generic_flexible_foreign_policy
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				opinion_gain_monthly_factor = 0.20
+				subjects_autonomy_gain = -0.25
+			}
+		}
+
+		CBE_great_firewall = {
+			picture = generic_secret_police
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				encryption_factor = 0.15
+				enemy_operative_detection_chance_factor = 0.15
+				drift_defence_factor = 0.20
+			}
+		}
+
+		# ochotnicy dla UKS z drabinki eskalacji (krok 3)
+		CBE_volunteer_sysadmins = {
+			picture = generic_volunteer_expedition_bonus
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				send_volunteer_factor = 0.50
+				send_volunteers_tension = -0.80
+				send_volunteer_divisions_required = -0.50
+			}
+		}
+
+		# dla UKS: doradcy z CyberEntropii (krok 2)
+		CBE_cyber_advisors = {
+			picture = generic_army_war_college
+			allowed = { original_tag = UKS }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.10
+				army_defence_factor = 0.10
+			}
+		}
+	}
+}

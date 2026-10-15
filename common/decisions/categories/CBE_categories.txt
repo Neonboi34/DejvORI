@@ -1,0 +1,26 @@
+# CyberEntropia (SOV)
+CBE_REPOSITORY_CATEGORY = {
+	icon = generic_political_actions
+	priority = 120
+	scripted_gui = CBE_repository_gui
+	visible_when_empty = yes
+	allowed = { original_tag = SOV }
+	visible = { has_country_flag = CBE_repository_flag }
+}
+
+CBE_ESCALATION_CATEGORY = {
+	icon = military_operation
+	priority = 115
+	allowed = { original_tag = SOV }
+	visible = {
+		has_country_flag = CBE_escalation_flag
+		country_exists = UKS
+	}
+}
+
+CBE_TRIM_CATEGORY = {
+	icon = generic_foreign_policy
+	priority = 110
+	allowed = { original_tag = SOV }
+	visible = { has_country_flag = CBE_trim_flag }
+}

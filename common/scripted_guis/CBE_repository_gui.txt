@@ -1,0 +1,20 @@
+scripted_gui = {
+	# okno w kategorii decyzji CBE_REPOSITORY_CATEGORY
+	CBE_repository_gui = {
+		context_type = decision_category
+		window_name = "CBE_repository_gui"
+
+		visible = {
+			always = yes
+		}
+
+		properties = {
+			uks_flag = {
+				image = [UKS.GetFlag]
+			}
+			bls_flag = {
+				image = [BLS.GetFlag]
+			}
+		}
+	}
+}

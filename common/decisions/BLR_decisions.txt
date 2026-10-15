@@ -338,7 +338,7 @@ ORI_counter_russian_influence_big = {
 	}
 
 		ai_will_do = {
-			factor = 1
+			factor = 25 # było 1: przy 50% wpływów SOV ma faktycznie atakować
 		}
 	}
 
