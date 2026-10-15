@@ -173,3 +173,65 @@ ORI_careful_with_DEJ = {
     id = 97
 }
 }
+
+# Wojna z Dejvonią: Oritopia tylko się broni (bez planów ofensywnych i bez ręcznych ataków)
+# Szczególnie Podlasie i Białystok: więcej dywizji na tym froncie i bufory w głębi
+ORI_full_defense_vs_DEJ = {
+	allowed = {
+		original_tag = ORI
+	}
+	enable = {
+		country_exists = DEJ
+		has_war_with = DEJ
+	}
+	abort_when_not_enabled = yes
+
+	# front z DEJ i jego sojusznikami/marionetkami: nie wykonywać planu, nie atakować ręcznie
+	ai_strategy = {
+		type = front_control
+		tag = DEJ
+		country_trigger = {
+			OR = {
+				is_subject_of = DEJ
+				is_in_faction_with = DEJ
+			}
+		}
+		ratio = 0
+		priority = 1000
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+
+	# więcej dywizji na froncie w Podlasiu i Białymstoku
+	ai_strategy = {
+		type = front_unit_request
+		state = 97
+		state = 1101
+		state = 1088
+		state = 1089
+		value = 100
+	}
+
+	# rezerwy w głębi: Białystok, Choroszcz, Podlasie
+	ai_strategy = {
+		type = put_unit_buffers
+		ratio = 0.25
+		order_id = 7
+		states = {
+			97
+			1101
+			1088
+			1089
+		}
+		subtract_fronts_from_need = yes
+	}
+
+	ai_strategy = {
+		type = theatre_distribution_demand_increase
+		id = 97
+		value = 50
+	}
+}
+
