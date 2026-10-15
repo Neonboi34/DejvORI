@@ -1,6 +1,6 @@
 capital = 202
 
-# OOB = "UKS_2026" # TODO: włączyć, gdy powstanie history/units/UKS_2026.txt
+OOB = "UKS_2026" # tylko szablon milicji, bez jednostek
 
 # Starting tech
 set_technology = {
