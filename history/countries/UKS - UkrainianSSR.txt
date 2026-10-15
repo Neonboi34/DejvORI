@@ -1,6 +1,6 @@
 capital = 202
 
-OOB = "UKS_2026" # tylko szablon milicji, bez jednostek
+OOB = "UKS_2026" # milicja, 3 dywizje
 
 # Starting tech
 set_technology = {

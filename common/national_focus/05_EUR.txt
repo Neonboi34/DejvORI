@@ -224,7 +224,7 @@ focus_tree = {
 
 	focus = {
 		id = EUR_focus_10
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_goal_generic_construct_mil_factory
 		x = 5
 		y = 3
 		cost = 7
@@ -298,7 +298,7 @@ focus_tree = {
 
 	focus = {
 		id = EUR_focus_13
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_goal_generic_construct_military
 		x = 5
 		y = 4
 		cost = 7
@@ -366,7 +366,7 @@ focus_tree = {
 
 	focus = {
 		id = EUR_focus_18
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_generic_military_industry
 		x = 4
 		y = 8
 		cost = 10
@@ -551,7 +551,7 @@ focus_tree = {
 
 	focus = {
 		id = EUR_focus_23
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_goal_generic_small_arms
 		x = 22
 		y = 3
 		cost = 10
@@ -584,7 +584,7 @@ focus_tree = {
 
 	focus = {
 		id = EUR_focus_24
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 20
 		y = 4
 		cost = 10
@@ -609,7 +609,7 @@ focus_tree = {
 
 	focus = {
 		id = EUR_focus_25
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_goal_generic_military_deal
 		x = 22
 		y = 4
 		cost = 10
@@ -933,7 +933,7 @@ focus_tree = {
 
 	focus = {
 		id = EUR_focus_41
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_goal_generic_oil_refinery
 		x = 5
 		y = 5
 		cost = 10
@@ -959,7 +959,7 @@ focus_tree = {
 
 	focus = {
 		id = EUR_focus_42
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_goal_generic_construct_infrastructure
 		x = 3
 		y = 5
 		cost = 10
@@ -992,7 +992,7 @@ focus_tree = {
 
 	focus = {
 		id = EUR_focus_43
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_goal_generic_army_artillery
 		x = 20
 		y = 5
 		cost = 10
@@ -1021,7 +1021,7 @@ focus_tree = {
 
 	focus = {
 		id = EUR_focus_44
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_goal_support_democracy
 		x = 22
 		y = 5
 		cost = 10
@@ -1051,7 +1051,7 @@ focus_tree = {
 
 	focus = {
 		id = EUR_focus_45
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_generic_industrial_experts
 		x = 7
 		y = 3
 		cost = 10
@@ -1074,7 +1074,7 @@ focus_tree = {
 
 	focus = {
 		id = EUR_focus_46
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_goal_generic_radar
 		x = 7
 		y = 4
 		cost = 10
@@ -1098,7 +1098,7 @@ focus_tree = {
 
 	focus = {
 		id = EUR_focus_47
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_generic_steel
 		x = 1
 		y = 4
 		cost = 10
@@ -1121,7 +1121,7 @@ focus_tree = {
 
 	focus = {
 		id = EUR_focus_48
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_goal_generic_construct_civ_factory
 		x = 1
 		y = 6
 		cost = 10
@@ -1155,7 +1155,7 @@ focus_tree = {
 
 	focus = {
 		id = EUR_focus_49
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_generic_modernize_industry
 		x = 3
 		y = 6
 		cost = 10
@@ -1178,7 +1178,7 @@ focus_tree = {
 
 	focus = {
 		id = EUR_focus_50
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_generic_aluminum
 		x = 1
 		y = 7
 		cost = 10
@@ -1201,7 +1201,7 @@ focus_tree = {
 
 	focus = {
 		id = EUR_focus_51
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_goal_generic_construct_civilian
 		x = 3
 		y = 7
 		cost = 10
@@ -1235,7 +1235,7 @@ focus_tree = {
 
 	focus = {
 		id = EUR_focus_52
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_generic_industry_3
 		x = 2
 		y = 8
 		cost = 10
@@ -1272,7 +1272,7 @@ focus_tree = {
 
 	focus = {
 		id = EUR_focus_53
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_goal_generic_production2
 		x = 5
 		y = 6
 		cost = 10
@@ -1297,7 +1297,7 @@ focus_tree = {
 
 	focus = {
 		id = EUR_focus_54
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_goal_generic_production
 		x = 5
 		y = 7
 		cost = 10
@@ -1331,7 +1331,7 @@ focus_tree = {
 
 	focus = {
 		id = EUR_focus_55
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_research
 		x = 7
 		y = 5
 		cost = 10

@@ -1,6 +1,6 @@
 ﻿capital = 282 # Tokyo/Kanto
 
-OOB = "JAP_2026" # tylko szablony
+OOB = "JAP_2026" # szablony + średnia armia
 
 # Starting Stats
 set_stability = 0.2 # Was one of the countries in roughest internal shape at this point in time, coup happens not even 2 months into the game

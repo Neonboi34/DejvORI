@@ -1,4 +1,4 @@
-# UKS: tylko szablon, bez jednostek na start (żeby dało się cokolwiek szkolić)
+# UKS: szablon milicji i bardzo mała armia na start (3 dywizje)
 division_template = {
 	name = "Militia"
 	regiments = {
@@ -9,4 +9,25 @@ division_template = {
 }
 
 units = {
+	division = {
+		name = "1st Kyiv Militia"
+		location = 525
+		division_template = "Militia"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "2nd Kyiv Militia"
+		location = 525
+		division_template = "Militia"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "3rd Militia"
+		location = 488
+		division_template = "Militia"
+		start_experience_factor = 0.05
+		start_equipment_factor = 0.7
+	}
 }
