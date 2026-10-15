@@ -1,5 +1,36 @@
 ideas = {
 	country = {
+		# blokada edycji szablonów dywizji na czas wojny domowej USA (dawana w USA_civil_war.1)
+		USA_civil_war_template_lock = {
+			picture = generic_army_problems
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				is_USA_civil_war_warlord = yes
+			}
+			# koniec wojny: nie ma już innych watażków
+			cancel = {
+				NOT = {
+					any_other_country = {
+						is_USA_civil_war_warlord = yes
+					}
+				}
+			}
+			modifier = {
+				custom_modifier_tooltip = USA_civil_war_template_lock_tt
+			}
+			on_add = {
+				country_lock_all_division_template = {
+					is_locked = yes
+					desc = USA_civil_war_template_lock_reason
+				}
+			}
+			on_remove = {
+				country_lock_all_division_template = no
+			}
+		}
+
 		USA_civil_war = {
 			picture = SPR_subvert_soviet_control
 			allowed_civil_war = { always = yes }
@@ -107,16 +138,7 @@ ideas = {
 			cost = 0
 			removal_cost = -1
 			allowed = {
-				original_tag = NWE
-				original_tag = VER
-				original_tag = ALM
-				original_tag = NEY
-				original_tag = CHV
-				original_tag = FRG
-				original_tag = HRD
-				original_tag = IRF
-				original_tag = KAP
-				original_tag = NRU
+				is_NE_warlord = yes # lista w NE_civil_war_triggers.txt
 			}
 			modifier = {
 				offence = 0.15
@@ -131,6 +153,46 @@ ideas = {
 				ai_focus_aggressive_factor = 2.0 # agresja AI
 			}
 			ai_will_do = { factor = 1 }
+		}
+
+		# SAN: ogromny, krótki zryw na start wojny (25 dni, dawane w USA_civil_war.7)
+		USA_civil_war_SAN_rush = {
+			picture = generic_morale_bonus
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				original_tag = SAN
+			}
+			modifier = {
+				army_attack_factor = 0.75
+				army_defence_factor = 0.4
+				breakthrough_factor = 0.75
+				army_speed_factor = 0.5
+				army_org_factor = 0.3
+				army_morale_factor = 0.5
+				army_org_regain = 0.5
+				land_reinforce_rate = 0.1
+				supply_consumption_factor = -0.5
+			}
+		}
+
+		# DET/WEE: krótki debuff ataku po zdradzie, żeby nie zmiażdżyć zdradzonego od razu
+		USA_civil_war_backstab_hesitation = {
+			picture = generic_army_problems
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				OR = {
+					original_tag = DET
+					original_tag = WEE
+				}
+			}
+			modifier = {
+				army_attack_factor = -0.30
+				breakthrough_factor = -0.20
+			}
 		}
 
 		USA_civil_war_IRF_iron_armor = {
@@ -155,16 +217,7 @@ ideas = {
 			cost = 0
 			removal_cost = -1
 			allowed = {
-				original_tag = NWE
-				original_tag = VER
-				original_tag = ALM
-				original_tag = NEY
-				original_tag = CHV
-				original_tag = FRG
-				original_tag = HRD
-				original_tag = IRF
-				original_tag = KAP
-				original_tag = NRU
+				is_NE_warlord = yes # lista w NE_civil_war_triggers.txt
 			}
 			modifier = {
 				offence = 0.25

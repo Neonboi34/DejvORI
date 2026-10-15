@@ -1,0 +1,124 @@
+# Region wschodni USA (EUS): WEE DET CHG FED CSA FLO NFR
+# nowe państwo: dopisać tag niżej, nowy stan: do is_EUS_state (i is_EUS_south_state, jeśli to południe)
+
+is_EUS_warlord = {
+	OR = {
+		is_EUS_major = yes
+		original_tag = FLO
+		original_tag = NFR
+	}
+}
+
+# mogą zjednoczyć cały region
+is_EUS_major = {
+	OR = {
+		is_EUS_north_warlord = yes
+		original_tag = CSA
+	}
+}
+
+# północ regionu (walka o Waszyngton)
+is_EUS_north_warlord = {
+	OR = {
+		original_tag = WEE
+		original_tag = DET
+		original_tag = CHG
+		original_tag = FED
+	}
+}
+
+# zakres stanu: cały region
+is_EUS_state = {
+	OR = {
+		# FED
+		state = 359
+		state = 360
+		state = 361
+		state = 362
+		state = 368
+		state = 369
+		state = 816
+		state = 1134
+		state = 261
+		state = 396
+		# WEE
+		state = 1135
+		state = 394
+		state = 395
+		# DET
+		state = 393
+		# CHG
+		state = 1133
+		# FLO
+		state = 366
+		# NFR
+		state = 371
+		state = 372
+		# południe
+		is_EUS_south_state = yes
+	}
+}
+
+# zakres stanu: stany startowe CSA
+is_EUS_south_state = {
+	OR = {
+		state = 363
+		state = 364
+		state = 365
+		state = 367
+		state = 370
+	}
+}
+
+# zakres kraju
+EUS_owns_region = {
+	NOT = {
+		any_state = {
+			is_EUS_state = yes
+			NOT = { is_owned_by = PREV }
+		}
+	}
+}
+
+EUS_owns_south = {
+	NOT = {
+		any_state = {
+			is_EUS_south_state = yes
+			NOT = { is_owned_by = PREV }
+		}
+	}
+}
+
+# Waszyngton (361) jest nasz, a z WEE DET FED zostaliśmy tylko my
+EUS_holds_washington = {
+	361 = { is_owned_by = PREV }
+	NOT = {
+		any_country = {
+			NOT = { tag = PREV }
+			OR = {
+				original_tag = WEE
+				original_tag = DET
+				original_tag = FED
+			}
+		}
+	}
+}
+
+# jak wyżej + nie ma już Chicago
+EUS_north_secured = {
+	EUS_holds_washington = yes
+	NOT = {
+		any_country = {
+			NOT = { tag = PREV }
+			original_tag = CHG
+		}
+	}
+}
+
+# trwa wojna z innym watażką USA
+USA_at_war_with_warlord = {
+	any_country = {
+		is_USA_civil_war_warlord = yes
+		has_war_with = PREV
+	}
+}

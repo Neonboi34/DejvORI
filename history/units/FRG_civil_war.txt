@@ -36,6 +36,26 @@ division_template = {
 	}
 }
 
+# elitarna dywizja 20 szerokości, tylko 1 na start
+division_template = {
+	name = "Smokey's Own"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 0 y = 3 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		artillery_brigade = { x = 2 y = 0 }
+		artillery_brigade = { x = 2 y = 1 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+	}
+}
+
 units = {
 	division = {
 		division_name = {
@@ -45,7 +65,7 @@ units = {
 		location = 6795
 		division_template = "Militia Division"
 		start_experience_factor = 0
-		start_equipment_factor = 0.7
+		start_equipment_factor = 0.6
 	}
 
 	division = {
@@ -56,7 +76,7 @@ units = {
 		location = 6916
 		division_template = "Reinforced Militia Division"
 		start_experience_factor = 0
-		start_equipment_factor = 0.7
+		start_equipment_factor = 0.6
 	}
 
 	division = {
@@ -67,7 +87,7 @@ units = {
 		location = 9721
 		division_template = "Heavy Militia Division"
 		start_experience_factor = 0
-		start_equipment_factor = 0.7
+		start_equipment_factor = 0.6
 	}
 
 	division = {
@@ -78,7 +98,7 @@ units = {
 		location = 11722
 		division_template = "Militia Division"
 		start_experience_factor = 0
-		start_equipment_factor = 0.7
+		start_equipment_factor = 0.6
 	}
 
 	division = {
@@ -89,7 +109,7 @@ units = {
 		location = 6778
 		division_template = "Reinforced Militia Division"
 		start_experience_factor = 0
-		start_equipment_factor = 0.7
+		start_equipment_factor = 0.6
 	}
 
 	division = {
@@ -100,7 +120,18 @@ units = {
 		location = 9754
 		division_template = "Heavy Militia Division"
 		start_experience_factor = 0
-		start_equipment_factor = 0.7
+		start_equipment_factor = 0.6
+	}
+
+	division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 99
+		}
+		location = 6795
+		division_template = "Smokey's Own"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1
 	}
 
 }

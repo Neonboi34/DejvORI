@@ -1,0 +1,125 @@
+# Wojna w Nowej Anglii: 3 sektory (wschód, północ, zachód)
+# nowe państwo: dopisać tag do is_NE_*_warlord, nowy stan: do is_NE_*_state
+# wschód: IRF NRU KAP | północ: NWE VER | zachód: HRD NEY ALM FRG CHV
+
+is_NE_warlord = {
+	OR = {
+		is_NE_east_warlord = yes
+		is_NE_north_warlord = yes
+		is_NE_west_warlord = yes
+	}
+}
+
+is_NE_east_warlord = {
+	OR = {
+		original_tag = IRF
+		original_tag = NRU
+		original_tag = KAP
+	}
+}
+
+is_NE_north_warlord = {
+	OR = {
+		original_tag = NWE
+		original_tag = VER
+	}
+}
+
+is_NE_west_warlord = {
+	OR = {
+		original_tag = HRD
+		original_tag = NEY
+		original_tag = ALM
+		original_tag = FRG
+		original_tag = CHV
+	}
+}
+
+# zakres stanu
+is_NE_east_state = {
+	OR = {
+		state = 1142
+		state = 1143
+		state = 1144
+	}
+}
+
+is_NE_north_state = {
+	OR = {
+		state = 357
+		state = 1136
+	}
+}
+
+is_NE_west_state = {
+	OR = {
+		state = 1140
+		state = 358
+		state = 1141
+		state = 1139
+		state = 1138
+	}
+}
+
+# zakres kraju: kraj ma cały sektor (stany brane z is_NE_*_state, więc nowe stany dopisuje się tylko tam)
+NE_owns_east = {
+	NOT = {
+		any_state = {
+			is_NE_east_state = yes
+			NOT = { is_owned_by = PREV }
+		}
+	}
+}
+
+NE_owns_north = {
+	NOT = {
+		any_state = {
+			is_NE_north_state = yes
+			NOT = { is_owned_by = PREV }
+		}
+	}
+}
+
+NE_owns_west = {
+	NOT = {
+		any_state = {
+			is_NE_west_state = yes
+			NOT = { is_owned_by = PREV }
+		}
+	}
+}
+
+# kraj wygrał wojnę we własnym sektorze
+NE_owns_home_sector = {
+	OR = {
+		AND = {
+			is_NE_east_warlord = yes
+			NE_owns_east = yes
+		}
+		AND = {
+			is_NE_north_warlord = yes
+			NE_owns_north = yes
+		}
+		AND = {
+			is_NE_west_warlord = yes
+			NE_owns_west = yes
+		}
+	}
+}
+
+# jedna inwazja naraz: brak wojny z innym watażką NE
+NE_at_war_in_region = {
+	any_country = {
+		is_NE_warlord = yes
+		has_war_with = PREV
+	}
+}
+
+# dowolny stan Nowej Anglii
+is_NE_state = {
+	OR = {
+		is_NE_east_state = yes
+		is_NE_north_state = yes
+		is_NE_west_state = yes
+	}
+}

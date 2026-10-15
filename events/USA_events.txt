@@ -616,21 +616,22 @@ country_event = {
 			add_state_claim = 1137
 			add_state_claim = 1119
 		}
-		NWE = {
-			add_state_claim = 358
-			add_state_claim = 1136
-			add_state_claim = 357
-		}
-		NEY = {
-			add_state_claim = 358
-			add_state_claim = 1136
-			add_state_claim = 357
-		}
-		ALM = {
-			add_state_claim = 358
-			add_state_claim = 1136
-			add_state_claim = 357
-		}
+		# claimy NE między sektorami wyłączone, claimy sektorowe daje USA_civil_war.10
+		#NWE = {
+		#	add_state_claim = 358
+		#	add_state_claim = 1136
+		#	add_state_claim = 357
+		#}
+		#NEY = {
+		#	add_state_claim = 358
+		#	add_state_claim = 1136
+		#	add_state_claim = 357
+		#}
+		#ALM = {
+		#	add_state_claim = 358
+		#	add_state_claim = 1136
+		#	add_state_claim = 357
+		#}
 
 		every_country = {
 			limit = {
@@ -674,6 +675,12 @@ country_event = {
 			add_ideas = USA_civil_war_minor
 		}
 
+		# blokada szablonów dla wszystkich watażków
+		every_country = {
+			limit = { is_USA_civil_war_warlord = yes }
+			add_ideas = USA_civil_war_template_lock
+		}
+
 		FED = {
 			add_timed_idea = {
 			idea = USA_civil_war_FED_start
@@ -683,6 +690,23 @@ country_event = {
 
 		CSA = {
 			add_ideas = USA_civil_war_CSA
+		}
+		# CSA: +2 fabryki wojskowe w Georgii i Alabamie (nie dawali rady dobić NFR)
+		365 = { # Georgia
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = arms_factory
+				level = 2
+				instant_build = yes
+			}
+		}
+		367 = { # Alabama
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = arms_factory
+				level = 2
+				instant_build = yes
+			}
 		}
 
 
@@ -716,13 +740,14 @@ news_event = {
 			random_hours = 12
 		}
 	}
-			ALM = {
-			country_event = {
-			id = USA_civil_war.5
-			days = 5
-			random_hours = 12
-		}
-	}
+			# ALM vs NWE wyłączone: to różne sektory, wojny sektorowe startują w USA_civil_war.10
+		#	ALM = {
+		#	country_event = {
+		#	id = USA_civil_war.5
+		#	days = 5
+		#	random_hours = 12
+		#}
+	#}
 			TEX = {
 			country_event = {
 			id = USA_civil_war.6
@@ -917,6 +942,11 @@ country_event = {
 				target = CAL
 				type = annex_everything
 			}
+			# krótki zryw SAN na start wojny
+			add_timed_idea = {
+				idea = USA_civil_war_SAN_rush
+				days = 25
+			}
 		}
 
 		ai_chance = { base = 100 }
@@ -1010,8 +1040,112 @@ country_event = {
 	}
 }
 
-# New England region free-for-all: every region country claims the whole region
-# and declares war on every other region country.
+# stara wersja .10 (free-for-all całej Nowej Anglii), zastąpiona wojnami sektorowymi niżej
+## New England region free-for-all: every region country claims the whole region
+## and declares war on every other region country.
+#country_event = {
+#	id = USA_civil_war.10
+#	hidden = yes
+#	is_triggered_only = yes
+#	fire_only_once = yes
+#
+#	immediate = {
+#		# 0) fast, volatile war: no dig-in, faster armies, recurring chaos events
+#		every_country = {
+#			limit = {
+#				OR = {
+#					original_tag = NWE
+#					original_tag = VER
+#					original_tag = ALM
+#					original_tag = NEY
+#					original_tag = CHV
+#					original_tag = FRG
+#					original_tag = HRD
+#					original_tag = IRF
+#					original_tag = KAP
+#					original_tag = NRU
+#				}
+#			}
+#			add_ideas = USA_civil_war_NE_chaos
+#			country_event = {
+#				id = USA_civil_war.11
+#				days = 8
+#				random_days = 4
+#			}
+#		}
+#
+#		# 1) claims on the whole region
+#		every_country = {
+#			limit = {
+#				OR = {
+#					original_tag = NWE
+#					original_tag = VER
+#					original_tag = ALM
+#					original_tag = NEY
+#					original_tag = CHV
+#					original_tag = FRG
+#					original_tag = HRD
+#					original_tag = IRF
+#					original_tag = KAP
+#					original_tag = NRU
+#				}
+#			}
+#			add_state_claim = 357
+#			add_state_claim = 1136
+#			add_state_claim = 1141
+#			add_state_claim = 358
+#			add_state_claim = 1138
+#			add_state_claim = 1139
+#			add_state_claim = 1140
+#			add_state_claim = 1142
+#			add_state_claim = 1143
+#			add_state_claim = 1144
+#		}
+#
+#		# 2) everyone vs everyone (skip pairs already at war)
+#		every_country = {
+#			limit = {
+#				OR = {
+#					original_tag = NWE
+#					original_tag = VER
+#					original_tag = ALM
+#					original_tag = NEY
+#					original_tag = CHV
+#					original_tag = FRG
+#					original_tag = HRD
+#					original_tag = IRF
+#					original_tag = KAP
+#					original_tag = NRU
+#				}
+#			}
+#			every_country = {
+#				limit = {
+#					NOT = { tag = PREV }
+#					NOT = { has_war_with = PREV }
+#					OR = {
+#						original_tag = NWE
+#						original_tag = VER
+#						original_tag = ALM
+#						original_tag = NEY
+#						original_tag = CHV
+#						original_tag = FRG
+#						original_tag = HRD
+#						original_tag = IRF
+#						original_tag = KAP
+#						original_tag = NRU
+#					}
+#				}
+#				declare_war_on = {
+#					target = PREV
+#					type = annex_everything
+#				}
+#			}
+#		}
+#	}
+#}
+
+# Nowa Anglia: 3 osobne wojny sektorowe (wschód, północ, zachód)
+# zwycięzca sektoru dostaje core i decyzje inwazji (USA_civil.txt)
 country_event = {
 	id = USA_civil_war.10
 	hidden = yes
@@ -1019,22 +1153,9 @@ country_event = {
 	fire_only_once = yes
 
 	immediate = {
-		# 0) fast, volatile war: no dig-in, faster armies, recurring chaos events
+		# chaos: szybka wojna bez okopów + losowe bonusy
 		every_country = {
-			limit = {
-				OR = {
-					original_tag = NWE
-					original_tag = VER
-					original_tag = ALM
-					original_tag = NEY
-					original_tag = CHV
-					original_tag = FRG
-					original_tag = HRD
-					original_tag = IRF
-					original_tag = KAP
-					original_tag = NRU
-				}
-			}
+			limit = { is_NE_warlord = yes }
 			add_ideas = USA_civil_war_NE_chaos
 			country_event = {
 				id = USA_civil_war.11
@@ -1043,66 +1164,77 @@ country_event = {
 			}
 		}
 
-		# 1) claims on the whole region
+		# claimy tylko na własny sektor + event otwierający
 		every_country = {
-			limit = {
-				OR = {
-					original_tag = NWE
-					original_tag = VER
-					original_tag = ALM
-					original_tag = NEY
-					original_tag = CHV
-					original_tag = FRG
-					original_tag = HRD
-					original_tag = IRF
-					original_tag = KAP
-					original_tag = NRU
+			limit = { is_NE_east_warlord = yes }
+			every_state = {
+				limit = {
+					is_NE_east_state = yes
+					NOT = { is_owned_by = PREV }
 				}
+				add_claim_by = PREV
 			}
-			add_state_claim = 357
-			add_state_claim = 1136
-			add_state_claim = 1141
-			add_state_claim = 358
-			add_state_claim = 1138
-			add_state_claim = 1139
-			add_state_claim = 1140
-			add_state_claim = 1142
-			add_state_claim = 1143
-			add_state_claim = 1144
+			country_event = { id = USA_civil_war.12 }
+		}
+		every_country = {
+			limit = { is_NE_north_warlord = yes }
+			every_state = {
+				limit = {
+					is_NE_north_state = yes
+					NOT = { is_owned_by = PREV }
+				}
+				add_claim_by = PREV
+			}
+			country_event = { id = USA_civil_war.13 }
+		}
+		every_country = {
+			limit = { is_NE_west_warlord = yes }
+			every_state = {
+				limit = {
+					is_NE_west_state = yes
+					NOT = { is_owned_by = PREV }
+				}
+				add_claim_by = PREV
+			}
+			country_event = { id = USA_civil_war.14 }
 		}
 
-		# 2) everyone vs everyone (skip pairs already at war)
+		# wszyscy na wszystkich, ale tylko wewnątrz sektora
 		every_country = {
-			limit = {
-				OR = {
-					original_tag = NWE
-					original_tag = VER
-					original_tag = ALM
-					original_tag = NEY
-					original_tag = CHV
-					original_tag = FRG
-					original_tag = HRD
-					original_tag = IRF
-					original_tag = KAP
-					original_tag = NRU
-				}
-			}
+			limit = { is_NE_east_warlord = yes }
 			every_country = {
 				limit = {
+					is_NE_east_warlord = yes
 					NOT = { tag = PREV }
 					NOT = { has_war_with = PREV }
-					OR = {
-						original_tag = NWE
-						original_tag = VER
-						original_tag = ALM
-						original_tag = NEY
-						original_tag = CHV
-						original_tag = FRG
-						original_tag = HRD
-						original_tag = IRF
-						original_tag = KAP
-						original_tag = NRU
-					}
+				}
+				declare_war_on = {
+					target = PREV
+					type = annex_everything
+				}
+			}
+		}
+		every_country = {
+			limit = { is_NE_north_warlord = yes }
+			every_country = {
+				limit = {
+					is_NE_north_warlord = yes
+					NOT = { tag = PREV }
+					NOT = { has_war_with = PREV }
+				}
+				declare_war_on = {
+					target = PREV
+					type = annex_everything
+				}
+			}
+		}
+		every_country = {
+			limit = { is_NE_west_warlord = yes }
+			every_country = {
+				limit = {
+					is_NE_west_warlord = yes
+					NOT = { tag = PREV }
+					NOT = { has_war_with = PREV }
 				}
 				declare_war_on = {
 					target = PREV
@@ -1149,5 +1281,211 @@ country_event = {
 			days = 10
 			random_days = 5
 		}
+	}
+}
+
+# ===== Wojna w Nowej Anglii: eventy sektorowe =====
+
+# start wojny we wschodnim sektorze (IRF NRU KAP)
+country_event = {
+	id = USA_civil_war.12
+	title = USA_civil_war.12.t
+	desc = USA_civil_war.12.d
+	picture = GFX_report_event_tanks_mexico_city
+	is_triggered_only = yes
+
+	option = {
+		name = USA_civil_war.12.a
+		ai_chance = { base = 100 }
+	}
+}
+
+# start wojny w północnym sektorze (NWE VER)
+country_event = {
+	id = USA_civil_war.13
+	title = USA_civil_war.13.t
+	desc = USA_civil_war.13.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+
+	option = {
+		name = USA_civil_war.13.a
+		ai_chance = { base = 100 }
+	}
+}
+
+# start wojny w zachodnim sektorze (HRD NEY ALM FRG CHV)
+country_event = {
+	id = USA_civil_war.14
+	title = USA_civil_war.14.t
+	desc = USA_civil_war.14.d
+	picture = GFX_report_event_dead_soldiers
+	is_triggered_only = yes
+
+	option = {
+		name = USA_civil_war.14.a
+		ai_chance = { base = 100 }
+	}
+}
+
+# wygraliśmy własny sektor (z on_capitulation, ROOT = zwycięzca)
+country_event = {
+	id = USA_civil_war.15
+	title = USA_civil_war.15.t
+	desc = {
+		text = USA_civil_war.15.d_east
+		trigger = { is_NE_east_warlord = yes }
+	}
+	desc = {
+		text = USA_civil_war.15.d_north
+		trigger = { is_NE_north_warlord = yes }
+	}
+	desc = {
+		text = USA_civil_war.15.d_west
+		trigger = { is_NE_west_warlord = yes }
+	}
+	picture = GFX_report_event_soldiers_parade
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			every_country = {
+				limit = {
+					is_NE_warlord = yes
+					NOT = { tag = ROOT }
+				}
+				news_event = { id = USA_civil_war.16 }
+			}
+		}
+	}
+
+	option = {
+		name = USA_civil_war.15.a
+		custom_effect_tooltip = USA_civil_war.15.tt
+		add_political_power = 25
+		add_war_support = 0.05
+		ai_chance = { base = 100 }
+	}
+}
+
+# news dla reszty NE: ktoś wygrał sektor (FROM = zwycięzca)
+news_event = {
+	id = USA_civil_war.16
+	title = USA_civil_war.16.t
+	desc = {
+		text = USA_civil_war.16.d_east
+		trigger = { FROM = { is_NE_east_warlord = yes } }
+	}
+	desc = {
+		text = USA_civil_war.16.d_north
+		trigger = { FROM = { is_NE_north_warlord = yes } }
+	}
+	desc = {
+		text = USA_civil_war.16.d_west
+		trigger = { FROM = { is_NE_west_warlord = yes } }
+	}
+	picture = GFX_news_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = USA_civil_war.16.a
+		trigger = {
+			NOT = { has_war_with = FROM }
+		}
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = USA_civil_war.16.b
+		trigger = {
+			has_war_with = FROM
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# ktoś najechał nasz sektor (FROM = najeźdźca)
+country_event = {
+	id = USA_civil_war.17
+	title = USA_civil_war.17.t
+	desc = USA_civil_war.17.d
+	picture = GFX_report_event_chinese_soldiers_running
+	is_triggered_only = yes
+
+	option = {
+		name = USA_civil_war.17.a
+		add_war_support = 0.05
+		ai_chance = { base = 100 }
+	}
+}
+
+# Nowa Anglia zjednoczona (FROM = zwycięzca)
+news_event = {
+	id = USA_civil_war.18
+	title = USA_civil_war.18.t
+	desc = USA_civil_war.18.d
+	picture = GFX_news_event_generic_rally
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = USA_civil_war.18.a
+		trigger = { tag = FROM }
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = USA_civil_war.18.b
+		trigger = { NOT = { tag = FROM } }
+		ai_chance = { base = 100 }
+	}
+}
+
+# DET/WEE: zdrada sojusznika (FROM = zdrajca)
+country_event = {
+	id = USA_civil_war.19
+	title = USA_civil_war.19.t
+	desc = USA_civil_war.19.d
+	picture = GFX_report_event_soviet_german_soldier_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = USA_civil_war.19.a
+		add_war_support = 0.10
+		ai_chance = { base = 100 }
+	}
+}
+
+# Iron Front wraca do Federacji (FROM = IRF)
+country_event = {
+	id = USA_civil_war.20
+	title = USA_civil_war.20.t
+	desc = USA_civil_war.20.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = USA_civil_war.20.a
+		add_political_power = 50
+		ai_chance = { base = 100 }
+	}
+}
+
+# region wschodni zjednoczony (FROM = zwycięzca)
+news_event = {
+	id = USA_civil_war.21
+	title = USA_civil_war.21.t
+	desc = USA_civil_war.21.d
+	picture = GFX_news_event_generic_army
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = USA_civil_war.21.a
+		trigger = { tag = FROM }
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = USA_civil_war.21.b
+		trigger = { NOT = { tag = FROM } }
+		ai_chance = { base = 100 }
 	}
 }

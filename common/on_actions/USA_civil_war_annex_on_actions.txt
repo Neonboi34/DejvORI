@@ -26,6 +26,38 @@ on_actions = {
 						transfer_troops = no
 					}
 				}
+				# Nowa Anglia: zwycięzca własnego sektora dostaje na niego core i event
+				FROM = {
+					if = {
+						limit = {
+							is_NE_warlord = yes
+							NE_owns_home_sector = yes
+							NOT = { has_country_flag = NE_home_sector_won }
+						}
+						set_country_flag = NE_home_sector_won
+						if = {
+							limit = { is_NE_east_warlord = yes }
+							every_state = {
+								limit = { is_NE_east_state = yes }
+								add_core_of = PREV
+							}
+						}
+						else_if = {
+							limit = { is_NE_north_warlord = yes }
+							every_state = {
+								limit = { is_NE_north_state = yes }
+								add_core_of = PREV
+							}
+						}
+						else = {
+							every_state = {
+								limit = { is_NE_west_state = yes }
+								add_core_of = PREV
+							}
+						}
+						country_event = { id = USA_civil_war.15 }
+					}
+				}
 			}
 		}
 	}
