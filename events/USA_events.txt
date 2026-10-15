@@ -12,6 +12,7 @@ country_event = {
 	option = {
 		name = USA_civil_war.1.a
 		set_global_flag  = usa_civil_war_MOD
+		add_named_threat = { threat = 25 name = USA_civil_war_threat } # napięcie światowe +25 (łącznie)
 		357 = {
 		add_core_of = NWE
 		}
