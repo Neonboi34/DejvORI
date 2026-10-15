@@ -1,5 +1,25 @@
 ideas = {
 	country = {
+		# ochotnicy z zewnątrz w polskiej wojnie domowej (TAR, EUR, ORI z fokusów)
+		POL_cw_volunteers = {
+			picture = generic_morale_bonus
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				OR = {
+					original_tag = TAR
+					original_tag = EUR
+					original_tag = ORI
+				}
+			}
+			modifier = {
+				send_volunteer_factor = 0.3
+				send_volunteers_tension = -0.8
+				send_volunteer_divisions_required = -0.5
+			}
+		}
+
 		POL_war = {
 			picture = RAJ_private_military_complex
 			allowed_civil_war = { always = yes }

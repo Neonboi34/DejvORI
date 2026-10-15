@@ -414,6 +414,8 @@ focus_tree = {
 
 		completion_reward = {
 		add_political_power = -30
+		set_rule = { can_send_volunteers = yes }
+		add_ideas = POL_cw_volunteers
 		PLA = {
 				add_manpower = 10000
 				add_stability = 0.05

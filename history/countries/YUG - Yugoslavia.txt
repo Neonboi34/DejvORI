@@ -1,6 +1,6 @@
 ﻿capital = 107
 
-oob = "YUG_1936"
+oob = "YUG_2026" # YUG_1936 z gry z obciętym sprzętem
 
 set_technology = {
 	tech_support = 1		

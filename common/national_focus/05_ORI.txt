@@ -27,6 +27,8 @@ focus_tree = {
 		ORI_war_decision_level = 0
 }
 add_ideas = ORI_ori20
+set_rule = { can_send_volunteers = yes }
+add_ideas = POL_cw_volunteers
 
 set_variable = {
 	var = ORI_progress

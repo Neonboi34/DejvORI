@@ -549,6 +549,8 @@ focus_tree = {
 
 		completion_reward = {
 			set_country_flag = TAR_backs_BOR
+			set_rule = { can_send_volunteers = yes }
+			add_ideas = POL_cw_volunteers
 			send_equipment = {
 				equipment = infantry_equipment
 				amount = 1000

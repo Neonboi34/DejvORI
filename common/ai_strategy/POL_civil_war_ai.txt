@@ -269,3 +269,77 @@ POL_civil_war_hunt_BOR = {
 		value = 150
 	}
 }
+
+# TAR: ochotnicy dla BOR w polskiej wojnie domowej (fokus TAR_badgers_stick_together)
+POL_cw_volunteers_TAR = {
+	allowed = { original_tag = TAR }
+	enable = {
+		has_completed_focus = TAR_badgers_stick_together
+		country_exists = BOR
+		BOR = { has_war = yes }
+		NOT = { has_war_with = BOR }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "BOR"
+		value = 500
+	}
+	ai_strategy = {
+		type = support
+		id = "BOR"
+		value = 200
+	}
+}
+
+# EUR: ochotnicy dla PLA w polskiej wojnie domowej (fokus EUR_focus_19)
+POL_cw_volunteers_EUR = {
+	allowed = { original_tag = EUR }
+	enable = {
+		has_completed_focus = EUR_focus_19
+		country_exists = PLA
+		PLA = { has_war = yes }
+		NOT = { has_war_with = PLA }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "PLA"
+		value = 500
+	}
+	ai_strategy = {
+		type = support
+		id = "PLA"
+		value = 200
+	}
+	ai_strategy = {
+		type = send_lend_lease_desire
+		id = "PLA"
+		value = 200
+	}
+}
+
+# ORI: ochotnicy dla WSC w polskiej wojnie domowej (fokus ORI_focus_1)
+POL_cw_volunteers_ORI = {
+	allowed = { original_tag = ORI }
+	enable = {
+		has_completed_focus = ORI_focus_1
+		country_exists = WSC
+		WSC = { has_war = yes }
+		NOT = { has_war_with = WSC }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "WSC"
+		value = 500
+	}
+	ai_strategy = {
+		type = support
+		id = "WSC"
+		value = 200
+	}
+}
