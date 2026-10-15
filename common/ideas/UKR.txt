@@ -1,0 +1,101 @@
+ideas = {
+	country = {
+		# z fokusu UKR_socialism_without_steam
+		UKR_free_socialism = {
+			picture = AST_australian_culture_investments
+			allowed = {
+				original_tag = UKR
+			}
+			modifier = {
+				political_power_factor = 0.10
+				stability_factor = 0.05
+				communism_drift = 0.03
+			}
+		}
+
+		# z fokusu UKR_stefania
+		UKR_eurovision_spirit = {
+			picture = CHI_new_culture_movement
+			allowed = {
+				original_tag = UKR
+			}
+			modifier = {
+				stability_factor = 0.05
+				war_support_factor = 0.05
+			}
+		}
+
+		# z fokusu UKR_it_army
+		UKR_it_army_idea = {
+			picture = generic_research_bonus
+			allowed = {
+				original_tag = UKR
+			}
+			modifier = {
+				research_speed_factor = 0.07
+				encryption_factor = 0.25
+			}
+		}
+
+		# z fokusu UKR_borscht_is_ours
+		UKR_borscht = {
+			picture = generic_production_bonus
+			allowed = {
+				original_tag = UKR
+			}
+			modifier = {
+				consumer_goods_factor = -0.05
+				stability_factor = 0.03
+			}
+		}
+
+		# z fokusu UKR_territorial_defense
+		UKR_territorial_defense_idea = {
+			picture = generic_fortify_the_borders
+			allowed = {
+				original_tag = UKR
+			}
+			modifier = {
+				conscription = 0.02
+				army_core_defence_factor = 0.10
+			}
+		}
+
+		# z fokusu UKR_cossack_host
+		UKR_cossack_host_idea = {
+			picture = generic_infantry_bonus
+			allowed = {
+				original_tag = UKR
+			}
+			modifier = {
+				army_org_factor = 0.05
+				army_morale_factor = 0.10
+			}
+		}
+
+		# z fokusu UKR_galician_potion
+		UKR_galician_potion_idea = {
+			picture = generic_morale_bonus
+			allowed = {
+				original_tag = UKR
+			}
+			modifier = {
+				army_attack_factor = 0.08
+				army_defence_factor = 0.05
+			}
+		}
+
+		# z fokusu UKR_one_ukraine
+		UKR_one_ukraine_idea = {
+			picture = generic_production_bonus
+			allowed = {
+				original_tag = UKR
+			}
+			modifier = {
+				stability_factor = 0.10
+				industrial_capacity_factory = 0.10
+				political_power_factor = 0.10
+			}
+		}
+	}
+}

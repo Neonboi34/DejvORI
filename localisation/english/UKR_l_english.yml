@@ -1,0 +1,86 @@
+﻿l_english:
+ # Ukraina (UKR): drzewko fokusów, idee i eventy
+
+ # Start
+ UKR_village_that_would_not_fall: "The Village That Would Not Fall"
+ UKR_village_that_would_not_fall_desc: "The year is 2026. All of Ukraine is occupied by Cyberentropia... All? No! One region of indomitable Galicians still holds out against the steam-powered invader.\n\nLviv never fell. The coffee never stopped. The government that fled here with three laptops and a flag is still the only one that matters."
+
+ # Polityka
+ UKR_socialism_without_steam: "Socialism Without Steam"
+ UKR_socialism_without_steam_desc: "Cyberentropia calls its regime the future: steam boilers bolted to fibre optics, commissars streaming propaganda at 4K. Our socialism is older, poorer and actually free. Nobody is ever forced to install the state app."
+ UKR_letter_to_the_cyber_sultan: "Letter to the Cyber Sultan"
+ UKR_letter_to_the_cyber_sultan_desc: "Three hundred years ago the Zaporozhian Cossacks answered the Sultan's ultimatum with a letter so rude it became a famous painting. Entropia's ultimatum arrived by email. Our reply is being drafted by the entire country at once, and it is somehow even worse."
+ UKR_government_in_exile: "Government in Exile"
+ UKR_government_in_exile_desc: "We are the legitimate government of Ukraine, we just happen to fit into one region and a very crowded Lviv café. The ministries meet daily. The Ministry of Defence has the corner table by the window."
+ UKR_stefania: "Stefania"
+ UKR_stefania_desc: "A folk band from Kalush put on pink bucket hats and won Eurovision with a song about mum. Half of Europe cried. The other half started learning the lyrics. Morale has never been higher."
+ UKR_chernivtsi_calls_home: "Chernivtsi Calls Home"
+ UKR_chernivtsi_calls_home_desc: "When the Balkans fell apart, Bukovina quietly slipped out of Romania and has been sitting alone on its hill ever since, minding its own business. We send a polite invitation. Bukovinians are Ukrainians too, they just have nicer architecture."
+ UKR_chernivtsi_calls_home_tt: "§YBukovina§! receives an offer to join Ukraine. If it refuses, we may get a §Rwar goal§! against it."
+
+ # Gospodarka
+ UKR_lviv_coffee_economy: "Lviv Coffee Economy"
+ UKR_lviv_coffee_economy_desc: "The entire economy of free Ukraine runs on coffee, chocolate and tourists who came for one weekend and never left. It turns out this is enough to build a factory. Two, actually."
+ UKR_tractor_brigades: "Tractor Brigades"
+ UKR_tractor_brigades_desc: "Cyberentropia's steam tanks keep breaking down in the mud. Ukrainian farmers keep towing them home. The State Tax Service has officially ruled that a captured tank does not need to be declared as income."
+ UKR_arms_workshops: "Arms Workshops of Galicia"
+ UKR_arms_workshops_desc: "Every garage in Lviv now produces something that shoots. Every second garage produces something that flies. The neighbours have stopped complaining about the noise."
+ UKR_army_of_drones: "Army of Drones"
+ UKR_army_of_drones_desc: "A crowdfunding campaign, a few thousand volunteers and a warehouse full of hobby drones. The steam machines of Cyberentropia can see us coming. They just can't do anything about it."
+ UKR_it_army: "IT Army"
+ UKR_it_army_desc: "Three hundred thousand programmers volunteered to fight on the digital front. Entropia's servers run on steam and spite. Ours run on energy drinks, and they are faster."
+ UKR_borscht_is_ours: "Borscht Is Ours"
+ UKR_borscht_is_ours_desc: "UNESCO has confirmed it: borscht is Ukrainian cultural heritage. Cyberentropia filed an appeal. The appeal was rejected. A national holiday has been declared."
+
+ # Wojsko
+ UKR_territorial_defense: "Territorial Defence"
+ UKR_territorial_defense_desc: "Accountants, baristas, tattoo artists and one retired opera singer have signed up for the Territorial Defence Forces. Every street has a commander. Every commander has a group chat."
+ UKR_saint_javelin: "Saint Javelin"
+ UKR_saint_javelin_desc: "Patron saint of anti-tank warfare, depicted holding a launcher instead of a cross. Her icon is printed on stickers, flags and the helmets of every recruit. Steam tanks hate this one trick."
+ UKR_ghost_of_kyiv: "The Ghost of Kyiv"
+ UKR_ghost_of_kyiv_desc: "Nobody knows who he is. Nobody knows if he is real. Every soldier swears they saw him at least twice. Morale does not care about details."
+ UKR_cossack_host: "The New Cossack Host"
+ UKR_cossack_host_desc: "We revive the traditions of the Zaporozhian Sich: free soldiers, elected officers, impressive moustaches. The moustaches are optional. Mostly."
+ UKR_galician_potion: "The Galician Potion"
+ UKR_galician_potion_desc: "Every legend of a village that resisted an empire has a magic potion. Ours is a family recipe of horilka, honey and pepper. The druid of Lviv refuses to share the exact proportions."
+
+ # Wyzwolenie
+ UKR_liberate_the_east: "Liberate the East"
+ UKR_liberate_the_east_desc: "Kyiv, Odesa, Vinnytsia, Zhytomyr: our cities live under a puppet regime that answers to Entropia. The tractors are fuelled, the drones are charged and the coffee is strong. Ukraine goes home."
+ UKR_cyber_warship_go_fuck_yourself: "Cyber Warship, Go Fuck Yourself"
+ UKR_cyber_warship_go_fuck_yourself_desc: "The puppet is gone. Only its master remains. Entropia sent an ultimatum demanding immediate surrender. Our reply fits on a postage stamp, and we printed it on one."
+ UKR_one_ukraine: "One Ukraine"
+ UKR_one_ukraine_desc: "From Lviv to Kharkiv, from Chernihiv to Odesa, every Ukrainian city is free again. The village that would not fall has become a nation that cannot be conquered."
+ UKR_one_ukraine_tt: "We own every state that is a §Ycore of Ukraine§!"
+
+ # Idee
+ UKR_free_socialism: "Free Socialism"
+ UKR_free_socialism_desc: "Socialism without the boilers, without the commissars and without the mandatory state app."
+ UKR_eurovision_spirit: "Eurovision Spirit"
+ UKR_eurovision_spirit_desc: "Pink bucket hats are now part of the official uniform."
+ UKR_it_army_idea: "IT Army"
+ UKR_it_army_idea_desc: "Three hundred thousand volunteers, one shared repository, zero code reviews."
+ UKR_borscht: "Borscht Is Ours"
+ UKR_borscht_desc: "UNESCO said so."
+ UKR_territorial_defense_idea: "Territorial Defence Forces"
+ UKR_territorial_defense_idea_desc: "Every street has a commander. Every commander has a group chat."
+ UKR_cossack_host_idea: "The New Cossack Host"
+ UKR_cossack_host_idea_desc: "Free soldiers, elected officers, impressive moustaches."
+ UKR_galician_potion_idea: "The Galician Potion"
+ UKR_galician_potion_idea_desc: "Horilka, honey, pepper and a secret ingredient the druid of Lviv will take to his grave."
+ UKR_one_ukraine_idea: "One Ukraine"
+ UKR_one_ukraine_idea_desc: "The village that would not fall became a nation that cannot be conquered."
+
+ # Eventy: Bukowina
+ UKR.1.t: "A Letter from Lviv"
+ UKR.1.d: "An envelope arrived from the Ukrainian government in exile. Inside: a polite invitation to join Ukraine, a box of Lviv chocolate and a photo of a very large army standing very politely next to our border.\n\nWe have been neutral for years. Neutral is comfortable. But the chocolate is really good."
+ UKR.1.a: "fine, we're coming home"
+ UKR.1.a_tt: "[FROM.GetName] §Yannexes§! us together with our army."
+ UKR.1.b: "we like being alone on our hill"
+ UKR.2.t: "Bukovina Comes Home"
+ UKR.2.d: "[FROM.GetName] has accepted our invitation. Chernivtsi is Ukrainian again, and its university, the prettiest building in the country, now hosts the Ministry of Coffee."
+ UKR.2.a: "welcome back, Bukovina"
+ UKR.3.t: "Bukovina Says No"
+ UKR.3.d: "[FROM.GetName] returned our chocolate unopened, with a note: 'Thanks, but no thanks.' The note was written in very good Ukrainian, which somehow makes it worse."
+ UKR.3.a: "then we'll come and get them"
+ UKR.3.b: "leave them alone on their hill"

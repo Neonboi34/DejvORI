@@ -1,0 +1,70 @@
+add_namespace = UKR
+
+# Bukowina dostaje zaproszenie od Ukrainy (FROM = UKR, z fokusu UKR_chernivtsi_calls_home)
+country_event = {
+	id = UKR.1
+	title = UKR.1.t
+	desc = UKR.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	# zgoda: Ukraina anektuje Bukowinę
+	option = {
+		name = UKR.1.a
+		custom_effect_tooltip = UKR.1.a_tt
+		hidden_effect = {
+			FROM = { country_event = { id = UKR.2 } }
+			FROM = {
+				annex_country = {
+					target = ROOT
+					transfer_troops = yes
+				}
+			}
+		}
+		ai_chance = { base = 70 }
+	}
+
+	# odmowa: Ukraina dostaje cel wojny
+	option = {
+		name = UKR.1.b
+		FROM = { country_event = { id = UKR.3 } }
+		ai_chance = { base = 30 }
+	}
+}
+
+# Bukowina się zgodziła
+country_event = {
+	id = UKR.2
+	title = UKR.2.t
+	desc = UKR.2.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = UKR.2.a
+		add_stability = 0.03
+	}
+}
+
+# Bukowina odmówiła (FROM = BUC)
+country_event = {
+	id = UKR.3
+	title = UKR.3.t
+	desc = UKR.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = UKR.3.a
+		create_wargoal = {
+			type = annex_everything
+			target = FROM
+		}
+		ai_chance = { base = 80 }
+	}
+	option = {
+		name = UKR.3.b
+		add_political_power = 50
+		ai_chance = { base = 20 }
+	}
+}

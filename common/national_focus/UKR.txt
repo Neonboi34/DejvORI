@@ -1,24 +1,497 @@
+# Ukraina (UKR): rząd na uchodźstwie we Lwowie, wolny socjalizm; cel: pokonać Cyberentropię i zjednoczyć Ukrainę
+# Gałęzie: polityka (x 1-3), gospodarka (x 5-7), wojsko (x 9-11), wyzwolenie (x 8, na dole)
 focus_tree = {
-    id = UKR_focus_tree
+	id = UKR_focus_tree
 
-    country = {
-        factor = 0
-        modifier = {
-            add = 10
-            original_tag = UKR
-        }
-    }
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			original_tag = UKR
+		}
+	}
 
-    focus = {
-        id = UKR_test_focus
-        icon = GFX_goal_generic_political_pressure
-        x = 0
-        y = 0
+	continuous_focus_position = { x = 50 y = 1200 }
 
-        cost = 1
+	# ===== Start =====
+	focus = {
+		id = UKR_village_that_would_not_fall
+		icon = GFX_focus_generic_government_in_exile
+		x = 7
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
-        completion_reward = {
-            add_political_power = 50
-        }
-    }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# ===== Polityka (x 1-3) =====
+	focus = {
+		id = UKR_socialism_without_steam
+		icon = GFX_focus_FIN_pragmatic_socialism
+		x = 2
+		y = 1
+		cost = 7
+		prerequisite = { focus = UKR_village_that_would_not_fall }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_ideas = UKR_free_socialism
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = UKR_letter_to_the_cyber_sultan
+		icon = GFX_goal_generic_propaganda
+		x = 1
+		y = 2
+		cost = 7
+		prerequisite = { focus = UKR_socialism_without_steam }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_war_support = 0.10
+			add_political_power = 25
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = UKR_government_in_exile
+		icon = GFX_goal_generic_political_pressure
+		x = 3
+		y = 2
+		cost = 7
+		prerequisite = { focus = UKR_socialism_without_steam }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.05
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = UKR_stefania
+		icon = GFX_focus_JAP_fund_propaganda_films
+		x = 1
+		y = 3
+		cost = 7
+		prerequisite = { focus = UKR_letter_to_the_cyber_sultan }
+		search_filters = { FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_ideas = UKR_eurovision_spirit
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# Bukowina: zaproszenie (event UKR.1), po odmowie cel wojny (UKR.2)
+	focus = {
+		id = UKR_chernivtsi_calls_home
+		icon = GFX_focus_generic_annex_country
+		x = 3
+		y = 3
+		cost = 7
+		prerequisite = { focus = UKR_government_in_exile }
+		available = {
+			country_exists = BUC
+			NOT = { has_war_with = BUC }
+			BUC = { is_subject = no }
+		}
+		bypass = {
+			NOT = { country_exists = BUC }
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			custom_effect_tooltip = UKR_chernivtsi_calls_home_tt
+			BUC = { country_event = { id = UKR.1 days = 1 } }
+		}
+
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	# ===== Gospodarka (x 5-7) =====
+	focus = {
+		id = UKR_lviv_coffee_economy
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 6
+		y = 1
+		cost = 7
+		prerequisite = { focus = UKR_village_that_would_not_fall }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = UKR_tractor_brigades
+		icon = GFX_focus_generic_modernizing_agriculture
+		x = 5
+		y = 2
+		cost = 7
+		prerequisite = { focus = UKR_lviv_coffee_economy }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 1500
+				producer = UKR
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 200
+				producer = UKR
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = UKR_arms_workshops
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 7
+		y = 2
+		cost = 7
+		prerequisite = { focus = UKR_lviv_coffee_economy }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = UKR_army_of_drones
+		icon = GFX_focus_generic_radio_communication
+		x = 5
+		y = 3
+		cost = 7
+		prerequisite = { focus = UKR_tractor_brigades }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = UKR_army_of_drones
+				bonus = 0.5
+				uses = 2
+				category = electronics
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = UKR_it_army
+		icon = GFX_focus_generic_socialist_science
+		x = 7
+		y = 3
+		cost = 7
+		prerequisite = { focus = UKR_arms_workshops }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_ideas = UKR_it_army_idea
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = UKR_borscht_is_ours
+		icon = GFX_focus_generic_agricultural_subsidies
+		x = 6
+		y = 4
+		cost = 7
+		prerequisite = { focus = UKR_army_of_drones }
+		prerequisite = { focus = UKR_it_army }
+		search_filters = { FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_ideas = UKR_borscht
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# ===== Wojsko (x 9-11) =====
+	focus = {
+		id = UKR_territorial_defense
+		icon = GFX_goal_generic_defence
+		x = 10
+		y = 1
+		cost = 7
+		prerequisite = { focus = UKR_village_that_would_not_fall }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_ideas = UKR_territorial_defense_idea
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = UKR_saint_javelin
+		icon = GFX_focus_generic_anti_tank_guns
+		x = 9
+		y = 2
+		cost = 7
+		prerequisite = { focus = UKR_territorial_defense }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = UKR_saint_javelin
+				bonus = 0.75
+				uses = 2
+				category = artillery
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 500
+				producer = UKR
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = UKR_ghost_of_kyiv
+		icon = GFX_focus_generic_air_research_boost
+		x = 11
+		y = 2
+		cost = 7
+		prerequisite = { focus = UKR_territorial_defense }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			army_experience = 25
+			add_war_support = 0.05
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = UKR_cossack_host
+		icon = GFX_focus_AUS_properly_trained_militias
+		x = 10
+		y = 3
+		cost = 7
+		prerequisite = { focus = UKR_saint_javelin }
+		prerequisite = { focus = UKR_ghost_of_kyiv }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			add_ideas = UKR_cossack_host_idea
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = UKR_galician_potion
+		icon = GFX_goal_generic_army_doctrines
+		x = 10
+		y = 4
+		cost = 7
+		prerequisite = { focus = UKR_cossack_host }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			add_ideas = UKR_galician_potion_idea
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# ===== Wyzwolenie (x 8) =====
+	focus = {
+		id = UKR_liberate_the_east
+		icon = GFX_focus_HUN_the_kingdom_of_ukraine
+		x = 8
+		y = 5
+		cost = 10
+		prerequisite = { focus = UKR_galician_potion }
+		prerequisite = { focus = UKR_borscht_is_ours }
+		available = {
+			country_exists = UKS
+			NOT = { has_war_with = UKS }
+		}
+		bypass = {
+			NOT = { country_exists = UKS }
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			every_state = {
+				limit = { is_owned_by = UKS }
+				add_claim_by = ROOT
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = UKS
+			}
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = UKR_cyber_warship_go_fuck_yourself
+		icon = GFX_focus_attack_soviet
+		x = 8
+		y = 6
+		cost = 10
+		prerequisite = { focus = UKR_liberate_the_east }
+		available = {
+			NOT = { country_exists = UKS }
+			country_exists = SOV
+			NOT = { has_war_with = SOV }
+		}
+		bypass = {
+			NOT = { country_exists = SOV }
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			every_state = {
+				limit = {
+					is_core_of = ROOT
+					is_owned_by = SOV
+				}
+				add_claim_by = ROOT
+			}
+			create_wargoal = {
+				type = topple_government
+				target = SOV
+			}
+			add_war_support = 0.10
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = UKR_one_ukraine
+		icon = GFX_goal_generic_national_unity
+		x = 8
+		y = 7
+		cost = 10
+		prerequisite = { focus = UKR_cyber_warship_go_fuck_yourself }
+		available = {
+			NOT = { country_exists = UKS }
+			custom_trigger_tooltip = {
+				tooltip = UKR_one_ukraine_tt
+				NOT = {
+					any_state = {
+						is_core_of = ROOT
+						NOT = { is_owned_by = ROOT }
+					}
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			every_owned_state = {
+				limit = { is_core_of = UKS }
+				add_core_of = ROOT
+			}
+			add_ideas = UKR_one_ukraine_idea
+			add_stability = 0.10
+			add_political_power = 100
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	# stary fokus testowy, zastąpiony drzewkiem
+	# focus = {
+	#     id = UKR_test_focus
+	#     icon = GFX_goal_generic_political_pressure
+	#     x = 0
+	#     y = 0
+	#     cost = 1
+	#     completion_reward = {
+	#         add_political_power = 50
+	#     }
+	# }
 }
