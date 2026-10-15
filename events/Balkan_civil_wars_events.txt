@@ -1,3 +1,4 @@
+# Nie nazywać Debug_events.txt: vanilla ma debug_events.txt i gra wczytywała plik 2x (konflikt ID eventów)
 add_namespace = Fabularne
 add_namespace = YUG_civil_war
 add_namespace = ROM_civil_war
