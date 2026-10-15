@@ -1,6 +1,6 @@
 ideas = {
 	country = {
-		# blokada edycji szablonów dywizji na czas wojny domowej USA (dawana w USA_civil_war.1)
+		# blokada edycji szablonów dywizji na czas wojny domowej USA, tylko AI (dawana w USA_civil_war.1)
 		USA_civil_war_template_lock = {
 			picture = generic_army_problems
 			allowed_civil_war = { always = yes }
@@ -21,9 +21,12 @@ ideas = {
 				custom_modifier_tooltip = USA_civil_war_template_lock_tt
 			}
 			on_add = {
-				country_lock_all_division_template = {
-					is_locked = yes
-					desc = USA_civil_war_template_lock_reason
+				if = {
+					limit = { is_ai = yes } # gracz nie dostaje blokady
+					country_lock_all_division_template = {
+						is_locked = yes
+						desc = USA_civil_war_template_lock_reason
+					}
 				}
 			}
 			on_remove = {

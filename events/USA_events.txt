@@ -686,9 +686,12 @@ country_event = {
 			add_ideas = USA_civil_war_minor
 		}
 
-		# blokada szablonów dla wszystkich watażków
+		# blokada szablonów tylko dla watażków AI, gracz edytuje dowolnie
 		every_country = {
-			limit = { is_USA_civil_war_warlord = yes }
+			limit = {
+				is_USA_civil_war_warlord = yes
+				is_ai = yes
+			}
 			add_ideas = USA_civil_war_template_lock
 		}
 
