@@ -23,3 +23,28 @@ DEJ_annex_baddies = {
 	}
 }
 
+
+# ochotnicy dla ZUL w polskiej wojnie domowej (idea DEJ_vol z DEJ_focus_108)
+DEJ_volunteers_ZUL = {
+
+	allowed = { original_tag = DEJ }
+	enable = {
+		has_idea = DEJ_vol
+		country_exists = ZUL
+		ZUL = { has_war = yes }
+		NOT = { has_war_with = ZUL }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "ZUL"
+		value = 500
+	}
+
+	ai_strategy = {
+		type = support
+		id = "ZUL"
+		value = 200
+	}
+}
