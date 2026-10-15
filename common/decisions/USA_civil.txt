@@ -713,13 +713,25 @@ USA_civil = {
 			NOT = { NE_owns_east = yes }
 		}
 		available = {
-			NE_owns_home_sector = yes
-			NOT = { has_country_flag = NE_invasion_pending }
-			NOT = { NE_at_war_in_region = yes }
-			any_country = {
-				is_NE_warlord = yes
-				NOT = { tag = ROOT }
-				any_owned_state = { is_NE_east_state = yes }
+			custom_trigger_tooltip = {
+				tooltip = NE_tt_home_sector
+				NE_owns_home_sector = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = USA_tt_no_pending
+				NOT = { has_country_flag = NE_invasion_pending }
+			}
+			custom_trigger_tooltip = {
+				tooltip = NE_tt_no_region_war
+				NOT = { NE_at_war_in_region = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = NE_tt_rival_in_east
+				any_country = {
+					is_NE_warlord = yes
+					NOT = { tag = ROOT }
+					any_owned_state = { is_NE_east_state = yes }
+				}
 			}
 		}
 		cost = 25
@@ -770,13 +782,25 @@ USA_civil = {
 			NOT = { NE_owns_north = yes }
 		}
 		available = {
-			NE_owns_home_sector = yes
-			NOT = { has_country_flag = NE_invasion_pending }
-			NOT = { NE_at_war_in_region = yes }
-			any_country = {
-				is_NE_warlord = yes
-				NOT = { tag = ROOT }
-				any_owned_state = { is_NE_north_state = yes }
+			custom_trigger_tooltip = {
+				tooltip = NE_tt_home_sector
+				NE_owns_home_sector = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = USA_tt_no_pending
+				NOT = { has_country_flag = NE_invasion_pending }
+			}
+			custom_trigger_tooltip = {
+				tooltip = NE_tt_no_region_war
+				NOT = { NE_at_war_in_region = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = NE_tt_rival_in_north
+				any_country = {
+					is_NE_warlord = yes
+					NOT = { tag = ROOT }
+					any_owned_state = { is_NE_north_state = yes }
+				}
 			}
 		}
 		cost = 25
@@ -827,13 +851,25 @@ USA_civil = {
 			NOT = { NE_owns_west = yes }
 		}
 		available = {
-			NE_owns_home_sector = yes
-			NOT = { has_country_flag = NE_invasion_pending }
-			NOT = { NE_at_war_in_region = yes }
-			any_country = {
-				is_NE_warlord = yes
-				NOT = { tag = ROOT }
-				any_owned_state = { is_NE_west_state = yes }
+			custom_trigger_tooltip = {
+				tooltip = NE_tt_home_sector
+				NE_owns_home_sector = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = USA_tt_no_pending
+				NOT = { has_country_flag = NE_invasion_pending }
+			}
+			custom_trigger_tooltip = {
+				tooltip = NE_tt_no_region_war
+				NOT = { NE_at_war_in_region = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = NE_tt_rival_in_west
+				any_country = {
+					is_NE_warlord = yes
+					NOT = { tag = ROOT }
+					any_owned_state = { is_NE_west_state = yes }
+				}
 			}
 		}
 		cost = 25
@@ -886,7 +922,10 @@ USA_civil = {
 			}
 		}
 		available = {
-			NE_owns_east = yes
+			custom_trigger_tooltip = {
+				tooltip = NE_tt_owns_east
+				NE_owns_east = yes
+			}
 		}
 		cost = 50
 		complete_effect = {
@@ -909,7 +948,10 @@ USA_civil = {
 			}
 		}
 		available = {
-			NE_owns_north = yes
+			custom_trigger_tooltip = {
+				tooltip = NE_tt_owns_north
+				NE_owns_north = yes
+			}
 		}
 		cost = 50
 		complete_effect = {
@@ -932,7 +974,10 @@ USA_civil = {
 			}
 		}
 		available = {
-			NE_owns_west = yes
+			custom_trigger_tooltip = {
+				tooltip = NE_tt_owns_west
+				NE_owns_west = yes
+			}
 		}
 		cost = 50
 		complete_effect = {
@@ -953,9 +998,18 @@ USA_civil = {
 			NOT = { has_country_flag = NE_united }
 		}
 		available = {
-			NE_owns_east = yes
-			NE_owns_north = yes
-			NE_owns_west = yes
+			custom_trigger_tooltip = {
+				tooltip = NE_tt_owns_east
+				NE_owns_east = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = NE_tt_owns_north
+				NE_owns_north = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = NE_tt_owns_west
+				NE_owns_west = yes
+			}
 		}
 		cost = 25
 		fire_only_once = yes
@@ -989,7 +1043,10 @@ USA_civil = {
 			is_NE_warlord = yes # lista w NE_civil_war_triggers.txt
 		}
 		available = {
-			has_country_flag = NE_united
+			custom_trigger_tooltip = {
+				tooltip = NE_tt_united
+				has_country_flag = NE_united
+			}
 		}
 		cost = 50
 		fire_only_once = yes
@@ -1022,7 +1079,10 @@ USA_civil = {
 			is_EUS_major = yes
 		}
 		available = {
-			EUS_holds_washington = yes
+			custom_trigger_tooltip = {
+				tooltip = EUS_tt_washington
+				EUS_holds_washington = yes
+			}
 		}
 		cost = 25
 		fire_only_once = yes
@@ -1048,13 +1108,25 @@ USA_civil = {
 			NOT = { EUS_owns_region = yes }
 		}
 		available = {
-			EUS_north_secured = yes
-			NOT = { USA_at_war_with_warlord = yes }
-			NOT = { has_country_flag = EUS_invasion_pending }
-			any_country = {
-				is_USA_civil_war_warlord = yes
-				NOT = { tag = ROOT }
-				any_owned_state = { is_EUS_state = yes }
+			custom_trigger_tooltip = {
+				tooltip = EUS_tt_north_secured
+				EUS_north_secured = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = USA_tt_no_warlord_war
+				NOT = { USA_at_war_with_warlord = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = USA_tt_no_pending
+				NOT = { has_country_flag = EUS_invasion_pending }
+			}
+			custom_trigger_tooltip = {
+				tooltip = EUS_tt_rival_in_region
+				any_country = {
+					is_USA_civil_war_warlord = yes
+					NOT = { tag = ROOT }
+					any_owned_state = { is_EUS_state = yes }
+				}
 			}
 		}
 		cost = 25
@@ -1103,7 +1175,10 @@ USA_civil = {
 			NOT = { has_country_flag = EUS_united }
 		}
 		available = {
-			EUS_owns_region = yes
+			custom_trigger_tooltip = {
+				tooltip = EUS_tt_owns_region
+				EUS_owns_region = yes
+			}
 		}
 		cost = 50
 		fire_only_once = yes
@@ -1146,7 +1221,10 @@ USA_civil = {
 			NOT = { has_country_flag = EUS_south_united }
 		}
 		available = {
-			EUS_owns_south = yes
+			custom_trigger_tooltip = {
+				tooltip = EUS_tt_owns_south
+				EUS_owns_south = yes
+			}
 		}
 		cost = 25
 		fire_only_once = yes
@@ -1185,13 +1263,25 @@ USA_civil = {
 			}
 		}
 		available = {
-			EUS_holds_washington = yes
-			NOT = { USA_at_war_with_warlord = yes }
-			NOT = { has_country_flag = EUS_invasion_pending }
-			any_country = {
-				is_NE_warlord = yes
-				NOT = { original_tag = IRF }
-				any_owned_state = { is_NE_state = yes }
+			custom_trigger_tooltip = {
+				tooltip = EUS_tt_washington
+				EUS_holds_washington = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = USA_tt_no_warlord_war
+				NOT = { USA_at_war_with_warlord = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = USA_tt_no_pending
+				NOT = { has_country_flag = EUS_invasion_pending }
+			}
+			custom_trigger_tooltip = {
+				tooltip = EUS_tt_ne_targets
+				any_country = {
+					is_NE_warlord = yes
+					NOT = { original_tag = IRF }
+					any_owned_state = { is_NE_state = yes }
+				}
 			}
 		}
 		cost = 25
@@ -1249,7 +1339,10 @@ USA_civil = {
 			country_exists = FED
 		}
 		available = {
-			has_country_flag = NE_united
+			custom_trigger_tooltip = {
+				tooltip = NE_tt_united
+				has_country_flag = NE_united
+			}
 			NOT = { has_war_with = FED }
 		}
 		cost = 0
