@@ -1250,7 +1250,7 @@ USA_civil = {
 	}
 
 	# władca Waszyngtonu (albo CSA po pokonaniu północy) idzie na Nową Anglię
-	# Iron Front jest oszczędzany i daje dostęp wojskowy
+	# tylko FED oszczędza Iron Front i dostaje od niego dostęp wojskowy; WEE, DET i CSA biją też IRF
 	EUS_invade_new_england = {
 		icon = GFX_decision_generic_military
 		visible = {
@@ -1279,7 +1279,10 @@ USA_civil = {
 				tooltip = EUS_tt_ne_targets
 				any_country = {
 					is_NE_warlord = yes
-					NOT = { original_tag = IRF }
+					OR = {
+						NOT = { original_tag = IRF }
+						ROOT = { NOT = { original_tag = FED } }
+					}
 					any_owned_state = { is_NE_state = yes }
 				}
 			}
@@ -1292,7 +1295,12 @@ USA_civil = {
 				limit = {
 					is_NE_state = yes
 					NOT = { is_owned_by = ROOT }
-					NOT = { OWNER = { original_tag = IRF } }
+					NOT = {
+						AND = {
+							ROOT = { original_tag = FED }
+							OWNER = { original_tag = IRF }
+						}
+					}
 				}
 				add_claim_by = ROOT
 			}
@@ -1300,10 +1308,17 @@ USA_civil = {
 		}
 		remove_effect = {
 			clr_country_flag = EUS_invasion_pending
-			custom_effect_tooltip = EUS_invade_new_england_tt
+			if = {
+				limit = { original_tag = FED }
+				custom_effect_tooltip = EUS_invade_new_england_tt
+			}
+			else = {
+				custom_effect_tooltip = EUS_invade_new_england_all_tt
+			}
 			hidden_effect = {
 				if = {
 					limit = {
+						original_tag = FED
 						country_exists = IRF
 						NOT = { has_war_with = IRF }
 					}
@@ -1312,7 +1327,10 @@ USA_civil = {
 				every_country = {
 					limit = {
 						is_NE_warlord = yes
-						NOT = { original_tag = IRF }
+						OR = {
+							NOT = { original_tag = IRF }
+							ROOT = { NOT = { original_tag = FED } }
+						}
 						NOT = { tag = ROOT }
 						NOT = { has_war_with = ROOT }
 						any_owned_state = { is_NE_state = yes }

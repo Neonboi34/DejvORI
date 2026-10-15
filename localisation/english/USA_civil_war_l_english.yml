@@ -123,7 +123,7 @@
  EUS_unite_south: "Rally the Old South"
  EUS_unite_south_desc: "The Confederacy fell, and somehow it was us who did it. Every state from Carolina to Mississippi is ours now. Time to make that permanent before someone in a bigger uniform shows up."
  EUS_invade_new_england: "Pacify New England"
- EUS_invade_new_england_desc: "Up north, ten warlords are still fighting over lobster traps, Turnpike tolls and a 4chan board. Washington has had enough. The Iron Front will open its roads for us. Everyone else gets the boot."
+ EUS_invade_new_england_desc: "Up north, ten warlords are still fighting over lobster traps, Turnpike tolls and a 4chan board. Washington has had enough. If we are the Federation, the Iron Front will open its roads for us. If we are not, the Iron Front is just one more warlord in the way."
  EUS_invade_new_england_tt: "We declare war on every New England warlord except the §YIron Front§!, which grants us §Gmilitary access§!."
  IRF_join_FED: "Return to the Federation"
  IRF_join_FED_desc: "We won New England with Federal tanks and Federal paint jobs. The Iron Front was always the Federation's fist. Maybe it's time the fist rejoined the arm."
@@ -151,5 +151,5 @@
  EUS_tt_owns_region: "We control every state of the §Yeastern region§!"
  EUS_tt_owns_south: "We control every §Ystarting state of the Confederacy§!"
  EUS_tt_rival_in_region: "Another American warlord still holds land in the §Yeastern region§!"
- EUS_tt_ne_targets: "A New England warlord other than the §YIron Front§! still holds land there"
-
+ EUS_tt_ne_targets: "A New England warlord we can attack still holds land there (the §YFederation§! spares the Iron Front)"
+ EUS_invade_new_england_all_tt: "We declare war on §Yevery New England warlord§!, the Iron Front included."
