@@ -17,6 +17,7 @@ set_technology = {
 
 add_ideas = {
 	Europa_union
+	YUG_stagnation # do rebelii Serbii
 }
 
 set_grand_doctrine = superior_firepower

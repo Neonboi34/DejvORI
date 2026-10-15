@@ -225,6 +225,7 @@ country_event = {
 		}
 		YUG = {
 		add_ideas = YUG_defend_1
+		remove_ideas = YUG_stagnation # koniec osłabienia przy rebelii Serbii
 		}
 		SER = {
 	transfer_state = 108
