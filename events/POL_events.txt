@@ -285,8 +285,69 @@ country_event = {
 			}
 		}
 
+		# chaos: idea + losowe zrywy co ~10 dni
+		every_country = {
+			limit = { is_POL_civil_war_faction = yes }
+			add_ideas = POL_war_chaos
+			country_event = {
+				id = POL_civil_war.3
+				days = 7
+				random_days = 4
+			}
+		}
+
 		ai_chance = {
 			base = 100
+		}
+	}
+}
+
+# polska wojna domowa: losowy chaos co ~10 dni (sprzęt, zrywy, ludzie, poparcie)
+country_event = {
+	id = POL_civil_war.3
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_war = yes }
+			random_list = {
+				30 = {
+					add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = 300
+						producer = POL
+					}
+				}
+				35 = {
+					add_timed_idea = {
+						idea = POL_war_surge
+						days = 14
+					}
+				}
+				20 = {
+					add_manpower = 3000
+				}
+				15 = {
+					add_war_support = 0.05
+				}
+			}
+		}
+		# koniec, gdy wojna wygrana i nie ma już wojny
+		if = {
+			limit = {
+				NOT = {
+					AND = {
+						has_global_flag = POL_civil_war_won_MOD
+						has_war = no
+					}
+				}
+			}
+			country_event = {
+				id = POL_civil_war.3
+				days = 8
+				random_days = 4
+			}
 		}
 	}
 }

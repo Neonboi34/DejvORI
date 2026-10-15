@@ -20,6 +20,7 @@ country_event = {
 			}
 		set_global_flag = POL_civil_war_won_MOD
 		clr_global_flag = poland_civil_war_weapons_MOD # koniec wojny: wyłącza AI, aneksję i decyzje proxy
+		remove_ideas = POL_war_chaos # koniec chaosu
 		if = {
 			limit = { original_tag = WSC }
 			news_event = { id = POL_cw_victory.21 hours = 1 }

@@ -21,5 +21,46 @@ ideas = {
 			}
 			ai_will_do = { factor = 1 }
 		}
+
+		# chaos w polskiej wojnie domowej: szybka wojna bez okopów (dawane w POL_civil_war.2)
+		POL_war_chaos = {
+			picture = SPR_subvert_soviet_control
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				is_POL_civil_war_faction = yes
+			}
+			modifier = {
+				offence = 0.20
+				defence = -0.15
+				army_speed_factor = 0.30
+				breakthrough_factor = 0.30
+				max_dig_in_factor = -0.75
+				dig_in_speed_factor = -0.5
+				army_org_regain = 0.25
+				land_reinforce_rate = 0.04
+				training_time_factor = -0.4
+				surrender_limit = -0.4 # POL_war daje +1, przez to wojna stała w miejscu
+				ai_focus_aggressive_factor = 1.5
+			}
+		}
+
+		# krótki zryw z losowego eventu POL_civil_war.3
+		POL_war_surge = {
+			picture = generic_morale_bonus
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				is_POL_civil_war_faction = yes
+			}
+			modifier = {
+				offence = 0.25
+				breakthrough_factor = 0.30
+				army_speed_factor = 0.25
+				army_org_factor = 0.15
+			}
+		}
 	}
 }
