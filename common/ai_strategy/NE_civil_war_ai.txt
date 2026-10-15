@@ -1008,3 +1008,44 @@ NE_civil_war_hunt_NRU = {
 	}
 }
 
+
+# NE w wojnie: dywizje idą na fronty z obecnymi wrogami, granice z krajami w pokoju dostają resztki
+NE_civil_war_focus_current_enemies = {
+	allowed = {
+		OR = {
+			original_tag = NWE
+			original_tag = VER
+			original_tag = ALM
+			original_tag = NEY
+			original_tag = CHV
+			original_tag = FRG
+			original_tag = HRD
+			original_tag = IRF
+			original_tag = KAP
+			original_tag = NRU
+		}
+	}
+	enable = {
+		has_global_flag = usa_civil_war_MOD
+		has_war = yes
+	}
+	abort_when_not_enabled = yes
+
+	# front z kimś, z kim jest pokój (scope = sąsiad, FROM = my)
+	ai_strategy = {
+		type = front_unit_request
+		country_trigger = {
+			NOT = { has_war_with = FROM }
+		}
+		value = -80
+	}
+
+	# front z obecnym wrogiem
+	ai_strategy = {
+		type = front_unit_request
+		country_trigger = {
+			has_war_with = FROM
+		}
+		value = 60
+	}
+}
