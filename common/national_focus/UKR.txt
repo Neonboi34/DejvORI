@@ -120,9 +120,10 @@ focus_tree = {
 			NOT = { has_war_with = BUC }
 			BUC = { is_subject = no }
 		}
-		bypass = {
-			NOT = { country_exists = BUC }
-		}
+		# wyłączone: bypass pomijał fokus na starcie, bo BUC powstaje dopiero w rozpadzie Rumunii
+		#bypass = {
+		#	NOT = { country_exists = BUC }
+		#}
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
