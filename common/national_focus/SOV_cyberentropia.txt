@@ -36,7 +36,7 @@ focus_tree = {
 		icon = GFX_focus_generic_self_management
 		x = 2
 		y = 1
-		cost = 7
+		cost = 5
 		prerequisite = { focus = CBE_boot_sequence }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -57,7 +57,7 @@ focus_tree = {
 		icon = GFX_goal_generic_consumer_goods
 		x = 4
 		y = 1
-		cost = 7
+		cost = 5
 		prerequisite = { focus = CBE_boot_sequence }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -118,7 +118,7 @@ focus_tree = {
 		icon = GFX_focus_generic_industrial_experts
 		x = 4
 		y = 3
-		cost = 7
+		cost = 5
 		prerequisite = { focus = CBE_uptime_doctrine }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -139,7 +139,7 @@ focus_tree = {
 		icon = GFX_goal_generic_army_doctrines
 		x = 0
 		y = 4
-		cost = 7
+		cost = 5
 		prerequisite = { focus = CBE_mandatory_backups }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -296,7 +296,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_civ_factory
 		x = 9
 		y = 1
-		cost = 7
+		cost = 5
 		prerequisite = { focus = CBE_steam_and_silicon }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
@@ -331,7 +331,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_infrastructure
 		x = 11
 		y = 1
-		cost = 7
+		cost = 5
 		prerequisite = { focus = CBE_steam_and_silicon }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
@@ -364,7 +364,7 @@ focus_tree = {
 		icon = GFX_focus_generic_coal_mining
 		x = 8
 		y = 2
-		cost = 7
+		cost = 5
 		prerequisite = { focus = CBE_boilers_for_data_centers }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
@@ -387,7 +387,7 @@ focus_tree = {
 		icon = GFX_focus_research
 		x = 10
 		y = 2
-		cost = 7
+		cost = 5
 		prerequisite = { focus = CBE_boilers_for_data_centers }
 		prerequisite = { focus = CBE_fibre_through_the_taiga }
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -417,7 +417,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_mil_factory
 		x = 12
 		y = 2
-		cost = 7
+		cost = 5
 		prerequisite = { focus = CBE_fibre_through_the_taiga }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
@@ -452,7 +452,7 @@ focus_tree = {
 		icon = GFX_focus_generic_modernize_industry
 		x = 9
 		y = 3
-		cost = 7
+		cost = 5
 		prerequisite = { focus = CBE_coal_powered_cloud focus = CBE_mirror_servers_in_siberia }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
@@ -470,7 +470,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_civilian
 		x = 11
 		y = 3
-		cost = 7
+		cost = 5
 		prerequisite = { focus = CBE_mirror_servers_in_siberia focus = CBE_samovar_industrial_complex }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
@@ -506,7 +506,7 @@ focus_tree = {
 		icon = GFX_goal_generic_radar
 		x = 13
 		y = 4
-		cost = 7
+		cost = 5
 		prerequisite = { focus = CBE_state_package_manager }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 
@@ -549,7 +549,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construction
 		x = 9
 		y = 5
-		cost = 7
+		cost = 5
 		prerequisite = { focus = CBE_steampunk_academy }
 		mutually_exclusive = { focus = CBE_stable_release_economy }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -568,7 +568,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construction2
 		x = 11
 		y = 5
-		cost = 7
+		cost = 5
 		prerequisite = { focus = CBE_steampunk_academy }
 		mutually_exclusive = { focus = CBE_rolling_release_economy }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -663,7 +663,7 @@ focus_tree = {
 		icon = GFX_goal_generic_army_tanks
 		x = 17
 		y = 1
-		cost = 7
+		cost = 5
 		prerequisite = { focus = CBE_parovoz_army }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 
@@ -694,7 +694,7 @@ focus_tree = {
 		icon = GFX_goal_generic_air_fighter
 		x = 19
 		y = 1
-		cost = 7
+		cost = 5
 		prerequisite = { focus = CBE_parovoz_army }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 
@@ -755,7 +755,7 @@ focus_tree = {
 		icon = GFX_focus_generic_steel
 		x = 20
 		y = 2
-		cost = 7
+		cost = 5
 		prerequisite = { focus = CBE_drone_operators_from_the_forum }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 
@@ -797,7 +797,7 @@ focus_tree = {
 		icon = GFX_goal_generic_army_artillery
 		x = 17
 		y = 3
-		cost = 7
+		cost = 5
 		prerequisite = { focus = CBE_commissar_sysadmins focus = CBE_mass_assault_with_ping }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 
@@ -941,7 +941,7 @@ focus_tree = {
 		icon = GFX_focus_generic_support_the_left_right
 		x = 23
 		y = 1
-		cost = 7
+		cost = 5
 		prerequisite = { focus = CBE_repository_of_republics }
 		bypass = {
 			NOT = { country_exists = UKS }
@@ -977,7 +977,7 @@ focus_tree = {
 		icon = GFX_goal_generic_trade
 		x = 25
 		y = 1
-		cost = 7
+		cost = 5
 		prerequisite = { focus = CBE_repository_of_republics }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -1006,7 +1006,7 @@ focus_tree = {
 		icon = GFX_focus_generic_hydroelectric_energy
 		x = 27
 		y = 1
-		cost = 7
+		cost = 5
 		prerequisite = { focus = CBE_repository_of_republics }
 		bypass = {
 			NOT = { country_exists = BLS }
@@ -1267,7 +1267,7 @@ focus_tree = {
 		icon = GFX_goal_generic_consumer_goods
 		x = 32
 		y = 1
-		cost = 7
+		cost = 5
 		prerequisite = { focus = CBE_wallpaper_of_wawel }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -1475,6 +1475,7 @@ focus_tree = {
 
 		completion_reward = {
 		add_ideas = CBE_open_source_diplomacy_idea
+		custom_effect_tooltip = CBE_unlock_usb_tt
 		}
 
 		ai_will_do = {
@@ -1502,16 +1503,26 @@ focus_tree = {
 			add_opinion_modifier = { target = BLS modifier = CBE_free_software }
 			reverse_add_opinion_modifier = { target = BLS modifier = CBE_free_software }
 		}
-		custom_effect_tooltip = CBE_dis_both_minus_5_tt
+		custom_effect_tooltip = CBE_dis_both_minus_10_tt
 		hidden_effect = {
 			set_temp_variable = { cbe_dc = 0 }
-			set_temp_variable = { cbe_dd = -5 }
+			set_temp_variable = { cbe_dd = -10 }
 			CBE_repo_apply_UKS = yes
 		}
 		hidden_effect = {
 			set_temp_variable = { cbe_dc = 0 }
-			set_temp_variable = { cbe_dd = -5 }
+			set_temp_variable = { cbe_dd = -10 }
 			CBE_repo_apply_BLS = yes
+		}
+		if = {
+			limit = {
+				country_exists = BLS
+				check_variable = { global.ori_belarus_influence > 4 }
+			}
+			custom_effect_tooltip = CBE_belarus_plus_5_from_ori_tt
+			add_to_variable = { global.sov_belarus_influence = 5 }
+			add_to_variable = { global.ori_belarus_influence = -5 }
+			CBE_belarus_repair = yes
 		}
 		}
 
@@ -1531,6 +1542,22 @@ focus_tree = {
 
 		completion_reward = {
 		if = {
+			limit = { is_in_faction = no }
+			set_rule = { can_create_factions = yes }
+			create_faction = CBE_lts_consortium
+		}
+		if = {
+			limit = {
+				is_faction_leader = yes
+				country_exists = UKS
+				UKS = {
+					is_subject_of = ROOT
+					is_in_faction = no
+				}
+			}
+			add_to_faction = UKS
+		}
+		if = {
 			limit = {
 				country_exists = UKS
 				UKS = { is_subject = no }
@@ -1539,10 +1566,80 @@ focus_tree = {
 		}
 		if = {
 			limit = {
+				is_faction_leader = yes
+				country_exists = BLS
+				BLS = {
+					is_subject_of = ROOT
+					is_in_faction = no
+				}
+			}
+			add_to_faction = BLS
+		}
+		if = {
+			limit = {
 				country_exists = BLS
 				BLS = { is_subject = no }
 			}
 			give_guarantee = BLS
+		}
+		custom_effect_tooltip = CBE_unlock_lts_tt
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CBE_enforce_the_license
+		icon = GFX_goal_generic_forceful_treaty
+		x = 35
+		y = 2
+		cost = 7
+		prerequisite = { focus = CBE_free_as_in_freedom }
+		available = {
+			country_exists = ORI
+			NOT = { has_war_with = ORI }
+			custom_trigger_tooltip = {
+				tooltip = CBE_ori_belarus_10_tt
+				check_variable = { global.ori_belarus_influence > 9 }
+			}
+		}
+		bypass = {
+			NOT = { country_exists = ORI }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		create_wargoal = {
+			type = topple_government
+			target = ORI
+		}
+		add_war_support = 0.05
+		}
+
+		ai_will_do = {
+			base = 3
+		}
+	}
+
+	focus = {
+		id = CBE_upstream_contributions
+		icon = GFX_focus_research
+		x = 37
+		y = 2
+		cost = 7
+		prerequisite = { focus = CBE_long_term_support_contracts }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+		add_ideas = CBE_upstream_contributions_idea
+		add_tech_bonus = {
+			name = CBE_upstream_contributions
+			bonus = 0.5
+			uses = 1
+			category = electronics
+			category = industry
 		}
 		}
 
@@ -1555,17 +1652,20 @@ focus_tree = {
 		id = CBE_linux_on_every_desktop
 		icon = GFX_goal_generic_more_territorial_claims
 		x = 36
-		y = 2
+		y = 3
 		cost = 10
-		prerequisite = { focus = CBE_free_as_in_freedom }
-		prerequisite = { focus = CBE_long_term_support_contracts }
+		prerequisite = { focus = CBE_enforce_the_license focus = CBE_upstream_contributions }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
+		swap_ideas = {
+			remove_idea = CBE_open_source_diplomacy_idea
+			add_idea = CBE_open_source_diplomacy_idea_2
+		}
 		every_neighbor_country = {
 			add_opinion_modifier = { target = ROOT modifier = CBE_free_software }
 		}
-		add_political_power = 100
+		add_political_power = 50
 		}
 
 		ai_will_do = {

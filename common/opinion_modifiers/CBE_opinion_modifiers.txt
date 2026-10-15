@@ -13,4 +13,14 @@ opinion_modifiers = {
 	CBE_free_software = {
 		value = 25
 	}
+	# decyzja CBE_osd_install_usb
+	CBE_installed_linux = {
+		value = 20
+		decay = 0.2
+	}
+	# odrzucony kontrakt LTS (CBE.71)
+	CBE_lts_rejected = {
+		value = -10
+		decay = 0.5
+	}
 }

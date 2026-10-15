@@ -1,0 +1,181 @@
+add_namespace = CBE_bel
+
+# ===== CyberEntropia (SOV): losowe eventy w walce o Białoruś =====
+# odpalane z CBE_belarus_random_events (on_monthly_SOV), wpływy przez CBE_belarus_take_bls / _ori
+
+# darmowe Wi-Fi na dworcu w Mińsku
+country_event = {
+	id = CBE_bel.1
+	title = CBE_bel.1.t
+	desc = CBE_bel.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = CBE_bel.1.a
+		custom_effect_tooltip = CBE_bel_3_bls_tt
+		hidden_effect = {
+			set_temp_variable = { cbe_bi = 3 }
+			CBE_belarus_take_bls = yes
+		}
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = CBE_bel.1.b
+		add_political_power = -15
+		custom_effect_tooltip = CBE_bel_5_bls_tt
+		hidden_effect = {
+			set_temp_variable = { cbe_bi = 5 }
+			CBE_belarus_take_bls = yes
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+# kołchoz prosi o parowe traktory
+country_event = {
+	id = CBE_bel.2
+	title = CBE_bel.2.t
+	desc = CBE_bel.2.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = CBE_bel.2.a
+		add_political_power = -25
+		custom_effect_tooltip = CBE_bel_6_bls_tt
+		hidden_effect = {
+			set_temp_variable = { cbe_bi = 6 }
+			CBE_belarus_take_bls = yes
+		}
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = CBE_bel.2.b
+		custom_effect_tooltip = CBE_bel_2_bls_tt
+		hidden_effect = {
+			set_temp_variable = { cbe_bi = 2 }
+			CBE_belarus_take_bls = yes
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# oritopiańskie bony na mleko
+country_event = {
+	id = CBE_bel.3
+	title = CBE_bel.3.t
+	desc = CBE_bel.3.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+
+	option = {
+		name = CBE_bel.3.a
+		custom_effect_tooltip = CBE_bel_4_ori_tt
+		hidden_effect = {
+			set_temp_variable = { cbe_bi = 4 }
+			CBE_belarus_take_ori = yes
+		}
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = CBE_bel.3.b
+		add_political_power = -20
+		custom_effect_tooltip = CBE_bel_6_ori_tt
+		hidden_effect = {
+			set_temp_variable = { cbe_bi = 6 }
+			CBE_belarus_take_ori = yes
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+# hymn w wersji drum and bass
+country_event = {
+	id = CBE_bel.4
+	title = CBE_bel.4.t
+	desc = CBE_bel.4.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = {
+		name = CBE_bel.4.a
+		add_political_power = -15
+		custom_effect_tooltip = CBE_bel_4_bls_tt
+		hidden_effect = {
+			set_temp_variable = { cbe_bi = 4 }
+			CBE_belarus_take_bls = yes
+		}
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = CBE_bel.4.b
+		add_stability = 0.01
+		custom_effect_tooltip = CBE_bel_2_bls_tt
+		hidden_effect = {
+			set_temp_variable = { cbe_bi = 2 }
+			CBE_belarus_take_bls = yes
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# babcie z Vibera
+country_event = {
+	id = CBE_bel.5
+	title = CBE_bel.5.t
+	desc = CBE_bel.5.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = CBE_bel.5.a
+		custom_effect_tooltip = CBE_bel_3_bls_tt
+		hidden_effect = {
+			set_temp_variable = { cbe_bi = 3 }
+			CBE_belarus_take_bls = yes
+		}
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = CBE_bel.5.b
+		trigger = {
+			check_variable = { global.ori_belarus_influence > 2 }
+		}
+		custom_effect_tooltip = CBE_bel_3_ori_tt
+		hidden_effect = {
+			set_temp_variable = { cbe_bi = 3 }
+			CBE_belarus_take_ori = yes
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+# Oritopia kontroluje ziemniaki na granicy
+country_event = {
+	id = CBE_bel.6
+	title = CBE_bel.6.t
+	desc = CBE_bel.6.d
+	picture = GFX_report_event_worker_protests
+	is_triggered_only = yes
+
+	option = {
+		name = CBE_bel.6.a
+		custom_effect_tooltip = CBE_bel_4_ori_tt
+		hidden_effect = {
+			set_temp_variable = { cbe_bi = 4 }
+			CBE_belarus_take_ori = yes
+		}
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = CBE_bel.6.b
+		add_political_power = 10
+		custom_effect_tooltip = CBE_bel_2_ori_tt
+		hidden_effect = {
+			set_temp_variable = { cbe_bi = 2 }
+			CBE_belarus_take_ori = yes
+		}
+		ai_chance = { base = 40 }
+	}
+}

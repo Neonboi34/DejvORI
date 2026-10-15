@@ -211,8 +211,37 @@ ideas = {
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
 			modifier = {
-				opinion_gain_monthly_factor = 0.20
+				opinion_gain_monthly_factor = 0.25
+				improve_relations_maintain_cost_factor = -0.25
 				subjects_autonomy_gain = -0.25
+				political_power_gain = 0.10
+			}
+		}
+
+		# wersja po CBE_linux_on_every_desktop
+		CBE_open_source_diplomacy_idea_2 = {
+			picture = generic_flexible_foreign_policy
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				opinion_gain_monthly_factor = 0.50
+				improve_relations_maintain_cost_factor = -0.50
+				subjects_autonomy_gain = -0.35
+				political_power_gain = 0.20
+				research_speed_factor = 0.03
+			}
+		}
+
+		# fokus CBE_upstream_contributions
+		CBE_upstream_contributions_idea = {
+			picture = generic_research_bonus
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.04
+				industrial_capacity_factory = 0.05
 			}
 		}
 

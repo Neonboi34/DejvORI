@@ -683,3 +683,38 @@ news_event = {
 		add_war_support = 0.05
 	}
 }
+
+# ===== dyplomacja open source =====
+
+# kontrakt LTS: zaproszenie do frakcji (decyzja CBE_osd_offer_lts_contract), FROM = SOV
+country_event = {
+	id = CBE.71
+	title = CBE.71.t
+	desc = CBE.71.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = CBE.71.a
+		if = {
+			limit = {
+				is_in_faction = no
+				FROM = { is_faction_leader = yes }
+			}
+			FROM = { add_to_faction = ROOT }
+		}
+		ai_chance = {
+			base = 40
+			modifier = { factor = 5 is_subject_of = FROM }
+			modifier = { factor = 2 has_opinion = { target = FROM value > 74 } }
+		}
+	}
+	option = {
+		name = CBE.71.b
+		FROM = { add_opinion_modifier = { target = ROOT modifier = CBE_lts_rejected } }
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0 is_subject_of = FROM }
+		}
+	}
+}

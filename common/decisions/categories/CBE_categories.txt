@@ -5,15 +5,15 @@ CBE_REPOSITORY_CATEGORY = {
 	scripted_gui = CBE_repository_gui
 	visible_when_empty = yes
 	allowed = { original_tag = SOV }
-	visible = { has_country_flag = CBE_repository_flag }
 }
 
+# kategorie widoczne od startu, akcje odblokowują fokusy
 CBE_ESCALATION_CATEGORY = {
 	icon = military_operation
 	priority = 115
+	visible_when_empty = yes
 	allowed = { original_tag = SOV }
 	visible = {
-		has_country_flag = CBE_escalation_flag
 		country_exists = UKS
 	}
 }
@@ -21,6 +21,13 @@ CBE_ESCALATION_CATEGORY = {
 CBE_TRIM_CATEGORY = {
 	icon = generic_foreign_policy
 	priority = 110
+	visible_when_empty = yes
 	allowed = { original_tag = SOV }
-	visible = { has_country_flag = CBE_trim_flag }
+}
+
+CBE_OSD_CATEGORY = {
+	icon = generic_foreign_policy
+	priority = 105
+	visible_when_empty = yes
+	allowed = { original_tag = SOV }
 }

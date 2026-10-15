@@ -163,3 +163,57 @@ CBE_belarus_repair = {
 		BLS_repair_belarus_influence = yes
 	}
 }
+
+# wejście: temp cbe_bi (ile wpływu dla SOV); zabiera BLS albo ORI, nie więcej niż mają
+CBE_belarus_take_bls = {
+	clamp_temp_variable = { var = cbe_bi min = 0 max = global.bls_belarus_influence }
+	add_to_variable = { global.sov_belarus_influence = cbe_bi }
+	subtract_from_variable = { global.bls_belarus_influence = cbe_bi }
+	CBE_belarus_repair = yes
+}
+
+CBE_belarus_take_ori = {
+	clamp_temp_variable = { var = cbe_bi min = 0 max = global.ori_belarus_influence }
+	add_to_variable = { global.sov_belarus_influence = cbe_bi }
+	subtract_from_variable = { global.ori_belarus_influence = cbe_bi }
+	CBE_belarus_repair = yes
+}
+
+# losowe eventy w walce o Białoruś (ok. 1 na 6 miesięcy), póki BLS jest niezależna
+CBE_belarus_random_events = {
+	if = {
+		limit = {
+			country_exists = BLS
+			BLS = { is_subject = no }
+			NOT = { has_war_with = BLS }
+			check_variable = { global.sov_belarus_influence < 100 }
+		}
+		random_list = {
+			3 = {
+				modifier = { factor = 0 check_variable = { global.bls_belarus_influence < 2 } }
+				country_event = { id = CBE_bel.1 days = 2 }
+			}
+			3 = {
+				modifier = { factor = 0 check_variable = { global.bls_belarus_influence < 2 } }
+				country_event = { id = CBE_bel.2 days = 2 }
+			}
+			3 = {
+				modifier = { factor = 0 check_variable = { global.ori_belarus_influence < 3 } }
+				country_event = { id = CBE_bel.3 days = 2 }
+			}
+			3 = {
+				modifier = { factor = 0 check_variable = { global.bls_belarus_influence < 2 } }
+				country_event = { id = CBE_bel.4 days = 2 }
+			}
+			3 = {
+				modifier = { factor = 0 check_variable = { global.bls_belarus_influence < 2 } }
+				country_event = { id = CBE_bel.5 days = 2 }
+			}
+			3 = {
+				modifier = { factor = 0 check_variable = { global.ori_belarus_influence < 3 } }
+				country_event = { id = CBE_bel.6 days = 2 }
+			}
+			82 = { }
+		}
+	}
+}

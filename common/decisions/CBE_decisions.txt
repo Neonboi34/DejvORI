@@ -10,6 +10,7 @@ CBE_REPOSITORY_CATEGORY = {
 		cost = 25
 		days_re_enable = 30
 		available = {
+			has_completed_focus = CBE_repository_of_republics
 			country_exists = UKS
 			NOT = { has_war_with = UKS }
 		}
@@ -32,10 +33,9 @@ CBE_REPOSITORY_CATEGORY = {
 		icon = generic_consumer_goods
 		cost = 40
 		days_re_enable = 45
-		visible = {
-			has_completed_focus = CBE_dependency_resolution
-		}
 		available = {
+			has_completed_focus = CBE_repository_of_republics
+			has_completed_focus = CBE_dependency_resolution
 			country_exists = UKS
 			NOT = { has_war_with = UKS }
 		}
@@ -58,10 +58,9 @@ CBE_REPOSITORY_CATEGORY = {
 		icon = generic_police_action
 		cost = 50
 		days_re_enable = 60
-		visible = {
-			has_completed_focus = CBE_commissar_sysadmins
-		}
 		available = {
+			has_completed_focus = CBE_repository_of_republics
+			has_completed_focus = CBE_commissar_sysadmins
 			country_exists = UKS
 			NOT = { has_war_with = UKS }
 			has_army_experience > 9
@@ -85,10 +84,9 @@ CBE_REPOSITORY_CATEGORY = {
 		icon = generic_fundraising
 		cost = 30
 		days_re_enable = 30
-		visible = {
-			has_completed_focus = CBE_sysadmins_without_borders
-		}
 		available = {
+			has_completed_focus = CBE_repository_of_republics
+			has_completed_focus = CBE_sysadmins_without_borders
 			country_exists = UKS
 			NOT = { has_war_with = UKS }
 		}
@@ -111,6 +109,7 @@ CBE_REPOSITORY_CATEGORY = {
 		cost = 35
 		days_re_enable = 120
 		available = {
+			has_completed_focus = CBE_repository_of_republics
 			country_exists = UKS
 			NOT = { has_war_with = UKS }
 			custom_trigger_tooltip = {
@@ -137,10 +136,8 @@ CBE_REPOSITORY_CATEGORY = {
 		icon = generic_break_treaty
 		cost = 100
 		days_re_enable = 180
-		visible = {
-			has_country_flag = CBE_tos_flag
-		}
 		available = {
+			has_completed_focus = CBE_terms_of_service
 			country_exists = UKS
 			UKS = { is_subject = no }
 			NOT = { has_war_with = UKS }
@@ -177,10 +174,8 @@ CBE_REPOSITORY_CATEGORY = {
 		icon = generic_form_nation
 		cost = 150
 		fire_only_once = yes
-		visible = {
-			has_country_flag = CBE_merge_flag
-		}
 		available = {
+			has_completed_focus = CBE_merge_upstream
 			country_exists = UKS
 			UKS = {
 				is_subject_of = ROOT
@@ -216,6 +211,7 @@ CBE_REPOSITORY_CATEGORY = {
 		cost = 25
 		days_re_enable = 30
 		available = {
+			has_completed_focus = CBE_repository_of_republics
 			country_exists = BLS
 			NOT = { has_war_with = BLS }
 		}
@@ -238,10 +234,9 @@ CBE_REPOSITORY_CATEGORY = {
 		icon = generic_consumer_goods
 		cost = 40
 		days_re_enable = 45
-		visible = {
-			has_completed_focus = CBE_dependency_resolution
-		}
 		available = {
+			has_completed_focus = CBE_repository_of_republics
+			has_completed_focus = CBE_dependency_resolution
 			country_exists = BLS
 			NOT = { has_war_with = BLS }
 		}
@@ -264,10 +259,9 @@ CBE_REPOSITORY_CATEGORY = {
 		icon = generic_police_action
 		cost = 50
 		days_re_enable = 60
-		visible = {
-			has_completed_focus = CBE_commissar_sysadmins
-		}
 		available = {
+			has_completed_focus = CBE_repository_of_republics
+			has_completed_focus = CBE_commissar_sysadmins
 			country_exists = BLS
 			NOT = { has_war_with = BLS }
 			has_army_experience > 9
@@ -291,10 +285,9 @@ CBE_REPOSITORY_CATEGORY = {
 		icon = generic_fundraising
 		cost = 30
 		days_re_enable = 30
-		visible = {
-			has_completed_focus = CBE_sysadmins_without_borders
-		}
 		available = {
+			has_completed_focus = CBE_repository_of_republics
+			has_completed_focus = CBE_sysadmins_without_borders
 			country_exists = BLS
 			NOT = { has_war_with = BLS }
 		}
@@ -317,6 +310,7 @@ CBE_REPOSITORY_CATEGORY = {
 		cost = 35
 		days_re_enable = 120
 		available = {
+			has_completed_focus = CBE_repository_of_republics
 			country_exists = BLS
 			NOT = { has_war_with = BLS }
 			custom_trigger_tooltip = {
@@ -343,10 +337,8 @@ CBE_REPOSITORY_CATEGORY = {
 		icon = generic_break_treaty
 		cost = 100
 		days_re_enable = 180
-		visible = {
-			has_country_flag = CBE_tos_flag
-		}
 		available = {
+			has_completed_focus = CBE_terms_of_service
 			country_exists = BLS
 			BLS = { is_subject = no }
 			NOT = { has_war_with = BLS }
@@ -387,10 +379,8 @@ CBE_REPOSITORY_CATEGORY = {
 		icon = generic_form_nation
 		cost = 150
 		fire_only_once = yes
-		visible = {
-			has_country_flag = CBE_merge_flag
-		}
 		available = {
+			has_completed_focus = CBE_merge_upstream
 			country_exists = BLS
 			BLS = {
 				is_subject_of = ROOT
@@ -427,6 +417,7 @@ CBE_ESCALATION_CATEGORY = {
 		cost = 25
 		days_re_enable = 30
 		available = {
+			has_completed_focus = CBE_galician_problem
 			CBE_proxy_war_running = yes
 			custom_trigger_tooltip = {
 				tooltip = CBE_esc_level_0_tt
@@ -452,6 +443,7 @@ CBE_ESCALATION_CATEGORY = {
 		cost = 40
 		days_re_enable = 30
 		available = {
+			has_completed_focus = CBE_galician_problem
 			CBE_proxy_war_running = yes
 			custom_trigger_tooltip = {
 				tooltip = CBE_esc_level_1_tt
@@ -477,6 +469,7 @@ CBE_ESCALATION_CATEGORY = {
 		cost = 50
 		days_re_enable = 30
 		available = {
+			has_completed_focus = CBE_galician_problem
 			CBE_proxy_war_running = yes
 			custom_trigger_tooltip = {
 				tooltip = CBE_esc_level_2_tt
@@ -500,6 +493,7 @@ CBE_ESCALATION_CATEGORY = {
 		cost = 50
 		days_re_enable = 30
 		available = {
+			has_completed_focus = CBE_galician_problem
 			CBE_proxy_war_running = yes
 			custom_trigger_tooltip = {
 				tooltip = CBE_esc_level_3_tt
@@ -531,10 +525,8 @@ CBE_ESCALATION_CATEGORY = {
 		icon = generic_operation
 		cost = 100
 		days_re_enable = 60
-		visible = {
-			has_completed_focus = CBE_special_network_operation
-		}
 		available = {
+			has_completed_focus = CBE_special_network_operation
 			CBE_proxy_war_running = yes
 			custom_trigger_tooltip = {
 				tooltip = CBE_esc_level_4_tt
@@ -558,6 +550,7 @@ CBE_ESCALATION_CATEGORY = {
 		cost = 25
 		days_re_enable = 90
 		available = {
+			has_completed_focus = CBE_galician_problem
 			custom_trigger_tooltip = {
 				tooltip = CBE_esc_can_deescalate_tt
 				check_variable = { CBE_escalation > 0 }
@@ -588,6 +581,7 @@ CBE_TRIM_CATEGORY = {
 		cost = 20
 		days_re_enable = 90
 		available = {
+			has_completed_focus = CBE_a_message_from_trim
 			country_exists = ONY
 		}
 		complete_effect = {
@@ -613,10 +607,8 @@ CBE_TRIM_CATEGORY = {
 		icon = generic_intelligence_operation
 		cost = 25
 		days_re_enable = 90
-		visible = {
-			has_completed_focus = CBE_trims_network
-		}
 		available = {
+			has_completed_focus = CBE_trims_network
 			country_exists = ORI
 		}
 		complete_effect = {
@@ -647,6 +639,7 @@ CBE_TRIM_CATEGORY = {
 		cost = 10
 		fire_only_once = yes
 		available = {
+			has_completed_focus = CBE_a_message_from_trim
 			custom_trigger_tooltip = {
 				tooltip = CBE_trim_reports_3_tt
 				check_variable = { CBE_trim_reports > 2 }
@@ -669,9 +662,9 @@ ORI_BELARUS_INFLUENCE_CATEGORY = {
 		allowed = { tag = SOV }
 		visible = {
 			tag = SOV
-			has_completed_focus = CBE_telegram_channels_of_minsk
 		}
 		available = {
+			has_completed_focus = CBE_telegram_channels_of_minsk
 			custom_trigger_tooltip = {
 				tooltip = CBE_telegram_req_tt
 				check_variable = { global.ori_belarus_influence > 2 }
@@ -689,6 +682,117 @@ ORI_BELARUS_INFLUENCE_CATEGORY = {
 		}
 		ai_will_do = {
 			base = 30
+		}
+	}
+}
+
+CBE_OSD_CATEGORY = {
+
+	# celowana: sąsiedzi + ORI i ONY
+	CBE_osd_install_usb = {
+		icon = generic_research
+		cost = 25
+		days_re_enable = 90
+		target_trigger = {
+			FROM = {
+				OR = {
+					is_neighbor_of = ROOT
+					tag = ORI
+					tag = ONY
+				}
+				NOT = { tag = ROOT }
+			}
+		}
+		available = {
+			has_completed_focus = CBE_open_source_diplomacy
+			NOT = { has_war_with = FROM }
+		}
+		complete_effect = {
+			FROM = {
+				add_opinion_modifier = { target = ROOT modifier = CBE_installed_linux }
+			}
+			add_intel = {
+				target = FROM
+				civilian_intel = 1
+			}
+			if = {
+				limit = {
+					FROM = { tag = BLS }
+					check_variable = { global.bls_belarus_influence > 2 }
+				}
+				custom_effect_tooltip = CBE_belarus_plus_3_from_bls_tt
+				add_to_variable = { global.sov_belarus_influence = 3 }
+				add_to_variable = { global.bls_belarus_influence = -3 }
+				CBE_belarus_repair = yes
+			}
+			if = {
+				limit = { FROM = { tag = ORI } }
+				ORI = { add_stability = -0.01 }
+			}
+			if = {
+				limit = {
+					FROM = { tag = UKS }
+					has_completed_focus = CBE_repository_of_republics
+				}
+				custom_effect_tooltip = CBE_dis_UKS_minus_3_tt
+				hidden_effect = {
+					set_temp_variable = { cbe_dc = 0 }
+					set_temp_variable = { cbe_dd = -3 }
+					CBE_repo_apply_UKS = yes
+				}
+			}
+			if = {
+				limit = {
+					FROM = { tag = BLS }
+					has_completed_focus = CBE_repository_of_republics
+				}
+				custom_effect_tooltip = CBE_dis_BLS_minus_3_tt
+				hidden_effect = {
+					set_temp_variable = { cbe_dc = 0 }
+					set_temp_variable = { cbe_dd = -3 }
+					CBE_repo_apply_BLS = yes
+				}
+			}
+		}
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 5 FROM = { tag = BLS } }
+		}
+	}
+
+	# celowana: zaproszenie do frakcji (event CBE.71 u celu)
+	CBE_osd_offer_lts_contract = {
+		icon = generic_protection
+		cost = 50
+		days_re_enable = 180
+		target_trigger = {
+			FROM = {
+				OR = {
+					is_neighbor_of = ROOT
+					is_subject_of = ROOT
+					tag = ONY
+				}
+				NOT = { tag = ROOT }
+				is_major = no
+			}
+		}
+		available = {
+			has_completed_focus = CBE_long_term_support_contracts
+			is_faction_leader = yes
+			FROM = {
+				is_in_faction = no
+				has_war = no
+				OR = {
+					is_subject_of = ROOT
+					has_opinion = { target = ROOT value > 49 }
+				}
+			}
+		}
+		complete_effect = {
+			FROM = { country_event = { id = CBE.71 } }
+		}
+		ai_will_do = {
+			base = 10
 		}
 	}
 }
