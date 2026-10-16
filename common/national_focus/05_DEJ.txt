@@ -2505,89 +2505,6 @@ add_resource = {
 		}
 	}
 
-					focus = {
-		id = DEJ_focus_101
-		icon = GFX_focus_eng_move_to_secure_the_dominions
-		available = {
-		has_war_with = ORI
-		}
-		x = 24
-		y = 12
-		cost = 4
-		search_filters = { FOCUS_FILTER_POLITICAL }
-
-		completion_reward = {
-		add_stability = 0.02
-		}
-
-		ai_will_do = {
-			base = 1
-		}
-	}
-
-					focus = {
-		id = DEJ_focus_102
-		icon = GFX_focus_eng_move_to_secure_the_dominions
-		prerequisite = { focus =  DEJ_focus_101 }
-		available = {
-		has_war_with = ORI
-		}
-		x = 22
-		y = 13
-		cost = 4
-		search_filters = { FOCUS_FILTER_POLITICAL }
-
-		completion_reward = {
-		add_stability = 0.02
-		}
-
-		ai_will_do = {
-			base = 1
-		}
-	}
-
-					focus = {
-		id = DEJ_focus_103
-		icon = GFX_focus_eng_move_to_secure_the_dominions
-		prerequisite = { focus =  DEJ_focus_101 }
-		available = {
-		has_war_with = ORI
-		}
-		x = 24
-		y = 13
-		cost = 4
-		search_filters = { FOCUS_FILTER_POLITICAL }
-
-		completion_reward = {
-		add_stability = 0.02
-		}
-
-		ai_will_do = {
-			base = 1
-		}
-	}
-
-					focus = {
-		id = DEJ_focus_104
-		icon = GFX_focus_eng_move_to_secure_the_dominions
-		prerequisite = { focus =  DEJ_focus_101 }
-		available = {
-		has_war_with = ORI
-		}
-		x = 26
-		y = 13
-		cost = 4
-		search_filters = { FOCUS_FILTER_POLITICAL }
-
-		completion_reward = {
-		add_stability = 0.02
-		}
-
-		ai_will_do = {
-			base = 1
-		}
-	}
-
 		focus = {
 		id = DEJ_focus_105
 		icon = GFX_SOV_romanov_reconstruction_ccp_2d_sov_compatibility
@@ -3109,7 +3026,7 @@ add_resource = {
 		}
 	}
 		x = 20
-		y = 21
+		y = 26
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -3127,7 +3044,7 @@ add_resource = {
 		icon = GFX_focus_generic_befriend_hungary
 		prerequisite = { focus =  DEJ_focus_politic }
 		x = 20
-		y = 22
+		y = 27
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -3145,7 +3062,7 @@ add_resource = {
 		icon = GFX_focus_HUN_legacy_of_the_black_legion
 		prerequisite = { focus =  DEJ_focus_124 }
 		x = 19
-		y = 23
+		y = 28
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -3163,7 +3080,7 @@ add_resource = {
 		icon = GFX_focus_HUN_magyar_allamvasutak
 		prerequisite = { focus =  DEJ_focus_124 }
 		x = 21
-		y = 23
+		y = 28
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -3181,7 +3098,7 @@ add_resource = {
 		icon = GFX_focus_CHI_dang_guo
 		prerequisite = { focus =  DEJ_focus_politic }
 		x = 24
-		y = 22
+		y = 27
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -3200,7 +3117,7 @@ add_resource = {
 		prerequisite = { focus =  DEJ_focus_125 }
 		prerequisite = { focus =  DEJ_focus_126 }
 		x = 20
-		y = 24
+		y = 29
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -3218,7 +3135,7 @@ add_resource = {
 		icon = GFX_focus_generic_attack_usa
 		prerequisite = { focus =  DEJ_focus_politic }
 		x = 28
-		y = 22
+		y = 27
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -3236,7 +3153,7 @@ add_resource = {
 		icon = GFX_focus_LIT_restore_the_grand_duchy
 		prerequisite = { focus =  DEJ_focus_politic }
 		x = 32
-		y = 22
+		y = 27
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
