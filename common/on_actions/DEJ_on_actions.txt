@@ -34,4 +34,36 @@ on_actions = {
             }
         }
     }
+
+    # wojna z NSP: wygrana bez klikania decyzji (event NSP_invasion.3 sprawdza warunki)
+    on_capitulation_immediate = {
+        effect = {
+            if = {
+                limit = {
+                    OR = { tag = NSP tag = NSE }
+                    country_exists = DEJ
+                }
+                DEJ = { country_event = { id = NSP_invasion.3 days = 1 } }
+            }
+        }
+    }
+    on_annex = {
+        effect = {
+            if = {
+                limit = {
+                    FROM = { OR = { tag = NSP tag = NSE } }
+                    country_exists = DEJ
+                }
+                DEJ = { country_event = { id = NSP_invasion.3 days = 1 } }
+            }
+        }
+    }
+    on_weekly_DEJ = {
+        effect = {
+            if = {
+                limit = { NOT = { has_country_flag = DEJ_won_dejvonian_war } }
+                country_event = { id = NSP_invasion.3 }
+            }
+        }
+    }
 }

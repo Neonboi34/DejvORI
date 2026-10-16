@@ -935,19 +935,20 @@ news_event = {
 # FOX, LORE I OSTRZEŻENIE DLA DEJVONII (sesja 8)
 # =====================================================================
 
-# Dejvonia widzi, że ORI szykuje cel wojenny (select_effect ORI_focus_17, tylko informacja)
-country_event = {
-	id = ORI_warn.1
-	title = ORI_warn.1.t
-	desc = ORI_warn.1.d
-	picture = GFX_report_event_generic_read_write
-	is_triggered_only = yes
-	fire_only_once = yes
+# wyłączone: autor robi własny pop-up dla DEJ przy ORI_focus_17
+# # Dejvonia widzi, że ORI szykuje cel wojenny (select_effect ORI_focus_17, tylko informacja)
+# country_event = {
+# 	id = ORI_warn.1
+# 	title = ORI_warn.1.t
+# 	desc = ORI_warn.1.d
+# 	picture = GFX_report_event_generic_read_write
+# 	is_triggered_only = yes
+# 	fire_only_once = yes
 
-	option = {
-		name = ORI_warn.1.a
-	}
-}
+# 	option = {
+# 		name = ORI_warn.1.a
+# 	}
+# }
 
 # 1. kampania: Fox ma dramę z Komi, więc pomaga Ori
 country_event = {

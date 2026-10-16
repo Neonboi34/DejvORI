@@ -925,33 +925,34 @@ DEJ_stability = {
 
 DEJ_nsp_war = {
 
-		DEJ_war_win = {
-			icon = GFX_decision_SWI_dismiss_council
+	# wyłączone: flagę DEJ_won_dejvonian_war daje teraz event NSP_invasion.3/.4 po pokonaniu NSP i NSE
+#		DEJ_war_win = {
+#			icon = GFX_decision_SWI_dismiss_council
 
-		allowed = {
-			tag = DEJ
-		}
+#		allowed = {
+#			tag = DEJ
+#		}
 
-		available = {
-			controls_state = 763
-			controls_state = 1087
-			NOT = {
-				OR = {
-			country_exists = NSP
-			country_exists = NSE
-				}
-			}
-		}
+#		available = {
+#			controls_state = 763
+#			controls_state = 1087
+#			NOT = {
+#				OR = {
+#			country_exists = NSP
+#			country_exists = NSE
+#				}
+#			}
+#		}
 
-		fire_only_once = yes
+#		fire_only_once = yes
 
-		complete_effect = {
-		set_country_flag = DEJ_won_dejvonian_war
-}
-		ai_will_do = {
-			base = 100000
-		}
-	}
+#		complete_effect = {
+#		set_country_flag = DEJ_won_dejvonian_war
+#}
+#		ai_will_do = {
+#			base = 100000
+#		}
+#	}
 
 	NSPinfiltration = {
 		icon = GFX_decision_category_border_conflicts

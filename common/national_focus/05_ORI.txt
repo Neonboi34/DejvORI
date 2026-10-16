@@ -723,12 +723,6 @@ focus_tree = {
 		}
 		prerequisite = { focus = ORI_focus_16 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		select_effect = { # Dejvonia dostaje info, że ORI szykuje cel wojenny (bez wojny)
-			if = {
-				limit = { country_exists = DEJ }
-				DEJ = { country_event = { id = ORI_warn.1 days = 1 } }
-			}
-		}
 		completion_reward = {
 			country_event = {
 				id = ORI_bop.3

@@ -706,7 +706,7 @@ country_event = {
             }
 
             remove_ideas = DEJ_fas
-            add_ideas = DEJ_fas1
+            add_timed_idea = { idea = DEJ_fas1 days = 20 } # było na zawsze
         }
         else = {
             remove_ideas = DEJ_fas
@@ -973,5 +973,50 @@ country_event = {
 			change_tag_from = ROOT
 		}
 		custom_effect_tooltip = LIT_must_select_this_option_for_player
+	}
+}
+
+# ukryty: czy Dejvonia pokonała NSP i NSE (wzór: POL_cw_victory.1), zastępuje decyzję DEJ_war_win
+country_event = {
+	id = NSP_invasion.3
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				tag = DEJ
+				NOT = { has_country_flag = DEJ_won_dejvonian_war }
+				controls_state = 763
+				controls_state = 1087
+				NOT = { country_exists = NSP }
+				NOT = { country_exists = NSE }
+			}
+			set_country_flag = DEJ_won_dejvonian_war
+			country_event = { id = NSP_invasion.4 days = 1 }
+		}
+	}
+}
+
+# zwycięstwo nad NSP: koniec bonusu i kary
+country_event = {
+	id = NSP_invasion.4
+	title = NSP_invasion.4.t
+	desc = NSP_invasion.4.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = NSP_invasion.4.a
+		if = {
+			limit = { has_idea = DEJ_fas }
+			remove_ideas = DEJ_fas
+		}
+		if = {
+			limit = { has_idea = DEJ_fas1 }
+			remove_ideas = DEJ_fas1
+		}
+		custom_effect_tooltip = DEJ_won_dejvonian_war_tt
+		ai_chance = { base = 100 }
 	}
 }

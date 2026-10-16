@@ -136,7 +136,7 @@ completion_reward = {
     hidden_effect = { # przeniesione do completion_reward — wcześniej było poza nim i nie działało
     country_event = {
         id = NSP_invasion.1
-        days = 60
+        days = 95 # było 60
 			}
 		}
     }
