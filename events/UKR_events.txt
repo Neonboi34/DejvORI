@@ -68,3 +68,29 @@ country_event = {
 		ai_chance = { base = 20 }
 	}
 }
+
+# news: Ukraina wygrała wojnę o wschód (z decyzji UKR_victory_in_the_east)
+news_event = {
+	id = UKR.10
+	title = UKR.10.t
+	desc = UKR.10.d
+	picture = GFX_news_event_spr_francoist_civil_war_victory
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = UKR.10.a
+		trigger = { original_tag = UKR }
+	}
+	option = {
+		name = UKR.10.b
+		trigger = { original_tag = SOV }
+	}
+	option = {
+		name = UKR.10.c
+		trigger = {
+			NOT = { original_tag = UKR }
+			NOT = { original_tag = SOV }
+		}
+	}
+}

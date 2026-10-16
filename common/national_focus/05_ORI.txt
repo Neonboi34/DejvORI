@@ -236,6 +236,13 @@ focus_tree = {
 				}
 			}
 
+			# sojusz: kiedyś robił go fokus haj1, teraz soj (pod decyzję ORI_invoke_the_alliance_of_oritopia)
+			if = {
+				limit = { is_in_faction = no }
+				create_faction = Anti_Dejvonia_front
+			}
+			ORI_unlock_front_tree = yes
+
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_power_balance_value = {
 				id = ORI_political_balance
@@ -342,6 +349,10 @@ focus_tree = {
 					}
 				}
 			}
+			modifier = { # AI pędzi do ORI_focus_17 (front)
+				factor = 50
+				has_country_flag = choosed_haj
+			}
 		}
 	}
 
@@ -393,6 +404,10 @@ focus_tree = {
 						has_country_flag = choosed_ori
 					}
 				}
+			}
+			modifier = { # AI pędzi do ORI_focus_17 (front)
+				factor = 50
+				has_country_flag = choosed_ori
 			}
 		}
 	}
@@ -483,6 +498,10 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 50
+			modifier = { # AI pędzi do ORI_focus_17 (front)
+				factor = 50
+				has_country_flag = choosed_haj
+			}
 		}
 	}
 	focus = {
@@ -514,6 +533,9 @@ focus_tree = {
 		}
 		ai_will_do = {
 			base = 50
+			modifier = { # AI pędzi do ORI_focus_17 (front)
+				factor = 10
+			}
 		}
 	}
 	focus = {
@@ -550,6 +572,10 @@ focus_tree = {
 				has_country_flag = choosed_haj
 				factor = 0 # było -10 (ujemne wagi nie działają)
 			}
+			modifier = { # AI pędzi do ORI_focus_17 (front)
+				factor = 50
+				has_country_flag = choosed_ori
+			}
 		}
 	}
 	focus = {
@@ -570,6 +596,10 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 40
+			modifier = { # AI pędzi do ORI_focus_17 (front)
+				factor = 50
+				has_country_flag = choosed_haj
+			}
 		}
 	}
 	focus = {
@@ -591,6 +621,10 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 40
+			modifier = { # AI pędzi do ORI_focus_17 (front)
+				factor = 50
+				has_country_flag = choosed_haj
+			}
 		}
 	}
 	focus = {
@@ -620,6 +654,10 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1000
+			modifier = { # AI pędzi do ORI_focus_17 (front)
+				factor = 50
+				has_country_flag = choosed_ori
+			}
 		}
 	}
 	focus = {
@@ -647,6 +685,10 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1000
+			modifier = { # AI pędzi do ORI_focus_17 (front)
+				factor = 50
+				has_country_flag = choosed_ori
+			}
 		}
 	}
 	focus = {
@@ -665,6 +707,9 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1000
+			modifier = { # AI pędzi do ORI_focus_17 (front)
+				factor = 10
+			}
 		}
 	}
 	focus = {
@@ -689,6 +734,9 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 1000
+			modifier = { # AI pędzi do ORI_focus_17 (front)
+				factor = 10
+			}
 		}
 	}
 	focus = {
@@ -1110,9 +1158,32 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
+			# własny szablon: "Choroszczanin" z OOB mógł zostać zmieniony/usunięty (error.log: create_unit nie znajdował szablonu)
+			if = {
+				limit = { NOT = { has_template = "Gwardia Ori" } }
+				division_template = {
+					name = "Gwardia Ori"
+					division_names_group = GER_Inf_01
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 2 y = 1 }
+						infantry = { x = 2 y = 2 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						artillery = { x = 0 y = 1 }
+					}
+				}
+			}
 			capital_scope = {
 				create_unit = {
-					division = "name = \"Ori\" division_template = \"Choroszczanin\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ROOT  count = 10
+					division = "name = \"Ori\" division_template = \"Gwardia Ori\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ROOT  count = 10
 				}
 			}
 			add_daily_mastery = {

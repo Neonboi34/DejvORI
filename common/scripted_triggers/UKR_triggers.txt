@@ -1,0 +1,28 @@
+# Ukraina: czy wschód jest wyzwolony (UKS pokonana decyzją albo zniknęła po wyzwoleniu)
+UKR_east_liberated = {
+	OR = {
+		has_country_flag = UKR_beat_UKS
+		AND = {
+			has_completed_focus = UKR_liberate_the_east
+			NOT = { country_exists = UKS }
+		}
+	}
+}
+
+# Kijów i większość core'ów UKS (6 z 10) pod kontrolą Ukrainy
+UKR_holds_the_east = {
+	controls_state = 202
+	count_triggers = {
+		amount = 6
+		controls_state = 192
+		controls_state = 197
+		controls_state = 198
+		controls_state = 199
+		controls_state = 201
+		controls_state = 202
+		controls_state = 203
+		controls_state = 226
+		controls_state = 834
+		controls_state = 93
+	}
+}

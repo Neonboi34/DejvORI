@@ -1,0 +1,51 @@
+# Ukraina (UKR): wygrana wojna o wschód (Kijów + większość core'ów UKS)
+UKR_liberation_category = {
+
+	UKR_victory_in_the_east = {
+		icon = GFX_decision_border_war
+		allowed = { original_tag = UKR }
+		visible = {
+			country_exists = UKS
+			has_war_with = UKS
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = UKR_holds_the_east_tt
+				UKR_holds_the_east = yes
+			}
+		}
+		fire_only_once = yes
+		cost = 25
+
+		complete_effect = {
+			custom_effect_tooltip = UKR_victory_in_the_east_tt
+			annex_country = {
+				target = UKS
+				transfer_troops = no
+			}
+			# Cyberentropia wycofuje się bez traktatu
+			if = {
+				limit = {
+					country_exists = SOV
+					has_war_with = SOV
+				}
+				white_peace = {
+					tag = SOV
+				}
+			}
+			set_country_flag = UKR_beat_UKS
+			mark_focus_tree_layout_dirty = yes
+			add_war_support = 0.05
+			add_stability = 0.05
+			hidden_effect = {
+				every_country = {
+					news_event = { id = UKR.10 hours = 6 }
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1000
+		}
+	}
+}

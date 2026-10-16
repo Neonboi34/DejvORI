@@ -81,39 +81,92 @@ ORI_start_campaign = {
 }
 
 # ===== wybory: wynik (wołane z misji ORI_elections_timer) =====
-# poza środkiem BoP = wyraźna wygrana, w środku = wąska wygrana tego, kto jest bliżej (przy 0 losowo)
+# poza -0.75/0.75 = wyraźna wygrana, 0.25-0.75 = wygrana o włos, Porozumienie Centrum (-0.25..0.25) = remis
+# stara wersja (środek = wąska wygrana bliższej strony) zakomentowana niżej
 ORI_resolve_elections = {
 	clr_country_flag = ORI_campaign_active
 	set_country_flag = ORI_elections_done
 	clr_country_flag = ORI_res_ori
 	clr_country_flag = ORI_res_haj
 	clr_country_flag = ORI_res_clear
+	clr_country_flag = ORI_res_tie
 	if = {
 		limit = { power_balance_value = { id = ORI_political_balance value < -0.25 } }
 		set_country_flag = ORI_res_ori
-		set_country_flag = ORI_res_clear
+		if = {
+			limit = { power_balance_value = { id = ORI_political_balance value < -0.75 } }
+			set_country_flag = ORI_res_clear
+		}
 	}
 	else_if = {
 		limit = { power_balance_value = { id = ORI_political_balance value > 0.25 } }
 		set_country_flag = ORI_res_haj
-		set_country_flag = ORI_res_clear
-	}
-	else_if = {
-		limit = { power_balance_value = { id = ORI_political_balance value < 0 } }
-		set_country_flag = ORI_res_ori
-	}
-	else_if = {
-		limit = { power_balance_value = { id = ORI_political_balance value > 0 } }
-		set_country_flag = ORI_res_haj
-	}
-	else = {
-		random_list = {
-			50 = { set_country_flag = ORI_res_ori }
-			50 = { set_country_flag = ORI_res_haj }
+		if = {
+			limit = { power_balance_value = { id = ORI_political_balance value > 0.75 } }
+			set_country_flag = ORI_res_clear
 		}
 	}
-	ORI_apply_election_result = yes
+	else = {
+		set_country_flag = ORI_res_tie
+	}
+	if = {
+		limit = { has_country_flag = ORI_res_tie }
+		ORI_apply_election_tie = yes
+	}
+	else = {
+		ORI_apply_election_result = yes
+	}
 }
+
+# remis w Porozumieniu Centrum: rząd zostaje, mandaty przepadają, powtórka głosowania za 120 dni (tymczasowo)
+ORI_apply_election_tie = {
+	remove_ideas = ORI_strong_mandate
+	remove_ideas = ORI_razor_thin_mandate
+	remove_ideas = ORI_disputed_result
+	# pierwsze wybory: nikt jeszcze nie rządzi, Ori zostaje p.o.
+	if = {
+		limit = {
+			NOT = { has_country_flag = ORI_gov_ori }
+			NOT = { has_country_flag = ORI_gov_haj }
+		}
+		set_country_flag = ORI_gov_ori
+	}
+	country_event = { id = ORI_elections.5 hours = 6 }
+}
+
+# stara wersja wyniku
+#ORI_resolve_elections = {
+#	clr_country_flag = ORI_campaign_active
+#	set_country_flag = ORI_elections_done
+#	clr_country_flag = ORI_res_ori
+#	clr_country_flag = ORI_res_haj
+#	clr_country_flag = ORI_res_clear
+#	if = {
+#		limit = { power_balance_value = { id = ORI_political_balance value < -0.25 } }
+#		set_country_flag = ORI_res_ori
+#		set_country_flag = ORI_res_clear
+#	}
+#	else_if = {
+#		limit = { power_balance_value = { id = ORI_political_balance value > 0.25 } }
+#		set_country_flag = ORI_res_haj
+#		set_country_flag = ORI_res_clear
+#	}
+#	else_if = {
+#		limit = { power_balance_value = { id = ORI_political_balance value < 0 } }
+#		set_country_flag = ORI_res_ori
+#	}
+#	else_if = {
+#		limit = { power_balance_value = { id = ORI_political_balance value > 0 } }
+#		set_country_flag = ORI_res_haj
+#	}
+#	else = {
+#		random_list = {
+#			50 = { set_country_flag = ORI_res_ori }
+#			50 = { set_country_flag = ORI_res_haj }
+#		}
+#	}
+#	ORI_apply_election_result = yes
+#}
 
 ORI_apply_election_result = {
 	remove_ideas = ORI_strong_mandate
@@ -129,7 +182,7 @@ ORI_apply_election_result = {
 		set_country_flag = win_ori
 		set_country_flag = ORI_gov_ori
 		promote_character = ORI_orizianka
-		news_event = { id = ORI_elections.3 hours = 6 }
+		country_event = { id = ORI_elections.1 hours = 6 } # w opcji news ORI_elections.3 dla wszystkich
 	}
 	else = {
 		set_country_flag = win_haj
@@ -140,7 +193,7 @@ ORI_apply_election_result = {
 			recruit_character = ORI_komi
 		}
 		promote_character = ORI_komi
-		news_event = { id = ORI_elections.4 hours = 6 }
+		country_event = { id = ORI_elections.2 hours = 6 } # w opcji news ORI_elections.4 dla wszystkich
 	}
 
 	# czy wygrał nasz kandydat (system jak w The Fire Rises)

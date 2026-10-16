@@ -179,35 +179,35 @@ country_event = {
 	}
 }
 
+# wygrana Ori (z ORI_apply_election_result), news dla wszystkich krajów
 country_event = {
 	id = ORI_elections.1
 	title = ORI_elections.1.t
 	desc = ORI_elections.1.d
-	picture = GFX_report_event_generic_handshake
+	picture = GFX_report_event_election_vote
 	is_triggered_only = yes
 
 	option = {
 		name = ORI_elections.1.a
-		news_event = {
-			id =  ORI_elections.3
-			random_hours = 12
+		every_country = {
+			news_event = { id = ORI_elections.3 hours = 12 }
 		}
 		add_political_power = 25
 	}
 }
 
+# wygrana Komi (z ORI_apply_election_result), news dla wszystkich krajów
 country_event = {
 	id = ORI_elections.2
 	title = ORI_elections.2.t
 	desc = ORI_elections.2.d
-	picture = GFX_report_event_generic_handshake
+	picture = GFX_report_event_election_vote
 	is_triggered_only = yes
 
 	option = {
 		name = ORI_elections.2.a
-		news_event = {
-			id =  ORI_elections.4
-			random_hours = 12
+		every_country = {
+			news_event = { id = ORI_elections.4 hours = 12 }
 		}
 		add_political_power = 25
 	}
@@ -234,6 +234,37 @@ news_event = {
 
 	option = {
 		name = ORI_elections.4.a
+	}
+}
+
+# remis w Porozumieniu Centrum (z ORI_apply_election_tie), tymczasowy
+country_event = {
+	id = ORI_elections.5
+	title = ORI_elections.5.t
+	desc = ORI_elections.5.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_elections.5.a
+		custom_effect_tooltip = ORI_elections_tie_tt
+		add_stability = -0.03
+		country_event = { id = ORI_campaign.1 days = 120 }
+		every_country = {
+			news_event = { id = ORI_elections.6 hours = 12 }
+		}
+	}
+}
+
+news_event = {
+	id = ORI_elections.6
+	title = ORI_elections.6.t
+	desc = ORI_elections.6.d
+	picture = GFX_news_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_elections.6.a
 	}
 }
 

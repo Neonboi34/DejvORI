@@ -1,0 +1,15 @@
+on_actions = {
+	# Ukraina: odblokowanie drzewka odbudowy, gdy UKS zniknęła po wyzwoleniu (np. aneksja w pokoju)
+	on_weekly_UKR = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_country_flag = UKR_beat_UKS }
+					UKR_east_liberated = yes
+				}
+				set_country_flag = UKR_beat_UKS
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+}

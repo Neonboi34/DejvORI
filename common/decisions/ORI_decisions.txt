@@ -28,21 +28,24 @@ ORI_soj = {
 		available = {
 			has_government = democratic
 			has_completed_focus = ORI_focus_soj
-			SUW = {
-				OR = {
-					has_government = ROOT
-					has_government = neutrality
-				}
-			}
-			SUW = { is_in_faction = no }
-			RYP = {
-				OR = {
-					has_government = ROOT
-					has_government = neutrality
-				}
-			}
-			RYP = { is_in_faction = no }
 			is_faction_leader = yes
+			# wystarczy jedno z miast wolne (drugie mogło już wejść do frontu z własnego drzewka)
+			OR = {
+				SUW = {
+					is_in_faction = no
+					OR = {
+						has_government = democratic
+						has_government = neutrality
+					}
+				}
+				RYP = {
+					is_in_faction = no
+					OR = {
+						has_government = democratic
+						has_government = neutrality
+					}
+				}
+			}
 		}
 
 		cost = 5
@@ -52,9 +55,11 @@ ORI_soj = {
 		visible = {
 			has_war = no
 			NOT = { has_war_with = SUW }
-			SUW = { is_in_faction = no }
 			NOT = { has_war_with = RYP }
-			RYP = { is_in_faction = no }
+			OR = {
+				SUW = { is_in_faction = no }
+				RYP = { is_in_faction = no }
+			}
 		}
 
 		complete_effect = {
@@ -63,18 +68,29 @@ ORI_soj = {
 					save_event_target_as = alliance_inviter
 				}
 			}
+			# generic.5 dodaje do frakcji przez faction_leader, bez frakcji ORI sypie błędem
+			if = {
+				limit = { is_in_faction = no }
+				create_faction = Anti_Dejvonia_front
+			}
 
-			SUW = {
-				country_event = {
-					id = generic.5
-					hours = 6
+			if = {
+				limit = { SUW = { is_in_faction = no } }
+				SUW = {
+					country_event = {
+						id = generic.5
+						hours = 6
+					}
 				}
 			}
 
-			RYP = {
-				country_event = {
-					id = generic.5
-					hours = 6
+			if = {
+				limit = { RYP = { is_in_faction = no } }
+				RYP = {
+					country_event = {
+						id = generic.5
+						hours = 6
+					}
 				}
 			}
 		}

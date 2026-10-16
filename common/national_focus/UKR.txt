@@ -1,5 +1,6 @@
 # Ukraina (UKR): rząd na uchodźstwie we Lwowie, wolny socjalizm; cel: pokonać Cyberentropię i zjednoczyć Ukrainę
-# Gałęzie: polityka (x 1-3), gospodarka (x 5-7), wojsko (x 9-11), wyzwolenie (x 8, na dole)
+# Gałęzie: polityka (x 1-3), gospodarka (x 5-7), wojsko (x 9-11), wyzwolenie (x 8, na dole),
+# przygotowania do wojny z SOV (x 7/9, y 6-10), odbudowa wschodu (x 13-17, po pokonaniu UKS)
 focus_tree = {
 	id = UKR_focus_tree
 
@@ -411,13 +412,246 @@ focus_tree = {
 		}
 	}
 
+	# ===== Przygotowania do wojny z Cyberentropią (x 7 i 9, po wyzwoleniu wschodu) =====
+	focus = {
+		id = UKR_espresso_war_economy
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 7
+		y = 6
+		cost = 7
+		prerequisite = { focus = UKR_liberate_the_east }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = UKR_legion_of_bored_programmers
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 9
+		y = 6
+		cost = 7
+		prerequisite = { focus = UKR_liberate_the_east }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_manpower = 20000
+			army_experience = 15
+		}
+
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = UKR_steam_tank_hunters
+		icon = GFX_focus_generic_anti_tank_guns
+		x = 7
+		y = 7
+		cost = 7
+		prerequisite = { focus = UKR_espresso_war_economy }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = UKR_steam_tank_hunters
+				bonus = 1
+				uses = 1
+				category = cat_anti_tank
+			}
+			add_equipment_to_stockpile = {
+				type = anti_tank_equipment
+				amount = 300
+				producer = UKR
+			}
+		}
+
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = UKR_hack_the_boilers
+		icon = GFX_focus_generic_radio_communication
+		x = 9
+		y = 7
+		cost = 7
+		prerequisite = { focus = UKR_legion_of_bored_programmers }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			if = {
+				limit = { country_exists = SOV }
+				SOV = {
+					add_stability = -0.05
+					add_war_support = -0.03
+				}
+			}
+			add_tech_bonus = {
+				name = UKR_hack_the_boilers
+				bonus = 0.5
+				uses = 1
+				category = electronics
+			}
+		}
+
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = UKR_drone_swarms
+		icon = GFX_goal_generic_air_doctrine
+		x = 7
+		y = 8
+		cost = 7
+		prerequisite = { focus = UKR_steam_tank_hunters }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 400
+				producer = UKR
+			}
+			army_experience = 20
+		}
+
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = UKR_western_parcels
+		icon = GFX_goal_generic_trade
+		x = 9
+		y = 8
+		cost = 7
+		prerequisite = { focus = UKR_hack_the_boilers }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 3000
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 150
+			}
+		}
+
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = UKR_dnipro_line
+		icon = GFX_goal_generic_defence
+		x = 7
+		y = 9
+		cost = 7
+		prerequisite = { focus = UKR_drone_swarms }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_ideas = UKR_dnipro_line_idea
+		}
+
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = UKR_partisans_of_the_east
+		icon = GFX_goal_generic_propaganda
+		x = 9
+		y = 9
+		cost = 7
+		prerequisite = { focus = UKR_western_parcels }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			every_state = {
+				limit = {
+					is_core_of = ROOT
+					is_controlled_by = SOV
+				}
+				add_resistance = 15
+			}
+			add_war_support = 0.05
+		}
+
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = UKR_general_mobilization
+		icon = GFX_goal_generic_army_doctrines
+		x = 7
+		y = 10
+		cost = 7
+		prerequisite = { focus = UKR_dnipro_line }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_ideas = UKR_general_mobilization_idea
+		}
+
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = UKR_kyiv_war_council
+		icon = GFX_goal_generic_political_pressure
+		x = 9
+		y = 10
+		cost = 7
+		prerequisite = { focus = UKR_partisans_of_the_east }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_command_power = 30
+			add_war_support = 0.05
+			add_political_power = 50
+		}
+
+		ai_will_do = {
+			base = 40
+		}
+	}
+
 	focus = {
 		id = UKR_cyber_warship_go_fuck_yourself
 		icon = GFX_focus_attack_soviet
 		x = 8
-		y = 6
+		y = 11
 		cost = 10
-		prerequisite = { focus = UKR_liberate_the_east }
+		prerequisite = { focus = UKR_general_mobilization }
+		prerequisite = { focus = UKR_kyiv_war_council }
 		available = {
 			NOT = { country_exists = UKS }
 			country_exists = SOV
@@ -452,7 +686,7 @@ focus_tree = {
 		id = UKR_one_ukraine
 		icon = GFX_goal_generic_national_unity
 		x = 8
-		y = 7
+		y = 12
 		cost = 10
 		prerequisite = { focus = UKR_cyber_warship_go_fuck_yourself }
 		available = {
@@ -477,6 +711,225 @@ focus_tree = {
 			add_ideas = UKR_one_ukraine_idea
 			add_stability = 0.10
 			add_political_power = 100
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	# ===== Odbudowa wschodu (x 13-17), ukryte do pokonania UKS =====
+	focus = {
+		id = UKR_rebuild_the_east
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 15
+		y = 0
+		cost = 7
+		# gałąź widoczna od startu, dostępna po pokonaniu UKS (decyzja albo aneksja w pokoju)
+		# wyłączone na prośbę autora: ukrywanie gałęzi do pokonania UKS
+		#allow_branch = { UKR_east_liberated = yes }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = UKR_east_liberated_tt
+				UKR_east_liberated = yes
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { 202 = { is_owned_by = ROOT } }
+				202 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			else = {
+				capital_scope = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = UKR_breadbasket_reborn
+		icon = GFX_focus_generic_modernizing_agriculture
+		x = 14
+		y = 1
+		cost = 7
+		prerequisite = { focus = UKR_rebuild_the_east }
+		search_filters = { FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_ideas = UKR_breadbasket_idea
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = UKR_odesa_reopens
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 16
+		y = 1
+		cost = 7
+		prerequisite = { focus = UKR_rebuild_the_east }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { 192 = { is_owned_by = ROOT } }
+				192 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = dockyard
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			else = {
+				add_political_power = 100
+			}
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = UKR_dnipro_hydro
+		icon = GFX_goal_generic_production
+		x = 14
+		y = 2
+		cost = 7
+		prerequisite = { focus = UKR_breadbasket_reborn }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = UKR_dnipro_hydro
+				bonus = 0.5
+				uses = 2
+				category = industry
+			}
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = UKR_kryvyi_rih_steel
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 16
+		y = 2
+		cost = 7
+		prerequisite = { focus = UKR_odesa_reopens }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { 226 = { is_owned_by = ROOT } }
+				add_resource = {
+					type = steel
+					amount = 16
+					state = 226
+				}
+			}
+			else = {
+				capital_scope = {
+					add_resource = {
+						type = steel
+						amount = 8
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = UKR_kyiv_it_cluster
+		icon = GFX_focus_generic_socialist_science
+		x = 15
+		y = 3
+		cost = 10
+		prerequisite = { focus = UKR_dnipro_hydro }
+		prerequisite = { focus = UKR_kryvyi_rih_steel }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = UKR_tractors_to_tanks
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 14
+		y = 4
+		cost = 7
+		prerequisite = { focus = UKR_kyiv_it_cluster }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = UKR_eu_accession_talks
+		icon = GFX_goal_generic_major_alliance
+		x = 16
+		y = 4
+		cost = 7
+		prerequisite = { focus = UKR_kyiv_it_cluster }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = UKR_eu_investment_idea
 		}
 
 		ai_will_do = {

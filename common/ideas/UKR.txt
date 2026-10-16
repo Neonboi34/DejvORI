@@ -111,5 +111,54 @@ ideas = {
 				stability_factor = 0.10
 			}
 		}
+			# z fokusu UKR_dnipro_line
+		UKR_dnipro_line_idea = {
+			picture = generic_mountain_defensive_training
+			allowed = {
+				original_tag = UKR
+			}
+			modifier = {
+				army_defence_factor = 0.10
+				army_core_defence_factor = 0.10
+			}
+		}
+
+		# z fokusu UKR_general_mobilization
+		UKR_general_mobilization_idea = {
+			picture = generic_manpower_bonus
+			allowed = {
+				original_tag = UKR
+			}
+			modifier = {
+				conscription = 0.02
+				training_time_army_factor = -0.10
+				consumer_goods_factor = 0.05
+			}
+		}
+
+		# z fokusu UKR_breadbasket_reborn
+		UKR_breadbasket_idea = {
+			picture = gre_agricultural_communes
+			allowed = {
+				original_tag = UKR
+			}
+			modifier = {
+				stability_factor = 0.05
+				consumer_goods_factor = -0.05
+				monthly_population = 0.10
+			}
+		}
+
+		# z fokusu UKR_eu_accession_talks
+		UKR_eu_investment_idea = {
+			picture = generic_foreign_capital
+			allowed = {
+				original_tag = UKR
+			}
+			modifier = {
+				production_speed_buildings_factor = 0.10
+				industrial_capacity_factory = 0.05
+			}
+		}
 	}
 }

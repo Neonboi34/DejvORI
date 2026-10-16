@@ -203,7 +203,7 @@ units = {
 			is_name_ordered = yes
 			name_order = 1
 		}
-		location = 11586
+		location = 6380 # Moskwa (było 11586 = Belgrad)
 		division_template = "Strelkovaya Diviziya"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.3
@@ -214,7 +214,7 @@ units = {
 			is_name_ordered = yes
 			name_order = 1
 		}
-		location = 11586
+		location = 6380 # Moskwa (było 11586 = Belgrad)
 		division_template = "Strelkovaya Diviziya"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.3
@@ -225,7 +225,7 @@ units = {
 			is_name_ordered = yes
 			name_order = 1
 		}
-		location = 11586
+		location = 6380 # Moskwa (było 11586 = Belgrad)
 		division_template = "Strelkovaya Diviziya"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.3
@@ -335,7 +335,7 @@ units = {
 			is_name_ordered = yes
 			name_order = 1
 		}
-		location = 11586
+		location = 6380 # Moskwa (było 11586 = Belgrad)
 		division_template = "Strelkovaya Diviziya"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.3
@@ -346,7 +346,7 @@ units = {
 			is_name_ordered = yes
 			name_order = 1
 		}
-		location = 11586
+		location = 6380 # Moskwa (było 11586 = Belgrad)
 		division_template = "Strelkovaya Diviziya"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.3
