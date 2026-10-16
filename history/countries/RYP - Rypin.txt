@@ -44,7 +44,10 @@ set_popularities = {
 }
 
 add_ideas = {
-DEJ_neg3
+	#DEJ_neg3 # wyłączone: idea tylko dla DEJ (allowed = original_tag = DEJ), nie wczytywała się
+	RYP_big_maps_small_town
 }
+
+recruit_character = RYP_astra
 
 

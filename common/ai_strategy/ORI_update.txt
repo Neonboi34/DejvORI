@@ -1,0 +1,112 @@
+# Update Oritopii: AI misji „utrzymaj region”, szersza obrona Podlasia, Rypin i Suwałki
+
+# całe Podlasie, nie tylko Białystok (notatki z testów: reszta Podlasia była pusta)
+ORI_defend_all_podlasie = {
+	allowed = { original_tag = ORI }
+	enable = {
+		country_exists = DEJ
+		has_war_with = DEJ
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state = 1100
+		state = 1091
+		state = 1090
+		state = 1097
+		value = 50
+	}
+	ai_strategy = {
+		type = put_unit_buffers
+		ratio = 0.15
+		states = {
+			1100
+			1091
+			1088
+			1089
+		}
+		subtract_fronts_from_need = yes
+	}
+}
+
+# trwa misja „utrzymaj region”: więcej wojska właśnie tam
+ORI_hold_mission_rypin = {
+	allowed = { original_tag = ORI }
+	enable = { has_decision = ORI_hold_rypin }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = front_unit_request state = 1097 value = 80 }
+	ai_strategy = { type = force_defend_ally_borders id = RYP value = 100 }
+}
+ORI_hold_mission_suwalki = {
+	allowed = { original_tag = ORI }
+	enable = { has_decision = ORI_hold_suwalki }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = front_unit_request state = 1090 value = 80 }
+	ai_strategy = { type = force_defend_ally_borders id = SUW value = 100 }
+}
+ORI_hold_mission_bialystok = {
+	allowed = { original_tag = ORI }
+	enable = { has_decision = ORI_hold_bialystok }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = front_unit_request state = 97 value = 80 }
+	ai_strategy = {
+		type = put_unit_buffers
+		ratio = 0.15
+		states = { 97 }
+		subtract_fronts_from_need = yes
+	}
+}
+ORI_hold_mission_augustow = {
+	allowed = { original_tag = ORI }
+	enable = { has_decision = ORI_hold_augustow }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = front_unit_request state = 1089 value = 80 }
+}
+ORI_hold_mission_minsk = {
+	allowed = { original_tag = ORI }
+	enable = { has_decision = ORI_hold_minsk }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = front_unit_request state = 206 value = 80 }
+}
+
+# Rypin i Suwałki: trzymać się Oritopii, bronić się przed Dejvonią
+RYP_SUW_stick_with_ori = {
+	allowed = {
+		OR = {
+			original_tag = RYP
+			original_tag = SUW
+		}
+	}
+	enable = { country_exists = ORI }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = befriend id = ORI value = 150 }
+	ai_strategy = { type = alliance id = ORI value = 200 }
+	ai_strategy = { type = antagonize id = DEJ value = 100 }
+}
+
+RYP_SUW_defend_vs_DEJ = {
+	allowed = {
+		OR = {
+			original_tag = RYP
+			original_tag = SUW
+		}
+	}
+	enable = {
+		country_exists = DEJ
+		has_war_with = DEJ
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = DEJ
+		ratio = 0
+		priority = 500
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+}

@@ -9,7 +9,10 @@
 	research_sharing_per_country_bonus = 0.2
 
     available = {
-        is_in_faction_with = ORI
+        OR = { # sama ORI też (wcześniej grupa nie działała przed założeniem frakcji)
+            tag = ORI
+            is_in_faction_with = ORI
+        }
     }
 
 }

@@ -19,13 +19,14 @@ ORI_BELARUS_INFLUENCE_CATEGORY = {
 		# The variable we TAKE influence from must have at least 5% left,
 		# otherwise it would drop below 0% (and the gainer would exceed 100%).
 		available = {
+			BLS_struggle_open = yes # po niepodległości Mińska walka zamknięta
 			custom_trigger_tooltip = {
 				tooltip = BLS_INF_REQ_BLS_TT
 				check_variable = { global.bls_belarus_influence > 4 }
 			}
 		}
 
-		cost = 45
+		cost = 40 # było 45 (balans walki o Białoruś)
 
 		days_remove = 25
 
@@ -63,6 +64,7 @@ ORI_BELARUS_INFLUENCE_CATEGORY = {
 		# The variable we TAKE influence from must have at least 10% left,
 		# otherwise it would drop below 0% (and the gainer would exceed 100%).
 		available = {
+			BLS_struggle_open = yes # po niepodległości Mińska walka zamknięta
 			custom_trigger_tooltip = {
 				tooltip = BLS_INF_REQ_SOV_small_TT
 				check_variable = { global.sov_belarus_influence > 4 }
@@ -88,14 +90,14 @@ ORI_BELARUS_INFLUENCE_CATEGORY = {
 
 		ai_will_do = {
 			factor = 50
-			 modifier = {
- 			   factor = 50
-  			  check_variable = { global.sov_belarus_influence > 24 }
-  			}
+			modifier = {
+				factor = 50
+				check_variable = { global.sov_belarus_influence > 24 }
+			}
 		}
 	}
 
-ORI_counter_russian_influence_big = {
+	ORI_counter_russian_influence_big = {
 
 		icon = generic_political_discourse
 
@@ -110,6 +112,7 @@ ORI_counter_russian_influence_big = {
 		# The variable we TAKE influence from must have at least 10% left,
 		# otherwise it would drop below 0% (and the gainer would exceed 100%).
 		available = {
+			BLS_struggle_open = yes # po niepodległości Mińska walka zamknięta
 			custom_trigger_tooltip = {
 				tooltip = BLS_INF_REQ_SOV_big_TT
 				check_variable = { global.sov_belarus_influence > 9 }
@@ -135,10 +138,10 @@ ORI_counter_russian_influence_big = {
 
 		ai_will_do = {
 			factor = 50
-			 modifier = {
- 			   factor = 100
-  			  check_variable = { global.sov_belarus_influence > 24 }
-  			}
+			modifier = {
+				factor = 100
+				check_variable = { global.sov_belarus_influence > 24 }
+			}
 		}
 	}
 
@@ -181,19 +184,19 @@ ORI_counter_russian_influence_big = {
 
 		ai_will_do = {
 			factor = 1
-			 modifier = {
- 			   factor = -100
-  			  check_variable = { global.sov_belarus_influence > 24 }
-  			}
 			modifier = {
- 			   factor = -100
-  			  check_variable = { global.bls_belarus_influence > 24 }
-  			}
+				factor = 0 # było -100 (ujemne wagi nie działają)
+				check_variable = { global.sov_belarus_influence > 24 }
+			}
 			modifier = {
- 			   factor = 5
-  			  check_variable = { global.sov_belarus_influence < 26 }
-			  check_variable = { global.bls_belarus_influence < 26 }
-  			}
+				factor = 0 # było -100 (ujemne wagi nie działają)
+				check_variable = { global.bls_belarus_influence > 24 }
+			}
+			modifier = {
+				factor = 5
+				check_variable = { global.sov_belarus_influence < 26 }
+				check_variable = { global.bls_belarus_influence < 26 }
+			}
 		}
 	}
 
@@ -217,15 +220,16 @@ ORI_counter_russian_influence_big = {
 		# The variable we TAKE influence from must have at least 5% left,
 		# otherwise it would drop below 0% (and the gainer would exceed 100%).
 		available = {
+			BLS_struggle_open = yes # po niepodległości Mińska walka zamknięta
 			custom_trigger_tooltip = {
 				tooltip = BLS_INF_REQ_BLS_TT
 				check_variable = { global.bls_belarus_influence > 4 }
 			}
 		}
 
-		cost = 65
+		cost = 75 # było 65 (balans walki o Białoruś)
 
-		days_remove = 30
+		days_remove = 35 # było 30
 
 		complete_effect = {
 
@@ -261,6 +265,7 @@ ORI_counter_russian_influence_big = {
 		# The variable we TAKE influence from must have at least 5% left,
 		# otherwise it would drop below 0% (and the gainer would exceed 100%).
 		available = {
+			BLS_struggle_open = yes # po niepodległości Mińska walka zamknięta
 			custom_trigger_tooltip = {
 				tooltip = BLS_INF_REQ_ORI_TT
 				check_variable = { global.ori_belarus_influence > 4 }
@@ -306,15 +311,16 @@ ORI_counter_russian_influence_big = {
 		}
 
 		cancel_trigger = {
-		OR = {
-			has_war_with = BLS
-			check_variable = { global.sov_belarus_influence < 50 }
+			OR = {
+				has_war_with = BLS
+				check_variable = { global.sov_belarus_influence < 50 }
+			}
 		}
-	}
 
 		# The variable we TAKE influence from must have at least 5% left,
 		# otherwise it would drop below 0% (and the gainer would exceed 100%).
 		available = {
+			BLS_struggle_open = yes # po niepodległości Mińska walka zamknięta
 			custom_trigger_tooltip = {
 				tooltip = BLS_INF_REQ_SOV_2_TT
 				check_variable = { global.sov_belarus_influence > 49 }
@@ -327,19 +333,19 @@ ORI_counter_russian_influence_big = {
 
 		remove_effect  = {
 
-		custom_effect_tooltip = SOV_invade_belarus_TT
+			custom_effect_tooltip = SOV_invade_belarus_TT
 
-		hidden_effect = {
-		declare_war_on = {
-        target = BLS
-        type = annex_everything
-			}
-		news_event = {
-		id = BLR_russian_war.1
-		random_hours = 2
+			hidden_effect = {
+				declare_war_on = {
+					target = BLS
+					type = annex_everything
+				}
+				news_event = {
+					id = BLR_russian_war.1
+					random_hours = 2
+				}
 			}
 		}
-	}
 
 		ai_will_do = {
 			factor = 25 # było 1: przy 50% wpływów SOV ma faktycznie atakować

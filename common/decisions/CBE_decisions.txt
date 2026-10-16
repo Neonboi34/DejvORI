@@ -375,6 +375,7 @@ CBE_REPOSITORY_CATEGORY = {
 		cost = 100
 		days_re_enable = 180
 		available = {
+			BLS_struggle_open = yes # po niepodległości Mińska walka zamknięta
 			has_completed_focus = CBE_terms_of_service
 			country_exists = BLS
 			BLS = { is_subject = no }
@@ -701,6 +702,7 @@ ORI_BELARUS_INFLUENCE_CATEGORY = {
 			tag = SOV
 		}
 		available = {
+			BLS_struggle_open = yes # po niepodległości Mińska walka zamknięta
 			has_completed_focus = CBE_telegram_channels_of_minsk
 			custom_trigger_tooltip = {
 				tooltip = CBE_telegram_req_tt

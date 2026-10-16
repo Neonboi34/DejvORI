@@ -1,0 +1,452 @@
+# Update Oritopii: efekty
+
+# ===== wspólne drzewko frontu =====
+ORI_unlock_front_tree = {
+	custom_effect_tooltip = ORI_unlock_front_tree_tt
+	hidden_effect = {
+		set_global_flag = ORI_front_tree_unlocked
+		every_country = {
+			limit = { ORI_front_member = yes }
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+}
+
+# ===== wybory: przesunięcie BoP w stronę popieranego kandydata albo rywala =====
+ORI_push_backed_small = {
+	if = {
+		limit = { has_country_flag = choosed_haj }
+		add_power_balance_value = { id = ORI_political_balance value = 0.03 tooltip_side = ORI_bop_right_side }
+	}
+	else = {
+		add_power_balance_value = { id = ORI_political_balance value = -0.03 tooltip_side = ORI_bop_left_side }
+	}
+}
+ORI_push_backed_medium = {
+	if = {
+		limit = { has_country_flag = choosed_haj }
+		add_power_balance_value = { id = ORI_political_balance value = 0.05 tooltip_side = ORI_bop_right_side }
+	}
+	else = {
+		add_power_balance_value = { id = ORI_political_balance value = -0.05 tooltip_side = ORI_bop_left_side }
+	}
+}
+ORI_push_backed_big = {
+	if = {
+		limit = { has_country_flag = choosed_haj }
+		add_power_balance_value = { id = ORI_political_balance value = 0.08 tooltip_side = ORI_bop_right_side }
+	}
+	else = {
+		add_power_balance_value = { id = ORI_political_balance value = -0.08 tooltip_side = ORI_bop_left_side }
+	}
+}
+ORI_push_rival_small = {
+	if = {
+		limit = { has_country_flag = choosed_haj }
+		add_power_balance_value = { id = ORI_political_balance value = -0.03 tooltip_side = ORI_bop_left_side }
+	}
+	else = {
+		add_power_balance_value = { id = ORI_political_balance value = 0.03 tooltip_side = ORI_bop_right_side }
+	}
+}
+ORI_push_rival_medium = {
+	if = {
+		limit = { has_country_flag = choosed_haj }
+		add_power_balance_value = { id = ORI_political_balance value = -0.05 tooltip_side = ORI_bop_left_side }
+	}
+	else = {
+		add_power_balance_value = { id = ORI_political_balance value = 0.05 tooltip_side = ORI_bop_right_side }
+	}
+}
+
+# ===== wybory: start kampanii =====
+ORI_start_campaign = {
+	set_country_flag = ORI_campaign_active
+	add_to_variable = { ORI_campaigns = 1 }
+	hidden_effect = {
+		# losowe eventy kampanii mogą wrócić w nowej kampanii
+		clr_country_flag = ORI_ce_20
+		clr_country_flag = ORI_ce_21
+		clr_country_flag = ORI_ce_22
+		clr_country_flag = ORI_ce_23
+		clr_country_flag = ORI_ce_24
+		clr_country_flag = ORI_ce_25
+		clr_country_flag = ORI_ce_26
+		clr_country_flag = ORI_ce_27
+		clr_country_flag = ORI_ce_28
+		clr_country_flag = ORI_ce_29
+		clr_country_flag = ORI_ce_30
+		clr_country_flag = ORI_ce_31
+	}
+}
+
+# ===== wybory: wynik (wołane z misji ORI_elections_timer) =====
+# poza środkiem BoP = wyraźna wygrana, w środku = wąska wygrana tego, kto jest bliżej (przy 0 losowo)
+ORI_resolve_elections = {
+	clr_country_flag = ORI_campaign_active
+	set_country_flag = ORI_elections_done
+	clr_country_flag = ORI_res_ori
+	clr_country_flag = ORI_res_haj
+	clr_country_flag = ORI_res_clear
+	if = {
+		limit = { power_balance_value = { id = ORI_political_balance value < -0.25 } }
+		set_country_flag = ORI_res_ori
+		set_country_flag = ORI_res_clear
+	}
+	else_if = {
+		limit = { power_balance_value = { id = ORI_political_balance value > 0.25 } }
+		set_country_flag = ORI_res_haj
+		set_country_flag = ORI_res_clear
+	}
+	else_if = {
+		limit = { power_balance_value = { id = ORI_political_balance value < 0 } }
+		set_country_flag = ORI_res_ori
+	}
+	else_if = {
+		limit = { power_balance_value = { id = ORI_political_balance value > 0 } }
+		set_country_flag = ORI_res_haj
+	}
+	else = {
+		random_list = {
+			50 = { set_country_flag = ORI_res_ori }
+			50 = { set_country_flag = ORI_res_haj }
+		}
+	}
+	ORI_apply_election_result = yes
+}
+
+ORI_apply_election_result = {
+	remove_ideas = ORI_strong_mandate
+	remove_ideas = ORI_razor_thin_mandate
+	remove_ideas = ORI_disputed_result
+	clr_country_flag = ORI_gov_ori
+	clr_country_flag = ORI_gov_haj
+	clr_country_flag = ORI_weak_gov
+
+	# zwycięzca
+	if = {
+		limit = { has_country_flag = ORI_res_ori }
+		set_country_flag = win_ori
+		set_country_flag = ORI_gov_ori
+		promote_character = ORI_orizianka
+		news_event = { id = ORI_elections.3 hours = 6 }
+	}
+	else = {
+		set_country_flag = win_haj
+		set_country_flag = ORI_gov_haj
+		if = {
+			limit = { NOT = { has_country_flag = ORI_komi_recruited } }
+			set_country_flag = ORI_komi_recruited
+			recruit_character = ORI_komi
+		}
+		promote_character = ORI_komi
+		news_event = { id = ORI_elections.4 hours = 6 }
+	}
+
+	# czy wygrał nasz kandydat (system jak w The Fire Rises)
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					has_country_flag = choosed_ori
+					has_country_flag = ORI_res_ori
+				}
+				AND = {
+					has_country_flag = choosed_haj
+					has_country_flag = ORI_res_haj
+				}
+			}
+		}
+		if = {
+			limit = { has_country_flag = ORI_res_clear }
+			add_timed_idea = { idea = ORI_strong_mandate days = 365 }
+			country_event = { id = ORI_campaign.11 days = 1 }
+		}
+		else = {
+			set_country_flag = ORI_weak_gov
+			add_timed_idea = { idea = ORI_razor_thin_mandate days = 365 }
+			country_event = { id = ORI_campaign.12 days = 1 }
+		}
+	}
+	else = {
+		set_country_flag = ORI_weak_gov
+		set_country_flag = ORI_lost_election
+		set_country_flag = ORI_radical_unlocked
+		add_timed_idea = { idea = ORI_disputed_result days = 540 }
+		country_event = { id = ORI_campaign.13 days = 1 }
+	}
+}
+
+# ===== nastrój Ori (-100 zbyt poważna, +100 palma) =====
+ORI_update_mood = {
+	clamp_variable = { var = ORI_mood min = -100 max = 100 }
+	if = {
+		limit = { check_variable = { ORI_mood < -40 } }
+		if = {
+			limit = { NOT = { has_idea = ORI_mood_serious } }
+			add_ideas = ORI_mood_serious
+		}
+	}
+	else_if = {
+		limit = { has_idea = ORI_mood_serious }
+		remove_ideas = ORI_mood_serious
+	}
+	if = {
+		limit = { check_variable = { ORI_mood > 40 } }
+		if = {
+			limit = { NOT = { has_idea = ORI_mood_palm } }
+			add_ideas = ORI_mood_palm
+		}
+	}
+	else_if = {
+		limit = { has_idea = ORI_mood_palm }
+		remove_ideas = ORI_mood_palm
+	}
+}
+
+ORI_mood_toward_center = {
+	if = {
+		limit = { check_variable = { ORI_mood > 20 } }
+		subtract_from_variable = { ORI_mood = 20 }
+	}
+	else_if = {
+		limit = { check_variable = { ORI_mood < -20 } }
+		add_to_variable = { ORI_mood = 20 }
+	}
+	else = {
+		set_variable = { ORI_mood = 0 }
+	}
+	ORI_update_mood = yes
+}
+
+# ===== Starobojary: szklarnie (modyfikator ORI_starobojary_gardens czyta te zmienne) =====
+ORI_greenhouse_update = {
+	clamp_variable = { var = ORI_greenhouses min = 0 max = 3 }
+	set_variable = { ORI_gh_stability = ORI_greenhouses }
+	multiply_variable = { ORI_gh_stability = 0.02 }
+	set_variable = { ORI_gh_research = ORI_greenhouses }
+	multiply_variable = { ORI_gh_research = 0.01 }
+}
+
+# ===== Orizianka: postęp gospodarczy (modyfikator ORI_progress_modifier, wcześniej martwy) =====
+ORI_add_progress = {
+	custom_effect_tooltip = ORI_add_progress_tt
+	add_to_variable = { ORI_production_bonus = 0.01 }
+	clamp_variable = { var = ORI_production_bonus min = 0 max = 0.15 }
+}
+
+# ===== Białoruś: comiesięczny puls przeznaczenia (scope BLS, z on_monthly_BLS) =====
+# global.bls_fate losowane na starcie: 1 = Oritopia, 2 = CyberEntropia, 3 = niepodległość
+# symulacja (scratchpad belarus_sim.py): ok. 42% ORI / 42% SOV / 15% niepodległość, mało zależne od PP
+BLS_fate_pulse = {
+	if = {
+		limit = {
+			BLS_struggle_open = yes
+			is_subject = no
+			NOT = { has_war_with = SOV }
+		}
+		random_list = {
+			80 = {
+				if = {
+					limit = { check_variable = { global.bls_fate = 1 } }
+					if = {
+						limit = { check_variable = { global.bls_belarus_influence > 2 } }
+						add_to_variable = { global.ori_belarus_influence = 3 }
+						subtract_from_variable = { global.bls_belarus_influence = 3 }
+					}
+					else_if = {
+						limit = { check_variable = { global.sov_belarus_influence > 2 } }
+						add_to_variable = { global.ori_belarus_influence = 3 }
+						subtract_from_variable = { global.sov_belarus_influence = 3 }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { global.bls_fate = 2 } }
+					if = {
+						limit = { check_variable = { global.bls_belarus_influence > 2 } }
+						add_to_variable = { global.sov_belarus_influence = 3 }
+						subtract_from_variable = { global.bls_belarus_influence = 3 }
+					}
+					else_if = {
+						limit = { check_variable = { global.ori_belarus_influence > 2 } }
+						add_to_variable = { global.sov_belarus_influence = 3 }
+						subtract_from_variable = { global.ori_belarus_influence = 3 }
+					}
+				}
+				else = {
+					if = {
+						limit = {
+							check_variable = { global.ori_belarus_influence > global.sov_belarus_influence }
+							check_variable = { global.ori_belarus_influence > 2 }
+						}
+						add_to_variable = { global.bls_belarus_influence = 3 }
+						subtract_from_variable = { global.ori_belarus_influence = 3 }
+					}
+					else_if = {
+						limit = { check_variable = { global.sov_belarus_influence > 2 } }
+						add_to_variable = { global.bls_belarus_influence = 3 }
+						subtract_from_variable = { global.sov_belarus_influence = 3 }
+					}
+				}
+				BLS_repair_belarus_influence = yes
+			}
+			20 = { }
+		}
+		# hamulec: strona, której los nie sprzyja, powyżej 35% traci wpływy na rzecz Mińska
+		# (symulacja: bez tego wynik zależał prawie tylko od PP, a SOV wygrywała prawie zawsze)
+		if = {
+			limit = {
+				NOT = { check_variable = { global.bls_fate = 1 } }
+				check_variable = { global.ori_belarus_influence > 34 }
+			}
+			random_list = {
+				80 = {
+					add_to_variable = { global.bls_belarus_influence = 4 }
+					subtract_from_variable = { global.ori_belarus_influence = 4 }
+				}
+				20 = { }
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { global.bls_fate = 2 } }
+				check_variable = { global.sov_belarus_influence > 34 }
+			}
+			random_list = {
+				80 = {
+					add_to_variable = { global.bls_belarus_influence = 4 }
+					subtract_from_variable = { global.sov_belarus_influence = 4 }
+				}
+				20 = { }
+			}
+		}
+		BLS_repair_belarus_influence = yes
+	}
+
+	# termin: jeśli nikt nie wziął Białorusi do połowy 2029, Mińsk ogłasza niezaangażowanie
+	if = {
+		limit = {
+			BLS_struggle_open = yes
+			date > 2029.6.1
+			is_subject = no
+			NOT = { has_war_with = SOV }
+			NOT = { has_war_with = ORI }
+		}
+		set_global_flag = BLS_independence_secured
+		add_ideas = BLS_non_aligned
+		every_country = {
+			limit = {
+				OR = {
+					tag = BLS
+					tag = ORI
+					tag = SOV
+				}
+			}
+			news_event = { id = BLS_indep.1 }
+		}
+	}
+}
+
+# ===== losowe zdarzenia (z on_monthly) =====
+ORI_monthly_random_events = {
+	# kampania wyborcza: ok. 1 event na 3 miesiące
+	if = {
+		limit = { ORI_campaign_running = yes }
+		random_list = {
+			35 = {
+				random_list = {
+					10 = { country_event = { id = ORI_campaign.20 days = 2 } }
+					10 = { country_event = { id = ORI_campaign.21 days = 2 } }
+					10 = { country_event = { id = ORI_campaign.22 days = 2 } }
+					10 = { country_event = { id = ORI_campaign.23 days = 2 } }
+					10 = { country_event = { id = ORI_campaign.24 days = 2 } }
+					10 = { country_event = { id = ORI_campaign.25 days = 2 } }
+					10 = { country_event = { id = ORI_campaign.26 days = 2 } }
+					10 = { country_event = { id = ORI_campaign.27 days = 2 } }
+					10 = { country_event = { id = ORI_campaign.28 days = 2 } }
+					10 = { country_event = { id = ORI_campaign.29 days = 2 } }
+					10 = { country_event = { id = ORI_campaign.30 days = 2 } }
+					10 = { country_event = { id = ORI_campaign.31 days = 2 } }
+				}
+			}
+			65 = { }
+		}
+	}
+	# nastrój Ori: ok. 1 event na 8 miesięcy
+	random_list = {
+		12 = {
+			random_list = {
+				10 = { country_event = { id = ORI_mood.1 days = 3 } }
+				10 = { country_event = { id = ORI_mood.2 days = 3 } }
+				10 = { country_event = { id = ORI_mood.3 days = 3 } }
+				10 = { country_event = { id = ORI_mood.4 days = 3 } }
+				10 = { country_event = { id = ORI_mood.5 days = 3 } }
+				10 = { country_event = { id = ORI_mood.6 days = 3 } }
+			}
+		}
+		88 = { }
+	}
+	# Białoruś: zdarzenia po stronie Oritopii (odpowiednik CBE_bel po stronie SOV)
+	if = {
+		limit = {
+			BLS_struggle_open = yes
+			country_exists = BLS
+			BLS = { is_subject = no }
+			NOT = { has_war_with = BLS }
+		}
+		random_list = {
+			15 = {
+				random_list = {
+					10 = { country_event = { id = ORI_bel.1 days = 2 } }
+					10 = { country_event = { id = ORI_bel.2 days = 2 } }
+					10 = { country_event = { id = ORI_bel.3 days = 2 } }
+					10 = { country_event = { id = ORI_bel.4 days = 2 } }
+					10 = { country_event = { id = ORI_bel.5 days = 2 } }
+				}
+			}
+			85 = { }
+		}
+	}
+}
+
+# ===== Białoruś: wpływy dla ORI (wejście: temp ori_bi), nie więcej, niż strona ma =====
+ORI_belarus_take_bls = {
+	clamp_temp_variable = { var = ori_bi min = 0 max = global.bls_belarus_influence }
+	add_to_variable = { global.ori_belarus_influence = ori_bi }
+	subtract_from_variable = { global.bls_belarus_influence = ori_bi }
+	hidden_effect = { BLS_repair_belarus_influence = yes }
+}
+ORI_belarus_take_sov = {
+	clamp_temp_variable = { var = ori_bi min = 0 max = global.sov_belarus_influence }
+	add_to_variable = { global.ori_belarus_influence = ori_bi }
+	subtract_from_variable = { global.sov_belarus_influence = ori_bi }
+	hidden_effect = { BLS_repair_belarus_influence = yes }
+}
+# BLS odzyskuje wpływy od ORI (wejście: temp ori_bi)
+ORI_belarus_give_bls = {
+	clamp_temp_variable = { var = ori_bi min = 0 max = global.ori_belarus_influence }
+	add_to_variable = { global.bls_belarus_influence = ori_bi }
+	subtract_from_variable = { global.ori_belarus_influence = ori_bi }
+	hidden_effect = { BLS_repair_belarus_influence = yes }
+}
+
+# ===== Suwałki: projekty Baku =====
+SUW_project_started = {
+	add_to_variable = { SUW_open_projects = 1 }
+	custom_effect_tooltip = SUW_project_started_tt
+	hidden_effect = {
+		# Baku zaczyna nowy projekt, zanim skończył poprzedni
+		if = {
+			limit = { check_variable = { SUW_open_projects > 1 } }
+			random_list = {
+				30 = { country_event = { id = SUW_baku.1 days = 3 } }
+				70 = { }
+			}
+		}
+	}
+}
+SUW_project_finished = {
+	subtract_from_variable = { SUW_open_projects = 1 }
+	clamp_variable = { var = SUW_open_projects min = 0 max = 10 }
+	add_to_variable = { SUW_finished_projects = 1 }
+}

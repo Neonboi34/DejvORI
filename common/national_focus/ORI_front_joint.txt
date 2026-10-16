@@ -1,0 +1,292 @@
+# Wspólne drzewko Anti-Dejvonian Front (ORI, SUW, RYP, WSC), wzór: Habsburgowie z Götterdämmerung
+# Pojawia się po fladze ORI_front_tree_unlocked (ORI założyła frakcję). Fokus robi jeden kraj, dostają wszyscy z frontu.
+# Drzewka dołączają przez shared_focus = ADF_charter (05_ORI, 05_RYP, SUW, POL_cw_WSC).
+
+joint_focus = {
+	id = ADF_charter
+	icon = GFX_goal_generic_major_alliance
+	allow_branch = { has_global_flag = ORI_front_tree_unlocked }
+	x = 0
+	y = 0
+	offset = { x = 37 y = 0 trigger = { has_focus_tree = oritopia_focus } }
+	offset = { x = 10 y = 0 trigger = { has_focus_tree = RYP_focus_tree } }
+	offset = { x = 10 y = 0 trigger = { has_focus_tree = SUW_focus_tree } }
+	offset = { x = 24 y = 0 trigger = { has_focus_tree = WSC_cw_focus_tree } }
+	cost = 5
+	available = { ORI_front_joint_available = yes }
+	joint_trigger = { ORI_front_joint_trigger = yes }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		add_political_power = 50
+		add_stability = 0.03
+	}
+	completion_reward_joint_originator = {
+		add_political_power = 50
+	}
+	ai_will_do = { base = 50 }
+}
+
+joint_focus = {
+	id = ADF_group_chat
+	icon = GFX_goal_generic_improve_relations
+	prerequisite = { focus = ADF_charter }
+	relative_position_id = ADF_charter
+	x = -2
+	y = 1
+	cost = 5
+	available = { ORI_front_joint_available = yes }
+	joint_trigger = { ORI_front_joint_trigger = yes }
+	search_filters = { FOCUS_FILTER_STABILITY }
+	completion_reward = {
+		add_stability = 0.03
+		add_war_support = 0.02
+		if = {
+			limit = { original_tag = RYP }
+			set_country_flag = { flag = RYP_left_recently days = 365 value = 1 }
+		}
+	}
+	ai_will_do = { base = 20 }
+}
+
+joint_focus = {
+	id = ADF_joint_staff
+	icon = GFX_goal_generic_army_doctrines
+	prerequisite = { focus = ADF_charter }
+	relative_position_id = ADF_charter
+	x = 0
+	y = 1
+	cost = 7
+	available = { ORI_front_joint_available = yes }
+	joint_trigger = { ORI_front_joint_trigger = yes }
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		add_ideas = ADF_joint_command
+		army_experience = 10
+	}
+	ai_will_do = { base = 30 }
+}
+
+joint_focus = {
+	id = ADF_server_backbone
+	icon = GFX_goal_generic_scientific_exchange
+	prerequisite = { focus = ADF_charter }
+	relative_position_id = ADF_charter
+	x = 2
+	y = 1
+	cost = 7
+	available = { ORI_front_joint_available = yes }
+	joint_trigger = { ORI_front_joint_trigger = yes }
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		add_to_tech_sharing_group = ori_research
+		add_tech_bonus = {
+			name = ADF_backbone_bonus
+			bonus = 0.5
+			uses = 1
+			category = electronics
+		}
+	}
+	ai_will_do = { base = 20 }
+}
+
+joint_focus = {
+	id = ADF_rail_corridor
+	icon = GFX_focus_generic_railroad
+	prerequisite = { focus = ADF_group_chat }
+	relative_position_id = ADF_charter
+	x = -3
+	y = 2
+	cost = 7
+	available = { ORI_front_joint_available = yes }
+	joint_trigger = { ORI_front_joint_trigger = yes }
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		add_ideas = ADF_railway_corridor
+		capital_scope = {
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	ai_will_do = { base = 20 }
+}
+
+joint_focus = {
+	id = ADF_contacts
+	icon = GFX_goal_generic_intelligence_exchange
+	prerequisite = { focus = ADF_group_chat }
+	relative_position_id = ADF_charter
+	x = -1
+	y = 2
+	cost = 5
+	available = { ORI_front_joint_available = yes }
+	joint_trigger = { ORI_front_joint_trigger = yes }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		add_political_power = 25
+		if = {
+			limit = { country_exists = DEJ }
+			add_intel = {
+				target = DEJ
+				civilian_intel = 3
+				army_intel = 3
+			}
+		}
+	}
+	ai_will_do = { base = 20 }
+}
+
+joint_focus = {
+	id = ADF_shared_arsenal
+	icon = GFX_goal_generic_small_arms
+	prerequisite = { focus = ADF_joint_staff }
+	relative_position_id = ADF_charter
+	x = 1
+	y = 2
+	cost = 7
+	available = { ORI_front_joint_available = yes }
+	joint_trigger = { ORI_front_joint_trigger = yes }
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 500 }
+	}
+	completion_reward_joint_originator = {
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 500 }
+	}
+	ai_will_do = { base = 30 }
+}
+
+joint_focus = {
+	id = ADF_slop_brigades
+	icon = GFX_goal_generic_allies_build_infantry
+	prerequisite = { focus = ADF_joint_staff }
+	relative_position_id = ADF_charter
+	x = 3
+	y = 2
+	cost = 7
+	available = {
+		ORI_front_joint_available = yes
+		custom_trigger_tooltip = {
+			tooltip = ADF_wsc_in_front_tt
+			country_exists = WSC
+			WSC = { is_in_faction_with = ORI }
+		}
+	}
+	joint_trigger = { ORI_front_joint_trigger = yes }
+	search_filters = { FOCUS_FILTER_MANPOWER }
+	completion_reward = {
+		add_manpower = 5000
+		if = {
+			limit = { original_tag = WSC }
+			army_experience = 15
+		}
+	}
+	ai_will_do = { base = 30 }
+}
+
+joint_focus = {
+	id = ADF_podlasie_line
+	icon = GFX_goal_generic_fortify_city
+	prerequisite = { focus = ADF_rail_corridor focus = ADF_contacts }
+	relative_position_id = ADF_charter
+	x = -2
+	y = 3
+	cost = 10
+	available = { ORI_front_joint_available = yes }
+	joint_trigger = { ORI_front_joint_trigger = yes }
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		if = {
+			limit = {
+				original_tag = ORI
+				97 = { is_controlled_by = ROOT }
+			}
+			97 = {
+				add_building_construction = { type = bunker level = 2 province = 11301 instant_build = yes }
+			}
+		}
+		else_if = {
+			limit = {
+				original_tag = SUW
+				1090 = { is_controlled_by = ROOT }
+			}
+			1090 = {
+				add_building_construction = { type = bunker level = 2 province = 3254 instant_build = yes }
+			}
+		}
+		else_if = {
+			limit = {
+				original_tag = RYP
+				1097 = { is_controlled_by = ROOT }
+			}
+			1097 = {
+				add_building_construction = { type = bunker level = 2 province = 6321 instant_build = yes }
+			}
+		}
+		else = {
+			army_experience = 10
+		}
+	}
+	ai_will_do = { base = 30 }
+}
+
+joint_focus = {
+	id = ADF_common_market
+	icon = GFX_goal_generic_trade
+	prerequisite = { focus = ADF_server_backbone focus = ADF_shared_arsenal }
+	relative_position_id = ADF_charter
+	x = 2
+	y = 3
+	cost = 7
+	available = { ORI_front_joint_available = yes }
+	joint_trigger = { ORI_front_joint_trigger = yes }
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		add_ideas = ADF_common_market_idea
+	}
+	ai_will_do = { base = 20 }
+}
+
+joint_focus = {
+	id = ADF_never_dejvonian
+	icon = GFX_goal_generic_defence
+	prerequisite = { focus = ADF_podlasie_line }
+	prerequisite = { focus = ADF_common_market }
+	relative_position_id = ADF_charter
+	x = 0
+	y = 4
+	cost = 10
+	available = { ORI_front_joint_available = yes }
+	joint_trigger = { ORI_front_joint_trigger = yes }
+	search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	completion_reward = {
+		add_ideas = ADF_never_dejvonian_idea
+	}
+	ai_will_do = { base = 50 }
+}
+
+joint_focus = {
+	id = ADF_the_plan
+	icon = GFX_goal_generic_major_war
+	prerequisite = { focus = ADF_never_dejvonian }
+	relative_position_id = ADF_charter
+	x = 0
+	y = 5
+	cost = 10
+	available = {
+		ORI_front_joint_available = yes
+		country_exists = DEJ
+		has_war_with = DEJ
+	}
+	joint_trigger = { ORI_front_joint_trigger = yes }
+	search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	completion_reward = {
+		add_ideas = ADF_the_plan_idea
+	}
+	completion_reward_joint_originator = {
+		ORI = { add_to_variable = { ORI_war_decision_level = 1 } }
+	}
+	ai_will_do = { base = 60 }
+}

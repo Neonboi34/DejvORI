@@ -92,31 +92,35 @@ news_event = {
 }
 
 country_event = {
-    id = ORI_bop.1
-    title = ORI_bop.1.t
-    desc = ORI_bop.1.d
-    picture = GFX_report_event_generic_handshake
+	id = ORI_bop.1
+	title = ORI_bop.1.t
+	desc = ORI_bop.1.d
+	picture = GFX_report_event_generic_handshake
 
-    is_triggered_only = yes # To prevent the 20-day range from causing a delay
-    trigger = {
-        NOT = { has_completed_focus = ORI_focus_1 }
-    }
+	is_triggered_only = yes # To prevent the 20-day range from causing a delay
+	# odpalany z on_startup i z ORI_bop.2, więc pilnuje, żeby wybór był tylko raz
+	trigger = {
+		NOT = { has_completed_focus = ORI_focus_1 }
+		NOT = { has_country_flag = choosed_ori }
+		NOT = { has_country_flag = choosed_haj }
+	}
 
-    option = {
-        name = ORI_bop.1.a
-        add_political_power = 25
-        complete_national_focus = ORI_focus_1
-        set_country_flag = choosed_ori
-        ai_chance = { base = 100 }
-    }
+	option = {
+		name = ORI_bop.1.a
+		add_political_power = 25
+		complete_national_focus = ORI_focus_1
+		set_country_flag = choosed_ori
+		ai_chance = { base = 80 }
+	}
 
-    option = {
-        name = ORI_bop.1.b
-        add_political_power = 25
-        complete_national_focus = ORI_focus_haj1
-        set_country_flag = choosed_haj
-        ai_chance = { base = 0 }
-    }
+	option = {
+		name = ORI_bop.1.b
+		add_political_power = 25
+		#complete_national_focus = ORI_focus_haj1 # wyłączone: gałąź HAJ usunięta, Komi startuje z tego samego drzewka
+		complete_national_focus = ORI_focus_1
+		set_country_flag = choosed_haj
+		ai_chance = { base = 20 }
+	}
 }
 
 # choose path (HIDDEN)
@@ -130,14 +134,16 @@ country_event = {
 		date > 2026.1.1
 		date < 2026.2.20
 		tag = ORI
+		NOT = { has_country_flag = choosed_ori }
+		NOT = { has_country_flag = choosed_haj }
 	}
 	mean_time_to_happen = {
-    days = 1
-}
+		days = 1
+	}
 
-immediate = {
-    country_event = { id = ORI_bop.1 }
-}
+	immediate = {
+		country_event = { id = ORI_bop.1 }
+	}
 
 	option = {
 		name = ORI_bop.2.a
@@ -145,356 +151,357 @@ immediate = {
 }
 
 country_event = {
-    id = ORI_bop.3
-    title = ORI_bop.3.t
-    desc = ORI_bop.3.d
-    picture = GFX_report_event_generic_handshake
+	id = ORI_bop.3
+	title = ORI_bop.3.t
+	desc = ORI_bop.3.d
+	picture = GFX_report_event_generic_handshake
 	is_triggered_only = yes
 
-    option = {
-        name = ORI_bop.3.a
-        add_ideas = ORI_war1
-        add_political_power = -25
-        add_war_support = 0.15
-        add_stability = -0.2
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = 0.05
-    tooltip_side = my_bop_side
-        }
-        ORI = {
-        add_opinion_modifier = {
-        target = DEJ
-        modifier = olecko_skirmish
-        }
-    }
-        set_country_flag = skirmish_dejvonia
-        ai_chance = { base = 100 }
-    }
+	option = {
+		name = ORI_bop.3.a
+		add_ideas = ORI_war1
+		add_political_power = -25
+		add_war_support = 0.15
+		add_stability = -0.2
+		add_power_balance_value = {
+			id = ORI_political_balance
+			value = 0.05
+			tooltip_side = ORI_bop_right_side
+		}
+		ORI = {
+			add_opinion_modifier = {
+				target = DEJ
+				modifier = olecko_skirmish
+			}
+		}
+		set_country_flag = skirmish_dejvonia
+		ai_chance = { base = 100 }
+	}
 }
 
 country_event = {
-    id = ORI_elections.1
-    title = ORI_elections.1.t
-    desc = ORI_elections.1.d
-    picture = GFX_report_event_generic_handshake
-    is_triggered_only = yes
+	id = ORI_elections.1
+	title = ORI_elections.1.t
+	desc = ORI_elections.1.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
 
-    option = {
-        name = ORI_elections.1.a
-        news_event = {
-        id =  ORI_elections.3
-        random_hours = 12
-    }
-        add_political_power = 25
-    }
+	option = {
+		name = ORI_elections.1.a
+		news_event = {
+			id =  ORI_elections.3
+			random_hours = 12
+		}
+		add_political_power = 25
+	}
 }
 
 country_event = {
-    id = ORI_elections.2
-    title = ORI_elections.2.t
-    desc = ORI_elections.2.d
-    picture = GFX_report_event_generic_handshake
-    is_triggered_only = yes
+	id = ORI_elections.2
+	title = ORI_elections.2.t
+	desc = ORI_elections.2.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
 
-    option = {
-        name = ORI_elections.2.a
-        news_event = {
-        id =  ORI_elections.4
-        random_hours = 12
-    }
-        add_political_power = 25
-    }
+	option = {
+		name = ORI_elections.2.a
+		news_event = {
+			id =  ORI_elections.4
+			random_hours = 12
+		}
+		add_political_power = 25
+	}
 }
 
 news_event = {
-    id = ORI_elections.3
-    title = ORI_elections.3.t
-    desc = ORI_elections.3.d
-    picture = GFX_news_event_ori_win
-    is_triggered_only = yes
+	id = ORI_elections.3
+	title = ORI_elections.3.t
+	desc = ORI_elections.3.d
+	picture = GFX_news_event_ori_win
+	is_triggered_only = yes
 
-    option = {
-        name = ORI_elections.3.a
-    }
+	option = {
+		name = ORI_elections.3.a
+	}
 }
 
 news_event = {
-    id = ORI_elections.4
-    title = ORI_elections.4.t
-    desc = ORI_elections.4.d
-    picture = GFX_news_event_komi_win
-    is_triggered_only = yes
-
-    option = {
-        name = ORI_elections.4.a
-    }
-}
-
-country_event = {
-    id = ORI_shop.1
-    title = ORI_shop.1.t
-    desc = ORI_shop.1.d
-    picture = GFX_report_event_generic_handshake
+	id = ORI_elections.4
+	title = ORI_elections.4.t
+	desc = ORI_elections.4.d
+	picture = GFX_news_event_komi_win
 	is_triggered_only = yes
-	fire_only_once = yes
-
-    option = {
-        name = ORI_shop.1.a
-        add_political_power = 250
-        add_stability = 0.05
-        DEJ = {
-        country_event = {
-        id = DEJ_events.5
-            }
-        }
-    }
-}
-
-country_event = {
-    id = ORI_choose_who.1
-    title = ORI_choose_who.1.t
-    desc = ORI_choose_who.1.d
-    picture = GFX_report_event_generic_handshake
-	is_triggered_only = yes
-	fire_only_once = yes
 
 	option = {
-        name = ORI_choose_who.2.a
-        set_country_flag = for_dem
-        ai_chance = { base = 50 }
-	}
-
-	option = {
-        name = ORI_choose_who.2.b
-        set_country_flag = for_com
-        ai_chance = { base = 50 }
+		name = ORI_elections.4.a
 	}
 }
 
 country_event = {
-    id = ORI_bezdomni.1
-    title = ORI_bezdomni.1.t
-    desc = ORI_bezdomni.1.d
-    picture = GFX_report_event_generic_handshake
+	id = ORI_shop.1
+	title = ORI_shop.1.t
+	desc = ORI_shop.1.d
+	picture = GFX_report_event_generic_handshake
 	is_triggered_only = yes
 	fire_only_once = yes
 
 	option = {
-        name = ORI_bezdomni.2.a
-        add_stability = -0.1
-        swap_ideas = {
-		remove_idea = ORI_bezdomni
-		add_idea = ORI_bezdomni2
+		name = ORI_shop.1.a
+		add_political_power = 250
+		add_stability = 0.05
+		DEJ = {
+			country_event = {
+				id = DEJ_events.5
 			}
-        ai_chance = { base = 50 }
-	}
-
-	option = {
-        name = ORI_bezdomni.2.b
-        add_political_power = -200
-        remove_ideas = ORI_bezdomni
-        ai_chance = { base = 50 }
+		}
 	}
 }
 
 country_event = {
-    id = ORI_belarus.1
-    title = ORI_belarus.1.t
-    desc = ORI_belarus.1.d
-    picture = GFX_country_event_belarus
+	id = ORI_choose_who.1
+	title = ORI_choose_who.1.t
+	desc = ORI_choose_who.1.d
+	picture = GFX_report_event_generic_handshake
 	is_triggered_only = yes
 	fire_only_once = yes
 
 	option = {
-        name = ORI_belarus.1.a
+		name = ORI_choose_who.2.a
+		set_country_flag = for_dem
+		ai_chance = { base = 50 }
+	}
 
-            add_state_core = 94
-            add_state_core = 95
-            add_state_core = 96
-            add_state_core = 194
-            add_state_core = 204
-            add_state_core = 206
-            add_state_core = 207
-
-            BLR = {
-                every_core_state = {
-                    add_core_of = ORI
-                }
-            }
-
-            annex_country = {
-                target = BLR
-                transfer_troops = yes
-            }
-        ai_chance = { base = 50 }
+	option = {
+		name = ORI_choose_who.2.b
+		set_country_flag = for_com
+		ai_chance = { base = 50 }
 	}
 }
 
 country_event = {
-    id = ORI_belarus.2
-    title = ORI_belarus.2.t
-    desc = ORI_belarus.2.d
-    picture = GFX_country_event_belarus
+	id = ORI_bezdomni.1
+	title = ORI_bezdomni.1.t
+	desc = ORI_bezdomni.1.d
+	picture = GFX_report_event_generic_handshake
 	is_triggered_only = yes
 	fire_only_once = yes
 
 	option = {
-        name = ORI_belarus.2.a
-        ai_chance = { base = 50 }
+		name = ORI_bezdomni.2.a
+		add_stability = -0.1
+		swap_ideas = {
+			remove_idea = ORI_bezdomni
+			add_idea = ORI_bezdomni2
+		}
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = ORI_bezdomni.2.b
+		add_political_power = -200
+		remove_ideas = ORI_bezdomni
+		ai_chance = { base = 50 }
 	}
 }
 
 country_event = {
-    id = ORI_belarus.3
-    title = ORI_belarus.3.t
-    desc = ORI_belarus.3.d
-    picture = GFX_country_event_belarus
+	id = ORI_belarus.1
+	title = ORI_belarus.1.t
+	desc = ORI_belarus.1.d
+	picture = GFX_country_event_belarus
 	is_triggered_only = yes
 	fire_only_once = yes
 
 	option = {
-        name = ORI_belarus.3.a
-        BLS = {
-            army_experience = 15
-            add_stability = 0.06
-        }
-             custom_effect_tooltip = generic_skip_one_line_tt
-             custom_effect_tooltip = ORI_expand_belarus_influence_TT
+		name = ORI_belarus.1.a
 
-			add_to_variable = { global.ori_belarus_influence = 5 }
-			add_to_variable = { global.bls_belarus_influence = -5 }
+		add_state_core = 94
+		add_state_core = 95
+		add_state_core = 96
+		add_state_core = 194
+		add_state_core = 204
+		add_state_core = 206
+		add_state_core = 207
 
-			# Safety net: keeps every value in 0-100 and the total at 100.
-			hidden_effect = {
-				BLS_repair_belarus_influence = yes
+		BLR = {
+			every_core_state = {
+				add_core_of = ORI
 			}
-        ai_chance = {
+		}
+
+		annex_country = {
+			target = BLR
+			transfer_troops = yes
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+country_event = {
+	id = ORI_belarus.2
+	title = ORI_belarus.2.t
+	desc = ORI_belarus.2.d
+	picture = GFX_country_event_belarus
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ORI_belarus.2.a
+		ai_chance = { base = 50 }
+	}
+}
+
+country_event = {
+	id = ORI_belarus.3
+	title = ORI_belarus.3.t
+	desc = ORI_belarus.3.d
+	picture = GFX_country_event_belarus
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ORI_belarus.3.a
+		BLS = {
+			army_experience = 15
+			add_stability = 0.06
+		}
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = ORI_expand_belarus_influence_TT
+
+		add_to_variable = { global.ori_belarus_influence = 5 }
+		add_to_variable = { global.bls_belarus_influence = -5 }
+
+		# Safety net: keeps every value in 0-100 and the total at 100.
+		hidden_effect = {
+			BLS_repair_belarus_influence = yes
+		}
+		ai_chance = {
 			factor = 50
-			 modifier = {
- 			   factor = 50
-  			  check_variable = { global.bls_belarus_influence > 19 }
-  			}
+			modifier = {
+				factor = 50
+				check_variable = { global.bls_belarus_influence > 19 }
+			}
 		}
 	}
 
-    option = {
-        name = ORI_belarus.3.b
-        SOV = {
-            add_war_support = -0.05
-        }
-        custom_effect_tooltip = generic_skip_one_line_tt
-        custom_effect_tooltip = ORI_counter_russian_influence_small_TT
+	option = {
+		name = ORI_belarus.3.b
+		SOV = {
+			add_war_support = -0.05
+		}
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = ORI_counter_russian_influence_small_TT
 
-			add_to_variable = { global.ori_belarus_influence = 5 }
-			add_to_variable = { global.sov_belarus_influence = -5 }
+		add_to_variable = { global.ori_belarus_influence = 5 }
+		add_to_variable = { global.sov_belarus_influence = -5 }
 
-			# Safety net: keeps every value in 0-100 and the total at 100.
-			hidden_effect = {
-				BLS_repair_belarus_influence = yes
-			}
-        ai_chance = {
+		# Safety net: keeps every value in 0-100 and the total at 100.
+		hidden_effect = {
+			BLS_repair_belarus_influence = yes
+		}
+		ai_chance = {
 			factor = 50
-			 modifier = {
- 			   factor = 50
-  			  check_variable = { global.sov_belarus_influence > 19 }
-  			}
+			modifier = {
+				factor = 50
+				check_variable = { global.sov_belarus_influence > 19 }
+			}
 		}
 	}
 }
 
 #country_event = { # wyłączone: duplikat ORI_belarus.2 (identyczny jak wyżej)
-    #id = ORI_belarus.2
-    #title = ORI_belarus.2.t
-    #desc = ORI_belarus.2.d
-    #picture = GFX_country_event_belarus
-	#is_triggered_only = yes
-	#fire_only_once = yes
+#id = ORI_belarus.2
+#title = ORI_belarus.2.t
+#desc = ORI_belarus.2.d
+#picture = GFX_country_event_belarus
+#is_triggered_only = yes
+#fire_only_once = yes
 
-	#option = {
-        #name = ORI_belarus.2.a
-        #ai_chance = { base = 50 }
-	#}
+#option = {
+#name = ORI_belarus.2.a
+#ai_chance = { base = 50 }
+#}
 #}
 
 country_event = {
-    id = ORI_obrona.1
-    title = ORI_obrona.1.t
-    desc = ORI_obrona.1.d
-    picture = GFX_report_event_dead_soldiers
+	id = ORI_obrona.1
+	title = ORI_obrona.1.t
+	desc = ORI_obrona.1.d
+	picture = GFX_report_event_dead_soldiers
 
-    fire_only_once = yes
+	fire_only_once = yes
 	is_triggered_only = yes
 
 
-    option = {
-        name = ORI_obrona.1.a
-        add_political_power = -200
-        add_stability = 0.05
-        97 = {
-        add_dynamic_modifier = {
-			modifier = ORI_bialystok_defense
+	option = {
+		name = ORI_obrona.1.a
+		add_political_power = -200
+		add_stability = 0.05
+		97 = {
+			add_dynamic_modifier = {
+				modifier = ORI_bialystok_defense
+			}
 		}
-    }
-        1100 = {
-        add_dynamic_modifier = {
-			modifier = ORI_bialystok_defense
+		1100 = {
+			add_dynamic_modifier = {
+				modifier = ORI_bialystok_defense
+			}
 		}
-    }
-        1088 = {
-        add_dynamic_modifier = {
-			modifier = ORI_bialystok_defense
+		1088 = {
+			add_dynamic_modifier = {
+				modifier = ORI_bialystok_defense
+			}
 		}
-    }
-        1093 = {
-        add_dynamic_modifier = {
-			modifier = ORI_bialystok_defense
-                }
-            }
-        set_country_flag = ori_defense_builded
-        ai_chance = { base = 50 }
-    }
+		1093 = {
+			add_dynamic_modifier = {
+				modifier = ORI_bialystok_defense
+			}
+		}
+		set_country_flag = ori_defense_builded
+		ai_chance = { base = 50 }
+	}
 
-    option = {
-        name = ORI_obrona.1.b
-        add_political_power = -100
-        add_war_support = 0.05
-        1101 = {
-        add_dynamic_modifier = {
-			modifier = ORI_bialystok_defense
-                }
-            }
-        set_country_flag = ori_defense_not_builded
-        ai_chance = { base = 50 }
-    }
+	option = {
+		name = ORI_obrona.1.b
+		add_political_power = -100
+		add_war_support = 0.05
+		1101 = {
+			add_dynamic_modifier = {
+				modifier = ORI_bialystok_defense
+			}
+		}
+		set_country_flag = ori_defense_not_builded
+		ai_chance = { base = 50 }
+	}
 
-    option = {
-        name = ORI_obrona.1.c
-        add_stability = -0.1
-        add_war_support = -0.1
-        set_country_flag = ori_defense_not_builded
-        ai_chance = { base = 0 }
-    }
+	option = {
+		name = ORI_obrona.1.c
+		add_stability = -0.1
+		add_war_support = -0.1
+		set_country_flag = ori_defense_not_builded
+		ai_chance = { base = 0 }
+	}
 
 }
 
 country_event = {
-    id = ORI_obrona.2
-    title = ORI_obrona.2.t
-    desc = ORI_obrona.2.d
-    picture = GFX_report_event_dead_soldiers
+	id = ORI_obrona.2
+	title = ORI_obrona.2.t
+	desc = ORI_obrona.2.d
+	picture = GFX_report_event_dead_soldiers
 
-    fire_only_once = yes
+	fire_only_once = yes
 	is_triggered_only = yes
 
 
-    option = {
-        name = ORI_obrona.2.a
-        country_event = ORI_obrona.1
-        ai_chance = { base = 100 }
-    }
-    option = {
-        name = ORI_obrona.2.a
-        ai_chance = { base = 0 }
-    }
+	option = {
+		name = ORI_obrona.2.a
+		country_event = ORI_obrona.1
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = ORI_obrona.2.b # było .2.a (dwie opcje z tą samą nazwą)
+		add_political_power = 25
+		ai_chance = { base = 0 }
+	}
 }

@@ -16,6 +16,8 @@ focus_tree = {
 	default = no
 	continuous_focus_position = { x = 50 y = 1100 }
 
+	shared_focus = ADF_charter # wspólne drzewko frontu ORI
+
 	focus = {
 		id = WSC_cw_content_war
 		icon = GFX_goal_generic_major_war

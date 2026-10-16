@@ -90,6 +90,12 @@ country_event = {
 
 		set_global_flag = poland_civil_war_weapons_MOD
 
+		# ORI: ochotnicy dla WSC dopiero teraz (wcześniej z ORI_focus_1 na starcie gry)
+		if = {
+			limit = { country_exists = ORI }
+			ORI = { add_ideas = POL_cw_volunteers }
+		}
+
 		90 = {
 			add_core_of = WSC
 		}

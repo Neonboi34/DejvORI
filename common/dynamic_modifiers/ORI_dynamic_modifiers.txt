@@ -25,3 +25,12 @@ ORI_bialystok_defense = {
     enemy_army_speed_factor = -0.25
 
 }
+
+# Starobojary: szklarnie (zmienne liczy ORI_greenhouse_update)
+ORI_starobojary_gardens_mod = {
+	enable = { always = yes }
+	icon = GFX_modifiers_generic_industry
+
+	stability_factor = ORI_gh_stability
+	research_speed_factor = ORI_gh_research
+}

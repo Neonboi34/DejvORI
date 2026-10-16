@@ -11,60 +11,62 @@ focus_tree = {
 
 	continuous_focus_position = { x = 10 y = 2000 }
 
+	shared_focus = ADF_charter # wspólne drzewko ORI/SUW/RYP/WSC (ORI_front_joint.txt)
+
 	focus = {
 		id = ORI_focus_1
 		icon = GFX_focus_AST_rural_concessions
-		x = 2
+		x = 12
 		y = 1
 		cost = 0
 		available = {
-		always = no
+			always = no
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		set_variable = {
-		ORI_war_decision_level = 0
-}
-add_ideas = ORI_ori20
-set_rule = { can_send_volunteers = yes }
-add_ideas = POL_cw_volunteers
+			set_variable = {
+				ORI_war_decision_level = 0
+			}
+			add_ideas = ORI_ori20
+			set_rule = { can_send_volunteers = yes }
+			#add_ideas = POL_cw_volunteers # przeniesione do POL_civil_war.2 (idea dopiero ze startem wojny)
 
-set_variable = {
-	var = ORI_progress
-	value = 0
-}
+			set_variable = {
+				var = ORI_progress
+				value = 0
+			}
 
-set_variable = {
-	var = ORI_production_bonus
-	value = 0
-}
+			set_variable = {
+				var = ORI_production_bonus
+				value = 0
+			}
 
-		add_political_power = 100
-		add_popularity = {
-		ideology = democratic
-		popularity = 0.05
-}
-		add_popularity = {
-		ideology = communism
-		popularity = 0.05
-}
-custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
-}
+			add_political_power = 100
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.05
+			}
+			add_popularity = {
+				ideology = communism
+				popularity = 0.05
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
+		}
 		ai_will_do = {
 			base = 1
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_2
 		icon = GFX_focus_INS_peg_indies_guilder_to_us_dollar
-		x = 1
+		x = 11
 		y = 2
 		cost = 7
 		prerequisite = { focus = ORI_focus_1 }
@@ -72,17 +74,17 @@ custom_effect_tooltip = generic_skip_one_line_tt
 
 		completion_reward = {
 
-		give_guarantee = SUW
-		give_guarantee = RYP
+			give_guarantee = SUW
+			give_guarantee = RYP
 
-	swap_ideas = {
-    remove_idea = ORI_ori12
-    add_idea = ORI_ori1
-}
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
+			swap_ideas = {
+				remove_idea = ORI_ori12
+				add_idea = ORI_ori1
+			}
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
 			}
 		}
 
@@ -94,37 +96,37 @@ custom_effect_tooltip = generic_skip_one_line_tt
 	focus = {
 		id = ORI_focus_3
 		icon = GFX_focus_INS_peg_indies_guilder_to_dutch_guilder
-		x = 1
+		x = 11
 		y = 3
 		cost = 7
 		prerequisite = { focus = ORI_focus_2 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
-				available = {
+		available = {
 			has_army_size = {
-			    size > 10
-			    type = infantry
+				size > 10
+				type = infantry
 			}
 		}
 
 		completion_reward = {
-	swap_ideas = {
-    remove_idea = ORI_ori1
-    add_idea = ORI_ori2
-}
-		add_to_tech_sharing_group = ori_research
+			swap_ideas = {
+				remove_idea = ORI_ori1
+				add_idea = ORI_ori2
+			}
+			add_to_tech_sharing_group = ori_research
 
-		SUW = {
-		add_to_tech_sharing_group = ori_research
-		}
-		RYP = {
-		add_to_tech_sharing_group = ori_research
-}
-	custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
+			SUW = {
+				add_to_tech_sharing_group = ori_research
+			}
+			RYP = {
+				add_to_tech_sharing_group = ori_research
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
 		}
 
 		ai_will_do = {
@@ -135,28 +137,28 @@ custom_effect_tooltip = generic_skip_one_line_tt
 	focus = {
 		id = ORI_focus_4
 		icon = GFX_focus_ITA_devaluate_the_lire
-		x = 1
+		x = 11
 		y = 4
 		cost = 7
 		prerequisite = { focus = ORI_focus_3 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
-				available = {
+		available = {
 			has_army_size = {
-			    size > 15
-			    type = infantry
+				size > 15
+				type = infantry
 			}
 		}
 
 		completion_reward = {
 			swap_ideas = {
-    remove_idea = ORI_ori2
-    add_idea = ORI_ori3
-}
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
+				remove_idea = ORI_ori2
+				add_idea = ORI_ori3
+			}
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
 		}
 
 		ai_will_do = {
@@ -167,45 +169,45 @@ custom_effect_tooltip = generic_skip_one_line_tt
 	focus = {
 		id = ORI_focus_soj
 		icon = GFX_focus_SIA_the_purge
-		x = 1
+		x = 11
 		y = 5
 		cost = 5
 		prerequisite = { focus = ORI_focus_4 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
-	available = {
-	custom_trigger_tooltip = {
-            tooltip = bls_iflu_ORI_SOJ_25
-            check_variable = {
-		global.ori_belarus_influence > 24
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = bls_iflu_ORI_SOJ_25
+				check_variable = {
+					global.ori_belarus_influence > 24
+				}
 			}
-        }
-	OR = {
-			DEJ = {
-				has_completed_focus = DEJ_focus_52
+			OR = {
+				DEJ = {
+					has_completed_focus = DEJ_focus_52
+				}
+				date > 2027.07.30
 			}
-			date > 2027.07.30
 		}
-	}
 		completion_reward = {
-if = {
-   		 limit = {
-        country_exists = BLR
-        country_exists = BLS
-        }
-		ORI = {
-	country_event = ORI_belarus.1
-	}
-}
-
-else_if = {
-	limit = {
-		NOT = {
-			country_exists = BLS
+			if = {
+				limit = {
+					country_exists = BLR
+					country_exists = BLS
+				}
+				ORI = {
+					country_event = ORI_belarus.1
+				}
 			}
-		BLR = {
-		controls_state = 206
-		}
-	}
+
+			else_if = {
+				limit = {
+					NOT = {
+						country_exists = BLS
+					}
+					BLR = {
+						controls_state = 206
+					}
+				}
 				ORI = {
 					transfer_state = 1100
 					transfer_state = 1092
@@ -214,41 +216,41 @@ else_if = {
 					transfer_state = 1091
 					transfer_state = 1089
 					transfer_state = 1088
-                    }
-				}
-
-else_if = {
-   		 limit = {
-			country_exists = BLS
-
-			NOT = {
-        country_exists = BLR
-		BLS = {
-			has_war_with = SOV
 				}
 			}
 
-        }
-		ORI = {
-	country_event = ORI_belarus.2
-	}
-}
+			else_if = {
+				limit = {
+					country_exists = BLS
 
-	custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.025
-    tooltip_side = my_bop_side
+					NOT = {
+						country_exists = BLR
+						BLS = {
+							has_war_with = SOV
+						}
+					}
+
+				}
+				ORI = {
+					country_event = ORI_belarus.2
+				}
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.025
+				tooltip_side = ORI_bop_left_side
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ORI_expand_belarus_influence_TT
+
+			add_to_variable = { global.ori_belarus_influence = 5 }
+
+			custom_effect_tooltip = ORI_counter_russian_influence_TT
+
+			add_to_variable = { global.ori_belarus_influence = 10 }
 		}
-	custom_effect_tooltip = generic_skip_one_line_tt
-	custom_effect_tooltip = ORI_expand_belarus_influence_TT
-
-	add_to_variable = { global.ori_belarus_influence = 5 }
-
-	custom_effect_tooltip = ORI_counter_russian_influence_TT
-
-	add_to_variable = { global.ori_belarus_influence = 10 }
-	}
 
 		ai_will_do = {
 			base = 100
@@ -257,257 +259,259 @@ else_if = {
 	focus = {
 		id = ORI_focus_5
 		icon = GFX_focus_IRQ_attempted_assasination_of_sidqi
-		x = 21
+		x = 31
 		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = 0.025
-    tooltip_side = my_bop_side
-}
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = 0.025
+				tooltip_side = ORI_bop_right_side
+			}
 		}
 
 		ai_will_do = {
 			base = 40
 			modifier = {
-			has_country_flag = choosed_haj
-			factor = 2
+				has_country_flag = choosed_haj
+				factor = 2
 			}
 			modifier = {
-			factor = -10
-			has_country_flag = choosed_ori
-			NOT = {
-			has_completed_focus = ORI_focus_16
+				factor = 0 # było -10 (ujemne wagi nie działają)
+				has_country_flag = choosed_ori
+				NOT = {
+					has_completed_focus = ORI_focus_16
+				}
 			}
-		}
 			modifier = {
-			factor = 0
-    NOT = {
-        OR = {
-            has_country_flag = choosed_haj
-			has_country_flag = choosed_ori
-						}
+				factor = 0
+				NOT = {
+					OR = {
+						has_country_flag = choosed_haj
+						has_country_flag = choosed_ori
 					}
 				}
 			}
 		}
+	}
 
 	focus = {
 		id = ORI_focus_6
 		icon = GFX_focus_RAJ_seek_allies_with_the_muslim_league
-		x = 19
+		x = 29
 		y = 1
 		cost = 5
 		mutually_exclusive = { focus = ORI_focus_7 }
 		available = {
-		has_country_flag = choosed_haj
+			has_country_flag = choosed_haj
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-		set_rule = { can_send_volunteers = yes }
-		add_popularity = {
-		ideology = neutrality
-		popularity = 0.1
-}
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = 0.05
-    tooltip_side = my_bop_side
-}
+			set_rule = { can_send_volunteers = yes }
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.1
+			}
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = 0.05
+				tooltip_side = ORI_bop_right_side
+			}
 		}
 
 		ai_will_do = {
 			base = 60
 			modifier = {
-			has_country_flag = choosed_haj
-			factor = 2
+				has_country_flag = choosed_haj
+				factor = 2
 			}
 			modifier = {
-			factor = -10
-			has_country_flag = choosed_ori
-			NOT = {
-			has_completed_focus = ORI_focus_16
+				factor = 0 # było -10 (ujemne wagi nie działają)
+				has_country_flag = choosed_ori
+				NOT = {
+					has_completed_focus = ORI_focus_16
+				}
 			}
-		}
 			modifier = {
-			factor = 0
-    NOT = {
-        OR = {
-            has_country_flag = choosed_haj
-			has_country_flag = choosed_ori
-						}
+				factor = 0
+				NOT = {
+					OR = {
+						has_country_flag = choosed_haj
+						has_country_flag = choosed_ori
 					}
 				}
 			}
 		}
+	}
 
 	focus = {
 		id = ORI_focus_7
 		icon = GFX_focus_generic_democratic_europe
-		x = 17
+		x = 27
 		y = 1
 		cost = 5
 		available = {
-		has_country_flag = choosed_ori
+			has_country_flag = choosed_ori
 		}
 		mutually_exclusive = { focus = ORI_focus_6 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-		set_rule = { can_send_volunteers = yes }
-		set_country_flag = choosed_ori_mainfocus1
-		add_ideas = ORI_ori11
-		add_popularity = {
-		ideology = democratic
-		popularity = 0.1
-}
-	custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-}
+			set_rule = { can_send_volunteers = yes }
+			set_country_flag = choosed_ori_mainfocus1
+			add_ideas = ORI_ori11
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.1
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
 		}
 
 		ai_will_do = {
 			base = 60
 			modifier = {
-			has_country_flag = choosed_ori
-			factor = 2
+				has_country_flag = choosed_ori
+				factor = 2
 			}
 			modifier = {
-			factor = -10
-			has_country_flag = choosed_haj
-			NOT = {
-			has_completed_focus = ORI_focus_16
+				factor = 0 # było -10 (ujemne wagi nie działają)
+				has_country_flag = choosed_haj
+				NOT = {
+					has_completed_focus = ORI_focus_16
+				}
 			}
-		}
 			modifier = {
-			factor = 0
-    NOT = {
-        OR = {
-            has_country_flag = choosed_haj
-			has_country_flag = choosed_ori
-						}
+				factor = 0
+				NOT = {
+					OR = {
+						has_country_flag = choosed_haj
+						has_country_flag = choosed_ori
 					}
 				}
 			}
 		}
+	}
 
 	focus = {
 		id = ORI_focus_8
 		icon = GFX_focus_generic_currency_reforms
-		x = 15
+		x = 25
 		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-				97 = {
-					if = {
-						limit = { is_controlled_by = ROOT }
-						add_extra_state_shared_building_slots = 5
-						add_building_construction = {
-							type = industrial_complex
-							level = 5
-							instant_build = yes
-						}
+			97 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 5
+					add_building_construction = {
+						type = industrial_complex
+						level = 5
+						instant_build = yes
 					}
 				}
-	add_resource = {
-    type = steel
-    amount = 6
-    state = 97
-}
-    custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.025
-    tooltip_side = my_bop_side
-}
+			}
+			add_resource = {
+				type = steel
+				amount = 6
+				state = 97
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.025
+				tooltip_side = ORI_bop_left_side
+			}
 		}
 		ai_will_do = {
 			base = 80
 			modifier = {
-			has_country_flag = choosed_ori
-			factor = 3
+				has_country_flag = choosed_ori
+				factor = 3
 			}
 			modifier = {
-			factor = -10
-			has_country_flag = choosed_haj
-			NOT = {
-			has_completed_focus = ORI_focus_16
+				factor = 0 # było -10 (ujemne wagi nie działają)
+				has_country_flag = choosed_haj
+				NOT = {
+					has_completed_focus = ORI_focus_16
+				}
 			}
-		}
 			modifier = {
-			factor = 0
-    NOT = {
-        OR = {
-            has_country_flag = choosed_haj
-			has_country_flag = choosed_ori
-						}
+				factor = 0
+				NOT = {
+					OR = {
+						has_country_flag = choosed_haj
+						has_country_flag = choosed_ori
 					}
 				}
 			}
 		}
+	}
 	focus = {
 		id = ORI_focus_9
 		icon = GFX_focus_PRC_equipment_from_copper_coins
-		x = 20
+		x = 30
 		y = 2
 		cost = 5
 		prerequisite = { focus = ORI_focus_5 focus = ORI_focus_6 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-						add_tech_bonus = {
-							name = interwar_artillery
-							bonus = 0.5
-							uses = 1
-							category = artillery
-						}
-						add_tech_bonus = {
-							name = improved_infantry_weapons
-							bonus = 0.5
-							uses = 1
-							category = infantry_weapons
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = 0.05
-    tooltip_side = my_bop_side
-}
+			add_tech_bonus = {
+				name = interwar_artillery
+				bonus = 0.5
+				uses = 1
+				category = artillery
+			}
+			add_tech_bonus = {
+				name = improved_infantry_weapons
+				bonus = 0.5
+				uses = 1
+				category = infantry_weapons
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = 0.05
+				tooltip_side = ORI_bop_right_side
+			}
 		}
 
 		ai_will_do = {
 			base = 50
-			}
 		}
+	}
 	focus = {
 		id = ORI_focus_10
 		icon = GFX_focus_SMB_purchase_aircraft
-		x = 18
+		x = 28
 		y = 2
 		cost = 5
 		prerequisite = { focus = ORI_focus_7 focus = ORI_focus_6 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-		air_experience = 70
-		create_equipment_variant = {
-    name = "samocholot"
-    type = fighter_equipment_0
-    obsolete = yes
-    upgrades = {
-        plane_gun_upgrade = 1
-        plane_range_upgrade = 1
-    }
-}
-add_equipment_to_stockpile = {
-    type = fighter_equipment_0
-    amount = 100
-    variant_name = "samocholot"
-	}
-}
+			air_experience = 70
+			# było fighter_equipment_0 (system sprzed BBA), teraz płatowiec BBA
+			create_equipment_variant = {
+				name = "samocholot"
+				type = small_plane_airframe_0
+				modules = {
+					fixed_main_weapon_slot = light_mg_2x
+					engine_type_slot = engine_1_1x
+					special_type_slot_1 = empty
+				}
+				obsolete = yes
+			}
+			add_equipment_to_stockpile = {
+				type = small_plane_airframe_0
+				amount = 100
+				variant_name = "samocholot"
+			}
+		}
 		ai_will_do = {
 			base = 50
 		}
@@ -515,53 +519,53 @@ add_equipment_to_stockpile = {
 	focus = {
 		id = ORI_focus_11
 		icon = GFX_focus_RAJ_special_economic_zones
-		x = 16
+		x = 26
 		y = 2
 		cost = 5
 		prerequisite = { focus = ORI_focus_8 focus = ORI_focus_7 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-		add_tech_bonus = {
-    bonus = 0.5
-    uses = 2
-    category = industry
-}
-		add_political_power = 60
-		add_ideas = ORI_ori4
-		custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.025
-    tooltip_side = my_bop_side
-}
+			add_tech_bonus = {
+				bonus = 0.5
+				uses = 2
+				category = industry
+			}
+			add_political_power = 60
+			add_ideas = ORI_ori4
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.025
+				tooltip_side = ORI_bop_left_side
+			}
 		}
 
 		ai_will_do = {
 			base = 40
 			modifier = {
-			has_country_flag = choosed_ori
-			factor = 2
+				has_country_flag = choosed_ori
+				factor = 2
 			}
 			modifier = {
-			has_country_flag = choosed_haj
-			factor = -10
+				has_country_flag = choosed_haj
+				factor = 0 # było -10 (ujemne wagi nie działają)
 			}
 		}
 	}
 	focus = {
 		id = ORI_focus_12
 		icon = GFX_focus_PHI_utang_na_loob
-		x = 21
+		x = 31
 		y = 3
 		cost = 5
 		prerequisite = { focus = ORI_focus_9 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = 0.05
-    tooltip_side = my_bop_side
-}
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = 0.05
+				tooltip_side = ORI_bop_right_side
+			}
 		}
 
 		ai_will_do = {
@@ -571,18 +575,18 @@ add_equipment_to_stockpile = {
 	focus = {
 		id = ORI_focus_13
 		icon = GFX_focus_generic_arms_trade
-		x = 19
+		x = 29
 		y = 3
 		cost = 5
 		prerequisite = { focus = ORI_focus_10 }
 		prerequisite = { focus = ORI_focus_9 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = 0.05
-    tooltip_side = my_bop_side
-}
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = 0.05
+				tooltip_side = ORI_bop_right_side
+			}
 		}
 
 		ai_will_do = {
@@ -592,26 +596,26 @@ add_equipment_to_stockpile = {
 	focus = {
 		id = ORI_focus_14
 		icon = GFX_focus_RAJ_mountain_guns
-		x = 17
+		x = 27
 		y = 3
 		cost = 5
 		prerequisite = { focus = ORI_focus_11 }
 		prerequisite = { focus = ORI_focus_10 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-		SUW = {
-		add_ideas = ORI_ori5
-		}
-		RYP = {
-		add_ideas = ORI_ori5
-		}
-		add_ideas = ORI_ori5
-		custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-}
+			SUW = {
+				add_ideas = ORI_ori5
+			}
+			RYP = {
+				add_ideas = ORI_ori5
+			}
+			add_ideas = ORI_ori5
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
 		}
 
 		ai_will_do = {
@@ -621,24 +625,24 @@ add_equipment_to_stockpile = {
 	focus = {
 		id = ORI_focus_15
 		icon = GFX_focus_POL_nationalist_education
-		x = 15
+		x = 25
 		y = 3
 		cost = 5
 		prerequisite = { focus = ORI_focus_11 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-		add_ideas = ORI_ori6
-	add_tech_bonus = {
-    bonus = 0.5
-    uses = 2
-    category = industry
-}
-	custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-}
+			add_ideas = ORI_ori6
+			add_tech_bonus = {
+				bonus = 0.5
+				uses = 2
+				category = industry
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
 		}
 
 		ai_will_do = {
@@ -648,7 +652,7 @@ add_equipment_to_stockpile = {
 	focus = {
 		id = ORI_focus_16
 		icon = GFX_focus_generic_monetary_union
-		x = 18
+		x = 28
 		y = 4
 		cost = 5
 		prerequisite = { focus = ORI_focus_15 focus = ORI_focus_12 }
@@ -666,20 +670,21 @@ add_equipment_to_stockpile = {
 	focus = {
 		id = ORI_focus_17
 		icon = GFX_focus_RAJ_bathe_in_hellfire
-		x = 18
+		x = 28
 		y = 5
 		cost = 5
 		available = {
-		date > 2026.07.30
+			date > 2026.07.30
 		}
 		prerequisite = { focus = ORI_focus_16 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-    country_event = {
-        id = ORI_bop.3
-        days = 5
+			country_event = {
+				id = ORI_bop.3
+				days = 5
 			}
 			create_faction = Anti_Dejvonia_front
+			ORI_unlock_front_tree = yes # wspólne drzewko ORI/SUW/RYP/WSC
 		}
 
 		ai_will_do = {
@@ -689,7 +694,7 @@ add_equipment_to_stockpile = {
 	focus = {
 		id = ORI_focus_18
 		icon = GFX_focus_generic_jungle_troops
-		x = 20
+		x = 30
 		y = 6
 		cost = 5
 		prerequisite = { focus = ORI_focus_17 }
@@ -705,7 +710,7 @@ add_equipment_to_stockpile = {
 	focus = {
 		id = ORI_focus_19
 		icon = GFX_focus_generic_education
-		x = 18
+		x = 28
 		y = 6
 		cost = 5
 		prerequisite = { focus = ORI_focus_17 }
@@ -721,7 +726,7 @@ add_equipment_to_stockpile = {
 	focus = {
 		id = ORI_focus_20
 		icon = GFX_focus_PRC_stoke_the_flames
-		x = 16
+		x = 26
 		y = 6
 		cost = 5
 		prerequisite = { focus = ORI_focus_17 }
@@ -737,7 +742,7 @@ add_equipment_to_stockpile = {
 	focus = {
 		id = ORI_focus_21
 		icon = GFX_focus_SIA_built_to_withstand_every_flame
-		x = 15
+		x = 25
 		y = 7
 		cost = 5
 		prerequisite = { focus = ORI_focus_20 }
@@ -753,29 +758,29 @@ add_equipment_to_stockpile = {
 	focus = {
 		id = ORI_focus_22
 		icon = GFX_focus_RAJ_war_taxes
-		x = 17
+		x = 27
 		y = 7
 		cost = 5
 		prerequisite = { focus = ORI_focus_20 }
 		prerequisite = { focus = ORI_focus_19 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-		DEJ = {
-			add_stability = -0.05
-			add_war_support = -0.05
-			add_timed_idea = {
-			idea = DEJ_pre3
-			days = 120
+			DEJ = {
+				add_stability = -0.05
+				add_war_support = -0.05
+				add_timed_idea = {
+					idea = DEJ_pre3
+					days = 120
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			SUW = {
+				add_ideas = ORI_ori19
+			}
+			RYP = {
+				add_ideas = ORI_ori19
 			}
 		}
-		custom_effect_tooltip = generic_skip_one_line_tt
-		SUW = {
-		add_ideas = ORI_ori19
-		}
-		RYP = {
-		add_ideas = ORI_ori19
-		}
-	}
 
 		ai_will_do = {
 			base = 60
@@ -784,151 +789,151 @@ add_equipment_to_stockpile = {
 	focus = {
 		id = ORI_focus_23
 		icon = GFX_focus_generic_modernizing_agriculture
-		x = 19
+		x = 29
 		y = 7
 		cost = 7
 		prerequisite = { focus = ORI_focus_19 }
 		prerequisite = { focus = ORI_focus_18 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
-		owns_state = 1088
-		owns_state = 1089
-		owns_state = 1091
-		owns_state = 1092
-		owns_state = 1093
-		owns_state = 1094
-		owns_state = 97
+			owns_state = 1088
+			owns_state = 1089
+			owns_state = 1091
+			owns_state = 1092
+			owns_state = 1093
+			owns_state = 1094
+			owns_state = 97
 		}
 		completion_reward = {
 			1088 = {
 				if = { limit = { is_owned_by = ROOT } # tylko własny stan (inaczej budynki dostałby właściciel)
-				#limit = { # wyłączone: limit nie działa w bloku stanu
+					#limit = { # wyłączone: limit nie działa w bloku stanu
 					#is_fully_controlled_by = ROOT
 					#free_building_slots = {
-						#building = industrial_complex
-						#size > 0
-						#include_locked = yes
+					#building = industrial_complex
+					#size > 0
+					#include_locked = yes
 					#}
-				#}
-	1088 = {
-	add_extra_state_shared_building_slots = 1
-	add_building_construction = {
-    type = arms_factory
-    level = 1
-    instant_build = yes
+					#}
+					1088 = {
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
+					}
 				}
 			}
-				}
-		}
 
 			1089 = {
 				if = { limit = { is_owned_by = ROOT } # tylko własny stan (inaczej budynki dostałby właściciel)
-				#limit = { # wyłączone: limit nie działa w bloku stanu
+					#limit = { # wyłączone: limit nie działa w bloku stanu
 					#is_fully_controlled_by = ROOT
 					#free_building_slots = {
-						#building = industrial_complex
-						#size > 0
-						#include_locked = yes
+					#building = industrial_complex
+					#size > 0
+					#include_locked = yes
 					#}
-				#}
-	1089 = {
-	add_extra_state_shared_building_slots = 1
-	add_building_construction = {
-    type = arms_factory
-    level = 1
-    instant_build = yes
+					#}
+					1089 = {
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
+					}
 				}
 			}
-				}
-		}
 
 			1091 = {
 				if = { limit = { is_owned_by = ROOT } # tylko własny stan (inaczej budynki dostałby właściciel)
-				#limit = { # wyłączone: limit nie działa w bloku stanu
+					#limit = { # wyłączone: limit nie działa w bloku stanu
 					#is_fully_controlled_by = ROOT
 					#free_building_slots = {
-						#building = industrial_complex
-						#size > 0
-						#include_locked = yes
+					#building = industrial_complex
+					#size > 0
+					#include_locked = yes
 					#}
-				#}
-	1091 = {
-	add_extra_state_shared_building_slots = 1
-	add_building_construction = {
-    type = arms_factory
-    level = 1
-    instant_build = yes
+					#}
+					1091 = {
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
+					}
 				}
 			}
-				}
-		}
 
 			1092 = {
 				if = { limit = { is_owned_by = ROOT } # tylko własny stan (inaczej budynki dostałby właściciel)
-				#limit = { # wyłączone: limit nie działa w bloku stanu
+					#limit = { # wyłączone: limit nie działa w bloku stanu
 					#is_fully_controlled_by = ROOT
 					#free_building_slots = {
-						#building = industrial_complex
-						#size > 0
-						#include_locked = yes
+					#building = industrial_complex
+					#size > 0
+					#include_locked = yes
 					#}
-				#}
-	1092 = {
-	add_extra_state_shared_building_slots = 1
-	add_building_construction = {
-    type = arms_factory
-    level = 1
-    instant_build = yes
+					#}
+					1092 = {
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
+					}
 				}
 			}
-				}
-		}
 
 			1093 = {
 				if = { limit = { is_owned_by = ROOT } # tylko własny stan (inaczej budynki dostałby właściciel)
-				#limit = { # wyłączone: limit nie działa w bloku stanu
+					#limit = { # wyłączone: limit nie działa w bloku stanu
 					#is_fully_controlled_by = ROOT
 					#free_building_slots = {
-						#building = industrial_complex
-						#size > 0
-						#include_locked = yes
+					#building = industrial_complex
+					#size > 0
+					#include_locked = yes
 					#}
-				#}
-	1093 = {
-	add_extra_state_shared_building_slots = 1
-	add_building_construction = {
-    type = arms_factory
-    level = 1
-    instant_build = yes
+					#}
+					1093 = {
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
+					}
 				}
 			}
-				}
-		}
 
 			1094 = {
 				if = { limit = { is_owned_by = ROOT } # tylko własny stan (inaczej budynki dostałby właściciel)
-				#limit = { # wyłączone: limit nie działa w bloku stanu
+					#limit = { # wyłączone: limit nie działa w bloku stanu
 					#is_fully_controlled_by = ROOT
 					#free_building_slots = {
-						#building = industrial_complex
-						#size > 0
-						#include_locked = yes
+					#building = industrial_complex
+					#size > 0
+					#include_locked = yes
 					#}
-				#}
-	1094 = {
-	add_extra_state_shared_building_slots = 1
-	add_building_construction = {
-    type = arms_factory
-    level = 1
-    instant_build = yes
+					#}
+					1094 = {
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
+					}
+					97 = {
+						set_state_category = megalopolis
+					}
 				}
 			}
-	97 = {
-	set_state_category = megalopolis
-			}
-				}
 		}
-	}
 
 		ai_will_do = {
 			base = 80
@@ -938,13 +943,13 @@ add_equipment_to_stockpile = {
 	focus = {
 		id = ORI_focus_24
 		icon = GFX_focus_SOV_free_Rutenia
-		x = 21
+		x = 31
 		y = 7
 		cost = 5
 		prerequisite = { focus = ORI_focus_18 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-		add_political_power = 150
+			add_political_power = 150
 		}
 
 		ai_will_do = {
@@ -954,7 +959,7 @@ add_equipment_to_stockpile = {
 	focus = {
 		id = ORI_focus_25
 		icon = GFX_focus_PER_communist_afghanistan_intervention
-		x = 18
+		x = 28
 		y = 8
 		cost = 5
 		prerequisite = { focus = ORI_focus_19 }
@@ -964,7 +969,7 @@ add_equipment_to_stockpile = {
 		prerequisite = { focus = ORI_focus_24 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			 add_ideas = ORI_ori21
+			add_ideas = ORI_ori21
 		}
 
 		ai_will_do = {
@@ -975,34 +980,34 @@ add_equipment_to_stockpile = {
 	focus = {
 		id = ORI_focus_26
 		icon = GFX_focus_PER_embrace_opulence
-		x = 3
+		x = 13
 		y = 2
 		cost = 4
 		prerequisite = { focus = ORI_focus_1 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_political_power = 200
-		add_popularity = {
-		ideology = communism
-		popularity = 0.02
-}
-	custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
-}
+			add_political_power = 200
+			add_popularity = {
+				ideology = communism
+				popularity = 0.02
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
+		}
 		ai_will_do = {
 			base = 85
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_27
 		icon = GFX_focus_PRC_equipment_from_copper_coins
-		x = 3
+		x = 13
 		y = 3
 		cost = 7
 		prerequisite = { focus = ORI_focus_26 }
@@ -1019,45 +1024,45 @@ add_equipment_to_stockpile = {
 					}
 				}
 				random_select_amount = 1
-	add_extra_state_shared_building_slots = 2
-	add_building_construction = {
-    type = arms_factory
-    level = 2
-    instant_build = yes
-	}
-}
-		army_experience = 35
-add_equipment_to_stockpile = {
-    type = infantry_equipment
-    amount = 1500
-}
-	custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
-}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			army_experience = 35
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 1500
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
+		}
 		ai_will_do = {
 			base = 90
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_28
 		icon = GFX_focus_SOV_organize_wreckers
-		x = 3
+		x = 13
 		y = 4
 		cost = 7
 		prerequisite = { focus = ORI_focus_27 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_popularity = {
-		ideology = communism
-		popularity = 0.05
-}
-					every_core_state = {
+			add_popularity = {
+				ideology = communism
+				popularity = 0.05
+			}
+			every_core_state = {
 				limit = {
 					is_fully_controlled_by = ROOT
 					free_building_slots = {
@@ -1067,36 +1072,36 @@ add_equipment_to_stockpile = {
 					}
 				}
 				random_select_amount = 1
-	add_extra_state_shared_building_slots = 2
-	add_building_construction = {
-    type = arms_factory
-    level = 2
-    instant_build = yes
-	}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
 				random_select_amount = 1
-	add_extra_state_shared_building_slots = 2
-	add_building_construction = {
-    type = industrial_complex
-    level = 2
-    instant_build = yes
-	}
-}
-	custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
-}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
+		}
 		ai_will_do = {
 			base = 90
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_29
 		icon = GFX_focus_generic_army_doctrines_2
-		x = 3
+		x = 13
 		y = 6
 		cost = 7
 		prerequisite = { focus = ORI_focus_28 }
@@ -1106,78 +1111,78 @@ add_equipment_to_stockpile = {
 
 		completion_reward = {
 			capital_scope = {
-			create_unit = {
-			division = "name = \"Ori\" division_template = \"Choroszczanin\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ROOT  count = 10
+				create_unit = {
+					division = "name = \"Ori\" division_template = \"Choroszczanin\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ROOT  count = 10
+				}
 			}
+			add_daily_mastery = {
+				amount = 1.5
+				days = 160
+				name = CHI_military_affairs_commission_sea
+				# FILTERS:
+				folder = land
+				track = infantry
+				#index = 1 # gra 1.19 nie zna index mimo dokumentacji
 			}
-add_daily_mastery = {
-    amount = 1.5
-    days = 160
-    name = CHI_military_affairs_commission_sea
-    # FILTERS:
-    folder = land
-    track = infantry
-    #index = 1 # gra 1.19 nie zna index mimo dokumentacji
-}
-	custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
 			}
 		}
 		ai_will_do = {
 			base = 200
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_30
 		icon = GFX_focus_PRC_petition_for_freedom
-		x = 5
+		x = 15
 		y = 3
 		cost = 5
 		prerequisite = { focus = ORI_focus_1 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_political_power = 60
-		add_stability = 0.05
-		add_timed_idea = {
-			idea = ORI_ori26
-			days = 165
+			add_political_power = 60
+			add_stability = 0.05
+			add_timed_idea = {
+				idea = ORI_ori26
+				days = 165
 			}
-		custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
-}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
+		}
 		ai_will_do = {
 			base = 150
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_31
 		icon = GFX_focus_PRC_bolshevik_urbanization_completed
-		x = 5
+		x = 15
 		y = 4
 		cost = 7
 		prerequisite = { focus = ORI_focus_30 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-        add_timed_idea = {
-            idea = ORI_ori13
-            days = 1095
-        }
-		add_popularity = {
-		ideology = communism
-		popularity = 0.1
-}
-					every_core_state = {
+			add_timed_idea = {
+				idea = ORI_ori13
+				days = 1095
+			}
+			add_popularity = {
+				ideology = communism
+				popularity = 0.1
+			}
+			every_core_state = {
 				limit = {
 					is_fully_controlled_by = ROOT
 					free_building_slots = {
@@ -1187,68 +1192,68 @@ add_daily_mastery = {
 					}
 				}
 				random_select_amount = 1
-	add_extra_state_shared_building_slots = 2
-	add_building_construction = {
-    type = arms_factory
-    level = 2
-    instant_build = yes
-	}
-}
-	SUW = {
-						every_core_state = {
-				limit = {
-					is_fully_controlled_by = SUW
-					free_building_slots = {
-						building = industrial_complex
-						size > 0
-						include_locked = yes
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			SUW = {
+				every_core_state = {
+					limit = {
+						is_fully_controlled_by = SUW
+						free_building_slots = {
+							building = industrial_complex
+							size > 0
+							include_locked = yes
+						}
+					}
+					random_select_amount = 1
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
 					}
 				}
-				random_select_amount = 1
-	add_extra_state_shared_building_slots = 2
-	add_building_construction = {
-    type = arms_factory
-    level = 2
-    instant_build = yes
 			}
-		}
-	}
 
-	RYP = {
-						every_core_state = {
-				limit = {
-					is_fully_controlled_by = RYP
-					free_building_slots = {
-						building = industrial_complex
-						size > 0
-						include_locked = yes
+			RYP = {
+				every_core_state = {
+					limit = {
+						is_fully_controlled_by = RYP
+						free_building_slots = {
+							building = industrial_complex
+							size > 0
+							include_locked = yes
+						}
+					}
+					random_select_amount = 1
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
 					}
 				}
-				random_select_amount = 1
-	add_extra_state_shared_building_slots = 2
-	add_building_construction = {
-    type = arms_factory
-    level = 2
-    instant_build = yes
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
 			}
 		}
-	}
-	custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-		}
-	}
 		ai_will_do = {
 			base = 1000
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_32
 		icon = GFX_focus_PRC_anti_air_effort
-		x = 5
+		x = 15
 		y = 5
 		cost = 7
 		prerequisite = { focus = ORI_focus_31 }
@@ -1256,220 +1261,230 @@ add_daily_mastery = {
 
 		completion_reward = {
 			add_war_support = 0.05
-							97 = {
-						add_building_construction = {
-							type = bunker
-							level = 3
-							province = {
-								id = 11301
-								id = 11329
-								id = 11274
-							}
-							instant_build = yes
-						}
+			97 = {
+				add_building_construction = {
+					type = bunker
+					level = 3
+					province = {
+						id = 11301
 					}
-						1097 = {
-							add_building_construction = {
-							type = bunker
-							level = 3
-							province = {
-								id = 9316
-							}
-							instant_build = yes
-						}
+					instant_build = yes
+				}
+			}
+			# 11329 i 11274 leżą w Choroszczy (1101), nie w Białymstoku (97)
+			1101 = {
+				add_building_construction = {
+					type = bunker
+					level = 3
+					province = {
+						id = 11329
+						id = 11274
 					}
-						
-		set_country_flag = ORI_defense_prepeared
-		custom_effect_tooltip = generic_skip_one_line_tt
-		custom_effect_tooltip = ORI_defense_tt
-        add_timed_idea = {
-            idea = ORI_ori10
-            days = 200
-        }
-        custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
-}
+					instant_build = yes
+				}
+			}
+			1097 = {
+				add_building_construction = {
+					type = bunker
+					level = 3
+					province = {
+						id = 9316
+					}
+					instant_build = yes
+				}
+			}
+
+			set_country_flag = ORI_defense_prepeared
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ORI_defense_tt
+			add_timed_idea = {
+				idea = ORI_ori10
+				days = 200
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
+		}
 		ai_will_do = {
 			base = 200
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_33
 		icon = GFX_focus_PRC_urbanization
-		x = 10
+		x = 20
 		y = 5
 		cost = 3
 		available = {
-		has_country_flag = win_ori
+			has_country_flag = ORI_elections_done # było win_ori (gałąź dla każdego wyniku wyborów)
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		country_event = {
-        id = ORI_shop.1
+			country_event = {
+				id = ORI_shop.1
 			}
-				capital_scope = {
+			capital_scope = {
 				#limit = { # wyłączone: limit nie działa w bloku stanu
-					#is_fully_controlled_by = ROOT
-					#free_building_slots = {
-						#building = industrial_complex
-						#size > 0
-						#include_locked = yes
-					#}
+				#is_fully_controlled_by = ROOT
+				#free_building_slots = {
+				#building = industrial_complex
+				#size > 0
+				#include_locked = yes
 				#}
-	add_extra_state_shared_building_slots = 2
-	add_building_construction = {
-    type = industrial_complex
-    level = 2
-    instant_build = yes
-	}
-}
-custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
+				#}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
 		}
-	}
 		ai_will_do = {
 			base = 95
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_34
 		icon = GFX_focus_generic_energy
 		prerequisite = { focus = ORI_focus_33 }
-		x = 9
+		x = 19
 		y = 6
 		cost = 3
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_political_power = 100
-		add_tech_bonus = {
-		name = radio
-		bonus = 1
-		uses = 1
-		category = electronics
-	}
-		97 = {
-add_extra_state_shared_building_slots = 2
-add_building_construction = {
-    type = radar_station
-    level = 2
-    instant_build = yes
-	}
-add_building_construction = {
-    type = infrastructure
-    level = 1
-    instant_build = yes
-	}
-}
-custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
-}
+			add_political_power = 100
+			add_tech_bonus = {
+				name = radio
+				bonus = 1
+				uses = 1
+				category = electronics
+			}
+			97 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = radar_station
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
+		}
 		ai_will_do = {
 			base = 80
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_35
 		icon = GFX_focus_PER_increase_oil_sales
 		prerequisite = { focus = ORI_focus_33 }
-		x = 11
+		x = 21
 		y = 6
 		cost = 3
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_political_power = 150
-	add_resource = {
-    type = oil
-    amount = 8
-    state = 97
-}
-		add_timed_idea = {
-		idea = ORI_ori17
-		days = 120
-		}
-		add_tech_bonus = {
-		name = synth_oil_experiments
-		bonus = 1
-		uses = 1
-		category = synth_resources
-	}
-		97 = {
-	add_extra_state_shared_building_slots = 2
-	add_building_construction = {
-    type = synthetic_refinery
-    level = 2
-    instant_build = yes
+			add_political_power = 150
+			add_resource = {
+				type = oil
+				amount = 8
+				state = 97
 			}
-	add_building_construction = {
-    type = infrastructure
-    level = 1
-    instant_build = yes
-	}
+			add_timed_idea = {
+				idea = ORI_ori17
+				days = 120
+			}
+			add_tech_bonus = {
+				name = synth_oil_experiments
+				bonus = 1
+				uses = 1
+				category = synth_resources
+			}
+			97 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
 		}
-		custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
-}
 		ai_will_do = {
 			base = 100
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_36
 		icon = GFX_focus_generic_economic_recovery
 		prerequisite = { focus = ORI_focus_35 }
-		x = 12
+		x = 22
 		y = 7
 		cost = 3
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_political_power = 150
-		add_ideas = ORI_ori20
-		custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
-}
+			add_political_power = 150
+			add_ideas = ORI_ori20
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
+		}
 		ai_will_do = {
 			base = 80
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_37
 		icon = GFX_focus_generic_military_industry
 		prerequisite = { focus = ORI_focus_34 }
-		x = 8
+		x = 18
 		y = 7
 		cost = 3
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_political_power = 50
-				every_core_state = {
+			add_political_power = 50
+			every_core_state = {
 				limit = {
 					is_fully_controlled_by = ROOT
 					free_building_slots = {
@@ -1478,52 +1493,52 @@ custom_effect_tooltip = generic_skip_one_line_tt
 						include_locked = yes
 					}
 				}
-	random_select_amount = 3
-	add_extra_state_shared_building_slots = 3
-	add_resource = {
-		type = steel
-		amount = 3
+				random_select_amount = 3
+				add_extra_state_shared_building_slots = 3
+				add_resource = {
+					type = steel
+					amount = 3
 				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
 		}
-		custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
-}
 		ai_will_do = {
 			base = 80
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_38
 		icon = GFX_focus_generic_improve_the_administration_2
 		prerequisite = { focus = ORI_focus_34 }
 		prerequisite = { focus = ORI_focus_35 }
-		x = 10
+		x = 20
 		y = 7
 		cost = 3
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_political_power = 120
-		add_timed_idea = {
-			idea = ORI_ori25
-			days = 120
+			add_political_power = 120
+			add_timed_idea = {
+				idea = ORI_ori25
+				days = 120
 			}
-		custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
-}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
+		}
 		ai_will_do = {
 			base = 80
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_39
@@ -1531,121 +1546,121 @@ custom_effect_tooltip = generic_skip_one_line_tt
 		prerequisite = { focus = ORI_focus_37 }
 		prerequisite = { focus = ORI_focus_38 }
 		prerequisite = { focus = ORI_focus_36 }
-		x = 10
+		x = 20
 		y = 8
 		cost = 7
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_political_power = 500
+			add_political_power = 500
 			add_timed_idea = {
-			idea = ORI_ori22
-			days = 120
+				idea = ORI_ori22
+				days = 120
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
-}
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
+		}
 		ai_will_do = {
 			base = 80
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_40
 		icon = GFX_focus_AST_abolition_of_private_property
-		x = 10
+		x = 20
 		y = 1
 		cost = 3
 		available = {
-		has_country_flag = win_ori
+			has_country_flag = ORI_elections_done # było win_ori (gałąź dla każdego wyniku wyborów)
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		country_event = ORI_bezdomni.1
-}
+			country_event = ORI_bezdomni.1
+		}
 		ai_will_do = {
 			base = 80
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_41
 		icon = GFX_focus_BEL_the_grand_place
 		prerequisite = { focus = ORI_focus_40 }
-		x = 9
+		x = 19
 		y = 2
 		cost = 3
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_ideas = ORI_bezdomni1
-		custom_effect_tooltip = generic_skip_one_line_tt
-		add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
-}
+			add_ideas = ORI_bezdomni1
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
+		}
 		ai_will_do = {
 			base = 80
 		}
-}
+	}
 	focus = {
 		id = ORI_focus_42
 		icon = GFX_focus_generic_diverse_army
 		prerequisite = { focus = ORI_focus_40 }
 		prerequisite = { focus = ORI_focus_41 }
 		prerequisite = { focus = ORI_focus_43 }
-		x = 10
+		x = 20
 		y = 3
 		cost = 7
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_stability = 0.1
-		add_war_support = 0.1
-		custom_effect_tooltip = generic_skip_one_line_tt
-		add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
-}
+			add_stability = 0.1
+			add_war_support = 0.1
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
+		}
 		ai_will_do = {
 			base = 80
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_43
 		icon = GFX_focus_ARG_women_in_industry
 		prerequisite = { focus = ORI_focus_40 }
-		x = 11
+		x = 21
 		y = 2
 		cost = 3
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_popularity = {
-		ideology = communism
-		popularity = 0.02
-}
-custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
-}
+			add_popularity = {
+				ideology = communism
+				popularity = 0.02
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
+		}
 		ai_will_do = {
 			base = 80
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_44
@@ -1653,26 +1668,26 @@ custom_effect_tooltip = generic_skip_one_line_tt
 		mutually_exclusive = { focus = ORI_focus_45 }
 		prerequisite = { focus = ORI_focus_29 }
 		available = {
-		has_country_flag = for_dem
+			has_country_flag = for_dem
 		}
-		x = 2
+		x = 12
 		y = 7
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_ideas = ORI_dem1
-		custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
-}
+			add_ideas = ORI_dem1
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
+		}
 		ai_will_do = {
 			base = 100
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_45
@@ -1680,296 +1695,296 @@ custom_effect_tooltip = generic_skip_one_line_tt
 		mutually_exclusive = { focus = ORI_focus_44 }
 		prerequisite = { focus = ORI_focus_29 }
 		available = {
-		has_country_flag = for_com
+			has_country_flag = for_com
 		}
-		x = 4
+		x = 14
 		y = 7
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_ideas = ORI_com1
-		add_popularity = {
-		ideology = communism
-		popularity = 0.1
-}
-custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
+			add_ideas = ORI_com1
+			add_popularity = {
+				ideology = communism
+				popularity = 0.1
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
 		}
-	}
-			ai_will_do = {
+		ai_will_do = {
 			base = 100
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_46
 		icon = GFX_focus_generic_military_dictatorship
 		prerequisite = { focus = ORI_focus_29 }
-		x = 3
+		x = 13
 		y = 8
 		cost = 3
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		country_event = ORI_choose_who.1
-		add_ideas = ORI_fin1
-		add_stability = -0.05
-		add_political_power = -20
-	}
-			ai_will_do = {
+			country_event = ORI_choose_who.1
+			add_ideas = ORI_fin1
+			add_stability = -0.05
+			add_political_power = -20
+		}
+		ai_will_do = {
 			base = 100
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_47
 		icon = GFX_focus_generic_social_democracy
 		prerequisite = { focus = ORI_focus_45 }
-		x = 5
+		x = 15
 		y = 8
 		cost = 7
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
 			add_timed_idea = {
-			idea = ORI_com2
-			days = 120
+				idea = ORI_com2
+				days = 120
 			}
-		add_popularity = {
-		ideology = communism
-		popularity = 0.1
-}
-custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
+			add_popularity = {
+				ideology = communism
+				popularity = 0.1
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
 		}
-	}
-			ai_will_do = {
+		ai_will_do = {
 			base = 80
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_48
 		icon = GFX_SOV_the_trade_union_as_labor_organizer_ccp_2d_sov_compatibility
 		prerequisite = { focus = ORI_focus_49 }
-		x = 2
+		x = 12
 		y = 9
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_ideas = ORI_dem3
-		custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
+			add_ideas = ORI_dem3
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
+			custom_effect_tooltip = ORI_legal_tt
 		}
-	custom_effect_tooltip = ORI_legal_tt
-	}
-			ai_will_do = {
+		ai_will_do = {
 			base = 100
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_49
 		icon = GFX_focus_generic_the_council_of_europe
 		prerequisite = { focus = ORI_focus_44 }
-		x = 1
+		x = 11
 		y = 8
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_political_power = 200
-		add_ideas = ORI_dem2
-		custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
+			add_political_power = 200
+			add_ideas = ORI_dem2
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
+			custom_effect_tooltip = ORI_unia_tt
 		}
-	custom_effect_tooltip = ORI_unia_tt
-	}
-			ai_will_do = {
+		ai_will_do = {
 			base = 100
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_50
 		icon = GFX_focus_generic_spur_communist_revolutions
 		prerequisite = { focus = ORI_focus_47 }
-		x = 4
+		x = 14
 		y = 9
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_ideas = ORI_com3
-		add_popularity = {
-		ideology = communism
-		popularity = 0.1
-}
-custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
+			add_ideas = ORI_com3
+			add_popularity = {
+				ideology = communism
+				popularity = 0.1
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
 		}
-	}
 		ai_will_do = {
 			base = 100
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_51
 		icon = GFX_focus_ARG_defense_and_democracy
 		prerequisite = { focus = ORI_focus_48 focus = ORI_focus_50 }
 		prerequisite = { focus = ORI_focus_46 }
-		x = 3
+		x = 13
 		y = 10
 		cost = 10
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_threat = 5
-		add_ideas = ORI_fin
-		custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
-}
+			add_threat = 5
+			add_ideas = ORI_fin
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
+		}
 		ai_will_do = {
 			base = 1000
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_52
 		icon = GFX_focus_generic_anti_fascist_diplomacy
-				available = {
-		has_completed_focus = ORI_focus_51
+		available = {
+			has_completed_focus = ORI_focus_51
 		}
 		mutually_exclusive = { focus = ORI_focus_53 }
-		x = 8
+		x = 18
 		y = 10
 		cost = 3
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_to_variable = { ORI_war_decision_level = 1 }
+			add_to_variable = { ORI_war_decision_level = 1 }
 
-		add_ideas = ORI_antifa
-		custom_effect_tooltip = generic_skip_one_line_tt
-		add_popularity = {
-		ideology = fascism
-		popularity = -0.3
-}
-		custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
-}
+			add_ideas = ORI_antifa
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_popularity = {
+				ideology = fascism
+				popularity = -0.3
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
+		}
 		ai_will_do = {
 			base = 1000
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_53
 		icon = GFX_focus_generic_anti_tank_guns
 		available = {
-		has_completed_focus = ORI_focus_51
+			has_completed_focus = ORI_focus_51
 		}
 		mutually_exclusive = { focus = ORI_focus_52 }
-		x = 12
+		x = 22
 		y = 10
 		cost = 3
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_to_variable = { ORI_war_decision_level = 1 }
+			add_to_variable = { ORI_war_decision_level = 1 }
 
-							add_tech_bonus = {
-							name = interwar_antitank
-							bonus = 0.5
-							uses = 2
-							category = artillery
-						}
-						    add_equipment_to_stockpile = {
-						    type = anti_tank_equipment
-							amount = 500
-							producer = ORI
-						}
-						custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
-}
+			add_tech_bonus = {
+				name = interwar_antitank
+				bonus = 0.5
+				uses = 2
+				category = artillery
+			}
+			add_equipment_to_stockpile = {
+				type = anti_tank_equipment
+				amount = 500
+				producer = ORI
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
+		}
 		ai_will_do = {
 			base = 1000
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_54
 		icon = GFX_focus_attack_italy
 		prerequisite = { focus = ORI_focus_53 }
-		x = 13
+		x = 23
 		y = 11
 		cost = 10
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_to_variable = { ORI_war_decision_level = 1 }
+			add_to_variable = { ORI_war_decision_level = 1 }
 
-		add_ideas = ORI_war
-		custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
-}
+			add_ideas = ORI_war
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
+		}
 		ai_will_do = {
 			base = 1000
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_55
 		icon = GFX_focus_SWE_hedgehog_defense
 		prerequisite = { focus = ORI_focus_53 }
-		x = 11
+		x = 21
 		y = 11
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_to_variable = { ORI_war_decision_level = 1 }
+			add_to_variable = { ORI_war_decision_level = 1 }
 
-		add_ai_strategy = {
-		type = building_target
-		id = bunker
-		value = 5
-	}
-				206 = {
+			add_ai_strategy = {
+				type = building_target
+				id = bunker
+				value = 5
+			}
+			206 = {
 				add_building_construction = {
 					type = bunker
 					level = 2
@@ -1983,166 +1998,167 @@ custom_effect_tooltip = generic_skip_one_line_tt
 					instant_build = yes
 				}
 			}
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
-}
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
+		}
 		ai_will_do = {
 			base = 1000
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_56
 		icon = GFX_focus_SWE_refuge_for_revolutionaries
 		prerequisite = { focus = ORI_focus_52 }
-		x = 7
+		x = 17
 		y = 11
 		cost = 7
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_to_variable = { ORI_war_decision_level = 1 }
+			add_to_variable = { ORI_war_decision_level = 1 }
 
-		custom_effect_tooltip = generic_skip_one_line_tt
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
-}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
+		}
 		ai_will_do = {
 			base = 1000
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_57
 		icon = GFX_focus_SWE_let_fly_all_guns
 		prerequisite = { focus = ORI_focus_52 }
-		x = 9
+		x = 19
 		y = 11
 		cost = 10
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_to_variable = { ORI_war_decision_level = 1 }
+			add_to_variable = { ORI_war_decision_level = 1 }
 
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
-}
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
+		}
 		ai_will_do = {
 			base = 1000
 		}
-}
+	}
 
 	focus = {
 		id = ORI_focus_58
 		icon = GFX_SOV_return_democracy_to_the_party_ccp_2d_sov_compatibility
 		prerequisite = { focus = ORI_focus_57 focus =  ORI_focus_55 }
 		prerequisite = { focus = ORI_focus_56 focus =  ORI_focus_54 }
-		x = 10
+		x = 20
 		y = 12
 		cost = 10
 		available = {
-		has_war_with = DEJ
+			has_war_with = DEJ
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-		add_to_variable = { ORI_war_decision_level = 1 }
-		remove_ideas = ORI_war1
-	add_power_balance_value = {
-    id = ORI_political_balance
-    value = -0.05
-    tooltip_side = my_bop_side
-	}
-}
+			add_to_variable = { ORI_war_decision_level = 1 }
+			remove_ideas = ORI_war1
+			add_power_balance_value = {
+				id = ORI_political_balance
+				value = -0.05
+				tooltip_side = ORI_bop_left_side
+			}
+		}
 		ai_will_do = {
 			base = 1000
 		}
-}
-	focus = {
-		id = ORI_focus_haj1
-		icon = GFX_focus_PER_communist_afghanistan_intervention
-		x = 28
-		y = 2
-		cost = 5
-		available = {
-		always = no
-		}
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			create_faction = Anti_Dejvonia_front
-		}
-
-		ai_will_do = {
-			base = 100
-		}
 	}
-	focus = {
-		id = ORI_focus_haj2
-		icon = GFX_focus_PER_communist_afghanistan_intervention
-		x = 26
-		y = 3
-		cost = 5
-		prerequisite = { focus = ORI_focus_haj1 }
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			create_faction = Anti_Dejvonia_front
-		}
-
-		ai_will_do = {
-			base = 100
-		}
-	}
-	focus = {
-		id = ORI_focus_haj3
-		icon = GFX_focus_PER_communist_afghanistan_intervention
-		x = 28
-		y = 3
-		cost = 5
-		prerequisite = { focus = ORI_focus_haj1 }
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			create_faction = Anti_Dejvonia_front
-		}
-
-		ai_will_do = {
-			base = 100
-		}
-	}
-	focus = {
-		id = ORI_focus_haj4
-		icon = GFX_focus_PER_communist_afghanistan_intervention
-		x = 30
-		y = 3
-		cost = 5
-		prerequisite = { focus = ORI_focus_haj1 }
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			create_faction = Anti_Dejvonia_front
-		}
-
-		ai_will_do = {
-			base = 100
-		}
-	}
+	# wyłączone: ścieżka HAJ (haj1-4) usunięta z drzewka na prośbę autora, Komi ma teraz własne fokusy po wygranych wyborach
+	#	focus = {
+	#		id = ORI_focus_haj1
+	#		icon = GFX_focus_PER_communist_afghanistan_intervention
+	#		x = 28
+	#		y = 2
+	#		cost = 5
+	#		available = {
+	#			always = no
+	#		}
+	#		search_filters = { FOCUS_FILTER_POLITICAL }
+	#		completion_reward = {
+	#			create_faction = Anti_Dejvonia_front
+	#		}
+	#
+	#		ai_will_do = {
+	#			base = 100
+	#		}
+	#	}
+	#	focus = {
+	#		id = ORI_focus_haj2
+	#		icon = GFX_focus_PER_communist_afghanistan_intervention
+	#		x = 26
+	#		y = 3
+	#		cost = 5
+	#		prerequisite = { focus = ORI_focus_haj1 }
+	#		search_filters = { FOCUS_FILTER_POLITICAL }
+	#		completion_reward = {
+	#			create_faction = Anti_Dejvonia_front
+	#		}
+	#
+	#		ai_will_do = {
+	#			base = 100
+	#		}
+	#	}
+	#	focus = {
+	#		id = ORI_focus_haj3
+	#		icon = GFX_focus_PER_communist_afghanistan_intervention
+	#		x = 28
+	#		y = 3
+	#		cost = 5
+	#		prerequisite = { focus = ORI_focus_haj1 }
+	#		search_filters = { FOCUS_FILTER_POLITICAL }
+	#		completion_reward = {
+	#			create_faction = Anti_Dejvonia_front
+	#		}
+	#
+	#		ai_will_do = {
+	#			base = 100
+	#		}
+	#	}
+	#	focus = {
+	#		id = ORI_focus_haj4
+	#		icon = GFX_focus_PER_communist_afghanistan_intervention
+	#		x = 30
+	#		y = 3
+	#		cost = 5
+	#		prerequisite = { focus = ORI_focus_haj1 }
+	#		search_filters = { FOCUS_FILTER_POLITICAL }
+	#		completion_reward = {
+	#			create_faction = Anti_Dejvonia_front
+	#		}
+	#
+	#		ai_will_do = {
+	#			base = 100
+	#		}
+	#	}
 
 	focus = {
 		id = ORI_focus_uni1
 		icon = GFX_focus_chi_army_reform
-		x = 18
+		x = 28
 		y = 10
 		cost = 3
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-		army_experience = 50
+			army_experience = 50
 		}
 
 		ai_will_do = {
@@ -2153,13 +2169,13 @@ custom_effect_tooltip = generic_skip_one_line_tt
 	focus = {
 		id = ORI_focus_uni2
 		icon = GFX_goal_generic_army_artillery
-		x = 19
+		x = 29
 		y = 11
 		cost = 7
 		prerequisite = { focus = ORI_focus_uni1 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-		army_experience = 50
+			army_experience = 50
 		}
 
 		ai_will_do = {
@@ -2170,17 +2186,458 @@ custom_effect_tooltip = generic_skip_one_line_tt
 	focus = {
 		id = ORI_focus_uni3
 		icon = GFX_focus_PER_communist_afghanistan_intervention
-		x = 17
+		x = 27
 		y = 11
 		cost = 7
 		prerequisite = { focus = ORI_focus_uni1 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-		army_experience = 50
+			army_experience = 50
 		}
 
 		ai_will_do = {
 			base = 1
 		}
+	}
+
+	# ================================================================
+	# UPDATE ORITOPII (2026-10-16): nowe gałęzie po lewej (x 0-9)
+	# ================================================================
+
+	# ----- Serwerownia (x 0-4): Ori, botanika, Meksyk, New Vegas, JoJo -----
+	focus = {
+		id = ORI_server_room_focus
+		icon = GFX_focus_generic_energy
+		x = 2
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 40
+			custom_effect_tooltip = ORI_mood_center_tt
+			ORI_mood_toward_center = yes
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	focus = {
+		id = ORI_babcia_protocols_focus
+		icon = GFX_focus_generic_improve_the_administration
+		prerequisite = { focus = ORI_server_room_focus }
+		x = 1
+		y = 2
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_ideas = ORI_babcia_protocols
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	focus = {
+		id = ORI_starobojary_gardens
+		icon = GFX_focus_generic_land_reclamation
+		prerequisite = { focus = ORI_server_room_focus }
+		x = 3
+		y = 2
+		cost = 7
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			custom_effect_tooltip = ORI_starobojary_unlock_tt
+			add_to_variable = { ORI_greenhouses = 1 }
+			ORI_greenhouse_update = yes
+			custom_effect_tooltip = ORI_greenhouse_tt
+		}
+		ai_will_do = { base = 15 }
+	}
+
+	focus = {
+		id = ORI_wild_card_doctrine
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = ORI_babcia_protocols_focus }
+		x = 0
+		y = 3
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_ideas = ORI_wild_card
+			custom_effect_tooltip = ORI_new_vegas_unlock_tt
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	focus = {
+		id = ORI_taco_diplomacy
+		icon = GFX_goal_generic_positive_trade_relations
+		prerequisite = { focus = ORI_babcia_protocols_focus focus = ORI_starobojary_gardens }
+		x = 2
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = ORI_mexico_unlock_tt
+			if = {
+				limit = { country_exists = MEX }
+				MEX = { add_opinion_modifier = { target = ORI modifier = large_increase } }
+				add_opinion_modifier = { target = MEX modifier = large_increase }
+			}
+			add_to_variable = { ORI_mood = 10 }
+			ORI_update_mood = yes
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	focus = {
+		id = ORI_herbal_question
+		icon = GFX_focus_generic_coffee
+		prerequisite = { focus = ORI_starobojary_gardens }
+		x = 4
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			custom_effect_tooltip = ORI_herbal_unlock_tt
+			add_stability = 0.02
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	focus = {
+		id = ORI_stand_proud
+		icon = GFX_goal_generic_propaganda
+		prerequisite = { focus = ORI_wild_card_doctrine }
+		prerequisite = { focus = ORI_taco_diplomacy }
+		x = 1
+		y = 4
+		cost = 7
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_ideas = ORI_bizarre_resolve
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	focus = {
+		id = ORI_backup_the_backups
+		icon = GFX_goal_generic_radar
+		prerequisite = { focus = ORI_taco_diplomacy focus = ORI_herbal_question }
+		x = 3
+		y = 4
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = {
+				name = ORI_backup_bonus
+				bonus = 0.5
+				uses = 2
+				category = electronics
+			}
+		}
+		ai_will_do = { base = 15 }
+	}
+
+	# ----- Anti-Dejvonian Front (x 5-9) -----
+	focus = {
+		id = ORI_front_manifesto
+		icon = GFX_goal_generic_major_alliance
+		x = 7
+		y = 1
+		cost = 5
+		available = { is_faction_leader = yes }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			ORI_unlock_front_tree = yes
+			if = {
+				limit = {
+					country_exists = SUW
+					SUW = { is_in_faction = no }
+				}
+				SUW = { country_event = { id = ORI_front.1 days = 1 } }
+			}
+			if = {
+				limit = {
+					country_exists = RYP
+					RYP = { is_in_faction = no }
+				}
+				RYP = { country_event = { id = ORI_front.1 days = 1 } }
+			}
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	focus = {
+		id = ORI_call_maksymilian
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = ORI_front_manifesto }
+		x = 6
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { country_exists = SUW }
+				SUW = {
+					add_political_power = 50
+					add_opinion_modifier = { target = ORI modifier = medium_increase }
+				}
+			}
+			add_political_power = 25
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	focus = {
+		id = ORI_text_astra_twice
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = ORI_front_manifesto }
+		x = 8
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { country_exists = RYP }
+				RYP = {
+					add_political_power = 50
+					add_opinion_modifier = { target = ORI modifier = medium_increase }
+					set_country_flag = { flag = RYP_left_recently days = 365 value = 1 }
+				}
+			}
+			add_political_power = 25
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	focus = {
+		id = ORI_letter_to_aurelistan
+		icon = GFX_focus_generic_treaty
+		prerequisite = { focus = ORI_call_maksymilian }
+		x = 5
+		y = 3
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_to_variable = { ORI_war_decision_level = 1 }
+			custom_effect_tooltip = ORI_war_level_up_tt
+			if = {
+				limit = { country_exists = EUR }
+				EUR = { add_opinion_modifier = { target = ORI modifier = medium_increase } }
+				add_opinion_modifier = { target = EUR modifier = medium_increase }
+			}
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	focus = {
+		id = ORI_slop_question
+		icon = GFX_focus_generic_diplomatic_treaty
+		prerequisite = { focus = ORI_call_maksymilian }
+		prerequisite = { focus = ORI_text_astra_twice }
+		x = 7
+		y = 3
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = WSC
+					WSC = {
+						is_in_faction = no
+						has_war = no
+					}
+					NOT = { has_war_with = WSC }
+				}
+				WSC = { country_event = { id = ORI_front.1 days = 1 } }
+			}
+			else = {
+				add_political_power = 50
+			}
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	focus = {
+		id = ORI_front_war_council
+		icon = GFX_goal_generic_position_armies
+		prerequisite = { focus = ORI_text_astra_twice }
+		x = 9
+		y = 3
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_to_variable = { ORI_war_decision_level = 1 }
+			custom_effect_tooltip = ORI_war_level_up_tt
+			army_experience = 15
+		}
+		ai_will_do = { base = 40 }
+	}
+
+	# ----- rząd Komi (x 5-9): po wygranej strony Hajnówki -----
+	focus = {
+		id = ORI_haj_tram_line_one
+		icon = GFX_focus_generic_railroad
+		x = 7
+		y = 6
+		cost = 7
+		available = { has_country_flag = ORI_gov_haj }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_stability = 0.03
+			if = {
+				limit = { 97 = { is_controlled_by = ROOT } }
+				97 = {
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = { 1101 = { is_controlled_by = ROOT } }
+				1101 = {
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+		ai_will_do = { base = 50 }
+	}
+
+	focus = {
+		id = ORI_haj_night_buses
+		icon = GFX_focus_generic_truck
+		prerequisite = { focus = ORI_haj_tram_line_one }
+		x = 6
+		y = 7
+		cost = 7
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_ideas = ORI_haj_monthly_ticket
+		}
+		ai_will_do = { base = 50 }
+	}
+
+	focus = {
+		id = ORI_haj_governance_by_tweet
+		icon = GFX_goal_generic_propaganda
+		prerequisite = { focus = ORI_haj_tram_line_one }
+		x = 8
+		y = 7
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ORI_haj_tweet_governance
+		}
+		ai_will_do = { base = 50 }
+	}
+
+	focus = {
+		id = ORI_haj_minsk_express
+		icon = GFX_focus_generic_improve_roads
+		prerequisite = { focus = ORI_haj_night_buses }
+		prerequisite = { focus = ORI_haj_governance_by_tweet }
+		x = 7
+		y = 8
+		cost = 7
+		available = { country_exists = BLS }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = ORI_bel_plus_5_bls_tt
+			hidden_effect = {
+				set_temp_variable = { ori_bi = 5 }
+				ORI_belarus_take_bls = yes
+			}
+			BLS = { add_opinion_modifier = { target = ORI modifier = medium_increase } }
+		}
+		ai_will_do = { base = 50 }
+	}
+
+	# ----- ścieżka radykalna (x 0-4): po przegranych wyborach popieranego kandydata -----
+	focus = {
+		id = ORI_rad_we_count_again
+		icon = GFX_goal_generic_political_pressure
+		x = 2
+		y = 6
+		cost = 5
+		available = { has_country_flag = ORI_radical_unlocked }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = -0.05
+			ORI_push_backed_big = yes
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	focus = {
+		id = ORI_rad_admin_override
+		icon = GFX_focus_generic_conspiracy
+		prerequisite = { focus = ORI_rad_we_count_again }
+		mutually_exclusive = { focus = ORI_rad_grand_coalition }
+		x = 1
+		y = 7
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = ORI_rad_admin_override_tt
+			remove_ideas = ORI_disputed_result
+			add_ideas = ORI_rad_admin_override_idea
+			set_country_flag = ORI_elections_suspended
+			clr_country_flag = ORI_weak_gov
+			if = {
+				limit = { has_country_flag = choosed_haj }
+				clr_country_flag = ORI_gov_ori
+				set_country_flag = ORI_gov_haj
+				if = {
+					limit = { NOT = { has_country_flag = ORI_komi_recruited } }
+					set_country_flag = ORI_komi_recruited
+					recruit_character = ORI_komi
+				}
+				promote_character = ORI_komi
+			}
+			else = {
+				clr_country_flag = ORI_gov_haj
+				set_country_flag = ORI_gov_ori
+				promote_character = ORI_orizianka
+			}
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	focus = {
+		id = ORI_rad_grand_coalition
+		icon = GFX_focus_generic_support_the_left_right
+		prerequisite = { focus = ORI_rad_we_count_again }
+		mutually_exclusive = { focus = ORI_rad_admin_override }
+		x = 3
+		y = 7
+		cost = 7
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			remove_ideas = ORI_disputed_result
+			add_ideas = ORI_rad_grand_coalition_idea
+			custom_effect_tooltip = ORI_rad_coalition_tt
+		}
+		ai_will_do = { base = 40 }
+	}
+
+	focus = {
+		id = ORI_rad_restore_elections
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = ORI_rad_admin_override }
+		x = 1
+		y = 8
+		cost = 7
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			clr_country_flag = ORI_elections_suspended
+			remove_ideas = ORI_rad_admin_override_idea
+			add_stability = 0.10
+			custom_effect_tooltip = ORI_rad_restore_tt
+		}
+		ai_will_do = { base = 20 }
 	}
 }

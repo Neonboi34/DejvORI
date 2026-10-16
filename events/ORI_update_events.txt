@@ -1,0 +1,929 @@
+# Update Oritopii (2026-10-16): kampania wyborcza, nastrój Ori, wojna z Dejvonią, front, Białoruś, Astra i Baku
+add_namespace = ORI_campaign
+add_namespace = ORI_mood
+add_namespace = ORI_war
+add_namespace = ORI_front
+add_namespace = ORI_bel
+add_namespace = BLS_indep
+add_namespace = RYP_astra
+add_namespace = SUW_baku
+
+# =====================================================================
+# KAMPANIA WYBORCZA
+# =====================================================================
+
+# start kampanii (pierwsza z on_startup, kolejne z misji ORI_next_elections)
+country_event = {
+	id = ORI_campaign.1
+	title = ORI_campaign.1.t
+	desc = ORI_campaign.1.d
+	picture = GFX_report_event_election_vote
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = ORI_campaign_active }
+	}
+
+	# pierwsza kampania: kandydat wybrany w ORI_bop.1
+	option = {
+		name = ORI_campaign.1.a
+		trigger = { check_variable = { ORI_campaigns < 1 } }
+		ORI_start_campaign = yes
+		custom_effect_tooltip = ORI_campaign_timer_tt
+		ai_chance = { base = 100 }
+	}
+	# kolejne kampanie: można zmienić stronę
+	option = {
+		name = ORI_campaign.1.b
+		trigger = { check_variable = { ORI_campaigns > 0 } }
+		clr_country_flag = choosed_haj
+		set_country_flag = choosed_ori
+		ORI_start_campaign = yes
+		custom_effect_tooltip = ORI_campaign_timer_tt
+		ai_chance = {
+			base = 60
+			modifier = { factor = 2 has_country_flag = choosed_ori }
+		}
+	}
+	option = {
+		name = ORI_campaign.1.c
+		trigger = { check_variable = { ORI_campaigns > 0 } }
+		clr_country_flag = choosed_ori
+		set_country_flag = choosed_haj
+		ORI_start_campaign = yes
+		custom_effect_tooltip = ORI_campaign_timer_tt
+		ai_chance = {
+			base = 40
+			modifier = { factor = 2 has_country_flag = choosed_haj }
+		}
+	}
+}
+
+# wynik: nasz kandydat wygrał wyraźnie
+country_event = {
+	id = ORI_campaign.11
+	title = ORI_campaign.11.t
+	desc = ORI_campaign.11.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_campaign.11.a
+		add_stability = 0.05
+	}
+}
+
+# wynik: nasz kandydat wygrał o włos
+country_event = {
+	id = ORI_campaign.12
+	title = ORI_campaign.12.t
+	desc = ORI_campaign.12.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_campaign.12.a
+		add_political_power = 25
+	}
+}
+
+# wynik: przegrana, słabszy rząd zwycięzcy, odblokowane radykalne drogi
+country_event = {
+	id = ORI_campaign.13
+	title = ORI_campaign.13.t
+	desc = ORI_campaign.13.d
+	picture = GFX_report_event_gathering_protest
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_campaign.13.a
+		custom_effect_tooltip = ORI_radical_unlocked_tt
+		add_war_support = 0.03
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = ORI_campaign.13.b
+		custom_effect_tooltip = ORI_radical_unlocked_tt
+		add_stability = 0.03
+		ai_chance = { base = 50 }
+	}
+}
+
+# ----- losowe eventy kampanii (z ORI_monthly_random_events) -----
+
+# Komi wrzuca viralowy wątek o rozkładzie jazdy
+country_event = {
+	id = ORI_campaign.20
+	title = ORI_campaign.20.t
+	desc = ORI_campaign.20.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	trigger = {
+		ORI_campaign_running = yes
+		NOT = { has_country_flag = ORI_ce_20 }
+	}
+	immediate = { hidden_effect = { set_country_flag = ORI_ce_20 } }
+
+	option = {
+		name = ORI_campaign.20.a
+		add_power_balance_value = { id = ORI_political_balance value = 0.06 tooltip_side = ORI_bop_right_side }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = ORI_campaign.20.b
+		add_political_power = -25
+		add_power_balance_value = { id = ORI_political_balance value = 0.01 tooltip_side = ORI_bop_right_side }
+		ai_chance = { base = 50 }
+	}
+}
+
+# serwerownia pada w trakcie Q&A
+country_event = {
+	id = ORI_campaign.21
+	title = ORI_campaign.21.t
+	desc = ORI_campaign.21.d
+	picture = GFX_report_event_generic_research_lab
+	is_triggered_only = yes
+	trigger = {
+		ORI_campaign_running = yes
+		NOT = { has_country_flag = ORI_ce_21 }
+	}
+	immediate = { hidden_effect = { set_country_flag = ORI_ce_21 } }
+
+	option = {
+		name = ORI_campaign.21.a
+		add_power_balance_value = { id = ORI_political_balance value = 0.04 tooltip_side = ORI_bop_right_side }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = ORI_campaign.21.b
+		add_power_balance_value = { id = ORI_political_balance value = -0.02 tooltip_side = ORI_bop_left_side }
+		add_war_support = 0.02
+		if = {
+			limit = { country_exists = DEJ }
+			add_opinion_modifier = { target = DEJ modifier = medium_decrease }
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+# festyn plonów w Starobojarach
+country_event = {
+	id = ORI_campaign.22
+	title = ORI_campaign.22.t
+	desc = ORI_campaign.22.d
+	picture = GFX_report_event_generic_dancing
+	is_triggered_only = yes
+	trigger = {
+		ORI_campaign_running = yes
+		NOT = { has_country_flag = ORI_ce_22 }
+	}
+	immediate = { hidden_effect = { set_country_flag = ORI_ce_22 } }
+
+	option = {
+		name = ORI_campaign.22.a
+		add_political_power = -15
+		add_power_balance_value = { id = ORI_political_balance value = -0.05 tooltip_side = ORI_bop_left_side }
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = ORI_campaign.22.b
+		add_stability = 0.02
+		ai_chance = { base = 40 }
+	}
+}
+
+# wielka debata tramwajowa
+country_event = {
+	id = ORI_campaign.23
+	title = ORI_campaign.23.t
+	desc = ORI_campaign.23.d
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+	trigger = {
+		ORI_campaign_running = yes
+		NOT = { has_country_flag = ORI_ce_23 }
+	}
+	immediate = { hidden_effect = { set_country_flag = ORI_ce_23 } }
+
+	option = {
+		name = ORI_campaign.23.a
+		add_power_balance_value = { id = ORI_political_balance value = 0.05 tooltip_side = ORI_bop_right_side }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = ORI_campaign.23.b
+		add_stability = -0.01
+		add_power_balance_value = { id = ORI_political_balance value = -0.02 tooltip_side = ORI_bop_left_side }
+		ai_chance = { base = 50 }
+	}
+}
+
+# poza z JoJo na wiecu
+country_event = {
+	id = ORI_campaign.24
+	title = ORI_campaign.24.t
+	desc = ORI_campaign.24.d
+	picture = GFX_report_event_generic_rally_3
+	is_triggered_only = yes
+	trigger = {
+		ORI_campaign_running = yes
+		NOT = { has_country_flag = ORI_ce_24 }
+	}
+	immediate = { hidden_effect = { set_country_flag = ORI_ce_24 } }
+
+	option = {
+		name = ORI_campaign.24.a
+		add_power_balance_value = { id = ORI_political_balance value = -0.04 tooltip_side = ORI_bop_left_side }
+		add_to_variable = { ORI_mood = 10 }
+		ORI_update_mood = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = ORI_campaign.24.b
+		add_war_support = 0.03
+		ai_chance = { base = 50 }
+	}
+}
+
+# fanfik o nocnym autobusie N7
+country_event = {
+	id = ORI_campaign.25
+	title = ORI_campaign.25.t
+	desc = ORI_campaign.25.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	trigger = {
+		ORI_campaign_running = yes
+		NOT = { has_country_flag = ORI_ce_25 }
+	}
+	immediate = { hidden_effect = { set_country_flag = ORI_ce_25 } }
+
+	option = {
+		name = ORI_campaign.25.a
+		add_power_balance_value = { id = ORI_political_balance value = 0.03 tooltip_side = ORI_bop_right_side }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = ORI_campaign.25.b
+		add_political_power = -10
+		add_power_balance_value = { id = ORI_political_balance value = -0.01 tooltip_side = ORI_bop_left_side }
+		ai_chance = { base = 50 }
+	}
+}
+
+# gołąbki od drzwi do drzwi
+country_event = {
+	id = ORI_campaign.26
+	title = ORI_campaign.26.t
+	desc = ORI_campaign.26.d
+	picture = GFX_report_event_generic_rally2
+	is_triggered_only = yes
+	trigger = {
+		ORI_campaign_running = yes
+		NOT = { has_country_flag = ORI_ce_26 }
+	}
+	immediate = { hidden_effect = { set_country_flag = ORI_ce_26 } }
+
+	option = {
+		name = ORI_campaign.26.a
+		ORI_push_backed_medium = yes
+		add_stability = -0.02
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = ORI_campaign.26.b
+		add_stability = 0.01
+		ai_chance = { base = 50 }
+	}
+}
+
+# tacos dla komisji wyborczej
+country_event = {
+	id = ORI_campaign.27
+	title = ORI_campaign.27.t
+	desc = ORI_campaign.27.d
+	picture = GFX_report_event_generic_dancing
+	is_triggered_only = yes
+	trigger = {
+		ORI_campaign_running = yes
+		NOT = { has_country_flag = ORI_ce_27 }
+	}
+	immediate = { hidden_effect = { set_country_flag = ORI_ce_27 } }
+
+	option = {
+		name = ORI_campaign.27.a
+		add_power_balance_value = { id = ORI_political_balance value = -0.03 tooltip_side = ORI_bop_left_side }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = ORI_campaign.27.b
+		add_power_balance_value = { id = ORI_political_balance value = 0.02 tooltip_side = ORI_bop_right_side }
+		add_political_power = 20
+		ai_chance = { base = 50 }
+	}
+}
+
+# wiec Komi w kinie w Hajnówce
+country_event = {
+	id = ORI_campaign.28
+	title = ORI_campaign.28.t
+	desc = ORI_campaign.28.d
+	picture = GFX_report_event_tur_political_rally
+	is_triggered_only = yes
+	trigger = {
+		ORI_campaign_running = yes
+		NOT = { has_country_flag = ORI_ce_28 }
+	}
+	immediate = { hidden_effect = { set_country_flag = ORI_ce_28 } }
+
+	option = {
+		name = ORI_campaign.28.a
+		add_power_balance_value = { id = ORI_political_balance value = 0.05 tooltip_side = ORI_bop_right_side }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = ORI_campaign.28.b
+		add_political_power = -30
+		add_power_balance_value = { id = ORI_political_balance value = -0.02 tooltip_side = ORI_bop_left_side }
+		ai_chance = { base = 50 }
+	}
+}
+
+# wyciek z grupowego czatu
+country_event = {
+	id = ORI_campaign.29
+	title = ORI_campaign.29.t
+	desc = ORI_campaign.29.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	trigger = {
+		ORI_campaign_running = yes
+		NOT = { has_country_flag = ORI_ce_29 }
+	}
+	immediate = { hidden_effect = { set_country_flag = ORI_ce_29 } }
+
+	option = {
+		name = ORI_campaign.29.a
+		random_list = {
+			50 = { add_power_balance_value = { id = ORI_political_balance value = -0.06 tooltip_side = ORI_bop_left_side } }
+			50 = { add_power_balance_value = { id = ORI_political_balance value = 0.06 tooltip_side = ORI_bop_right_side } }
+		}
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = ORI_campaign.29.b
+		add_political_power = -40
+		ai_chance = { base = 50 }
+	}
+}
+
+# speedrun New Vegas na żywo
+country_event = {
+	id = ORI_campaign.30
+	title = ORI_campaign.30.t
+	desc = ORI_campaign.30.d
+	picture = GFX_report_event_generic_research_lab
+	is_triggered_only = yes
+	trigger = {
+		ORI_campaign_running = yes
+		NOT = { has_country_flag = ORI_ce_30 }
+	}
+	immediate = { hidden_effect = { set_country_flag = ORI_ce_30 } }
+
+	option = {
+		name = ORI_campaign.30.a
+		add_power_balance_value = { id = ORI_political_balance value = -0.03 tooltip_side = ORI_bop_left_side }
+		add_political_power = -10
+		add_to_variable = { ORI_mood = 15 }
+		ORI_update_mood = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = ORI_campaign.30.b
+		add_to_variable = { ORI_mood = -10 }
+		ORI_update_mood = yes
+		ai_chance = { base = 50 }
+	}
+}
+
+# autobus, który nie przyjechał
+country_event = {
+	id = ORI_campaign.31
+	title = ORI_campaign.31.t
+	desc = ORI_campaign.31.d
+	picture = GFX_report_event_generic_strike
+	is_triggered_only = yes
+	trigger = {
+		ORI_campaign_running = yes
+		NOT = { has_country_flag = ORI_ce_31 }
+	}
+	immediate = { hidden_effect = { set_country_flag = ORI_ce_31 } }
+
+	option = {
+		name = ORI_campaign.31.a
+		add_power_balance_value = { id = ORI_political_balance value = 0.03 tooltip_side = ORI_bop_right_side }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = ORI_campaign.31.b
+		add_political_power = -20
+		add_stability = 0.01
+		ai_chance = { base = 50 }
+	}
+}
+
+# =====================================================================
+# NASTRÓJ ORI
+# =====================================================================
+
+# Ori czyta cały regulamin
+country_event = {
+	id = ORI_mood.1
+	title = ORI_mood.1.t
+	desc = ORI_mood.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_mood.1.a
+		add_to_variable = { ORI_mood = -25 }
+		custom_effect_tooltip = ORI_mood_serious_tt
+		ORI_update_mood = yes
+		add_political_power = 15
+	}
+	option = {
+		name = ORI_mood.1.b
+		add_to_variable = { ORI_mood = 10 }
+		custom_effect_tooltip = ORI_mood_palm_tt
+		ORI_update_mood = yes
+	}
+}
+
+# tryb palmy włączony
+country_event = {
+	id = ORI_mood.2
+	title = ORI_mood.2.t
+	desc = ORI_mood.2.d
+	picture = GFX_report_event_generic_dancing
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_mood.2.a
+		add_to_variable = { ORI_mood = 25 }
+		custom_effect_tooltip = ORI_mood_palm_tt
+		ORI_update_mood = yes
+		add_war_support = 0.02
+	}
+	option = {
+		name = ORI_mood.2.b
+		add_political_power = -15
+		ORI_mood_toward_center = yes
+		custom_effect_tooltip = ORI_mood_center_tt
+	}
+}
+
+# wykryto nawiązanie do JoJo
+country_event = {
+	id = ORI_mood.3
+	title = ORI_mood.3.t
+	desc = ORI_mood.3.d
+	picture = GFX_report_event_generic_rally_3
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_mood.3.a
+		add_to_variable = { ORI_mood = 15 }
+		custom_effect_tooltip = ORI_mood_palm_tt
+		ORI_update_mood = yes
+		army_experience = 5
+	}
+}
+
+# incydent z kaktusem
+country_event = {
+	id = ORI_mood.4
+	title = ORI_mood.4.t
+	desc = ORI_mood.4.d
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_mood.4.a
+		add_to_variable = { ORI_mood = -15 }
+		custom_effect_tooltip = ORI_mood_serious_tt
+		ORI_update_mood = yes
+		add_stability = 0.02
+	}
+	option = {
+		name = ORI_mood.4.b
+		add_to_variable = { ORI_mood = 15 }
+		custom_effect_tooltip = ORI_mood_palm_tt
+		ORI_update_mood = yes
+	}
+}
+
+# tacos o 3 w nocy
+country_event = {
+	id = ORI_mood.5
+	title = ORI_mood.5.t
+	desc = ORI_mood.5.d
+	picture = GFX_report_event_generic_dancing
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_mood.5.a
+		ORI_mood_toward_center = yes
+		custom_effect_tooltip = ORI_mood_center_tt
+		add_stability = 0.02
+	}
+}
+
+# kurier odmawia dostarczenia paczki do Dejvonii
+country_event = {
+	id = ORI_mood.6
+	title = ORI_mood.6.t
+	desc = ORI_mood.6.d
+	picture = GFX_report_event_generic_truck
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_mood.6.a
+		add_to_variable = { ORI_mood = 20 }
+		custom_effect_tooltip = ORI_mood_palm_tt
+		ORI_update_mood = yes
+		add_war_support = 0.03
+	}
+	option = {
+		name = ORI_mood.6.b
+		add_to_variable = { ORI_mood = -20 }
+		custom_effect_tooltip = ORI_mood_serious_tt
+		ORI_update_mood = yes
+		add_political_power = 20
+	}
+}
+
+# =====================================================================
+# WOJNA Z DEJVONIĄ
+# =====================================================================
+
+country_event = {
+	id = ORI_war.1
+	title = ORI_war.1.t
+	desc = ORI_war.1.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_war.1.a
+		add_timed_idea = { idea = ORI_home_turf days = 180 }
+		custom_effect_tooltip = ORI_war_decisions_unlocked_tt
+		if = {
+			limit = { has_country_flag = skirmish_dejvonia } # potyczka o Olecko z ORI_bop.3
+			add_war_support = 0.05
+		}
+		# przygotowania sprzed wojny (flagi z ORI_focus_32 i ORI_obrona.1, wcześniej nieużywane)
+		if = {
+			limit = { has_country_flag = ORI_defense_prepeared }
+			army_experience = 10
+		}
+		if = {
+			limit = { has_country_flag = ori_defense_builded }
+			add_stability = 0.03
+		}
+	}
+}
+
+# =====================================================================
+# FRONT (zaproszenia)
+# =====================================================================
+
+# zaproszenie do Anti-Dejvonian Front (FROM = ORI)
+country_event = {
+	id = ORI_front.1
+	title = ORI_front.1.t
+	desc = ORI_front.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_front.1.a
+		FROM = {
+			add_to_faction = ROOT
+			country_event = { id = ORI_front.2 days = 1 }
+		}
+		ai_chance = { base = 90 }
+	}
+	option = {
+		name = ORI_front.1.b
+		FROM = { country_event = { id = ORI_front.3 days = 1 } }
+		ai_chance = {
+			base = 10
+			modifier = { factor = 0 has_war_with = DEJ }
+		}
+	}
+}
+
+country_event = {
+	id = ORI_front.2
+	title = ORI_front.2.t
+	desc = ORI_front.2.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_front.2.a
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = ORI_front.3
+	title = ORI_front.3.t
+	desc = ORI_front.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_front.3.a
+		add_political_power = 10
+	}
+}
+
+# =====================================================================
+# RYPIN: Astra wychodzi i wraca
+# =====================================================================
+
+country_event = {
+	id = RYP_astra.1
+	title = RYP_astra.1.t
+	desc = RYP_astra.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	trigger = {
+		country_exists = ORI
+		is_in_faction_with = ORI
+	}
+
+	option = {
+		name = RYP_astra.1.a
+		set_country_flag = { flag = RYP_left_recently days = 900 value = 1 }
+		if = {
+			limit = { has_war = no }
+			set_country_flag = RYP_left_the_front
+			leave_faction = yes
+		}
+		else = {
+			custom_effect_tooltip = RYP_astra_war_tt
+			add_stability = -0.03
+		}
+		ORI = { country_event = { id = RYP_astra.3 days = 1 } }
+		country_event = { id = RYP_astra.2 hours = 14 random_hours = 8 }
+	}
+}
+
+# mniej niż dzień później, jakby nic się nie stało
+country_event = {
+	id = RYP_astra.2
+	title = RYP_astra.2.t
+	desc = RYP_astra.2.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = RYP_astra.2.a
+		if = {
+			limit = {
+				has_country_flag = RYP_left_the_front
+				country_exists = ORI
+				ORI = { is_faction_leader = yes }
+				is_in_faction = no
+			}
+			ORI = { add_to_faction = ROOT }
+		}
+		clr_country_flag = RYP_left_the_front
+		add_timed_idea = { idea = RYP_back_like_nothing_happened days = 30 }
+		ORI = { country_event = { id = RYP_astra.4 days = 1 } }
+	}
+}
+
+# ORI: Astra wyszła z grupowego czatu
+country_event = {
+	id = RYP_astra.3
+	title = RYP_astra.3.t
+	desc = RYP_astra.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = RYP_astra.3.a
+	}
+	option = {
+		name = RYP_astra.3.b
+		add_political_power = -10
+		add_to_variable = { ORI_mood = -10 }
+		ORI_update_mood = yes
+	}
+}
+
+# ORI: Astra wróciła, nikt o tym nie mówi
+country_event = {
+	id = RYP_astra.4
+	title = RYP_astra.4.t
+	desc = RYP_astra.4.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = RYP_astra.4.a
+		add_stability = 0.01
+	}
+}
+
+# =====================================================================
+# SUWAŁKI: Maksymilian Baku i jego projekty
+# =====================================================================
+
+# zaczął kolejny projekt, zanim skończył poprzedni (z decyzji projektów)
+country_event = {
+	id = SUW_baku.1
+	title = SUW_baku.1.t
+	desc = SUW_baku.1.d
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+
+	option = {
+		name = SUW_baku.1.a
+		add_political_power = -15
+	}
+	option = {
+		name = SUW_baku.1.b
+		add_stability = -0.02
+		add_political_power = 10
+	}
+}
+
+# losowy nowy pomysł (z on_monthly_SUW)
+country_event = {
+	id = SUW_baku.2
+	title = SUW_baku.2.t
+	desc = SUW_baku.2.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = SUW_baku.2.a
+		add_political_power = 30
+		add_stability = -0.02
+	}
+	option = {
+		name = SUW_baku.2.b
+		add_stability = 0.02
+	}
+	option = {
+		name = SUW_baku.2.c
+		trigger = {
+			country_exists = ORI
+			is_in_faction_with = ORI
+		}
+		ORI = { add_political_power = 25 }
+		add_political_power = -10
+	}
+}
+
+# =====================================================================
+# BIAŁORUŚ: zdarzenia po stronie Oritopii
+# =====================================================================
+
+country_event = {
+	id = ORI_bel.1
+	title = ORI_bel.1.t
+	desc = ORI_bel.1.d
+	picture = GFX_report_event_generic_rally2
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_bel.1.a
+		custom_effect_tooltip = ORI_bel_plus_4_bls_tt
+		hidden_effect = {
+			set_temp_variable = { ori_bi = 4 }
+			ORI_belarus_take_bls = yes
+		}
+		ai_chance = { base = 70 }
+	}
+	option = {
+		name = ORI_bel.1.b
+		add_political_power = 20
+		ai_chance = { base = 30 }
+	}
+}
+
+country_event = {
+	id = ORI_bel.2
+	title = ORI_bel.2.t
+	desc = ORI_bel.2.d
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_bel.2.a
+		add_political_power = -20
+		custom_effect_tooltip = ORI_bel_plus_5_sov_tt
+		hidden_effect = {
+			set_temp_variable = { ori_bi = 5 }
+			ORI_belarus_take_sov = yes
+		}
+		ai_chance = { base = 70 }
+	}
+	option = {
+		name = ORI_bel.2.b
+		custom_effect_tooltip = ORI_bel_plus_2_sov_tt
+		hidden_effect = {
+			set_temp_variable = { ori_bi = 2 }
+			ORI_belarus_take_sov = yes
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+country_event = {
+	id = ORI_bel.3
+	title = ORI_bel.3.t
+	desc = ORI_bel.3.d
+	picture = GFX_report_event_generic_dancing
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_bel.3.a
+		custom_effect_tooltip = ORI_bel_plus_3_bls_tt
+		hidden_effect = {
+			set_temp_variable = { ori_bi = 3 }
+			ORI_belarus_take_bls = yes
+		}
+		add_to_variable = { ORI_mood = 10 }
+		ORI_update_mood = yes
+	}
+}
+
+# niezależność Białorusi rośnie (BLS odbiera Oritopii)
+country_event = {
+	id = ORI_bel.4
+	title = ORI_bel.4.t
+	desc = ORI_bel.4.d
+	picture = GFX_report_event_gathering_protest
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_bel.4.a
+		custom_effect_tooltip = ORI_bel_minus_3_tt
+		hidden_effect = {
+			set_temp_variable = { ori_bi = 3 }
+			ORI_belarus_give_bls = yes
+		}
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = ORI_bel.4.b
+		add_political_power = -35
+		ai_chance = { base = 50 }
+	}
+}
+
+# Trim przechwycony w Grodnie
+country_event = {
+	id = ORI_bel.5
+	title = ORI_bel.5.t
+	desc = ORI_bel.5.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_bel.5.a
+		custom_effect_tooltip = ORI_bel_plus_4_sov_tt
+		hidden_effect = {
+			set_temp_variable = { ori_bi = 4 }
+			ORI_belarus_take_sov = yes
+		}
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = ORI_bel.5.b
+		add_political_power = 30
+		ai_chance = { base = 40 }
+	}
+}
+
+# Białoruś ogłasza niezaangażowanie (z BLS_fate_pulse)
+news_event = {
+	id = BLS_indep.1
+	title = BLS_indep.1.t
+	desc = BLS_indep.1.d
+	picture = GFX_news_event_generic_parliament
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = BLS_indep.1.a
+	}
+}

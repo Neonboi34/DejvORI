@@ -1,0 +1,87 @@
+# Update Oritopii: triggery
+
+# państwa, które mogą mieć wspólne drzewko frontu
+ORI_front_member = {
+	OR = {
+		original_tag = ORI
+		original_tag = SUW
+		original_tag = RYP
+		original_tag = WSC
+	}
+}
+
+# kto dzieli ukończenie wspólnego fokusu (joint_trigger)
+ORI_front_joint_trigger = {
+	ORI_front_member = yes
+	country_exists = ORI
+	OR = {
+		tag = ORI
+		is_in_faction_with = ORI
+	}
+}
+
+# wspólne fokusy da się robić tylko, póki ORI prowadzi frakcję
+ORI_front_joint_available = {
+	custom_trigger_tooltip = {
+		tooltip = ORI_front_joint_available_tt
+		country_exists = ORI
+		ORI = { is_faction_leader = yes }
+		OR = {
+			tag = ORI
+			is_in_faction_with = ORI
+		}
+	}
+}
+
+# kampania wyborcza trwa
+ORI_campaign_running = {
+	has_country_flag = ORI_campaign_active
+}
+
+# misje „utrzymaj region”: ORI albo sojusznik kontroluje
+ORI_controls_rypin = {
+	1097 = { is_controlled_by_ROOT_or_ally = yes }
+}
+ORI_controls_suwalki = {
+	1090 = { is_controlled_by_ROOT_or_ally = yes }
+}
+ORI_controls_bialystok = {
+	97 = { is_controlled_by_ROOT_or_ally = yes }
+}
+ORI_controls_augustow = {
+	OR = {
+		controls_province = 400
+		any_allied_country = { controls_province = 400 }
+	}
+}
+ORI_controls_minsk = {
+	206 = { is_controlled_by_ROOT_or_ally = yes }
+}
+
+# walka o Białoruś jeszcze trwa
+BLS_struggle_open = {
+	NOT = { has_global_flag = BLS_independence_secured }
+}
+
+# Dejvonia trzyma jakiś rdzeń Oritopii
+ORI_dej_occupies_our_cores = {
+	country_exists = DEJ
+	any_state = {
+		is_core_of = ORI
+		is_controlled_by = DEJ
+	}
+}
+
+# Suwałki: limit naraz otwartych projektów (2, po fokusie SUW_even_more_projects 3)
+SUW_can_start_project = {
+	custom_trigger_tooltip = {
+		tooltip = SUW_project_limit_tt
+		OR = {
+			check_variable = { SUW_open_projects < 2 }
+			AND = {
+				has_completed_focus = SUW_even_more_projects
+				check_variable = { SUW_open_projects < 3 }
+			}
+		}
+	}
+}

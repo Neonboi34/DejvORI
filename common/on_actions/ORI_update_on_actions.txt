@@ -1,0 +1,110 @@
+# Update Oritopii: wybory, nastrój Ori, wojna z DEJ, Białoruś, front, RYP i SUW
+on_actions = {
+	on_startup = {
+		effect = {
+			# Białoruś: ukryte przeznaczenie (43% ORI, 43% SOV, 14% niepodległość)
+			if = {
+				limit = { NOT = { has_global_flag = bls_fate_rolled } }
+				set_global_flag = bls_fate_rolled
+				random_list = {
+					43 = { set_variable = { global.bls_fate = 1 } }
+					43 = { set_variable = { global.bls_fate = 2 } }
+					14 = { set_variable = { global.bls_fate = 3 } }
+				}
+			}
+			if = {
+				limit = {
+					country_exists = ORI
+					NOT = { has_global_flag = ORI_update_initialized }
+				}
+				set_global_flag = ORI_update_initialized
+				ORI = {
+					set_variable = { ORI_mood = 0 }
+					set_variable = { ORI_greenhouses = 0 }
+					ORI_greenhouse_update = yes
+					add_dynamic_modifier = { modifier = ORI_starobojary_gardens_mod }
+					add_dynamic_modifier = { modifier = ORI_progress_modifier }
+					# kampania rusza chwilę po wyborze kandydata (ORI_bop.1)
+					country_event = { id = ORI_campaign.1 days = 20 }
+				}
+			}
+		}
+	}
+
+	on_monthly_ORI = {
+		effect = {
+			# nastrój Ori dryfuje sam z siebie
+			random_list = {
+				25 = { add_to_variable = { ORI_mood = -10 } }
+				25 = { add_to_variable = { ORI_mood = 10 } }
+				50 = { }
+			}
+			ORI_update_mood = yes
+
+			ORI_monthly_random_events = yes
+
+			# początek i koniec wojny z Dejvonią
+			if = {
+				limit = {
+					country_exists = DEJ
+					has_war_with = DEJ
+					NOT = { has_country_flag = ORI_dej_war_on }
+				}
+				set_country_flag = ORI_dej_war_on
+				country_event = { id = ORI_war.1 days = 1 }
+			}
+			else_if = {
+				limit = {
+					has_country_flag = ORI_dej_war_on
+					OR = {
+						NOT = { country_exists = DEJ }
+						NOT = { has_war_with = DEJ }
+					}
+				}
+				clr_country_flag = ORI_dej_war_on
+			}
+
+			# wspólne drzewko, gdyby frakcja powstała inaczej niż fokusem
+			if = {
+				limit = {
+					is_faction_leader = yes
+					NOT = { has_global_flag = ORI_front_tree_unlocked }
+				}
+				ORI_unlock_front_tree = yes
+			}
+		}
+	}
+
+	on_monthly_BLS = {
+		effect = {
+			BLS_fate_pulse = yes
+		}
+	}
+
+	# Astra wychodzi z frontu i wraca (ok. 1 raz na 2,5 roku)
+	on_monthly_RYP = {
+		effect = {
+			if = {
+				limit = {
+					country_exists = ORI
+					is_in_faction_with = ORI
+					NOT = { has_country_flag = RYP_left_recently }
+				}
+				random_list = {
+					3 = { country_event = { id = RYP_astra.1 days = 1 } }
+					97 = { }
+				}
+			}
+		}
+	}
+
+	# Baku wpada na nowy pomysł (ok. 1 raz na 2 lata)
+	on_monthly_SUW = {
+		effect = {
+			random_list = {
+				4 = { country_event = { id = SUW_baku.2 days = 1 } }
+				96 = { }
+			}
+		}
+	}
+}

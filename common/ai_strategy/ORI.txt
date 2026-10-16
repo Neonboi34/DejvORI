@@ -7,7 +7,7 @@ ori_help_against_dejvonia = {
 			DEJ = { has_war_with = ORI }
 			DEJ = { has_war_with = RYP }
 			DEJ = { has_war_with = SUW }
-			}
+		}
 		country_exists = DEJ
 	}
 	abort = {
@@ -46,7 +46,7 @@ ORI_defend_ryp = {
 			DEJ = { has_war_with = ORI }
 			DEJ = { has_war_with = RYP }
 			DEJ = { has_war_with = SUW }
-			}
+		}
 		country_exists = DEJ
 	}
 	abort = {
@@ -60,9 +60,9 @@ ORI_defend_ryp = {
 	}
 
 	ai_strategy = {
-    type = protect
-    id = RYP
-    value = 100
+		type = protect
+		id = RYP
+		value = 100
 	}
 }
 
@@ -94,17 +94,17 @@ baddies_avoid_joining_DEJ = {
 ORI_save_good_guys = {
 
 	allowed = {
-			original_tag = ORI
+		original_tag = ORI
 	}
 
 	enable = {
-    country_exists = DEJ
-    NOT = {
-		DEJ = {
-    has_government = ROOT
+		country_exists = DEJ
+		NOT = {
+			DEJ = {
+				has_government = ROOT
+			}
 		}
 	}
-}
 	abort = {
 		OR = {
 			NOT = { country_exists = DEJ }
@@ -128,13 +128,13 @@ ORI_save_good_guys = {
 ORI_careful_with_DEJ = {
 
 	allowed = {
-			original_tag = ORI
+		original_tag = ORI
 	}
 
 	enable = {
 		ORI = {
-		is_ally_with = RYP
-		is_ally_with = SUW
+			is_ally_with = RYP
+			is_ally_with = SUW
 		}
 	}
 	abort = {
@@ -145,33 +145,33 @@ ORI_careful_with_DEJ = {
 	}
 
 	ai_strategy = {
-    type = contain
-    id = DEJ
-    value = 1000
+		type = contain
+		id = DEJ
+		value = 1000
 	}
 
 	ai_strategy = {
-    type = invade
-    id = DEJ
-    value = -100
-}
+		type = invade
+		id = DEJ
+		value = -100
+	}
 
 	ai_strategy = {
-    type = put_unit_buffers
-    ratio = 0.2
-    states = {
-        97
-        1101
-        1089
-    }
-    subtract_fronts_from_need = yes
-}
+		type = put_unit_buffers
+		ratio = 0.2
+		states = {
+			97
+			1101
+			1089
+		}
+		subtract_fronts_from_need = yes
+	}
 
 	ai_strategy = {
-    type = theatre_distribution_demand_increase
-    value = 10
-    id = 97
-}
+		type = theatre_distribution_demand_increase
+		value = 10
+		id = 97
+	}
 }
 
 # Wojna z Dejvonią: Oritopia tylko się broni (bez planów ofensywnych i bez ręcznych ataków)

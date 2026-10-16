@@ -1,22 +1,63 @@
 
 characters = {
-    ORI_orizianka = {
-        name = ORI_ori
-        portraits = {
-            civilian = {
-                large = GFX_portrait_Ori
-            }
-        }
+	ORI_orizianka = {
+		name = ORI_ori
+		portraits = {
+			civilian = {
+				large = GFX_portrait_Ori
+			}
+		}
 
-        country_leader = {
-            ideology = socialism
-            traits = {
-                smooth_talking_charmer
-                tenacious_negotiator
-                popular_queen
-                likes_mexico
-            }
-            expire = "2150.1.1"
-        }
-    }
+		country_leader = {
+			ideology = socialism
+			traits = {
+				smooth_talking_charmer
+				tenacious_negotiator
+				popular_queen
+				likes_mexico
+			}
+			expire = "2150.1.1"
+		}
+	}
+
+	# Komi: liderka strony Hajnówki, wchodzi po wygranych wyborach (bez portretu, gra da losowy)
+	ORI_komi = {
+		name = ORI_komi
+		country_leader = {
+			ideology = socialism
+			traits = {
+				transit_fanatic
+				niche_twitter_star
+			}
+			expire = "2150.1.1"
+		}
+	}
+
+	# Rypin
+	RYP_astra = {
+		name = RYP_astra
+		country_leader = {
+			ideology = socialism
+			traits = {
+				map_enjoyer
+				rail_maniac
+				takes_it_personally
+			}
+			expire = "2150.1.1"
+		}
+	}
+
+	# Suwałki
+	SUW_maksymilian_baku = {
+		name = SUW_maksymilian_baku
+		country_leader = {
+			ideology = socialism
+			traits = {
+				too_many_projects
+				knows_a_guy
+				random_humour
+			}
+			expire = "2150.1.1"
+		}
+	}
 }

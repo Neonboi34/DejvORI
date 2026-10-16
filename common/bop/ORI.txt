@@ -1,4 +1,6 @@
 
+# Białostocka walka: lewo = Choroszcz (Ori), prawo = Hajnówka (Komi)
+# id zakresów były takie same jak id stron (ORI_bop_left_side), przez to BoP źle działał
 ORI_political_balance = {
 	initial_value = 0
 	left_side = ORI_bop_left_side
@@ -10,18 +12,19 @@ ORI_political_balance = {
 		min = -0.25
 		max = 0.25
 		modifier = {
-		stability_factor = -0.3
+			stability_factor = -0.3 # celowo: zawieszony Białystok to słaby start
 		}
 	}
 	side = {
 		id = ORI_bop_left_side
 		icon = GFX_PRC_bop_left_side
 		range = {
-			id = ORI_bop_left_side
+			id = ORI_bop_left_lean
 			min = -0.75
 			max = -0.25
 			modifier = {
-			stability_factor = 0.15
+				stability_factor = 0.15
+				political_power_factor = 0.05
 			}
 		}
 		range = {
@@ -29,7 +32,9 @@ ORI_political_balance = {
 			min = -1
 			max = -0.75
 			modifier = {
-			stability_factor = 0.3
+				stability_factor = 0.3
+				political_power_factor = 0.10
+				war_support_factor = -0.05 # Ori bywa zbyt poważna
 			}
 		}
 	}
@@ -37,11 +42,12 @@ ORI_political_balance = {
 		id = ORI_bop_right_side
 		icon = GFX_PRC_bop_right_side
 		range = {
-			id = ORI_bop_right_side
+			id = ORI_bop_right_lean
 			min = 0.25
 			max = 0.75
 			modifier = {
-			stability_factor = 0.15
+				stability_factor = 0.15
+				production_speed_infrastructure_factor = 0.10
 			}
 		}
 		range = {
@@ -49,7 +55,9 @@ ORI_political_balance = {
 			min = 0.75
 			max = 1
 			modifier = {
-			stability_factor = 0.3
+				stability_factor = 0.3
+				production_speed_infrastructure_factor = 0.20
+				political_power_factor = -0.05 # rządzenie tweetami
 			}
 		}
 	}

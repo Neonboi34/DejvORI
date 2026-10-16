@@ -183,6 +183,7 @@ CBE_belarus_take_ori = {
 CBE_belarus_random_events = {
 	if = {
 		limit = {
+			BLS_struggle_open = yes # po niepodległości Mińska bez eventów
 			OR = {
 				AND = {
 					country_exists = BLS

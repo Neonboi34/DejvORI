@@ -700,7 +700,7 @@ focus_tree = {
 		id = TAR_war_with_the_onyx
 		icon = GFX_goal_generic_major_war
 		x = 9
-		y = 9
+		y = 7
 		cost = 2
 		available = {
 			has_war_with = ONY
@@ -724,7 +724,7 @@ focus_tree = {
 		id = TAR_artillery_sketches
 		icon = GFX_goal_generic_army_artillery
 		x = 8
-		y = 10
+		y = 8
 		cost = 3
 		prerequisite = { focus = TAR_war_with_the_onyx }
 		available = {
@@ -755,7 +755,7 @@ focus_tree = {
 		id = TAR_cosplay_volunteers
 		icon = GFX_goal_generic_allies_build_infantry
 		x = 10
-		y = 10
+		y = 8
 		cost = 3
 		prerequisite = { focus = TAR_war_with_the_onyx }
 		available = {
@@ -777,7 +777,7 @@ focus_tree = {
 		id = TAR_operations_room
 		icon = GFX_goal_generic_army_doctrines
 		x = 9
-		y = 11
+		y = 9
 		cost = 3
 		prerequisite = { focus = TAR_artillery_sketches focus = TAR_cosplay_volunteers }
 		available = {
@@ -800,7 +800,7 @@ focus_tree = {
 		id = TAR_final_brushstroke
 		icon = GFX_goal_generic_occupy_states_ongoing_war
 		x = 9
-		y = 12
+		y = 10
 		cost = 3
 		prerequisite = { focus = TAR_operations_room }
 		available = {
@@ -824,7 +824,7 @@ focus_tree = {
 	focus = {
 		id = TAR_a_letter_to_bobsuki
 		icon = GFX_goal_generic_trade
-		x = 17
+		x = 21
 		y = 1
 		cost = 5
 		available = {
@@ -844,7 +844,7 @@ focus_tree = {
 	focus = {
 		id = TAR_joint_exhibition
 		icon = GFX_goal_generic_more_territorial_claims
-		x = 17
+		x = 21
 		y = 2
 		cost = 5
 		prerequisite = { focus = TAR_a_letter_to_bobsuki }
@@ -874,7 +874,7 @@ focus_tree = {
 	focus = {
 		id = TAR_merge_the_burrows
 		icon = GFX_goal_generic_national_unity
-		x = 17
+		x = 21
 		y = 3
 		cost = 5
 		prerequisite = { focus = TAR_joint_exhibition }
@@ -904,7 +904,7 @@ focus_tree = {
 	focus = {
 		id = TAR_one_big_burrow
 		icon = GFX_goal_generic_neutrality_focus
-		x = 17
+		x = 21
 		y = 4
 		cost = 5
 		prerequisite = { focus = TAR_merge_the_burrows }
@@ -929,7 +929,7 @@ focus_tree = {
 	focus = {
 		id = TAR_the_burrow_state
 		icon = GFX_goal_generic_construct_civ_factory
-		x = 21
+		x = 17
 		y = 1
 		cost = 5
 		prerequisite = { focus = TAR_who_put_me_in_charge }
@@ -948,7 +948,7 @@ focus_tree = {
 	focus = {
 		id = TAR_tunnels_under_tarnow
 		icon = GFX_goal_generic_defence
-		x = 20
+		x = 16
 		y = 2
 		cost = 7
 		prerequisite = { focus = TAR_the_burrow_state }
@@ -966,7 +966,7 @@ focus_tree = {
 	focus = {
 		id = TAR_paint_into_shells
 		icon = GFX_goal_generic_construct_mil_factory
-		x = 22
+		x = 18
 		y = 2
 		cost = 7
 		prerequisite = { focus = TAR_the_burrow_state }
@@ -991,7 +991,7 @@ focus_tree = {
 	focus = {
 		id = TAR_crows_over_kielce
 		icon = GFX_goal_generic_intelligence_exchange
-		x = 20
+		x = 16
 		y = 3
 		cost = 7
 		prerequisite = { focus = TAR_tunnels_under_tarnow }
@@ -1016,7 +1016,7 @@ focus_tree = {
 	focus = {
 		id = TAR_artist_militia
 		icon = GFX_goal_generic_allies_build_infantry
-		x = 22
+		x = 18
 		y = 3
 		cost = 7
 		prerequisite = { focus = TAR_paint_into_shells }
@@ -1038,7 +1038,7 @@ focus_tree = {
 	focus = {
 		id = TAR_badger_doctrine_school
 		icon = GFX_goal_generic_army_doctrines
-		x = 21
+		x = 17
 		y = 4
 		cost = 7
 		prerequisite = { focus = TAR_crows_over_kielce }
@@ -1066,7 +1066,7 @@ focus_tree = {
 	focus = {
 		id = TAR_hold_the_dunajec
 		icon = GFX_goal_generic_fortify_city
-		x = 20
+		x = 16
 		y = 5
 		cost = 7
 		prerequisite = { focus = TAR_badger_doctrine_school }
@@ -1087,7 +1087,7 @@ focus_tree = {
 	focus = {
 		id = TAR_tarnow_arms_expo
 		icon = GFX_goal_generic_small_arms
-		x = 22
+		x = 18
 		y = 5
 		cost = 7
 		prerequisite = { focus = TAR_badger_doctrine_school }
@@ -1110,7 +1110,7 @@ focus_tree = {
 	focus = {
 		id = TAR_rebuild_kielce
 		icon = GFX_goal_generic_construct_infrastructure
-		x = 21
+		x = 17
 		y = 6
 		cost = 7
 		prerequisite = { focus = TAR_hold_the_dunajec }
@@ -1140,7 +1140,7 @@ focus_tree = {
 	focus = {
 		id = TAR_city_of_two_cities
 		icon = GFX_goal_generic_construct_civ_factory
-		x = 21
+		x = 17
 		y = 7
 		cost = 10
 		prerequisite = { focus = TAR_rebuild_kielce }

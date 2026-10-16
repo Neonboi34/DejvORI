@@ -1,0 +1,792 @@
+# Update Oritopii (2026-10-16): decyzje ORI, SUW i RYP
+
+# =====================================================================
+# BIAŁOSTOCKA WALKA: kampania i wybory
+# =====================================================================
+ORI_bop = {
+
+	# timer wyborów, wynik w ORI_resolve_elections
+	ORI_election_countdown = {
+		icon = GFX_decision_SWI_dismiss_council
+		allowed = { original_tag = ORI }
+		activation = { ORI_campaign_running = yes }
+		available = { always = no }
+		days_mission_timeout = 240
+		timeout_effect = {
+			ORI_resolve_elections = yes
+		}
+	}
+
+	# druga strona też prowadzi kampanię
+	ORI_opponent_campaign = {
+		icon = GFX_decision_eng_trade_unions_support
+		allowed = { original_tag = ORI }
+		activation = { ORI_campaign_running = yes }
+		available = { always = no }
+		cancel_trigger = { NOT = { ORI_campaign_running = yes } }
+		days_mission_timeout = 45
+		timeout_effect = {
+			ORI_push_rival_small = yes
+		}
+	}
+
+	# kolejne wybory po 3 latach
+	ORI_next_elections = {
+		icon = GFX_decision_SWI_dismiss_council
+		allowed = { original_tag = ORI }
+		activation = {
+			has_country_flag = ORI_elections_done
+			NOT = { ORI_campaign_running = yes }
+			NOT = { has_country_flag = ORI_elections_suspended }
+		}
+		available = { has_country_flag = ORI_elections_suspended }
+		cancel_trigger = { ORI_campaign_running = yes }
+		days_mission_timeout = 1095
+		timeout_effect = {
+			country_event = { id = ORI_campaign.1 }
+		}
+	}
+
+	ORI_campaign_rally = {
+		icon = generic_political_rally
+		allowed = { original_tag = ORI }
+		visible = { ORI_campaign_running = yes }
+		cost = 35
+		days_re_enable = 30
+		complete_effect = {
+			ORI_push_backed_medium = yes
+		}
+		ai_will_do = { base = 40 }
+	}
+
+	ORI_campaign_debate = {
+		icon = generic_speech
+		allowed = { original_tag = ORI }
+		visible = { ORI_campaign_running = yes }
+		cost = 50
+		days_re_enable = 90
+		complete_effect = {
+			random_list = {
+				50 = { ORI_push_backed_big = yes }
+				35 = { ORI_push_backed_small = yes }
+				15 = { ORI_push_rival_medium = yes }
+			}
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	ORI_campaign_door_to_door = {
+		icon = generic_welfare
+		allowed = { original_tag = ORI }
+		visible = { ORI_campaign_running = yes }
+		cost = 20
+		days_re_enable = 45
+		complete_effect = {
+			ORI_push_backed_small = yes
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	ORI_campaign_server_stream = {
+		icon = generic_research
+		allowed = { original_tag = ORI }
+		visible = {
+			ORI_campaign_running = yes
+			has_country_flag = choosed_ori
+		}
+		cost = 25
+		days_re_enable = 60
+		complete_effect = {
+			random_list = {
+				75 = { ORI_push_backed_medium = yes }
+				25 = { ORI_push_rival_small = yes }
+			}
+			add_to_variable = { ORI_mood = 5 }
+			ORI_update_mood = yes
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	ORI_campaign_twitter_spaces = {
+		icon = generic_speech
+		allowed = { original_tag = ORI }
+		visible = {
+			ORI_campaign_running = yes
+			has_country_flag = choosed_haj
+		}
+		cost = 25
+		days_re_enable = 60
+		complete_effect = {
+			random_list = {
+				75 = { ORI_push_backed_medium = yes }
+				25 = { ORI_push_rival_small = yes }
+			}
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	ORI_campaign_billboards = {
+		icon = generic_political_address
+		allowed = { original_tag = ORI }
+		visible = { ORI_campaign_running = yes }
+		cost = 60
+		days_re_enable = 120
+		complete_effect = {
+			ORI_push_backed_big = yes
+		}
+		ai_will_do = { base = 15 }
+	}
+}
+
+# =====================================================================
+# WOJNA Z DEJVONIĄ
+# =====================================================================
+ORI_war = {
+
+	# ----- utrzymaj region przez 90 dni: sukces = buff, utrata = debuff -----
+	ORI_hold_rypin = {
+		icon = generic_fortification
+		allowed = { original_tag = ORI }
+		available = { ORI_controls_rypin = yes }
+		cost = 25
+		days_remove = 90
+		days_re_enable = 120
+		complete_effect = { custom_effect_tooltip = ORI_hold_tt }
+		cancel_trigger = { NOT = { ORI_controls_rypin = yes } }
+		cancel_effect = { add_timed_idea = { idea = ORI_lost_rypin days = 90 } }
+		remove_effect = { add_timed_idea = { idea = ORI_held_rypin days = 120 } }
+		ai_will_do = { base = 30 }
+	}
+
+	ORI_hold_suwalki = {
+		icon = generic_fortification
+		allowed = { original_tag = ORI }
+		available = { ORI_controls_suwalki = yes }
+		cost = 25
+		days_remove = 90
+		days_re_enable = 120
+		complete_effect = { custom_effect_tooltip = ORI_hold_tt }
+		cancel_trigger = { NOT = { ORI_controls_suwalki = yes } }
+		cancel_effect = { add_timed_idea = { idea = ORI_lost_suwalki days = 90 } }
+		remove_effect = { add_timed_idea = { idea = ORI_held_suwalki days = 120 } }
+		ai_will_do = { base = 30 }
+	}
+
+	ORI_hold_bialystok = {
+		icon = generic_fortification
+		allowed = { original_tag = ORI }
+		available = { ORI_controls_bialystok = yes }
+		cost = 15
+		days_remove = 90
+		days_re_enable = 120
+		complete_effect = { custom_effect_tooltip = ORI_hold_tt }
+		cancel_trigger = { NOT = { ORI_controls_bialystok = yes } }
+		cancel_effect = { add_timed_idea = { idea = ORI_lost_bialystok days = 90 } }
+		remove_effect = { add_timed_idea = { idea = ORI_held_bialystok days = 120 } }
+		ai_will_do = { base = 60 }
+	}
+
+	ORI_hold_augustow = {
+		icon = generic_fortification
+		allowed = { original_tag = ORI }
+		available = { ORI_controls_augustow = yes }
+		cost = 25
+		days_remove = 90
+		days_re_enable = 120
+		complete_effect = { custom_effect_tooltip = ORI_hold_tt }
+		cancel_trigger = { NOT = { ORI_controls_augustow = yes } }
+		cancel_effect = { add_timed_idea = { idea = ORI_lost_augustow days = 90 } }
+		remove_effect = { add_timed_idea = { idea = ORI_held_augustow days = 120 } }
+		ai_will_do = { base = 30 }
+	}
+
+	ORI_hold_minsk = {
+		icon = generic_fortification
+		allowed = { original_tag = ORI }
+		available = { ORI_controls_minsk = yes }
+		cost = 30
+		days_remove = 90
+		days_re_enable = 120
+		complete_effect = { custom_effect_tooltip = ORI_hold_tt }
+		cancel_trigger = { NOT = { ORI_controls_minsk = yes } }
+		cancel_effect = { add_timed_idea = { idea = ORI_lost_minsk days = 90 } }
+		remove_effect = { add_timed_idea = { idea = ORI_held_minsk days = 120 } }
+		ai_will_do = { base = 30 }
+	}
+
+	# ----- inne -----
+	ORI_war_wooden_bunkers = {
+		icon = generic_construction
+		allowed = { original_tag = ORI }
+		cost = 30
+		days_re_enable = 120
+		complete_effect = {
+			if = {
+				limit = { 97 = { is_controlled_by = ROOT } }
+				97 = {
+					add_building_construction = {
+						type = bunker
+						level = 1
+						province = 11301
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = { 1101 = { is_controlled_by = ROOT } }
+				1101 = {
+					add_building_construction = {
+						type = bunker
+						level = 1
+						province = {
+							id = 11329
+							id = 11274
+						}
+						instant_build = yes
+					}
+				}
+			}
+		}
+		ai_will_do = { base = 40 }
+	}
+
+	ORI_war_partisans = {
+		icon = generic_guerilla_base
+		allowed = { original_tag = ORI }
+		available = { ORI_dej_occupies_our_cores = yes }
+		cost = 40
+		days_re_enable = 90
+		complete_effect = {
+			DEJ = { add_timed_idea = { idea = ORI_partisans_in_podlasie days = 60 } }
+		}
+		ai_will_do = { base = 40 }
+	}
+
+	ORI_war_cloud_backup = {
+		icon = generic_research
+		allowed = { original_tag = ORI }
+		available = { ORI_dej_occupies_our_cores = yes }
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			add_timed_idea = { idea = ORI_cloud_backup days = 180 }
+		}
+		ai_will_do = { base = 50 }
+	}
+
+	ORI_war_last_stand = {
+		icon = generic_scorched_earth
+		allowed = { original_tag = ORI }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ORI_war_level_2_tt
+				check_variable = { ORI_war_decision_level > 1 }
+			}
+			97 = { is_controlled_by = ROOT }
+			97 = { any_neighbor_state = { is_controlled_by = DEJ } }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_timed_idea = { idea = ORI_last_stand days = 60 }
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	ORI_war_call_the_front = {
+		icon = generic_army_support
+		allowed = { original_tag = ORI }
+		available = {
+			any_country = {
+				is_in_faction_with = ROOT
+				ORI_front_member = yes
+				has_war_with = DEJ
+			}
+		}
+		cost = 35
+		days_re_enable = 120
+		complete_effect = {
+			every_country = {
+				limit = {
+					is_in_faction_with = ROOT
+					ORI_front_member = yes
+					has_war_with = DEJ
+				}
+				add_manpower = -3000
+				ROOT = { add_manpower = 3000 }
+			}
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	ORI_war_appeal_eur = {
+		icon = generic_speech
+		allowed = { original_tag = ORI }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ORI_war_level_1_tt
+				check_variable = { ORI_war_decision_level > 0 }
+			}
+			country_exists = EUR
+			NOT = { has_war_with = EUR }
+		}
+		cost = 50
+		days_re_enable = 180
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = EUR }
+			add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = EUR }
+		}
+		ai_will_do = { base = 40 }
+	}
+}
+
+# =====================================================================
+# SERWERownia: nastrój Ori i Meksyk
+# =====================================================================
+ORI_server_room = {
+
+	ORI_mood_water_cacti = {
+		icon = generic_forestry
+		allowed = { original_tag = ORI }
+		cost = 15
+		days_re_enable = 30
+		complete_effect = {
+			custom_effect_tooltip = ORI_mood_center_tt
+			ORI_mood_toward_center = yes
+			add_stability = 0.01
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 20 check_variable = { ORI_mood > 40 } }
+			modifier = { add = 20 check_variable = { ORI_mood < -40 } }
+		}
+	}
+
+	ORI_mood_jojo_marathon = {
+		icon = generic_political_rally
+		allowed = { original_tag = ORI }
+		cost = 10
+		days_re_enable = 45
+		complete_effect = {
+			custom_effect_tooltip = ORI_mood_palm_tt
+			add_to_variable = { ORI_mood = 25 }
+			ORI_update_mood = yes
+			add_war_support = 0.02
+		}
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 0 check_variable = { ORI_mood > 30 } }
+		}
+	}
+
+	ORI_mood_terms_of_service = {
+		icon = generic_decision
+		allowed = { original_tag = ORI }
+		cost = 10
+		days_re_enable = 45
+		complete_effect = {
+			custom_effect_tooltip = ORI_mood_serious_tt
+			add_to_variable = { ORI_mood = -25 }
+			ORI_update_mood = yes
+			add_stability = 0.01
+		}
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 0 check_variable = { ORI_mood < -30 } }
+		}
+	}
+
+	ORI_mood_new_vegas = {
+		icon = generic_military
+		allowed = { original_tag = ORI }
+		available = { has_completed_focus = ORI_wild_card_doctrine }
+		cost = 20
+		days_re_enable = 60
+		complete_effect = {
+			custom_effect_tooltip = ORI_mood_palm_tt
+			add_to_variable = { ORI_mood = 15 }
+			ORI_update_mood = yes
+			army_experience = 5
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	ORI_mex_culture_week = {
+		icon = generic_civil_support
+		allowed = { original_tag = ORI }
+		visible = { has_completed_focus = ORI_taco_diplomacy }
+		available = { country_exists = MEX }
+		cost = 25
+		days_re_enable = 120
+		complete_effect = {
+			MEX = { add_opinion_modifier = { target = ORI modifier = medium_increase } }
+			add_opinion_modifier = { target = MEX modifier = medium_increase }
+			add_stability = 0.02
+			add_to_variable = { ORI_mood = 10 }
+			ORI_update_mood = yes
+		}
+		ai_will_do = { base = 15 }
+	}
+
+	ORI_mex_ask_aid = {
+		icon = generic_army_support
+		allowed = { original_tag = ORI }
+		visible = { has_completed_focus = ORI_taco_diplomacy }
+		available = {
+			country_exists = MEX
+			country_exists = DEJ
+			has_war_with = DEJ
+			MEX = { has_opinion = { target = ORI value > 20 } }
+		}
+		cost = 50
+		days_re_enable = 180
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 800 producer = MEX }
+			add_equipment_to_stockpile = { type = support_equipment amount = 50 producer = MEX }
+		}
+		ai_will_do = { base = 40 }
+	}
+}
+
+# =====================================================================
+# STAROBOJARY
+# =====================================================================
+ORI_starobojary = {
+
+	ORI_build_greenhouse = {
+		icon = generic_forestry
+		allowed = { original_tag = ORI }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ORI_greenhouse_max_tt
+				check_variable = { ORI_greenhouses < 3 }
+			}
+		}
+		cost = 40
+		days_remove = 60
+		complete_effect = { custom_effect_tooltip = ORI_greenhouse_tt }
+		remove_effect = {
+			add_to_variable = { ORI_greenhouses = 1 }
+			ORI_greenhouse_update = yes
+			custom_effect_tooltip = ORI_greenhouse_tt
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	ORI_herbal_courage_decision = {
+		icon = generic_civil_support
+		allowed = { original_tag = ORI }
+		available = { has_completed_focus = ORI_herbal_question }
+		cost = 30
+		days_remove = 60
+		days_re_enable = 120
+		complete_effect = {
+			add_ideas = ORI_herbal_courage
+			add_to_variable = { ORI_mood = 10 }
+			ORI_update_mood = yes
+		}
+		remove_effect = {
+			remove_ideas = ORI_herbal_courage
+			add_timed_idea = { idea = ORI_herbal_comedown days = 30 }
+		}
+		ai_will_do = {
+			base = 5
+			modifier = { add = 30 has_war = yes }
+		}
+	}
+
+	ORI_botanical_grant = {
+		icon = generic_research
+		allowed = { original_tag = ORI }
+		cost = 50
+		days_re_enable = 180
+		complete_effect = {
+			add_tech_bonus = {
+				name = ORI_botany_bonus
+				bonus = 0.5
+				uses = 1
+				category = synth_resources
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+}
+
+# =====================================================================
+# ANTI-DEJVONIAN FRONT
+# =====================================================================
+ORI_front = {
+
+	ORI_front_invite_suw = {
+		icon = generic_political_discourse
+		allowed = { original_tag = ORI }
+		available = {
+			country_exists = SUW
+			SUW = { is_in_faction = no }
+			NOT = { has_war_with = SUW }
+		}
+		cost = 25
+		days_re_enable = 60
+		complete_effect = {
+			SUW = { country_event = { id = ORI_front.1 days = 1 } }
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	ORI_front_invite_ryp = {
+		icon = generic_political_discourse
+		allowed = { original_tag = ORI }
+		available = {
+			country_exists = RYP
+			RYP = { is_in_faction = no }
+			NOT = { has_war_with = RYP }
+		}
+		cost = 25
+		days_re_enable = 60
+		complete_effect = {
+			RYP = { country_event = { id = ORI_front.1 days = 1 } }
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	# WarSlopCity po wojnie domowej (w trakcie wojny jest osobne zaproszenie z drzewka WSC)
+	ORI_front_invite_wsc = {
+		icon = generic_political_discourse
+		allowed = { original_tag = ORI }
+		visible = { country_exists = WSC }
+		available = {
+			WSC = {
+				is_in_faction = no
+				has_war = no
+			}
+			NOT = { has_war_with = WSC }
+		}
+		cost = 40
+		days_re_enable = 90
+		complete_effect = {
+			WSC = { country_event = { id = ORI_front.1 days = 1 } }
+		}
+		ai_will_do = { base = 60 }
+	}
+
+	ORI_front_group_chat = {
+		icon = generic_speech
+		allowed = { original_tag = ORI }
+		available = {
+			any_country = {
+				is_in_faction_with = ROOT
+				ORI_front_member = yes
+			}
+		}
+		cost = 25
+		days_re_enable = 90
+		complete_effect = {
+			add_stability = 0.02
+			every_country = {
+				limit = {
+					is_in_faction_with = ROOT
+					ORI_front_member = yes
+				}
+				add_stability = 0.02
+			}
+			if = {
+				limit = { country_exists = RYP }
+				custom_effect_tooltip = ORI_group_chat_astra_tt
+				hidden_effect = {
+					RYP = { set_country_flag = { flag = RYP_left_recently days = 180 value = 1 } }
+				}
+			}
+		}
+		ai_will_do = { base = 15 }
+	}
+}
+
+# =====================================================================
+# SUWAŁKI: tablica projektów
+# =====================================================================
+SUW_projects = {
+
+	SUW_proj_rospuda = {
+		icon = generic_fortification
+		allowed = { original_tag = SUW }
+		available = { SUW_can_start_project = yes }
+		cost = 30
+		days_remove = 60
+		days_re_enable = 60
+		complete_effect = { SUW_project_started = yes }
+		remove_effect = {
+			SUW_project_finished = yes
+			if = {
+				limit = { 1090 = { is_controlled_by = ROOT } }
+				1090 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						province = 3254
+						instant_build = yes
+					}
+				}
+			}
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	SUW_proj_filipow = {
+		icon = generic_factory
+		allowed = { original_tag = SUW }
+		available = { SUW_can_start_project = yes }
+		cost = 40
+		days_remove = 90
+		days_re_enable = 60
+		complete_effect = { SUW_project_started = yes }
+		remove_effect = {
+			SUW_project_finished = yes
+			if = {
+				limit = { 1090 = { is_controlled_by = ROOT } }
+				1090 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+		ai_will_do = { base = 40 }
+	}
+
+	SUW_proj_phonebook = {
+		icon = generic_political_discourse
+		allowed = { original_tag = SUW }
+		available = { SUW_can_start_project = yes }
+		cost = 20
+		days_remove = 45
+		days_re_enable = 60
+		complete_effect = { SUW_project_started = yes }
+		remove_effect = {
+			SUW_project_finished = yes
+			add_political_power = 40
+			if = {
+				limit = { country_exists = DEJ }
+				add_intel = {
+					target = DEJ
+					civilian_intel = 2
+					army_intel = 2
+				}
+			}
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	SUW_proj_militia = {
+		icon = generic_army_support
+		allowed = { original_tag = SUW }
+		available = { SUW_can_start_project = yes }
+		cost = 35
+		days_remove = 60
+		days_re_enable = 60
+		complete_effect = { SUW_project_started = yes }
+		remove_effect = {
+			SUW_project_finished = yes
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"Suwalszczanin\" start_experience_factor = 0.1 start_equipment_factor = 0.8"
+					owner = ROOT
+					count = 2
+				}
+			}
+		}
+		ai_will_do = {
+			base = 20
+			modifier = { add = 40 has_war = yes }
+		}
+	}
+
+	SUW_proj_meme_page = {
+		icon = generic_speech
+		allowed = { original_tag = SUW }
+		available = { SUW_can_start_project = yes }
+		cost = 15
+		days_remove = 30
+		days_re_enable = 60
+		complete_effect = { SUW_project_started = yes }
+		remove_effect = {
+			SUW_project_finished = yes
+			add_stability = 0.05
+			add_war_support = 0.03
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	SUW_proj_wigry_station = {
+		icon = generic_research
+		allowed = { original_tag = SUW }
+		available = { SUW_can_start_project = yes }
+		cost = 40
+		days_remove = 120
+		days_re_enable = 90
+		complete_effect = { SUW_project_started = yes }
+		remove_effect = {
+			SUW_project_finished = yes
+			add_tech_bonus = {
+				name = SUW_wigry_bonus
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+		}
+		ai_will_do = { base = 20 }
+	}
+}
+
+# =====================================================================
+# RYPIN: mapy i kolej
+# =====================================================================
+RYP_rails = {
+
+	RYP_survey_line = {
+		icon = generic_train
+		allowed = { original_tag = RYP }
+		available = { 1097 = { is_controlled_by = ROOT } }
+		cost = 25
+		days_re_enable = 120
+		complete_effect = {
+			1097 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	RYP_map_room = {
+		icon = generic_intelligence_operation
+		allowed = { original_tag = RYP }
+		available = { country_exists = DEJ }
+		cost = 20
+		days_re_enable = 90
+		complete_effect = {
+			add_intel = {
+				target = DEJ
+				army_intel = 3
+				civilian_intel = 1
+			}
+		}
+		ai_will_do = { base = 15 }
+	}
+
+	RYP_timetable_drill = {
+		icon = generic_train
+		allowed = { original_tag = RYP }
+		cost = 15
+		days_re_enable = 60
+		complete_effect = {
+			army_experience = 5
+		}
+		ai_will_do = { base = 15 }
+	}
+}

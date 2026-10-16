@@ -45,6 +45,9 @@ set_popularities = {
 }
 
 add_ideas = {
-DEJ_neg3
+	#DEJ_neg3 # wyłączone: idea tylko dla DEJ (allowed = original_tag = DEJ), nie wczytywała się
+	SUW_hundred_open_projects
 }
+
+recruit_character = SUW_maksymilian_baku
 

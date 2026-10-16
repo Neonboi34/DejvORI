@@ -1,0 +1,490 @@
+# Update Oritopii (2026-10-16): idee ORI, RYP, SUW, wspólnego frontu i Białorusi
+ideas = {
+	country = {
+		# ===== start RYP / SUW (zamiast DEJ_neg3, która była tylko dla DEJ) =====
+		RYP_big_maps_small_town = {
+			picture = generic_intel_bonus
+			allowed = { original_tag = RYP }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.10
+				stability_factor = -0.10
+				political_power_gain = -0.2
+			}
+		}
+		SUW_hundred_open_projects = {
+			picture = generic_production_bonus
+			allowed = { original_tag = SUW }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.10
+				political_power_gain = -0.25
+				stability_factor = -0.05
+			}
+		}
+
+		# ===== wybory w Białymstoku =====
+		ORI_strong_mandate = {
+			picture = generic_democratic_drift_bonus
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.10
+				political_power_factor = 0.15
+			}
+		}
+		ORI_razor_thin_mandate = {
+			picture = generic_disjointed_gov
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.05
+				political_power_factor = -0.10
+				war_support_factor = 0.03
+			}
+		}
+		ORI_disputed_result = {
+			picture = generic_disjointed_gov
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.15
+				political_power_factor = -0.20
+				war_support_factor = -0.05
+			}
+		}
+
+		# ===== nastrój Ori =====
+		ORI_mood_serious = {
+			picture = generic_research_bonus
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.15
+				research_speed_factor = 0.03
+				stability_factor = -0.05
+			}
+		}
+		ORI_mood_palm = {
+			picture = generic_morale_bonus
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				war_support_factor = 0.05
+				army_morale_factor = 0.05
+				political_power_factor = -0.10
+			}
+		}
+
+		# ===== Starobojary =====
+		ORI_herbal_courage = {
+			picture = generic_morale_bonus
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.10
+				army_morale_factor = 0.10
+				stability_factor = 0.05
+			}
+		}
+		ORI_herbal_comedown = {
+			picture = generic_disjointed_gov
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.05
+				political_power_factor = -0.10
+			}
+		}
+
+		# ===== wojna z Dejvonią =====
+		ORI_home_turf = {
+			picture = generic_infantry_bonus
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.10
+				dig_in_speed_factor = 0.20
+			}
+		}
+		ORI_last_stand = {
+			picture = generic_infantry_bonus
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.25
+				dig_in_speed_factor = 0.50
+				war_support_factor = 0.10
+			}
+		}
+		ORI_cloud_backup = {
+			picture = generic_research_bonus
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.05
+			}
+		}
+		# misje „utrzymaj region”: sukces
+		ORI_held_rypin = {
+			picture = generic_army_war_college
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.10
+				land_reinforce_rate = 0.03
+			}
+		}
+		ORI_held_suwalki = {
+			picture = generic_army_war_college
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.05
+				planning_speed = 0.10
+			}
+		}
+		ORI_held_bialystok = {
+			picture = generic_pp_unity_bonus
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.10
+				war_support_factor = 0.10
+			}
+		}
+		ORI_held_augustow = {
+			picture = generic_army_war_college
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				river_crossing_factor = 0.20
+				army_speed_factor = 0.05
+			}
+		}
+		ORI_held_minsk = {
+			picture = generic_manpower_bonus
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				weekly_manpower = 500
+				army_morale_factor = 0.05
+			}
+		}
+		# misje „utrzymaj region”: porażka
+		ORI_lost_rypin = {
+			picture = generic_economic_crisis
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				land_reinforce_rate = -0.03
+				stability_factor = -0.05
+			}
+		}
+		ORI_lost_suwalki = {
+			picture = generic_economic_crisis
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = -0.05
+				army_core_defence_factor = -0.05
+			}
+		}
+		ORI_lost_bialystok = {
+			picture = generic_economic_crisis
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.15
+				war_support_factor = -0.10
+				political_power_factor = -0.15
+			}
+		}
+		ORI_lost_augustow = {
+			picture = generic_economic_crisis
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = -0.05
+				war_support_factor = -0.03
+			}
+		}
+		ORI_lost_minsk = {
+			picture = generic_economic_crisis
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = -0.05
+				stability_factor = -0.05
+			}
+		}
+		# dla DEJ z decyzji partyzanckiej ORI
+		ORI_partisans_in_podlasie = {
+			picture = generic_economic_crisis
+			allowed = { original_tag = DEJ }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				attrition = 0.03
+				supply_consumption_factor = 0.05
+			}
+		}
+
+		# ===== nowe fokusy ORI =====
+		ORI_babcia_protocols = {
+			picture = generic_pp_unity_bonus
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.05
+				stability_factor = 0.05
+			}
+		}
+		ORI_bizarre_resolve = {
+			picture = generic_morale_bonus
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.10
+				war_support_factor = 0.05
+			}
+		}
+		ORI_wild_card = {
+			picture = generic_army_war_college
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.10
+				army_attack_factor = 0.05
+			}
+		}
+		ORI_haj_monthly_ticket = {
+			picture = generic_production_bonus
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+				stability_factor = 0.05
+			}
+		}
+		ORI_haj_tweet_governance = {
+			picture = generic_pp_unity_bonus
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.10
+				stability_factor = -0.03
+			}
+		}
+		ORI_rad_admin_override_idea = {
+			picture = generic_disjointed_gov
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.20
+				war_support_factor = 0.10
+				stability_factor = -0.10
+			}
+		}
+		ORI_rad_grand_coalition_idea = {
+			picture = generic_democratic_drift_bonus
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.10
+				political_power_factor = -0.05
+			}
+		}
+
+		# ===== wspólny front (ORI, SUW, RYP, WSC) =====
+		ADF_joint_command = {
+			picture = generic_army_war_college
+			allowed = { OR = { original_tag = ORI original_tag = SUW original_tag = RYP original_tag = WSC } }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.10
+				army_org_factor = 0.03
+			}
+		}
+		ADF_railway_corridor = {
+			picture = generic_production_bonus
+			allowed = { OR = { original_tag = ORI original_tag = SUW original_tag = RYP original_tag = WSC } }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.05
+				army_speed_factor = 0.05
+			}
+		}
+		ADF_common_market_idea = {
+			picture = generic_production_bonus
+			allowed = { OR = { original_tag = ORI original_tag = SUW original_tag = RYP original_tag = WSC } }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+				production_speed_buildings_factor = 0.05
+			}
+		}
+		ADF_never_dejvonian_idea = {
+			picture = generic_infantry_bonus
+			allowed = { OR = { original_tag = ORI original_tag = SUW original_tag = RYP original_tag = WSC } }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = {
+				tag = DEJ
+				defense_bonus_against = 0.10
+				attack_bonus_against = 0.05
+			}
+		}
+		ADF_the_plan_idea = {
+			picture = generic_army_war_college
+			allowed = { OR = { original_tag = ORI original_tag = SUW original_tag = RYP original_tag = WSC } }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.05
+			}
+			targeted_modifier = {
+				tag = DEJ
+				attack_bonus_against = 0.10
+			}
+		}
+
+		# ===== Rypin =====
+		RYP_perfect_map = {
+			picture = generic_intel_bonus
+			allowed = { original_tag = RYP }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.15
+				max_planning = 0.05
+			}
+		}
+		RYP_timetables = {
+			picture = generic_production_bonus
+			allowed = { original_tag = RYP }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.10
+				army_speed_factor = 0.05
+			}
+		}
+		RYP_field_nurses = {
+			picture = generic_manpower_bonus
+			allowed = { original_tag = RYP }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				land_reinforce_rate = 0.03
+				army_org_regain = 0.10
+			}
+		}
+		RYP_good_girl_points = {
+			picture = generic_morale_bonus
+			allowed = { original_tag = RYP }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				war_support_factor = 0.05
+			}
+		}
+		RYP_back_like_nothing_happened = {
+			picture = generic_pp_unity_bonus
+			allowed = { original_tag = RYP }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+			}
+		}
+
+		# ===== Suwałki =====
+		SUW_project_board = {
+			picture = generic_production_bonus
+			allowed = { original_tag = SUW }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.05
+				research_speed_factor = 0.03
+			}
+		}
+		SUW_suwalki_gap = {
+			picture = generic_infantry_bonus
+			allowed = { original_tag = SUW }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.10
+				dig_in_speed_factor = 0.25
+			}
+		}
+		SUW_rolodex = {
+			picture = generic_intel_bonus
+			allowed = { original_tag = SUW }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				intel_network_gain_factor = 0.20
+				trade_opinion_factor = 0.10
+			}
+		}
+		SUW_humour_hour = {
+			picture = generic_pp_unity_bonus
+			allowed = { original_tag = SUW }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				political_power_factor = 0.05
+			}
+		}
+
+		# ===== Białoruś =====
+		BLS_non_aligned = {
+			picture = generic_democratic_drift_bonus
+			allowed = { original_tag = BLS }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.20
+				stability_factor = 0.10
+			}
+		}
+	}
+}
