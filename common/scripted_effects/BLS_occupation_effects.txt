@@ -1,0 +1,72 @@
+# Białoruś pod Oritopią: co miesiąc w scope ORI (on_monthly_ORI)
+# wpływy ORI < 50: niepokój (stabilność i PP), < 25: Białoruś traci rdzenie ORI, >= 50: wracają
+# wpływy SOV >= 60: powstanie (event BLS_occ.3), najwyżej raz na rok
+BLS_occ_monthly = {
+	if = {
+		limit = { ORI_holds_belarus = yes }
+
+		# niepokój 0-50: 50 minus wpływy ORI
+		set_variable = { BLS_occ_unrest = 50 }
+		subtract_from_variable = { BLS_occ_unrest = global.ori_belarus_influence }
+		clamp_variable = { var = BLS_occ_unrest min = 0 max = 50 }
+		# max -10% stabilności i -20% PP przy zerowych wpływach
+		set_variable = { BLS_occ_stab = BLS_occ_unrest }
+		multiply_variable = { BLS_occ_stab = -0.002 }
+		set_variable = { BLS_occ_pp = BLS_occ_unrest }
+		multiply_variable = { BLS_occ_pp = -0.004 }
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = BLS_occ_unrest_modifier } } }
+			add_dynamic_modifier = { modifier = BLS_occ_unrest_modifier }
+		}
+
+		# rdzenie ORI na białoruskich stanach
+		if = {
+			limit = {
+				check_variable = { global.ori_belarus_influence < 25 }
+				any_owned_state = {
+					is_core_of = BLS
+					is_core_of = ROOT
+				}
+			}
+			every_owned_state = {
+				limit = {
+					is_core_of = BLS
+					is_core_of = ROOT
+				}
+				remove_core_of = ROOT
+			}
+			country_event = { id = BLS_occ.1 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { global.ori_belarus_influence > 49 }
+				any_owned_state = {
+					is_core_of = BLS
+					NOT = { is_core_of = ROOT }
+				}
+			}
+			every_owned_state = {
+				limit = {
+					is_core_of = BLS
+					NOT = { is_core_of = ROOT }
+				}
+				add_core_of = ROOT
+			}
+			country_event = { id = BLS_occ.2 }
+		}
+
+		# powstanie
+		if = {
+			limit = {
+				check_variable = { global.sov_belarus_influence > 59 }
+				NOT = { has_country_flag = BLS_occ_uprising_cooldown }
+			}
+			set_country_flag = { flag = BLS_occ_uprising_cooldown days = 365 }
+			country_event = { id = BLS_occ.3 days = 3 }
+		}
+	}
+	else_if = {
+		limit = { has_dynamic_modifier = { modifier = BLS_occ_unrest_modifier } }
+		remove_dynamic_modifier = { modifier = BLS_occ_unrest_modifier }
+	}
+}

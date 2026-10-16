@@ -1,0 +1,22 @@
+on_actions = {
+	# Ukraina wskrzeszona w jednym stanie (UKR_respawn_effects.txt)
+	on_monthly_SOV = {
+		effect = { UKR_track_fall = yes }
+	}
+	on_monthly_UKS = {
+		effect = { UKR_track_fall = yes }
+	}
+	on_weekly_UKR = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = UKR_fell_to_UKS
+						has_global_flag = UKR_fell_to_SOV
+					}
+				}
+				UKR_respawn_check = yes
+			}
+		}
+	}
+}

@@ -718,3 +718,128 @@ country_event = {
 		}
 	}
 }
+
+# ===== wsparcie z daleka: wybór strony =====
+
+# Bałkany (decyzja CBE_pick_side_balkans)
+country_event = {
+	id = CBE.80
+	title = CBE.80.t
+	desc = CBE.80.d
+	picture = GFX_report_event_bul_ff_troops_yugoslavia
+	is_triggered_only = yes
+
+	option = {
+		name = CBE.80.MAC
+		trigger = {
+			country_exists = MAC
+			MAC = { has_war = yes }
+		}
+		custom_effect_tooltip = CBE_side_MAC_tt
+		hidden_effect = {
+			CBE_clear_balkan_sides = yes
+			set_country_flag = CBE_balkan_side_MAC
+		}
+		ai_chance = { base = 25 }
+	}
+	option = {
+		name = CBE.80.BUL
+		trigger = {
+			country_exists = BUL
+			BUL = { has_war = yes }
+		}
+		custom_effect_tooltip = CBE_side_BUL_tt
+		hidden_effect = {
+			CBE_clear_balkan_sides = yes
+			set_country_flag = CBE_balkan_side_BUL
+		}
+		ai_chance = { base = 25 }
+	}
+	option = {
+		name = CBE.80.ALB
+		trigger = {
+			country_exists = ALB
+			ALB = { has_war = yes }
+		}
+		custom_effect_tooltip = CBE_side_ALB_tt
+		hidden_effect = {
+			CBE_clear_balkan_sides = yes
+			set_country_flag = CBE_balkan_side_ALB
+		}
+		ai_chance = { base = 25 }
+	}
+	option = {
+		name = CBE.80.TUK
+		trigger = {
+			country_exists = TUK
+			TUK = { has_war = yes }
+		}
+		custom_effect_tooltip = CBE_side_TUK_tt
+		hidden_effect = {
+			CBE_clear_balkan_sides = yes
+			set_country_flag = CBE_balkan_side_TUK
+		}
+		ai_chance = { base = 25 }
+	}
+	option = {
+		name = CBE.80.none
+		custom_effect_tooltip = CBE_side_none_tt
+		hidden_effect = { CBE_clear_balkan_sides = yes }
+		ai_chance = { base = 5 }
+	}
+}
+
+# Rumunia (decyzja CBE_pick_side_romania)
+country_event = {
+	id = CBE.81
+	title = CBE.81.t
+	desc = CBE.81.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+
+	option = {
+		name = CBE.81.TRA
+		trigger = {
+			country_exists = TRA
+			TRA = { has_war = yes }
+		}
+		custom_effect_tooltip = CBE_side_TRA_tt
+		hidden_effect = {
+			CBE_clear_romania_sides = yes
+			set_country_flag = CBE_romania_side_TRA
+		}
+		ai_chance = { base = 25 }
+	}
+	option = {
+		name = CBE.81.ORL
+		trigger = {
+			country_exists = ORL
+			ORL = { has_war = yes }
+		}
+		custom_effect_tooltip = CBE_side_ORL_tt
+		hidden_effect = {
+			CBE_clear_romania_sides = yes
+			set_country_flag = CBE_romania_side_ORL
+		}
+		ai_chance = { base = 25 }
+	}
+	option = {
+		name = CBE.81.CIG
+		trigger = {
+			country_exists = CIG
+			CIG = { has_war = yes }
+		}
+		custom_effect_tooltip = CBE_side_CIG_tt
+		hidden_effect = {
+			CBE_clear_romania_sides = yes
+			set_country_flag = CBE_romania_side_CIG
+		}
+		ai_chance = { base = 25 }
+	}
+	option = {
+		name = CBE.81.none
+		custom_effect_tooltip = CBE_side_none_tt
+		hidden_effect = { CBE_clear_romania_sides = yes }
+		ai_chance = { base = 5 }
+	}
+}

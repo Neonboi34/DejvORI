@@ -3,6 +3,43 @@
 
 CBE_REPOSITORY_CATEGORY = {
 
+	CBE_lviv_to_kyiv = {
+		icon = generic_civil_support
+		cost = 25
+		available = {
+			country_exists = UKS
+			NOT = { has_war_with = UKS }
+			91 = { is_owned_and_controlled_by = ROOT }
+		}
+		complete_effect = {
+			custom_effect_tooltip = CBE_lviv_to_kyiv_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 91
+							state = 89
+							state = 1095
+							state = 1096
+						}
+						is_fully_controlled_by = ROOT
+					}
+					add_core_of = UKS
+					transfer_state_to = UKS
+				}
+			}
+			custom_effect_tooltip = CBE_lviv_repo_tt
+			hidden_effect = {
+				set_temp_variable = { cbe_dc = 10 }
+				set_temp_variable = { cbe_dd = -10 }
+				CBE_repo_apply_UKS = yes
+			}
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
 	# ===== UKS =====
 
 	CBE_push_update_UKS = {
@@ -793,6 +830,237 @@ CBE_OSD_CATEGORY = {
 		}
 		ai_will_do = {
 			base = 10
+		}
+	}
+}
+
+CBE_PROXY_CATEGORY = {
+
+	# wybór strony w wojnie bałkańskiej (event CBE.80), można zmienić co 180 dni
+	CBE_pick_side_balkans = {
+		icon = generic_political_discourse
+		cost = 10
+		days_re_enable = 180
+		available = {
+			has_global_flag = yugo_breakup_WAR_MOD
+			OR = {
+				AND = { country_exists = MAC MAC = { has_war = yes } }
+				AND = { country_exists = BUL BUL = { has_war = yes } }
+				AND = { country_exists = ALB ALB = { has_war = yes } }
+				AND = { country_exists = TUK TUK = { has_war = yes } }
+			}
+		}
+		complete_effect = {
+			country_event = { id = CBE.80 }
+		}
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	# wybór strony w wojnie rumuńskiej (event CBE.81)
+	CBE_pick_side_romania = {
+		icon = generic_political_discourse
+		cost = 10
+		days_re_enable = 180
+		available = {
+			has_global_flag = rom_breakup_WAR_MOD
+			OR = {
+				AND = { country_exists = TRA TRA = { has_war = yes } }
+				AND = { country_exists = ORL ORL = { has_war = yes } }
+				AND = { country_exists = CIG CIG = { has_war = yes } }
+			}
+		}
+		complete_effect = {
+			country_event = { id = CBE.81 }
+		}
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	CBE_proxy_rifles = {
+		icon = generic_military
+		cost = 15
+		days_re_enable = 30
+		targets = { LIT LAT EST SER MAC BUL ALB TUK TRA ORL CIG }
+		target_trigger = {
+			FROM = {
+				has_war = yes
+				NOT = { has_war_with = ROOT }
+				OR = {
+					AND = {
+						OR = { tag = LIT tag = LAT tag = EST }
+						has_war_with = DEJ
+					}
+					tag = SER
+					AND = { tag = MAC ROOT = { has_country_flag = CBE_balkan_side_MAC } }
+					AND = { tag = BUL ROOT = { has_country_flag = CBE_balkan_side_BUL } }
+					AND = { tag = ALB ROOT = { has_country_flag = CBE_balkan_side_ALB } }
+					AND = { tag = TUK ROOT = { has_country_flag = CBE_balkan_side_TUK } }
+					AND = { tag = TRA ROOT = { has_country_flag = CBE_romania_side_TRA } }
+					AND = { tag = ORL ROOT = { has_country_flag = CBE_romania_side_ORL } }
+					AND = { tag = CIG ROOT = { has_country_flag = CBE_romania_side_CIG } }
+				}
+			}
+		}
+		available = {
+			NOT = { has_war_with = FROM }
+			has_equipment = { infantry_equipment > 2999 }
+		}
+		complete_effect = {
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 1000
+				target = FROM
+			}
+		}
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 3 FROM = { tag = SER } }
+			modifier = { factor = 2 FROM = { has_war_with = DEJ } }
+			modifier = {
+				factor = 0
+				FROM = { has_equipment = { infantry_equipment > 1500 } }
+			}
+		}
+	}
+
+	CBE_proxy_artillery = {
+		icon = generic_tank
+		cost = 15
+		days_re_enable = 45
+		targets = { LIT LAT EST SER MAC BUL ALB TUK TRA ORL CIG }
+		target_trigger = {
+			FROM = {
+				has_war = yes
+				NOT = { has_war_with = ROOT }
+				OR = {
+					AND = {
+						OR = { tag = LIT tag = LAT tag = EST }
+						has_war_with = DEJ
+					}
+					tag = SER
+					AND = { tag = MAC ROOT = { has_country_flag = CBE_balkan_side_MAC } }
+					AND = { tag = BUL ROOT = { has_country_flag = CBE_balkan_side_BUL } }
+					AND = { tag = ALB ROOT = { has_country_flag = CBE_balkan_side_ALB } }
+					AND = { tag = TUK ROOT = { has_country_flag = CBE_balkan_side_TUK } }
+					AND = { tag = TRA ROOT = { has_country_flag = CBE_romania_side_TRA } }
+					AND = { tag = ORL ROOT = { has_country_flag = CBE_romania_side_ORL } }
+					AND = { tag = CIG ROOT = { has_country_flag = CBE_romania_side_CIG } }
+				}
+			}
+		}
+		available = {
+			NOT = { has_war_with = FROM }
+			has_equipment = { artillery_equipment > 149 }
+		}
+		complete_effect = {
+			send_equipment = {
+				equipment = artillery_equipment
+				amount = 50
+				target = FROM
+			}
+		}
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 3 FROM = { tag = SER } }
+			modifier = { factor = 2 FROM = { has_war_with = DEJ } }
+			modifier = {
+				factor = 0
+				FROM = { has_equipment = { artillery_equipment > 100 } }
+			}
+		}
+	}
+
+	CBE_proxy_support = {
+		icon = generic_consumer_goods
+		cost = 10
+		days_re_enable = 45
+		targets = { LIT LAT EST SER MAC BUL ALB TUK TRA ORL CIG }
+		target_trigger = {
+			FROM = {
+				has_war = yes
+				NOT = { has_war_with = ROOT }
+				OR = {
+					AND = {
+						OR = { tag = LIT tag = LAT tag = EST }
+						has_war_with = DEJ
+					}
+					tag = SER
+					AND = { tag = MAC ROOT = { has_country_flag = CBE_balkan_side_MAC } }
+					AND = { tag = BUL ROOT = { has_country_flag = CBE_balkan_side_BUL } }
+					AND = { tag = ALB ROOT = { has_country_flag = CBE_balkan_side_ALB } }
+					AND = { tag = TUK ROOT = { has_country_flag = CBE_balkan_side_TUK } }
+					AND = { tag = TRA ROOT = { has_country_flag = CBE_romania_side_TRA } }
+					AND = { tag = ORL ROOT = { has_country_flag = CBE_romania_side_ORL } }
+					AND = { tag = CIG ROOT = { has_country_flag = CBE_romania_side_CIG } }
+				}
+			}
+		}
+		available = {
+			NOT = { has_war_with = FROM }
+			has_equipment = { support_equipment > 299 }
+		}
+		complete_effect = {
+			send_equipment = {
+				equipment = support_equipment
+				amount = 100
+				target = FROM
+			}
+		}
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 3 FROM = { tag = SER } }
+			modifier = { factor = 2 FROM = { has_war_with = DEJ } }
+			modifier = {
+				factor = 0
+				FROM = { has_equipment = { support_equipment > 150 } }
+			}
+		}
+	}
+
+	CBE_proxy_advisors = {
+		icon = generic_army_support
+		cost = 10
+		days_re_enable = 60
+		targets = { LIT LAT EST SER MAC BUL ALB TUK TRA ORL CIG }
+		target_trigger = {
+			FROM = {
+				has_war = yes
+				NOT = { has_war_with = ROOT }
+				OR = {
+					AND = {
+						OR = { tag = LIT tag = LAT tag = EST }
+						has_war_with = DEJ
+					}
+					tag = SER
+					AND = { tag = MAC ROOT = { has_country_flag = CBE_balkan_side_MAC } }
+					AND = { tag = BUL ROOT = { has_country_flag = CBE_balkan_side_BUL } }
+					AND = { tag = ALB ROOT = { has_country_flag = CBE_balkan_side_ALB } }
+					AND = { tag = TUK ROOT = { has_country_flag = CBE_balkan_side_TUK } }
+					AND = { tag = TRA ROOT = { has_country_flag = CBE_romania_side_TRA } }
+					AND = { tag = ORL ROOT = { has_country_flag = CBE_romania_side_ORL } }
+					AND = { tag = CIG ROOT = { has_country_flag = CBE_romania_side_CIG } }
+				}
+			}
+		}
+		available = {
+			NOT = { has_war_with = FROM }
+			has_army_experience > 14
+		}
+		complete_effect = {
+			army_experience = -15
+			FROM = { army_experience = 15 }
+		}
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 3 FROM = { tag = SER } }
+			modifier = { factor = 2 FROM = { has_war_with = DEJ } }
+			modifier = {
+				factor = 0
+				has_army_experience < 50
+			}
 		}
 	}
 }

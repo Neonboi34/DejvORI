@@ -1,0 +1,8 @@
+# Oritopia trzyma Białoruś (po ORI_annex_BLS), walka o wpływy trwa dalej
+ORI_holds_belarus = {
+	NOT = { country_exists = BLS }
+	country_exists = ORI
+	ORI = {
+		any_owned_state = { is_core_of = BLS }
+	}
+}

@@ -1,0 +1,8 @@
+# Białoruś pod Oritopią: kara zależna od wpływów ORI (BLS_occ_monthly)
+BLS_occ_unrest_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_generic_resistance
+
+	stability_factor = BLS_occ_stab
+	political_power_factor = BLS_occ_pp
+}

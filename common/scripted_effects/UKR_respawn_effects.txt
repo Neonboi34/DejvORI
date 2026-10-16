@@ -1,0 +1,47 @@
+# Ukraina (UKR) wskrzeszona przez AI po wojnie z EHU (rdzeń UKR na stanie 73)
+# co miesiąc (SOV, UKS): zapamiętaj, kto trzymał Lwów, gdy UKR zniknęła
+UKR_track_fall = {
+	if = {
+		limit = {
+			NOT = { country_exists = UKR }
+			NOT = { has_global_flag = UKR_fell_to_UKS }
+			NOT = { has_global_flag = UKR_fell_to_SOV }
+		}
+		if = {
+			limit = { 91 = { is_owned_by = UKS } }
+			set_global_flag = UKR_fell_to_UKS
+		}
+		else_if = {
+			limit = { 91 = { is_owned_by = SOV } }
+			set_global_flag = UKR_fell_to_SOV
+		}
+	}
+}
+
+# co tydzień w scope UKR: jeśli wróciła jako mała Ukraina, decyduje ten, kto ją pokonał
+# większe wyzwolenie (3+ stany, np. pokój po wojnie z SOV) zostaje bez zmian
+UKR_respawn_check = {
+	if = {
+		limit = { num_of_controlled_states < 3 }
+		if = {
+			limit = {
+				has_global_flag = UKR_fell_to_UKS
+				country_exists = UKS
+			}
+			UKS = { country_event = { id = UKR_respawn.1 days = 1 } }
+		}
+		else_if = {
+			limit = { country_exists = SOV }
+			SOV = { country_event = { id = UKR_respawn.1 days = 1 } }
+		}
+		else_if = {
+			limit = { country_exists = UKS }
+			UKS = { country_event = { id = UKR_respawn.1 days = 1 } }
+		}
+		else = {
+			country_event = { id = UKR_respawn.2 days = 1 }
+		}
+	}
+	clr_global_flag = UKR_fell_to_UKS
+	clr_global_flag = UKR_fell_to_SOV
+}

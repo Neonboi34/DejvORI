@@ -1,0 +1,85 @@
+add_namespace = BLS_occ
+
+# ===== Białoruś pod Oritopią (BLS_occ_monthly) =====
+
+# wpływy ORI < 25%: Białoruś traci rdzenie ORI
+country_event = {
+	id = BLS_occ.1
+	title = BLS_occ.1.t
+	desc = BLS_occ.1.d
+	picture = GFX_report_event_worker_protests
+	is_triggered_only = yes
+
+	option = {
+		name = BLS_occ.1.a
+		custom_effect_tooltip = BLS_occ_cores_lost_tt
+	}
+}
+
+# wpływy ORI >= 50%: rdzenie wracają
+country_event = {
+	id = BLS_occ.2
+	title = BLS_occ.2.t
+	desc = BLS_occ.2.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = {
+		name = BLS_occ.2.a
+		custom_effect_tooltip = BLS_occ_cores_back_tt
+	}
+}
+
+# wpływy SOV >= 60%: powstanie w Mińsku
+country_event = {
+	id = BLS_occ.3
+	title = BLS_occ.3.t
+	desc = BLS_occ.3.d
+	picture = GFX_report_event_worker_protests
+	is_triggered_only = yes
+
+	trigger = {
+		ORI_holds_belarus = yes
+	}
+
+	option = {
+		name = BLS_occ.3.a
+		release = BLS
+		add_stability = 0.05
+		hidden_effect = {
+			news_event = { id = BLS_occ.4 hours = 6 }
+		}
+		ai_chance = { base = 35 }
+	}
+	option = {
+		name = BLS_occ.3.b
+		add_stability = -0.08
+		add_political_power = -75
+		custom_effect_tooltip = BLS_occ_crackdown_tt
+		hidden_effect = {
+			add_to_variable = { global.ori_belarus_influence = 10 }
+			add_to_variable = { global.sov_belarus_influence = -10 }
+			BLS_repair_belarus_influence = yes
+		}
+		ai_chance = { base = 65 }
+	}
+}
+
+# news: Białoruś znowu niepodległa
+news_event = {
+	id = BLS_occ.4
+	title = BLS_occ.4.t
+	desc = BLS_occ.4.d
+	picture = GFX_news_event_generic_rally
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = BLS_occ.4.a
+		trigger = { NOT = { original_tag = ORI } }
+	}
+	option = {
+		name = BLS_occ.4.b
+		trigger = { original_tag = ORI }
+	}
+}

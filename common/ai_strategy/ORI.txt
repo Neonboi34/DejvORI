@@ -235,3 +235,48 @@ ORI_full_defense_vs_DEJ = {
 	}
 }
 
+# Litwa (marionetka Dejvonii z Bałtykiem): Oritopia niechętnie ją atakuje, trzyma tylko front
+ORI_reluctant_vs_LIT = {
+	allowed = {
+		original_tag = ORI
+	}
+	enable = {
+		country_exists = LIT
+	}
+	abort_when_not_enabled = yes
+
+	# osobno dla LIT, nie tylko przez country_trigger od DEJ
+	ai_strategy = {
+		type = front_control
+		tag = LIT
+		ratio = 0
+		priority = 1100
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+
+	# mniej dywizji na froncie litewskim, nie bierze ziem i nie desantuje
+	ai_strategy = {
+		type = front_unit_request
+		tag = LIT
+		value = -40
+	}
+	ai_strategy = {
+		type = conquer
+		id = LIT
+		value = -100
+	}
+	ai_strategy = {
+		type = invade
+		id = LIT
+		value = -100
+	}
+	ai_strategy = {
+		type = antagonize
+		id = LIT
+		value = -50
+	}
+}
+

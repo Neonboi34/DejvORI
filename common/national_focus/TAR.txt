@@ -23,8 +23,8 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			add_political_power = 50
-			add_stability = 0.03
+			add_political_power = 75
+			add_stability = 0.05
 		}
 
 		ai_will_do = {
@@ -47,7 +47,7 @@ focus_tree = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -69,13 +69,14 @@ focus_tree = {
 
 		completion_reward = {
 			1099 = {
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = infrastructure
 					level = 1
 					instant_build = yes
 				}
 			}
-			add_political_power = 25
+			add_political_power = 50
 		}
 
 		ai_will_do = {
@@ -99,6 +100,11 @@ focus_tree = {
 					level = 1
 					instant_build = yes
 				}
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 500
+				producer = TAR
 			}
 		}
 
@@ -144,6 +150,7 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
+			add_political_power = 25
 		}
 
 		ai_will_do = {
@@ -168,6 +175,12 @@ focus_tree = {
 					level = 1
 					instant_build = yes
 				}
+			}
+			add_tech_bonus = {
+				name = TAR_azoty_chemical_works
+				bonus = 0.5
+				uses = 1
+				category = synth_resources
 			}
 		}
 
@@ -205,10 +218,10 @@ focus_tree = {
 
 		completion_reward = {
 			1099 = {
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -233,6 +246,12 @@ focus_tree = {
 			swap_ideas = {
 				remove_idea = TAR_fine_arts_academy
 				add_idea = TAR_fine_arts_academy_2
+			}
+			add_tech_bonus = {
+				name = TAR_buy_an_actual_license
+				bonus = 0.5
+				uses = 1
+				category = industry
 			}
 		}
 
@@ -269,6 +288,7 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
+			add_research_slot = 1
 		}
 
 		ai_will_do = {
@@ -292,6 +312,7 @@ focus_tree = {
 				add_idea = TAR_confused_artist_2
 			}
 			add_stability = 0.05
+			add_political_power = 50
 		}
 
 		ai_will_do = {
@@ -330,7 +351,7 @@ focus_tree = {
 			add_tech_bonus = {
 				name = TAR_try_new_things
 				bonus = 0.5
-				uses = 1
+				uses = 2
 				category = industry
 			}
 			add_tech_bonus = {
@@ -360,7 +381,7 @@ focus_tree = {
 				remove_idea = TAR_confused_artist_2
 				add_idea = TAR_curator_of_the_state
 			}
-			add_command_power = 25
+			add_command_power = 50
 		}
 
 		ai_will_do = {
@@ -379,7 +400,13 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 
 		completion_reward = {
-			army_experience = 20
+			army_experience = 35
+			add_doctrine_cost_reduction = {
+				name = TAR_hire_a_general
+				cost_reduction = 0.25
+				uses = 1
+				category = land_doctrine
+			}
 		}
 
 		ai_will_do = {
@@ -405,7 +432,7 @@ focus_tree = {
 			}
 			add_equipment_to_stockpile = {
 				type = infantry_equipment
-				amount = 1000
+				amount = 2000
 				producer = TAR
 			}
 		}
@@ -428,7 +455,7 @@ focus_tree = {
 			1099 = {
 				add_building_construction = {
 					type = bunker
-					level = 2
+					level = 3
 					province = {
 						all_provinces = yes
 						limit_to_border = yes
@@ -483,6 +510,7 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = TAR_onyx_alert
 			add_state_claim = 88
+			army_experience = 10
 		}
 
 		ai_will_do = {
@@ -520,7 +548,8 @@ focus_tree = {
 				target = ONY
 				generator = { 88 }
 			}
-			army_experience = 10
+			army_experience = 25
+			add_war_support = 0.05
 		}
 
 		ai_will_do = {
@@ -706,7 +735,7 @@ focus_tree = {
 		completion_reward = {
 			add_equipment_to_stockpile = {
 				type = artillery_equipment
-				amount = 48
+				amount = 72
 				producer = TAR
 			}
 			add_tech_bonus = {
@@ -735,7 +764,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_MANPOWER }
 
 		completion_reward = {
-			add_manpower = 5000
+			add_manpower = 10000
 			add_war_support = 0.05
 		}
 
@@ -759,7 +788,7 @@ focus_tree = {
 		completion_reward = {
 			set_country_flag = TAR_onyx_ops_unlocked
 			unlock_decision_category_tooltip = TAR_onyx_war
-			army_experience = 10
+			army_experience = 20
 		}
 
 		ai_will_do = {
@@ -782,7 +811,7 @@ focus_tree = {
 		completion_reward = {
 			add_timed_idea = {
 				idea = TAR_final_brushstroke_idea
-				days = 60
+				days = 90
 			}
 		}
 

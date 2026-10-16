@@ -1,0 +1,63 @@
+add_namespace = UKR_respawn
+
+# ===== Ukraina wskrzeszona przez AI (UKR_respawn_check) =====
+
+# dla UKS albo SOV: wchłonąć małą Ukrainę czy zostawić
+country_event = {
+	id = UKR_respawn.1
+	title = UKR_respawn.1.t
+	desc = UKR_respawn.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	trigger = {
+		country_exists = UKR
+	}
+
+	option = {
+		name = UKR_respawn.1.a
+		annex_country = {
+			target = UKR
+			transfer_troops = yes
+		}
+		hidden_effect = {
+			news_event = { id = UKR_respawn.3 hours = 6 }
+		}
+		ai_chance = { base = 90 }
+	}
+	option = {
+		name = UKR_respawn.1.b
+		add_stability = 0.02
+		UKR = { country_event = { id = UKR_respawn.2 days = 1 } }
+		ai_chance = { base = 10 }
+	}
+}
+
+# dla UKR: zostaje mała, wolna Ukraina
+country_event = {
+	id = UKR_respawn.2
+	title = UKR_respawn.2.t
+	desc = UKR_respawn.2.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = {
+		name = UKR_respawn.2.a
+		add_ideas = UKR_last_valley
+		add_state_claim = 91
+		add_manpower = 10000
+	}
+}
+
+# news: wchłonięcie
+news_event = {
+	id = UKR_respawn.3
+	title = UKR_respawn.3.t
+	desc = UKR_respawn.3.d
+	picture = GFX_news_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = UKR_respawn.3.a
+	}
+}

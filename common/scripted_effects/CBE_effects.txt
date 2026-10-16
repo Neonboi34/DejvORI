@@ -179,13 +179,18 @@ CBE_belarus_take_ori = {
 	CBE_belarus_repair = yes
 }
 
-# losowe eventy w walce o Białoruś (ok. 1 na 6 miesięcy), póki BLS jest niezależna
+# losowe eventy w walce o Białoruś (ok. 1 na 6 miesięcy), póki BLS jest niezależna albo trzyma ją Oritopia
 CBE_belarus_random_events = {
 	if = {
 		limit = {
-			country_exists = BLS
-			BLS = { is_subject = no }
-			NOT = { has_war_with = BLS }
+			OR = {
+				AND = {
+					country_exists = BLS
+					BLS = { is_subject = no }
+					NOT = { has_war_with = BLS }
+				}
+				ORI_holds_belarus = yes
+			}
 			check_variable = { global.sov_belarus_influence < 100 }
 		}
 		random_list = {
@@ -216,4 +221,18 @@ CBE_belarus_random_events = {
 			82 = { }
 		}
 	}
+}
+
+# wybór strony na Bałkanach i w Rumunii (eventy CBE.80, CBE.81)
+CBE_clear_balkan_sides = {
+	clr_country_flag = CBE_balkan_side_MAC
+	clr_country_flag = CBE_balkan_side_BUL
+	clr_country_flag = CBE_balkan_side_ALB
+	clr_country_flag = CBE_balkan_side_TUK
+}
+
+CBE_clear_romania_sides = {
+	clr_country_flag = CBE_romania_side_TRA
+	clr_country_flag = CBE_romania_side_ORL
+	clr_country_flag = CBE_romania_side_CIG
 }

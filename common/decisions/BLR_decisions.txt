@@ -286,6 +286,10 @@ ORI_counter_russian_influence_big = {
 
 		ai_will_do = {
 			factor = 1
+			modifier = {
+				factor = 20 # Białoruś pod Oritopią: zbijanie wpływów ORI ma skutki (BLS_occupation)
+				ORI_holds_belarus = yes
+			}
 		}
 	}
 

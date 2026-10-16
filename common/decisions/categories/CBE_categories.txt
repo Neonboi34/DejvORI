@@ -31,3 +31,11 @@ CBE_OSD_CATEGORY = {
 	visible_when_empty = yes
 	allowed = { original_tag = SOV }
 }
+
+# wsparcie z daleka: Bałtyk vs DEJ, Serbia, Bałkany, Rumunia
+CBE_PROXY_CATEGORY = {
+	icon = generic_foreign_policy
+	priority = 100
+	visible_when_empty = yes
+	allowed = { original_tag = SOV }
+}

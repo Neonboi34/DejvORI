@@ -1,0 +1,8 @@
+on_actions = {
+	# Białoruś pod Oritopią (BLS_occupation_effects.txt)
+	on_monthly_ORI = {
+		effect = {
+			BLS_occ_monthly = yes
+		}
+	}
+}
