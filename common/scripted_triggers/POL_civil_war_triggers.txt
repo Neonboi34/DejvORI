@@ -7,3 +7,17 @@ is_POL_civil_war_faction = {
 		original_tag = BOR
 	}
 }
+
+# drzewka frakcji: walczy w wojnie domowej (flaga z eventu POL_civil_war.2)
+POL_cw_fighting = {
+	is_POL_civil_war_faction = yes
+	has_country_flag = POL_cw_fighter
+	has_war = yes
+	NOT = { has_global_flag = POL_civil_war_won_MOD }
+}
+
+# drzewka frakcji: wygrał wojnę domową (flaga z eventu POL_cw_victory.1)
+POL_cw_winner = {
+	is_POL_civil_war_faction = yes
+	has_country_flag = POL_cw_winner
+}

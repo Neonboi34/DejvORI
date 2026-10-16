@@ -1,0 +1,323 @@
+# Idee z drzewek frakcji polskiej wojny domowej (generator: ibuki modding/generatory/gen_polcw.py)
+ideas = {
+	country = {
+		WSC_cw_spirit = {
+			picture = generic_morale_bonus
+			allowed = { original_tag = WSC }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				offence = 0.08
+				defence = 0.05
+				army_org_factor = 0.05
+			}
+		}
+
+		WSC_cw_last_push = {
+			picture = generic_infantry_bonus
+			allowed = { original_tag = WSC }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				offence = 0.12
+				breakthrough_factor = 0.10
+				army_speed_factor = 0.10
+			}
+		}
+
+		WSC_central_ministries = {
+			picture = generic_political_support
+			allowed = { original_tag = WSC }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.10
+				stability_factor = 0.05
+			}
+		}
+
+		WSC_central_ministries_2 = {
+			picture = generic_political_support
+			allowed = { original_tag = WSC }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.15
+				stability_factor = 0.08
+				production_speed_buildings_factor = 0.05
+			}
+		}
+
+		WSC_eco_idea = {
+			picture = generic_production_bonus
+			allowed = { original_tag = WSC }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.10
+				consumer_goods_factor = -0.03
+			}
+		}
+
+		WSC_mil_idea = {
+			picture = generic_infantry_bonus
+			allowed = { original_tag = WSC }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.05
+				defence = 0.05
+				experience_gain_army = 0.05
+			}
+		}
+
+		PLA_cw_spirit = {
+			picture = generic_morale_bonus
+			allowed = { original_tag = PLA }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				offence = 0.08
+				defence = 0.05
+				army_org_factor = 0.05
+			}
+		}
+
+		PLA_cw_last_push = {
+			picture = generic_infantry_bonus
+			allowed = { original_tag = PLA }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				offence = 0.12
+				breakthrough_factor = 0.10
+				army_speed_factor = 0.10
+			}
+		}
+
+		PLA_eu_paperwork = {
+			picture = generic_political_support
+			allowed = { original_tag = PLA }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.05
+				stability_factor = 0.05
+				research_speed_factor = 0.03
+			}
+		}
+
+		PLA_eco_idea = {
+			picture = generic_production_bonus
+			allowed = { original_tag = PLA }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = 0.10
+				stability_factor = 0.03
+			}
+		}
+
+		PLA_mil_idea = {
+			picture = generic_infantry_bonus
+			allowed = { original_tag = PLA }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				defence = 0.08
+				max_dig_in_factor = 0.15
+				army_org_factor = 0.03
+			}
+		}
+
+		ZUL_cw_spirit = {
+			picture = generic_morale_bonus
+			allowed = { original_tag = ZUL }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				offence = 0.08
+				defence = 0.05
+				army_org_factor = 0.05
+			}
+		}
+
+		ZUL_cw_last_push = {
+			picture = generic_infantry_bonus
+			allowed = { original_tag = ZUL }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				offence = 0.12
+				breakthrough_factor = 0.10
+				army_speed_factor = 0.10
+			}
+		}
+
+		ZUL_purges = {
+			picture = generic_secret_police
+			allowed = { original_tag = ZUL }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.05
+				political_power_gain = 0.15
+				war_support_factor = 0.05
+			}
+		}
+
+		ZUL_purges_done = {
+			picture = generic_secret_police
+			allowed = { original_tag = ZUL }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				political_power_gain = 0.10
+				war_support_factor = 0.05
+			}
+		}
+
+		ZUL_eco_idea = {
+			picture = generic_production_bonus
+			allowed = { original_tag = ZUL }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_arms_factory_factor = 0.10
+				consumer_goods_factor = -0.03
+			}
+		}
+
+		ZUL_mil_idea = {
+			picture = generic_infantry_bonus
+			allowed = { original_tag = ZUL }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				offence = 0.05
+				army_morale_factor = 0.10
+				recruitable_population_factor = 0.05
+			}
+		}
+
+		PKP_cw_spirit = {
+			picture = generic_morale_bonus
+			allowed = { original_tag = PKP }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				offence = 0.08
+				defence = 0.05
+				army_org_factor = 0.05
+			}
+		}
+
+		PKP_cw_last_push = {
+			picture = generic_infantry_bonus
+			allowed = { original_tag = PKP }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				offence = 0.12
+				breakthrough_factor = 0.10
+				army_speed_factor = 0.10
+			}
+		}
+
+		PKP_rail_network = {
+			picture = generic_production_bonus
+			allowed = { original_tag = PKP }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_rail_way_factor = 0.50
+				production_speed_supply_node_factor = 0.30
+				production_speed_infrastructure_factor = 0.15
+			}
+		}
+
+		PKP_eco_idea = {
+			picture = generic_production_bonus
+			allowed = { original_tag = PKP }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.08
+				supply_node_range = 0.10
+			}
+		}
+
+		PKP_mil_idea = {
+			picture = generic_infantry_bonus
+			allowed = { original_tag = PKP }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = 0.05
+				out_of_supply_factor = -0.10
+				defence = 0.05
+			}
+		}
+
+		BOR_cw_spirit = {
+			picture = generic_morale_bonus
+			allowed = { original_tag = BOR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				offence = 0.08
+				defence = 0.05
+				army_org_factor = 0.05
+			}
+		}
+
+		BOR_cw_last_push = {
+			picture = generic_infantry_bonus
+			allowed = { original_tag = BOR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				offence = 0.12
+				breakthrough_factor = 0.10
+				army_speed_factor = 0.10
+			}
+		}
+
+		BOR_burrow_pact = {
+			picture = generic_neutrality_drift_bonus
+			allowed = { original_tag = BOR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				defence = 0.05
+				stability_factor = 0.05
+				political_power_gain = 0.05
+			}
+		}
+
+		BOR_eco_idea = {
+			picture = generic_production_bonus
+			allowed = { original_tag = BOR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.08
+				production_speed_infrastructure_factor = 0.15
+			}
+		}
+
+		BOR_mil_idea = {
+			picture = generic_infantry_bonus
+			allowed = { original_tag = BOR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				defence = 0.08
+				army_org_factor = 0.05
+				attrition = -0.05
+			}
+		}
+
+	}
+}

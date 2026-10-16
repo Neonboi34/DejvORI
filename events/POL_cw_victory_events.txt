@@ -19,6 +19,7 @@ country_event = {
 				}
 			}
 		set_global_flag = POL_civil_war_won_MOD
+		set_country_flag = POL_cw_winner # drzewka frakcji: dyplomacja, gospodarka, wojsko
 		clr_global_flag = poland_civil_war_weapons_MOD # koniec wojny: wyłącza AI, aneksję i decyzje proxy
 		remove_ideas = POL_war_chaos # koniec chaosu
 		if = {

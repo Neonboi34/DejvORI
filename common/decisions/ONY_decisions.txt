@@ -1,0 +1,44 @@
+# Kraków (Onyx): uderzenie wyprzedzające na Tarnów, zanim TAR dostanie wargoal z fokusu TAR_paint_kielce_black
+ONY_tarnow_category = {
+
+	ONY_strike_tarnow_first = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			original_tag = ONY
+		}
+		visible = {
+			country_exists = TAR
+			NOT = { has_war_with = TAR }
+		}
+		available = {
+			date > 2027.6.1 # ok. półtora roku od startu
+			NOT = { TAR = { has_completed_focus = TAR_paint_kielce_black } }
+			NOT = { is_in_faction_with = TAR }
+			TAR = { is_subject = no }
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			declare_war_on = {
+				target = TAR
+				type = annex_everything
+			}
+			add_war_support = 0.10
+			army_experience = 10
+		}
+
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 3
+				TAR = { has_war = yes } # Tarnów zajęty inną wojną
+			}
+			modifier = {
+				factor = 0
+				has_war = yes # nie otwiera drugiego frontu
+			}
+		}
+	}
+}

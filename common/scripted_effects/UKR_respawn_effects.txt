@@ -45,3 +45,34 @@ UKR_respawn_check = {
 	clr_global_flag = UKR_fell_to_UKS
 	clr_global_flag = UKR_fell_to_SOV
 }
+
+# co tydzień w scope SOV: po wojnie z UKR nie zostawia resztki Ukrainy (1-2 stany)
+UKR_sov_cleanup = {
+	if = {
+		limit = {
+			country_exists = UKR
+			has_war_with = UKR
+		}
+		set_global_flag = UKR_sov_war_seen
+	}
+	else_if = {
+		limit = { has_global_flag = UKR_sov_war_seen }
+		if = {
+			limit = {
+				country_exists = UKR
+				UKR = {
+					is_ai = yes # gracz w UKR nie traci kraju po cichu
+					num_of_controlled_states < 3
+					NOT = { has_war_with = ROOT }
+					NOT = { is_subject_of = ROOT }
+				}
+			}
+			annex_country = {
+				target = UKR
+				transfer_troops = yes
+			}
+			news_event = { id = UKR_respawn.4 hours = 6 }
+		}
+		clr_global_flag = UKR_sov_war_seen # po wojnie: albo aneksja, albo duża Ukraina zostaje
+	}
+}

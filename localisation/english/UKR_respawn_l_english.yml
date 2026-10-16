@@ -12,3 +12,7 @@
  UKR_respawn.3.t: "The Shortest Comeback in History"
  UKR_respawn.3.d: "The reborn Ukrainian government in Uzhhorod lasted only a few days. [From.GetName] has absorbed the new state 'to avoid unnecessary fragmentation of the regional network'. The coffee machine was confiscated as a trophy."
  UKR_respawn.3.a: "Respawn camping. Classic."
+
+ UKR_respawn.4.t: "Ukraine Logged Out"
+ UKR_respawn.4.d: "The war is over, but the peace treaty left Ukraine with a few villages, one radio tower and a very angry government. [From.GetName] decided that a country this small is just a bug in the map and patched it.\n\nThe last Ukrainian ministers were escorted to the border with their laptops. The official statement calls it 'merging a redundant branch'."
+ UKR_respawn.4.a: "git merge --force"

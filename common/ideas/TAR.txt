@@ -106,6 +106,30 @@ ideas = {
 			}
 		}
 
+		# z gałęzi Państwo Nory
+		TAR_tunnel_network = {
+			picture = generic_fortify_the_borders
+			allowed = {
+				original_tag = TAR
+			}
+			modifier = {
+				army_defence_factor = 0.05
+				max_dig_in = 2
+			}
+		}
+
+		TAR_tunnel_network_2 = {
+			picture = generic_fortify_the_borders
+			allowed = {
+				original_tag = TAR
+			}
+			modifier = {
+				army_defence_factor = 0.10
+				max_dig_in = 4
+				production_speed_bunker_factor = 0.15
+			}
+		}
+
 		# czasowe, z drzewka wojny z Onyxem
 		TAR_badger_offensive = {
 			picture = generic_morale_bonus

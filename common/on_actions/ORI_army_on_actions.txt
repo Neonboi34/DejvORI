@@ -1,0 +1,8 @@
+# testowy łańcuch modernizacji armii Oritopii (events/ORI_army_events.txt)
+on_actions = {
+	on_startup = {
+		effect = {
+			ORI = { country_event = { id = ORI_army.1 days = 30 } }
+		}
+	}
+}

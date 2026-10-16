@@ -1,18 +1,33 @@
 # co tydzień: frakcja w pokoju sprawdza, czy zostały inne frakcje, i wypowiada im wojnę
 on_actions = {
 	on_weekly_PLA = {
-		effect = { POL_cw_declare_on_leftovers = yes }
+		effect = {
+			POL_cw_declare_on_leftovers = yes
+			POL_cw_tree_flags = yes
+		}
 	}
 	on_weekly_WSC = {
-		effect = { POL_cw_declare_on_leftovers = yes }
+		effect = {
+			POL_cw_declare_on_leftovers = yes
+			POL_cw_tree_flags = yes
+		}
 	}
 	on_weekly_ZUL = {
-		effect = { POL_cw_declare_on_leftovers = yes }
+		effect = {
+			POL_cw_declare_on_leftovers = yes
+			POL_cw_tree_flags = yes
+		}
 	}
 	on_weekly_PKP = {
-		effect = { POL_cw_declare_on_leftovers = yes }
+		effect = {
+			POL_cw_declare_on_leftovers = yes
+			POL_cw_tree_flags = yes
+		}
 	}
 	on_weekly_BOR = {
-		effect = { POL_cw_declare_on_leftovers = yes }
+		effect = {
+			POL_cw_declare_on_leftovers = yes
+			POL_cw_tree_flags = yes
+		}
 	}
 }

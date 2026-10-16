@@ -61,3 +61,16 @@ news_event = {
 		name = UKR_respawn.3.a
 	}
 }
+
+# news: SOV wchłania resztkę Ukrainy po wojnie (UKR_sov_cleanup, FROM = SOV)
+news_event = {
+	id = UKR_respawn.4
+	title = UKR_respawn.4.t
+	desc = UKR_respawn.4.d
+	picture = GFX_news_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = UKR_respawn.4.a
+	}
+}

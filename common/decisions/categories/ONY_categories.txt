@@ -1,0 +1,11 @@
+# Kraków (Onyx): sprawa Tarnowa, widoczna od startu, akcje blokuje data
+ONY_tarnow_category = {
+	icon = GFX_decision_category_military_operation
+	priority = 90
+	allowed = {
+		original_tag = ONY
+	}
+	visible = {
+		country_exists = TAR
+	}
+}

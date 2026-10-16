@@ -1,0 +1,37 @@
+﻿l_english:
+ # testowe eventy modernizacji armii Oritopii (events/ORI_army_events.txt)
+
+ ORI_army.1.t: "The Fear Memo"
+ ORI_army.1.d: "The General Staff of Oritopia sent a forty-page memo to the government. Thirty-nine pages are photos from the last Dejvonian military parade, taken from a drone that ran out of battery over Ełk. The last page says only: \"We are not ready.\"\n\nThe ministers read it in silence. Then the minister of defence asked if anyone knows what a doctrine is. Nobody answered."
+ ORI_army.1.a: "Start training. Now."
+ ORI_army.1.b: "Buy a book about doctrines"
+
+ ORI_army.2.t: "Bunkers of Podlasie"
+ ORI_army.2.d: "Soldiers in the whole voivodeship are digging. Trenches near Choroszcz, bunkers along the road to Suwałki, a machine gun nest behind the club \"U Volodya\". The bunkers were ordered from Prawda, because they were the cheapest. They are wooden, just like their furniture.\n\nThe officers say it is good practice anyway. Digging builds character."
+ ORI_army.2.a: "Daily drills until Dejvonia comes"
+ ORI_army.2.b: "Pay overtime, dig faster"
+
+ ORI_army.3.t: "Night Manoeuvres at Rospuda"
+ ORI_army.3.d: "Three battalions spent a whole night in the Rospuda valley, practicing an attack in complete darkness. Two of them found each other and attacked successfully. The third was found in the morning in Filipów, eating kebab.\n\nThe General Staff calls the exercise a success. The kebab shop owner calls it the best night of the year."
+ ORI_army.3.a: "Focus on the infantry"
+ ORI_army.3.b: "Focus on the staff work"
+
+ ORI_army.4.t: "Instructors From Abroad"
+ ORI_army.4.d: "A group of foreign instructors arrived in Białystok to teach our army how a modern war looks like. They brought presentations, laptops and a very serious face. During the first lecture they asked how many tanks we have. The room got quiet.\n\nThe instructors stayed anyway. They said they have seen worse, but they did not say where."
+ ORI_army.4.a: "Listen and take notes"
+ ORI_army.4.b: "Thanks, we know better"
+
+ ORI_army.5.t: "Tank Driving Course"
+ ORI_army.5.d: "The army opened a tank driving course on an old airfield near Białystok. Students learn to drive, to shoot and to not drive into the voivodeship hospital, which already happened once.\n\nThe artillery school next door complains that the tanks scare their horses. Nobody knows why the artillery still has horses."
+ ORI_army.5.a: "More tanks, more drivers"
+ ORI_army.5.b: "Give the artillery some love"
+
+ ORI_army.6.t: "The Great Exercise"
+ ORI_army.6.d: "The biggest military exercise in the history of Oritopia ended today. Twenty thousand soldiers, a few hundred trucks and one helicopter on loan took part in the defence of Białystok, a metropole where millions live, against an imaginary Dejvonian invasion.\n\nThe imaginary Dejvonians lost. The generals know the real ones will not be so polite, but for the first time in years, the army looks like an army."
+ ORI_army.6.a: "OriOver? Not today"
+ ORI_army.6.b: "Write down every lesson"
+
+ ORI_army_fear_memo: "The Fear Memo"
+ ORI_army_drills: "Bunker Drills"
+ ORI_army_instructors: "Foreign Instructors"
+ ORI_army_big_exercise: "The Great Exercise"

@@ -1,0 +1,6 @@
+# SOV dobija resztkę Ukrainy po wojnie (UKR_sov_cleanup w UKR_respawn_effects.txt)
+on_actions = {
+	on_weekly_SOV = {
+		effect = { UKR_sov_cleanup = yes }
+	}
+}

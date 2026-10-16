@@ -1,0 +1,822 @@
+# Zule (ZUL): drzewko frakcji polskiej wojny domowej
+# generowane przez Documents/ibuki modding/generatory/gen_polcw.py (zmiany rób tam)
+# Gałęzie: wojna domowa (x 1-3, flaga POL_cw_fighter), dyplomacja po wygranej (x 8-10),
+# gospodarka (x 13-15) i wojsko (x 17-19) po wygranej (flaga POL_cw_winner)
+focus_tree = {
+	id = ZUL_cw_focus_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			original_tag = ZUL
+		}
+	}
+
+	default = no
+	continuous_focus_position = { x = 50 y = 1100 }
+
+	focus = {
+		id = ZUL_cw_war_of_the_benches
+		icon = GFX_goal_generic_major_war
+		x = 2
+		y = 0
+		cost = 3
+		available = {
+			POL_cw_fighting = yes
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+		army_experience = 10
+		add_war_support = 0.05
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_cw_bottles_into_bullets
+		icon = GFX_goal_generic_small_arms
+		x = 1
+		y = 1
+		cost = 3
+		prerequisite = { focus = ZUL_cw_war_of_the_benches }
+		available = {
+			POL_cw_fighting = yes
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 1000
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_cw_everyone_from_the_bench
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 3
+		y = 1
+		cost = 3
+		prerequisite = { focus = ZUL_cw_war_of_the_benches }
+		available = {
+			POL_cw_fighting = yes
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+		add_manpower = 15000
+		add_stability = 0.03
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_cw_liquid_courage
+		icon = GFX_goal_generic_propaganda
+		x = 2
+		y = 2
+		cost = 3
+		prerequisite = { focus = ZUL_cw_bottles_into_bullets focus = ZUL_cw_everyone_from_the_bench }
+		available = {
+			POL_cw_fighting = yes
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+		add_timed_idea = { idea = ZUL_cw_spirit days = 180 }
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_cw_alley_tactics
+		icon = GFX_goal_generic_army_doctrines
+		x = 1
+		y = 3
+		cost = 3
+		prerequisite = { focus = ZUL_cw_liquid_courage }
+		available = {
+			POL_cw_fighting = yes
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+		add_tech_bonus = {
+			name = ZUL_cw_w5
+			bonus = 0.5
+			uses = 1
+			category = infantry_weapons
+		}
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 500
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_cw_cheap_artillery
+		icon = GFX_goal_generic_army_artillery
+		x = 3
+		y = 3
+		cost = 3
+		prerequisite = { focus = ZUL_cw_liquid_courage }
+		available = {
+			POL_cw_fighting = yes
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+		add_equipment_to_stockpile = {
+			type = support_equipment
+			amount = 150
+		}
+		add_equipment_to_stockpile = {
+			type = artillery_equipment
+			amount = 36
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_cw_the_great_stagger
+		icon = GFX_focus_generic_combined_arms
+		x = 2
+		y = 4
+		cost = 3
+		prerequisite = { focus = ZUL_cw_alley_tactics }
+		prerequisite = { focus = ZUL_cw_cheap_artillery }
+		available = {
+			POL_cw_fighting = yes
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+		add_mastery = {
+			amount = 50
+			folder = land
+		}
+		army_experience = 15
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_cw_the_hangover_reserves
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = 1
+		y = 5
+		cost = 3
+		prerequisite = { focus = ZUL_cw_the_great_stagger }
+		available = {
+			POL_cw_fighting = yes
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+		add_manpower = 20000
+		add_war_support = 0.05
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_cw_scrap_metal_tech
+		icon = GFX_focus_generic_army_attack
+		x = 3
+		y = 5
+		cost = 3
+		prerequisite = { focus = ZUL_cw_the_great_stagger }
+		available = {
+			POL_cw_fighting = yes
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+		add_tech_bonus = {
+			name = ZUL_cw_w9
+			bonus = 0.5
+			uses = 1
+			category = artillery
+			category = support_tech
+		}
+		army_experience = 15
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_cw_last_round
+		icon = GFX_goal_generic_territory_or_war
+		x = 2
+		y = 6
+		cost = 3
+		prerequisite = { focus = ZUL_cw_the_hangover_reserves focus = ZUL_cw_scrap_metal_tech }
+		available = {
+			POL_cw_fighting = yes
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+		add_timed_idea = { idea = ZUL_cw_last_push days = 120 }
+		add_war_support = 0.1
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 1000
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_dip_new_order
+		icon = GFX_goal_generic_political_pressure
+		x = 9
+		y = 0
+		cost = 5
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_political_power = 50
+		add_stability = 0.03
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_dip_list_of_enemies
+		icon = GFX_goal_generic_propaganda
+		x = 8
+		y = 1
+		cost = 5
+		prerequisite = { focus = ZUL_dip_new_order }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_political_power = 75
+		add_war_support = 0.05
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_dip_letter_to_the_emperor
+		icon = GFX_goal_generic_trade
+		x = 10
+		y = 1
+		cost = 5
+		prerequisite = { focus = ZUL_dip_new_order }
+		available = {
+			POL_cw_winner = yes
+			country_exists = DEJ
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		if = {
+			limit = { country_exists = DEJ }
+			add_opinion_modifier = { target = DEJ modifier = medium_increase }
+			DEJ = { add_opinion_modifier = { target = ROOT modifier = medium_increase } }
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_dip_purge_the_straz
+		icon = GFX_goal_generic_forceful_treaty
+		x = 8
+		y = 2
+		cost = 5
+		prerequisite = { focus = ZUL_dip_list_of_enemies }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_ideas = ZUL_purges
+		add_political_power = 50
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_dip_latin_lessons
+		icon = GFX_focus_generic_education
+		x = 10
+		y = 2
+		cost = 5
+		prerequisite = { focus = ZUL_dip_letter_to_the_emperor }
+		available = {
+			POL_cw_winner = yes
+			country_exists = DEJ
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		if = {
+			limit = { country_exists = DEJ }
+			add_opinion_modifier = { target = DEJ modifier = large_increase }
+			DEJ = { add_opinion_modifier = { target = ROOT modifier = large_increase } }
+		}
+		add_stability = 0.03
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_dip_melt_the_speed_cameras
+		icon = GFX_goal_generic_small_arms
+		x = 8
+		y = 3
+		cost = 5
+		prerequisite = { focus = ZUL_dip_purge_the_straz }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 1000
+		}
+		add_stability = 0.03
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_dip_gifts_for_dejv
+		icon = GFX_goal_generic_military_deal
+		x = 10
+		y = 3
+		cost = 5
+		prerequisite = { focus = ZUL_dip_latin_lessons }
+		available = {
+			POL_cw_winner = yes
+			country_exists = DEJ
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_political_power = -50
+		if = {
+			limit = { country_exists = DEJ }
+			DEJ = { add_political_power = 50 }
+			add_opinion_modifier = { target = DEJ modifier = large_increase }
+			DEJ = { add_opinion_modifier = { target = ROOT modifier = large_increase } }
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_dip_purge_the_rest
+		icon = GFX_goal_generic_national_unity
+		x = 8
+		y = 4
+		cost = 5
+		prerequisite = { focus = ZUL_dip_melt_the_speed_cameras }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		swap_ideas = {
+			remove_idea = ZUL_purges
+			add_idea = ZUL_purges_done
+		}
+		add_stability = 0.05
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_dip_join_korki_dejva
+		icon = GFX_goal_generic_major_alliance
+		x = 10
+		y = 4
+		cost = 5
+		prerequisite = { focus = ZUL_dip_gifts_for_dejv }
+		available = {
+			POL_cw_winner = yes
+			DEJ = { is_faction_leader = yes }
+			NOT = { is_in_faction = yes }
+			NOT = { has_war_with = DEJ }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		custom_effect_tooltip = ZUL_dip_join_korki_dejva_tt
+		hidden_effect = {
+			set_country_flag = POL_cw_asked_DEJ
+			DEJ = { country_event = { id = POL_cw_tree.4 days = 1 } }
+		}
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = ZUL_dip_province_of_the_empire
+		icon = GFX_goal_generic_military_sphere
+		x = 9
+		y = 5
+		cost = 5
+		prerequisite = { focus = ZUL_dip_purge_the_rest }
+		prerequisite = { focus = ZUL_dip_join_korki_dejva }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		army_experience = 20
+		add_political_power = 100
+		add_war_support = 0.05
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_eco_reopen_the_liquor_stores
+		icon = GFX_focus_generic_economic_recovery
+		x = 14
+		y = 0
+		cost = 5
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+		capital_scope = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+		every_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				free_building_slots = {
+					building = infrastructure
+					size > 0
+				}
+			}
+			random_select_amount = 2
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+			}
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_eco_deposit_economy
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 13
+		y = 1
+		cost = 5
+		prerequisite = { focus = ZUL_eco_reopen_the_liquor_stores }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+		every_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+			}
+			random_select_amount = 2
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_eco_scrap_yard_arsenal
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 15
+		y = 1
+		cost = 5
+		prerequisite = { focus = ZUL_eco_reopen_the_liquor_stores }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+		every_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				free_building_slots = {
+					building = arms_factory
+					size > 0
+					include_locked = yes
+				}
+			}
+			random_select_amount = 2
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_eco_engineers_from_the_pub
+		icon = GFX_focus_generic_industrial_experts
+		x = 14
+		y = 2
+		cost = 5
+		prerequisite = { focus = ZUL_eco_deposit_economy }
+		prerequisite = { focus = ZUL_eco_scrap_yard_arsenal }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+		add_tech_bonus = {
+			name = ZUL_eco_e4
+			bonus = 0.5
+			uses = 2
+			category = industry
+			category = construction_tech
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_eco_bench_economy
+		icon = GFX_goal_generic_production
+		x = 14
+		y = 3
+		cost = 5
+		prerequisite = { focus = ZUL_eco_engineers_from_the_pub }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+		add_ideas = ZUL_eco_idea
+		every_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+			}
+			random_select_amount = 1
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_mil_the_bench_army
+		icon = GFX_goal_generic_army_doctrines
+		x = 18
+		y = 0
+		cost = 5
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+		army_experience = 25
+		add_war_support = 0.03
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_mil_better_bottles
+		icon = GFX_goal_generic_small_arms
+		x = 17
+		y = 1
+		cost = 5
+		prerequisite = { focus = ZUL_mil_the_bench_army }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+		add_tech_bonus = {
+			name = ZUL_mil_m2
+			bonus = 0.5
+			uses = 2
+			category = infantry_weapons
+			category = infantry_tech
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_mil_dejvonian_instructors
+		icon = GFX_goal_generic_army_tanks
+		x = 19
+		y = 1
+		cost = 5
+		prerequisite = { focus = ZUL_mil_the_bench_army }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+		add_mastery = {
+			amount = 75
+			folder = land
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_mil_pickup_truck_cavalry
+		icon = GFX_goal_generic_army_tanks
+		x = 18
+		y = 2
+		cost = 5
+		prerequisite = { focus = ZUL_mil_better_bottles }
+		prerequisite = { focus = ZUL_mil_dejvonian_instructors }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+		add_tech_bonus = {
+			name = ZUL_mil_m4
+			bonus = 0.5
+			uses = 2
+			category = artillery
+			category = armor
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ZUL_mil_never_sober_never_retreat
+		icon = GFX_goal_generic_defence
+		x = 18
+		y = 3
+		cost = 5
+		prerequisite = { focus = ZUL_mil_pickup_truck_cavalry }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+		add_ideas = ZUL_mil_idea
+		army_experience = 20
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+}

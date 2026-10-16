@@ -1,0 +1,36 @@
+﻿l_english:
+ # eventy drzewek frakcji polskiej wojny domowej (events/POL_cw_trees_events.txt)
+
+ POL_cw_tree.1.t: "Warsaw Knocks on the Door"
+ POL_cw_tree.1.d: "A delegation from [FROM.GetName] arrived in Białystok this morning by train, which was only an hour late. They want to join the Anti-Dejvonia Front. They brought soldiers, factories and a social media team that already made three videos about how cool our alliance would be.\n\nThe ministers are not sure. Warsaw is big, loud and expensive. But Dejvonia is bigger, louder and much more dangerous."
+ POL_cw_tree.1.a: "Welcome to the Front"
+ POL_cw_tree.1.b: "We have enough problems"
+
+ POL_cw_tree.2.t: "[FROM.GetName] Says Yes"
+ POL_cw_tree.2.d: "The answer came today: [FROM.GetName] accepts us into its alliance. The ambassadors celebrated in the hotel bar until four in the morning. The bar bill was sent to the ministry of defence, as a military expense."
+ POL_cw_tree.2.a: "Zajebiscie"
+
+ POL_cw_tree.3.t: "[FROM.GetName] Says No"
+ POL_cw_tree.3.d: "The answer came today and it was short. [FROM.GetName] does not want us. The letter was polite, signed and very clearly written by a lawyer.\n\nOur ambassador came home and has been sitting in his office with the lights off ever since."
+ POL_cw_tree.3.a: "Fuck em boy"
+
+ POL_cw_tree.4.t: "The Zule Ask for an Audience"
+ POL_cw_tree.4.d: "A group of men in their only suits arrived at the imperial palace. They are the ambassadors of [FROM.GetName], the strange new rulers of Poland. They bowed, gave Emperor Dejv a golden bench and read a speech in what they believe is Latin.\n\nThey want to join the empire's alliance. The court is torn between laughter and the very real fact that they control a lot of Poland."
+ POL_cw_tree.4.a: "Gloria Dejvoniae! Let them in"
+ POL_cw_tree.4.b: "The empire has standards"
+
+ POL_cw_tree.5.t: "Bobsuki Proposes a Union"
+ POL_cw_tree.5.d: "The government of [FROM.GetName] sent us a proposal of a union: beavers and badgers in one country, from the rivers to the hills. They already designed a flag with both animals on it. The badger on the flag looks a bit too small, but the gesture is sincere.\n\nWe can merge both countries into one big burrow, take Bobsuki under our protection as a little brother, or politely refuse."
+ POL_cw_tree.5.a: "One big burrow"
+ POL_cw_tree.5.b: "A little brother is enough"
+ POL_cw_tree.5.c: "Not now, beavers"
+
+ POL_cw_tree.6.t: "Under Which Flag?"
+ POL_cw_tree.6.d: "Plantas is ready to join the European Union. Both the warriors of Aurelistan and the bureaucrats of Euro HQ want us. Aurelistan promises protection, glory and missions for democracy abroad. Euro HQ promises funds, regulations and a very nice office in Brussels.\n\nWhoever we choose will become our overlord. Somewhere in the ministry somebody is crying into an EU flag."
+ POL_cw_tree.6.a: "Aurelistan, for democracy"
+ POL_cw_tree.6.b: "Euro HQ, for the funds"
+ POL_cw_tree.6.c: "Not yet, we are still filling out forms"
+
+ POL_cw_tree.7.t: "The Little Brother"
+ POL_cw_tree.7.d: "[FROM.GetName] accepted our proposal, but not the way we hoped. Bobsuki will be a protected state of Tarnów, not an equal partner. The flag was redesigned. The beaver on it got smaller.\n\nStill, the beavers and badgers are together now, and the rivers are safe."
+ POL_cw_tree.7.a: "Better than nothing"

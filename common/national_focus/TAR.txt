@@ -1,5 +1,5 @@
 # Tarnów (Borsuk): testowe drzewko
-# Gałęzie: gospodarka (x 0-2), polityka/kultura (x 4-6), wojsko i Onyx (x 8-10), wsparcie Bobsuki (x 12-14)
+# Gałęzie: gospodarka (x 0-2), polityka/kultura (x 4-6), wojsko i Onyx (x 8-10), wsparcie Bobsuki (x 12-14), Państwo Nory (x 20-22)
 focus_tree = {
 	id = TAR_focus_tree
 
@@ -922,6 +922,247 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 50
+		}
+	}
+
+	# ===== Państwo Nory: obrona przed Onyxem, przemysł i odbudowa Kielc (x 20-22) =====
+	focus = {
+		id = TAR_the_burrow_state
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 21
+		y = 1
+		cost = 5
+		prerequisite = { focus = TAR_who_put_me_in_charge }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = TAR_tunnels_under_tarnow
+		icon = GFX_goal_generic_defence
+		x = 20
+		y = 2
+		cost = 7
+		prerequisite = { focus = TAR_the_burrow_state }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_ideas = TAR_tunnel_network
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = TAR_paint_into_shells
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 22
+		y = 2
+		cost = 7
+		prerequisite = { focus = TAR_the_burrow_state }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = TAR_crows_over_kielce
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 20
+		y = 3
+		cost = 7
+		prerequisite = { focus = TAR_tunnels_under_tarnow }
+		available = {
+			country_exists = ONY
+		}
+		bypass = {
+			NOT = { country_exists = ONY }
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			army_experience = 10
+			add_war_support = 0.05
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = TAR_artist_militia
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 22
+		y = 3
+		cost = 7
+		prerequisite = { focus = TAR_paint_into_shells }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_manpower = 5000
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 1500
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = TAR_badger_doctrine_school
+		icon = GFX_goal_generic_army_doctrines
+		x = 21
+		y = 4
+		cost = 7
+		prerequisite = { focus = TAR_crows_over_kielce }
+		prerequisite = { focus = TAR_artist_militia }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			add_mastery = {
+				amount = 100
+				folder = land
+			}
+			add_doctrine_cost_reduction = {
+				name = TAR_badger_doctrine_school
+				cost_reduction = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = TAR_hold_the_dunajec
+		icon = GFX_goal_generic_fortify_city
+		x = 20
+		y = 5
+		cost = 7
+		prerequisite = { focus = TAR_badger_doctrine_school }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = TAR_tunnel_network
+				add_idea = TAR_tunnel_network_2
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = TAR_tarnow_arms_expo
+		icon = GFX_goal_generic_small_arms
+		x = 22
+		y = 5
+		cost = 7
+		prerequisite = { focus = TAR_badger_doctrine_school }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = TAR_tarnow_arms_expo
+				bonus = 0.5
+				uses = 2
+				category = infantry_weapons
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = TAR_rebuild_kielce
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 21
+		y = 6
+		cost = 7
+		prerequisite = { focus = TAR_hold_the_dunajec }
+		prerequisite = { focus = TAR_tarnow_arms_expo }
+		available = {
+			88 = { is_owned_by = ROOT }
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			add_state_core = 88
+			88 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_stability = 0.05
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = TAR_city_of_two_cities
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 21
+		y = 7
+		cost = 10
+		prerequisite = { focus = TAR_rebuild_kielce }
+		available = {
+			88 = { is_owned_by = ROOT }
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			88 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_political_power = 100
+		}
+
+		ai_will_do = {
+			base = 10
 		}
 	}
 
