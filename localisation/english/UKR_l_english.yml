@@ -1,5 +1,5 @@
 ﻿l_english:
- # Ukraina (UKR): drzewko fokusów, idee i eventy
+ # Ukraina (UKR): drzewko fokusow, idee i eventy
 
  # Start
  UKR_village_that_would_not_fall: "The Village That Would Not Fall"
@@ -85,7 +85,7 @@
  UKR.3.a: "then we'll come and get them"
  UKR.3.b: "leave them alone on their hill"
 
- # Przygotowania do wojny z Cyberentropią
+ # Przygotowania do wojny z Cyberentropia
  UKR_espresso_war_economy: "Espresso War Economy"
  UKR_espresso_war_economy_desc: "Every coffee machine in Lviv has been officially mobilized. The baristas now work in two shifts: one for latte, one for artillery shells. The quality of both has somehow improved."
  UKR_legion_of_bored_programmers: "Legion of Bored Programmers"
@@ -109,7 +109,7 @@
 
  # Odbudowa wschodu (po pokonaniu UKS)
  UKR_rebuild_the_east: "Rebuild the East"
- UKR_rebuild_the_east_desc: "The puppet republic is gone and Kyiv is ours again. The steam pipes are being removed from the Khreshchatyk, one by one, and sold as scrap to collectors in Kraków. With the money we build factories."
+ UKR_rebuild_the_east_desc: "The puppet republic is gone and Kyiv is ours again. The steam pipes are being removed from the Khreshchatyk, one by one, and sold as scrap to collectors in Krakow. With the money we build factories."
  UKR_east_liberated_tt: "The §YUkrainian Cyber Republic§! has been defeated."
  UKR_breadbasket_reborn: "Breadbasket Reborn"
  UKR_breadbasket_reborn_desc: "Under Cyberentropia the fields were used to grow server racks. They did not grow. Our farmers took the land back and planted wheat, and the wheat, unlike the server racks, actually works."
@@ -136,7 +136,7 @@
  UKR_eu_investment_idea: "European Investment"
  UKR_eu_investment_idea_desc: "The EU is falling apart, but its money still works."
 
- # Decyzja: wygrana wojna o wschód
+ # Decyzja: wygrana wojna o wschod
  UKR_liberation_category: "War for the East"
  UKR_liberation_category_desc: "The puppet republic in Kyiv is collapsing. If we hold §YKyiv§! and most of its lands, we can end this war on our terms, even if Cyberentropia joined it."
  UKR_victory_in_the_east: "Victory in the East"
@@ -158,7 +158,7 @@
  UKR_rebuild_region: "Rebuild [FROM.GetName]"
  UKR_rebuild_region_desc: "Engineers from Lviv, volunteers from the IT Army and every babushka with a shovel go to [FROM.GetName]. In a month and a half the roads are fixed and a new factory opens where the steam boiler used to be."
  UKR_dismantle_steam_pipes: "Dismantle the Steam Pipes"
- UKR_dismantle_steam_pipes_desc: "Kilometres of Cyberentropian steam pipes still run through our cities. The scrap goes to the arms workshops. The pipes go to collectors in Kraków, who pay surprisingly well."
+ UKR_dismantle_steam_pipes_desc: "Kilometres of Cyberentropian steam pipes still run through our cities. The scrap goes to the arms workshops. The pipes go to collectors in Krakow, who pay surprisingly well."
  UKR_bring_people_home: "Bring People Home"
  UKR_bring_people_home_desc: "Millions left the East when the steam tanks came. Now the trains run the other way. Every train is late, every train is full and every train has someone crying at the window."
  UKR_black_sea_trade: "Black Sea Trade"

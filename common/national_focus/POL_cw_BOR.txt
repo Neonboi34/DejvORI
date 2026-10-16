@@ -537,6 +537,10 @@ focus_tree = {
 		completion_reward = {
 		custom_effect_tooltip = BOR_dip_propose_the_union_tt
 		hidden_effect = { TAR = { country_event = { id = POL_cw_tree.5 days = 1 } } }
+		if = {
+			limit = { has_idea = POL_cw_ruined_politics }
+			remove_ideas = POL_cw_ruined_politics
+		}
 		}
 
 		ai_will_do = {
@@ -723,6 +727,10 @@ focus_tree = {
 				instant_build = yes
 			}
 		}
+		if = {
+			limit = { has_idea = POL_cw_ruined_economy }
+			remove_ideas = POL_cw_ruined_economy
+		}
 		}
 
 		ai_will_do = {
@@ -845,6 +853,10 @@ focus_tree = {
 		completion_reward = {
 		add_ideas = BOR_mil_idea
 		army_experience = 20
+		if = {
+			limit = { has_idea = POL_cw_ruined_army }
+			remove_ideas = POL_cw_ruined_army
+		}
 		}
 
 		ai_will_do = {

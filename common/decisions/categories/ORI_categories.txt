@@ -93,7 +93,15 @@ ORI_war = {
 	allowed = {
 		original_tag = ORI
 	}
-	priority = 100
+	# na samej górze podczas wojny z DEJ
+	priority = {
+		base = 100
+		modifier = {
+			add = 1000
+			country_exists = DEJ
+			has_war_with = DEJ
+		}
+	}
 	visible = {
 		country_exists = DEJ
 		has_war_with = DEJ

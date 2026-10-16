@@ -143,76 +143,240 @@ ORI_bop = {
 # =====================================================================
 ORI_war = {
 
-	# ----- utrzymaj region przez 90 dni: sukces = buff, utrata = debuff -----
-	ORI_hold_rypin = {
-		icon = generic_fortification
-		allowed = { original_tag = ORI }
-		available = { ORI_controls_rypin = yes }
-		cost = 25
-		days_remove = 90
-		days_re_enable = 120
-		complete_effect = { custom_effect_tooltip = ORI_hold_tt }
-		cancel_trigger = { NOT = { ORI_controls_rypin = yes } }
-		cancel_effect = { add_timed_idea = { idea = ORI_lost_rypin days = 90 } }
-		remove_effect = { add_timed_idea = { idea = ORI_held_rypin days = 120 } }
-		ai_will_do = { base = 30 }
-	}
+	# wyłączone 2026-10-16: obrona miast to teraz automatyczne misje ORI_defend_* (niżej)
+	#	# ----- utrzymaj region przez 90 dni: sukces = buff, utrata = debuff -----
+	#	ORI_hold_rypin = {
+	#		icon = generic_fortification
+	#		allowed = { original_tag = ORI }
+	#		available = { ORI_controls_rypin = yes }
+	#		cost = 25
+	#		days_remove = 90
+	#		days_re_enable = 120
+	#		complete_effect = { custom_effect_tooltip = ORI_hold_tt }
+	#		cancel_trigger = { NOT = { ORI_controls_rypin = yes } }
+	#		cancel_effect = { add_timed_idea = { idea = ORI_lost_rypin days = 90 } }
+	#		remove_effect = { add_timed_idea = { idea = ORI_held_rypin days = 120 } }
+	#		ai_will_do = { base = 30 }
+	#	}
 
-	ORI_hold_suwalki = {
+	#	ORI_hold_suwalki = {
+	#		icon = generic_fortification
+	#		allowed = { original_tag = ORI }
+	#		available = { ORI_controls_suwalki = yes }
+	#		cost = 25
+	#		days_remove = 90
+	#		days_re_enable = 120
+	#		complete_effect = { custom_effect_tooltip = ORI_hold_tt }
+	#		cancel_trigger = { NOT = { ORI_controls_suwalki = yes } }
+	#		cancel_effect = { add_timed_idea = { idea = ORI_lost_suwalki days = 90 } }
+	#		remove_effect = { add_timed_idea = { idea = ORI_held_suwalki days = 120 } }
+	#		ai_will_do = { base = 30 }
+	#	}
+
+	#	ORI_hold_bialystok = {
+	#		icon = generic_fortification
+	#		allowed = { original_tag = ORI }
+	#		available = { ORI_controls_bialystok = yes }
+	#		cost = 15
+	#		days_remove = 90
+	#		days_re_enable = 120
+	#		complete_effect = { custom_effect_tooltip = ORI_hold_tt }
+	#		cancel_trigger = { NOT = { ORI_controls_bialystok = yes } }
+	#		cancel_effect = { add_timed_idea = { idea = ORI_lost_bialystok days = 90 } }
+	#		remove_effect = { add_timed_idea = { idea = ORI_held_bialystok days = 120 } }
+	#		ai_will_do = { base = 60 }
+	#	}
+
+	#	ORI_hold_augustow = {
+	#		icon = generic_fortification
+	#		allowed = { original_tag = ORI }
+	#		available = { ORI_controls_augustow = yes }
+	#		cost = 25
+	#		days_remove = 90
+	#		days_re_enable = 120
+	#		complete_effect = { custom_effect_tooltip = ORI_hold_tt }
+	#		cancel_trigger = { NOT = { ORI_controls_augustow = yes } }
+	#		cancel_effect = { add_timed_idea = { idea = ORI_lost_augustow days = 90 } }
+	#		remove_effect = { add_timed_idea = { idea = ORI_held_augustow days = 120 } }
+	#		ai_will_do = { base = 30 }
+	#	}
+
+	#	ORI_hold_minsk = {
+	#		icon = generic_fortification
+	#		allowed = { original_tag = ORI }
+	#		available = { ORI_controls_minsk = yes }
+	#		cost = 30
+	#		days_remove = 90
+	#		days_re_enable = 120
+	#		complete_effect = { custom_effect_tooltip = ORI_hold_tt }
+	#		cancel_trigger = { NOT = { ORI_controls_minsk = yes } }
+	#		cancel_effect = { add_timed_idea = { idea = ORI_lost_minsk days = 90 } }
+	#		remove_effect = { add_timed_idea = { idea = ORI_held_minsk days = 120 } }
+	#		ai_will_do = { base = 30 }
+	#	}
+
+	# ----- obrona miast: misje same startują na początku wojny z DEJ -----
+	ORI_defend_suwalki = {
 		icon = generic_fortification
 		allowed = { original_tag = ORI }
-		available = { ORI_controls_suwalki = yes }
-		cost = 25
-		days_remove = 90
-		days_re_enable = 120
-		complete_effect = { custom_effect_tooltip = ORI_hold_tt }
+		activation = {
+			country_exists = DEJ
+			has_war_with = DEJ
+			ORI_controls_suwalki = yes
+			NOT = { has_country_flag = ORI_defend_suwalki_done }
+		}
+		available = { always = no }
+		days_mission_timeout = 30
+		is_good = yes
 		cancel_trigger = { NOT = { ORI_controls_suwalki = yes } }
-		cancel_effect = { add_timed_idea = { idea = ORI_lost_suwalki days = 90 } }
-		remove_effect = { add_timed_idea = { idea = ORI_held_suwalki days = 120 } }
-		ai_will_do = { base = 30 }
+		cancel_effect = {
+			set_country_flag = ORI_defend_suwalki_done
+			add_timed_idea = { idea = ORI_lost_suwalki days = 90 }
+		}
+		timeout_effect = {
+			set_country_flag = ORI_defend_suwalki_done
+			add_timed_idea = { idea = ORI_held_suwalki days = 120 }
+		}
 	}
 
-	ORI_hold_bialystok = {
+	ORI_defend_rypin = {
 		icon = generic_fortification
 		allowed = { original_tag = ORI }
-		available = { ORI_controls_bialystok = yes }
-		cost = 15
-		days_remove = 90
-		days_re_enable = 120
-		complete_effect = { custom_effect_tooltip = ORI_hold_tt }
-		cancel_trigger = { NOT = { ORI_controls_bialystok = yes } }
-		cancel_effect = { add_timed_idea = { idea = ORI_lost_bialystok days = 90 } }
-		remove_effect = { add_timed_idea = { idea = ORI_held_bialystok days = 120 } }
-		ai_will_do = { base = 60 }
+		activation = {
+			country_exists = DEJ
+			has_war_with = DEJ
+			ORI_controls_rypin = yes
+			NOT = { has_country_flag = ORI_defend_rypin_done }
+		}
+		available = { always = no }
+		days_mission_timeout = 30
+		is_good = yes
+		cancel_trigger = { NOT = { ORI_controls_rypin = yes } }
+		cancel_effect = {
+			set_country_flag = ORI_defend_rypin_done
+			add_timed_idea = { idea = ORI_lost_rypin days = 90 }
+		}
+		timeout_effect = {
+			set_country_flag = ORI_defend_rypin_done
+			add_timed_idea = { idea = ORI_held_rypin days = 120 }
+		}
 	}
 
-	ORI_hold_augustow = {
+	ORI_defend_augustow = {
 		icon = generic_fortification
 		allowed = { original_tag = ORI }
-		available = { ORI_controls_augustow = yes }
-		cost = 25
-		days_remove = 90
-		days_re_enable = 120
-		complete_effect = { custom_effect_tooltip = ORI_hold_tt }
+		activation = {
+			country_exists = DEJ
+			has_war_with = DEJ
+			ORI_controls_augustow = yes
+			NOT = { has_country_flag = ORI_defend_augustow_done }
+		}
+		available = { always = no }
+		days_mission_timeout = 70
+		is_good = yes
 		cancel_trigger = { NOT = { ORI_controls_augustow = yes } }
-		cancel_effect = { add_timed_idea = { idea = ORI_lost_augustow days = 90 } }
-		remove_effect = { add_timed_idea = { idea = ORI_held_augustow days = 120 } }
-		ai_will_do = { base = 30 }
+		cancel_effect = {
+			set_country_flag = ORI_defend_augustow_done
+			add_timed_idea = { idea = ORI_lost_augustow days = 90 }
+		}
+		timeout_effect = {
+			set_country_flag = ORI_defend_augustow_done
+			add_timed_idea = { idea = ORI_held_augustow days = 120 }
+		}
 	}
 
-	ORI_hold_minsk = {
+	ORI_defend_lomza = {
 		icon = generic_fortification
 		allowed = { original_tag = ORI }
-		available = { ORI_controls_minsk = yes }
-		cost = 30
-		days_remove = 90
-		days_re_enable = 120
-		complete_effect = { custom_effect_tooltip = ORI_hold_tt }
-		cancel_trigger = { NOT = { ORI_controls_minsk = yes } }
-		cancel_effect = { add_timed_idea = { idea = ORI_lost_minsk days = 90 } }
-		remove_effect = { add_timed_idea = { idea = ORI_held_minsk days = 120 } }
-		ai_will_do = { base = 30 }
+		activation = {
+			country_exists = DEJ
+			has_war_with = DEJ
+			ORI_controls_lomza = yes
+			NOT = { has_country_flag = ORI_defend_lomza_done }
+		}
+		available = { always = no }
+		days_mission_timeout = 70
+		is_good = yes
+		cancel_trigger = { NOT = { ORI_controls_lomza = yes } }
+		cancel_effect = {
+			set_country_flag = ORI_defend_lomza_done
+			add_timed_idea = { idea = ORI_lost_lomza days = 90 }
+		}
+		timeout_effect = {
+			set_country_flag = ORI_defend_lomza_done
+			add_timed_idea = { idea = ORI_held_lomza days = 120 }
+		}
 	}
+
+	ORI_defend_choroszcz = {
+		icon = generic_fortification
+		allowed = { original_tag = ORI }
+		activation = {
+			country_exists = DEJ
+			has_war_with = DEJ
+			ORI_controls_choroszcz = yes
+			NOT = { has_country_flag = ORI_defend_choroszcz_done }
+		}
+		available = { always = no }
+		days_mission_timeout = 70
+		is_good = yes
+		cancel_trigger = { NOT = { ORI_controls_choroszcz = yes } }
+		cancel_effect = {
+			set_country_flag = ORI_defend_choroszcz_done
+			add_timed_idea = { idea = ORI_lost_choroszcz days = 90 }
+		}
+		timeout_effect = {
+			set_country_flag = ORI_defend_choroszcz_done
+			add_timed_idea = { idea = ORI_held_choroszcz days = 120 }
+		}
+	}
+
+	ORI_defend_bialystok = {
+		icon = generic_fortification
+		allowed = { original_tag = ORI }
+		activation = {
+			country_exists = DEJ
+			has_war_with = DEJ
+			ORI_controls_bialystok = yes
+			NOT = { has_country_flag = ORI_defend_bialystok_done }
+		}
+		available = { always = no }
+		days_mission_timeout = 120
+		is_good = yes
+		cancel_trigger = { NOT = { ORI_controls_bialystok = yes } }
+		cancel_effect = {
+			set_country_flag = ORI_defend_bialystok_done
+			add_timed_idea = { idea = ORI_lost_bialystok days = 90 }
+		}
+		timeout_effect = {
+			set_country_flag = ORI_defend_bialystok_done
+			add_timed_idea = { idea = ORI_held_bialystok days = 120 }
+		}
+	}
+
+	ORI_defend_minsk = {
+		icon = generic_fortification
+		allowed = { original_tag = ORI }
+		activation = {
+			country_exists = DEJ
+			has_war_with = DEJ
+			ORI_controls_minsk = yes
+			NOT = { has_country_flag = ORI_defend_minsk_done }
+		}
+		available = { always = no }
+		days_mission_timeout = 120
+		is_good = yes
+		cancel_trigger = { NOT = { ORI_controls_minsk = yes } }
+		cancel_effect = {
+			set_country_flag = ORI_defend_minsk_done
+			add_timed_idea = { idea = ORI_lost_minsk days = 90 }
+		}
+		timeout_effect = {
+			set_country_flag = ORI_defend_minsk_done
+			add_timed_idea = { idea = ORI_held_minsk days = 120 }
+		}
+	}
+
 
 	# ----- inne -----
 	ORI_war_wooden_bunkers = {

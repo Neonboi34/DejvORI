@@ -2,7 +2,7 @@
  # eventy drzewek frakcji polskiej wojny domowej (events/POL_cw_trees_events.txt)
 
  POL_cw_tree.1.t: "Warsaw Knocks on the Door"
- POL_cw_tree.1.d: "A delegation from [FROM.GetName] arrived in Białystok this morning by train, which was only an hour late. They want to join the Anti-Dejvonia Front. They brought soldiers, factories and a social media team that already made three videos about how cool our alliance would be.\n\nThe ministers are not sure. Warsaw is big, loud and expensive. But Dejvonia is bigger, louder and much more dangerous."
+ POL_cw_tree.1.d: "A delegation from [FROM.GetName] arrived in Bialystok this morning by train, which was only an hour late. They want to join the Anti-Dejvonia Front. They brought soldiers, factories and a social media team that already made three videos about how cool our alliance would be.\n\nThe ministers are not sure. Warsaw is big, loud and expensive. But Dejvonia is bigger, louder and much more dangerous."
  POL_cw_tree.1.a: "Welcome to the Front"
  POL_cw_tree.1.b: "We have enough problems"
 
@@ -32,5 +32,5 @@
  POL_cw_tree.6.c: "Not yet, we are still filling out forms"
 
  POL_cw_tree.7.t: "The Little Brother"
- POL_cw_tree.7.d: "[FROM.GetName] accepted our proposal, but not the way we hoped. Bobsuki will be a protected state of Tarnów, not an equal partner. The flag was redesigned. The beaver on it got smaller.\n\nStill, the beavers and badgers are together now, and the rivers are safe."
+ POL_cw_tree.7.d: "[FROM.GetName] accepted our proposal, but not the way we hoped. Bobsuki will be a protected state of Tarnow, not an equal partner. The flag was redesigned. The beaver on it got smaller.\n\nStill, the beavers and badgers are together now, and the rivers are safe."
  POL_cw_tree.7.a: "Better than nothing"

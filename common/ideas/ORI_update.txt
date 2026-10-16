@@ -189,7 +189,91 @@ ideas = {
 				army_morale_factor = 0.05
 			}
 		}
+		ORI_held_lomza = {
+			picture = generic_army_war_college
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.05
+				land_reinforce_rate = 0.02
+			}
+		}
+		ORI_held_choroszcz = {
+			picture = generic_pp_unity_bonus
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				army_org_factor = 0.05
+			}
+		}
+		# kontratak na DEJ (event ORI_war.2 i fokusy ORI_counter_*); AI-modyfikatory znoszą defensywne idee ORI
+		ORI_counteroffensive = {
+			picture = generic_morale_bonus
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				offence = 0.05
+				ai_focus_aggressive_factor = 15
+				ai_focus_defense_factor = -1
+				ai_badass_factor = 1.5
+			}
+		}
+		ORI_counter_momentum = {
+			picture = generic_morale_bonus
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.10
+				breakthrough_factor = 0.10
+			}
+		}
+		ORI_counter_buses = {
+			picture = generic_army_war_college
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = 0.10
+				supply_consumption_factor = -0.10
+			}
+		}
+		ORI_counter_road_to_olecko = {
+			picture = generic_manpower_bonus
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.10
+				army_org_factor = 0.05
+				war_support_factor = 0.05
+			}
+		}
 		# misje „utrzymaj region”: porażka
+		ORI_lost_lomza = {
+			picture = generic_economic_crisis
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = -0.05
+				war_support_factor = -0.03
+			}
+		}
+		ORI_lost_choroszcz = {
+			picture = generic_economic_crisis
+			allowed = { original_tag = ORI }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.05
+				army_org_factor = -0.05
+			}
+		}
 		ORI_lost_rypin = {
 			picture = generic_economic_crisis
 			allowed = { original_tag = ORI }

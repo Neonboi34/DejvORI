@@ -1,5 +1,5 @@
 ﻿l_english:
- # Białoruś pod Oritopią (BLS_occupation_*)
+ # Bialorus pod Oritopia (BLS_occupation_*)
  BLS_occ_unrest_modifier: "Belarusian Unrest"
  BLS_occ_unrest_modifier_desc: "Belarus belongs to us on the map. In the heads of the Belarusians it belongs to whoever posted last on Telegram. The lower our influence, the worse it gets."
  BLS_occ_cores_lost_tt: "The Belarusian states are §Rno longer our cores§! while our influence in Belarus stays below §Y50%§!."
@@ -16,6 +16,6 @@
  BLS_occ.3.a: "Let Minsk go. We are a democracy, apparently."
  BLS_occ.3.b: "Send in the milk trucks!"
  BLS_occ.4.t: "Belarus Is Back Online"
- BLS_occ.4.d: "After months of protests the Oritopian administration has packed its milk trucks and left Minsk. The Belarusian republic has been restored, with a new flag, an old anthem and a government that spends most of its time answering phone calls from Moscow and Białystok at the same time.\n\nThe struggle for Belarus starts again from the beginning, except now everybody knows how it ends."
+ BLS_occ.4.d: "After months of protests the Oritopian administration has packed its milk trucks and left Minsk. The Belarusian republic has been restored, with a new flag, an old anthem and a government that spends most of its time answering phone calls from Moscow and Bialystok at the same time.\n\nThe struggle for Belarus starts again from the beginning, except now everybody knows how it ends."
  BLS_occ.4.a: "Another country, another flag."
  BLS_occ.4.b: "This is so OriOver."

@@ -515,6 +515,12 @@ focus_tree = {
 		completion_reward = {
 			air_experience = 70
 			# było fighter_equipment_0 (system sprzed BBA), teraz płatowiec BBA
+			# ORI nie miało technologii lotniczych, więc wariant nic nie dawał
+			set_technology = {
+				iw_small_airframe = 1
+				engines_1 = 1
+				aa_lmg = 1
+			}
 			create_equipment_variant = {
 				name = "samocholot"
 				type = small_plane_airframe_0
@@ -523,7 +529,7 @@ focus_tree = {
 					engine_type_slot = engine_1_1x
 					special_type_slot_1 = empty
 				}
-				obsolete = yes
+				#obsolete = yes # wyłączone: przestarzały wariant nie pojawia się w produkcji
 			}
 			add_equipment_to_stockpile = {
 				type = small_plane_airframe_0
@@ -2149,6 +2155,73 @@ focus_tree = {
 				value = -0.05
 				tooltip_side = ORI_bop_left_side
 			}
+			custom_effect_tooltip = ORI_counter_soon_tt
+			hidden_effect = { country_event = { id = ORI_war.2 days = 120 } } # kontratak na DEJ
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+	# kontratak na Dejvonię: odblokowuje event ORI_war.2 (120 dni po ORI_focus_58)
+	focus = {
+		id = ORI_counter_operation_lipowa
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = ORI_focus_58 }
+		allow_branch = { has_country_flag = ORI_counteroffensive_unlocked }
+		x = 18
+		y = 13
+		cost = 5
+		available = {
+			country_exists = DEJ
+			has_war_with = DEJ
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			army_experience = 20
+			add_timed_idea = { idea = ORI_counter_momentum days = 180 }
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+	focus = {
+		id = ORI_counter_every_bus
+		icon = GFX_goal_generic_army_motorized
+		prerequisite = { focus = ORI_focus_58 }
+		allow_branch = { has_country_flag = ORI_counteroffensive_unlocked }
+		x = 20
+		y = 13
+		cost = 5
+		available = {
+			country_exists = DEJ
+			has_war_with = DEJ
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 150 }
+			add_timed_idea = { idea = ORI_counter_buses days = 180 }
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+	focus = {
+		id = ORI_counter_road_to_olecko
+		icon = GFX_goal_generic_attack_allies
+		prerequisite = { focus = ORI_focus_58 }
+		allow_branch = { has_country_flag = ORI_counteroffensive_unlocked }
+		x = 22
+		y = 13
+		cost = 5
+		available = {
+			country_exists = DEJ
+			has_war_with = DEJ
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_war_support = 0.10
+			add_timed_idea = { idea = ORI_counter_road_to_olecko days = 180 }
 		}
 		ai_will_do = {
 			base = 1000
@@ -2289,7 +2362,10 @@ focus_tree = {
 			custom_effect_tooltip = ORI_mood_center_tt
 			ORI_mood_toward_center = yes
 		}
-		ai_will_do = { base = 20 }
+		ai_will_do = {
+			base = 70 # było mniej, AI w ogóle nie brało serwerowni
+			modifier = { factor = 0.3 has_war = yes } # w wojnie ważniejsze fokusy
+		}
 	}
 
 	focus = {
@@ -2320,7 +2396,10 @@ focus_tree = {
 			ORI_greenhouse_update = yes
 			custom_effect_tooltip = ORI_greenhouse_tt
 		}
-		ai_will_do = { base = 15 }
+		ai_will_do = {
+			base = 70 # było mniej, AI w ogóle nie brało serwerowni
+			modifier = { factor = 0.3 has_war = yes } # w wojnie ważniejsze fokusy
+		}
 	}
 
 	focus = {

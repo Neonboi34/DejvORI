@@ -57,6 +57,19 @@ ORI_controls_augustow = {
 ORI_controls_minsk = {
 	206 = { is_controlled_by_ROOT_or_ally = yes }
 }
+# Łomża i Choroszcz leżą w jednym stanie 1101, więc po prowincji
+ORI_controls_lomza = {
+	OR = {
+		controls_province = 11329
+		any_allied_country = { controls_province = 11329 }
+	}
+}
+ORI_controls_choroszcz = {
+	OR = {
+		controls_province = 11274
+		any_allied_country = { controls_province = 11274 }
+	}
+}
 
 # walka o Białoruś jeszcze trwa
 BLS_struggle_open = {

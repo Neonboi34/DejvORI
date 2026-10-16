@@ -18,7 +18,7 @@
 	}
 }
 division_template = {
-	name = "Dywizja Piechoty Górskiej"			# 21st, 22nd Infantry Divisions
+	name = "Dywizja Piechoty Gorskiej"			# 21st, 22nd Infantry Divisions
 	division_names_group = POL_MNT_01
 
 	regiments = {
@@ -37,7 +37,7 @@ division_template = {
 	}
 }
 division_template = {
-	name = "Brygada Piechoty Górskiej"			# Mixed units of regular and KOP mountain troops
+	name = "Brygada Piechoty Gorskiej"			# Mixed units of regular and KOP mountain troops
 	division_names_group = POL_MNT_01
 	regiments = {
 		mountaineers = { x = 0 y = 0 }
@@ -139,7 +139,7 @@ units = {
 		division_template = "Dywizja Piechoty"
 		start_experience_factor = 0.2
 	}
-	# Grupa Operacyjna Wschód (CO: Boltuc) #
+	# Grupa Operacyjna Wschod (CO: Boltuc) #
 	division= {	# "4 Dywizja Piechoty"
 		division_name = {
 			is_name_ordered = yes
@@ -158,7 +158,7 @@ units = {
 		division_template = "Dywizja Piechoty"
 		start_experience_factor = 0.3
 	}
-	# Dowództwo Operacyjne Czersk (CO: Grzmot-Skotnicki) #
+	# Dowodztwo Operacyjne Czersk (CO: Grzmot-Skotnicki) #
 	division= {	# "Pomorska B.K."
 		division_name = {
 			is_name_ordered = yes
@@ -252,7 +252,7 @@ units = {
 
 	}
 
-	### Armia Lódz (CO: Rommel) ###	
+	### Armia Lodz (CO: Rommel) ###	
 	division= {	# "2 Dywizja Piechoty"
 		division_name = {
 			is_name_ordered = yes
@@ -311,7 +311,7 @@ units = {
 		start_experience_factor = 0.2
 	}
 
-	### Armia Kraków (CO: Szylling) ###	
+	### Armia Krakow (CO: Szylling) ###	
 	division= {	# "6 Dywizja Piechoty"
 		division_name = {
 			is_name_ordered = yes
@@ -377,19 +377,19 @@ units = {
 
 	}
 	# Grupa Operacyjna Bielsko (CO: Wager) #
-	division= {	# "21 Dywizja Piechoty Górskiej"
+	division= {	# "21 Dywizja Piechoty Gorskiej"
 		division_name = {
 			is_name_ordered = yes
 			name_order = 21
 		}
 		location = 9551
-		division_template = "Dywizja Piechoty Górskiej"
+		division_template = "Dywizja Piechoty Gorskiej"
 		start_experience_factor = 0.3
 	}
 	division= {	
-		name = "1 Brygada Piechoty Górskiej"
+		name = "1 Brygada Piechoty Gorskiej"
 		location = 9551
-		division_template = "Brygada Piechoty Górskiej"
+		division_template = "Brygada Piechoty Gorskiej"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.7
 
@@ -397,17 +397,17 @@ units = {
 	
 	### Armia Karpaty (CO: Szylling) ###	
 	division= {	
-		name = "2 Brygada Piechoty Górskiej"
+		name = "2 Brygada Piechoty Gorskiej"
 		location = 417
-		division_template = "Brygada Piechoty Górskiej"
+		division_template = "Brygada Piechoty Gorskiej"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.7
 
 	}
 	division= {	
-		name = "3 Brygada Piechoty Górskiej"
+		name = "3 Brygada Piechoty Gorskiej"
 		location = 3410
-		division_template = "Brygada Piechoty Górskiej"
+		division_template = "Brygada Piechoty Gorskiej"
 		start_experience_factor = 0.2
 		start_equipment_factor = 0.7
 
@@ -444,7 +444,7 @@ units = {
 		division_template = "Dywizja Piechoty"
 		start_experience_factor = 0.3
 	}
-	division= {	# "Nowogródzka B.K."
+	division= {	# "Nowogrodzka B.K."
 		division_name = {
 			is_name_ordered = yes
 			name_order = 104
@@ -530,7 +530,7 @@ units = {
 		force_equipment_variants = { light_tank_chassis_0 = { owner = "POL" creator = "POL" version_name = "7TP jw" } }
 
 	}
-	# Grupa Operacyjna Pólnocna (CO: Sadowski) #
+	# Grupa Operacyjna Polnocna (CO: Sadowski) #
 	division= {	# "13 Dywizja Piechoty"
 		division_name = {
 			is_name_ordered = yes
@@ -580,7 +580,7 @@ units = {
 		start_experience_factor = 0.2
 	}
 	# Grupa Operacyjna Poludniowa (CO: Sadowski) #
-	division= {	# "3 Dywizja Piechoty Legionów"
+	division= {	# "3 Dywizja Piechoty Legionow"
 		division_name = {
 			is_name_ordered = yes
 			name_order = 3
@@ -651,13 +651,13 @@ units = {
 		start_experience_factor = 0.2
 	}
 	## Grupa Operacyjna Tarnow (CO: )  ##	
-	division= {	# "22 Dywizja Piechoty Górskiej"
+	division= {	# "22 Dywizja Piechoty Gorskiej"
 		division_name = {
 			is_name_ordered = yes
 			name_order = 22
 		}
 		location = 400
-		division_template = "Dywizja Piechoty Górskiej"
+		division_template = "Dywizja Piechoty Gorskiej"
 		start_experience_factor = 0.3
 	}
 	division= {	# "38 Dywizja Piechoty Rezerwy"		# Reserve Division (low experience, poor equipment)
@@ -672,7 +672,7 @@ units = {
 
 	}
 	## Grupa Operacyjna Wyszkow (CO: Kowalski)  ##	
-	division= {	# "1 DP Legionów im. Pilsudskiego"
+	division= {	# "1 DP Legionow im. Pilsudskiego"
 		division_name = {
 			is_name_ordered = yes
 			name_order = 1

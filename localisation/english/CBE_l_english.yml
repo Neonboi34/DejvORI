@@ -11,7 +11,7 @@
  CBE_quiet_sysadmin: "The Quiet Administrator"
  CBE_quiet_sysadmin_desc: "Never raises the voice. Never needs to."
  CBE_came_home: "Came Home"
- CBE_came_home_desc: "Sat on the bench in Kraków. Did not check the uptime."
+ CBE_came_home_desc: "Sat on the bench in Krakow. Did not check the uptime."
 
  # idee
  CBE_steam_and_fibre: "Steam and Fibre"
@@ -47,7 +47,7 @@
  CBE_obwarzanek_rations: "Obwarzanek Rations"
  CBE_obwarzanek_rations_desc: "Close, but no. Still the best we have."
  CBE_visa_denied: "Visa Denied"
- CBE_visa_denied_desc: "The consulate of Kraków has rejected the application of a certain quiet administrator. The nation is offended on Entropia's behalf. Entropia is not offended. Entropia is fine. Everything is fine."
+ CBE_visa_denied_desc: "The consulate of Krakow has rejected the application of a certain quiet administrator. The nation is offended on Entropia's behalf. Entropia is not offended. Entropia is fine. Everything is fine."
  CBE_home_at_last: "Home at Last"
  CBE_home_at_last_desc: "Some things do not need to be conquered. They just need to be visited."
  CBE_open_source_diplomacy_idea: "Open Source Diplomacy"
@@ -61,11 +61,11 @@
 
  # modyfikatory
  CBE_uptime_modifier: "National Uptime"
- CBE_krakow_exchange: "Cultural exchange with Kraków"
+ CBE_krakow_exchange: "Cultural exchange with Krakow"
  CBE_left_on_read: "Left on read"
  CBE_free_software: "Free as in freedom"
 
- # bonusy do badań
+ # bonusy do badan
  CBE_mirror_servers: "Mirror Servers in Siberia"
  CBE_mirror_servers_2: "Mirror Servers in Siberia"
  CBE_overclock: "Overclock the Academy"
@@ -74,7 +74,7 @@
  CBE_dragon_of_wawel: "The Dragon of Wawel Initiative"
  CBE_mass_assault_ping: "Mass Assault, Low Ping"
 
- # zagrożenia
+ # zagrozenia
  CBE_threat_advisors: "CyberEntropian advisors in Kyiv"
  CBE_threat_lend_lease: "CyberEntropian steam artillery in Ukraine"
 
@@ -84,7 +84,7 @@
  CBE_ESCALATION_CATEGORY: "The Galician Problem"
  CBE_ESCALATION_CATEGORY_desc: "Ukraine wants the whole country back. Our friends in Kyiv are not ready. Every step up the ladder helps them more, costs more and makes the world more nervous. Entropia would much rather de-escalate. The last step is not a war. It is a §YSpecial Network Operation§!.\n\nCurrent escalation level: §Y[?CBE_escalation|0]/5§!\n\nActions are unlocked by the focus §YThe Galician Problem§!."
  CBE_TRIM_CATEGORY: "Messages from Trim"
- CBE_TRIM_CATEGORY_desc: "A contact from Kraków who signs every message with a single word. Trim knows what happens in Kraków. Trim knows what happens in Białystok. Trim never says how.\n\nReports received: §Y[?CBE_trim_reports|0]§!\n\nActions are unlocked by the focus §YA Message from Trim§!."
+ CBE_TRIM_CATEGORY_desc: "A contact from Krakow who signs every message with a single word. Trim knows what happens in Krakow. Trim knows what happens in Bialystok. Trim never says how.\n\nReports received: §Y[?CBE_trim_reports|0]§!\n\nActions are unlocked by the focus §YA Message from Trim§!."
 
  # GUI repozytorium
  CBE_REPO_TITLE: "REPOSITORY OF REPUBLICS"
@@ -178,22 +178,22 @@
  CBE_esc_can_deescalate_tt: "Escalation is between level §Y1§! and §Y4§!"
 
  # decyzje: Trim
- CBE_trim_krakow_report: "Ask Trim about Kraków"
+ CBE_trim_krakow_report: "Ask Trim about Krakow"
  CBE_trim_krakow_report_desc: "What is happening on Grodzka street? Who is arguing in the city council? Is the milk bar still open? Trim always knows."
- CBE_trim_bialystok_report: "Ask Trim about Białystok"
+ CBE_trim_bialystok_report: "Ask Trim about Bialystok"
  CBE_trim_bialystok_report_desc: "The Oritopian government leaks like an old samovar. Trim collects the drops."
  CBE_trim_who_are_you: "Ask Trim Who He Is"
  CBE_trim_who_are_you_desc: "After all these reports, it is time for one personal question."
  CBE_trim_bialystok_belarus_tt: "Trim reveals Oritopian plans in Belarus:\nCyberian influence in Belarus: §G+3%§!\nOritopian influence in Belarus: §R-3%§!"
  CBE_trim_reports_3_tt: "Received at least §Y3§! reports from Trim"
 
- # decyzja: Białoruś
+ # decyzja: Bialorus
  SOV_telegram_disinformation: "Telegram Disinformation Wave"
  SOV_telegram_disinformation_desc: "Four hundred channels, one message: Oritopia wants to steal your potatoes."
  SOV_telegram_disinformation_tt: "Cyberian influence in Belarus: §G+5%§!\nOritopian influence: §R-3%§!\nBelarusian influence: §R-2%§!"
  CBE_telegram_req_tt: "Oritopian influence in Belarus is at least §Y3%§! and Belarusian at least §Y2%§!"
 
- # tooltipy fokusów
+ # tooltipy fokusow
  CBE_uptime_doctrine_tt: "Unlocks the §YNational Uptime§! counter. Every month without a crash adds §G+4%§! uptime (up to 100%).\nAt 100% uptime: §G+10%§! stability and §G+20%§! political power gain.\nAbove 30% uptime there is a small monthly chance of a §RKernel Panic§!."
  CBE_mandatory_backups_tt: "The chance of a §RKernel Panic§! is halved."
  CBE_uptime_plus_10_tt: "National uptime: §G+10%§!"
@@ -217,14 +217,14 @@
  CBE_unlock_merge_tt: "Unlocks the §YMerge Upstream§! decisions: subjects with high Control and low Dissent can be annexed."
  CBE_belarus_plus_5_from_bls_tt: "Cyberian influence in Belarus: §G+5%§!\nBelarusian influence: §R-5%§!"
  CBE_belarus_plus_5_from_ori_tt: "Cyberian influence in Belarus: §G+5%§!\nOritopian influence: §R-5%§!"
- CBE_unlock_bialystok_reports_tt: "Unlocks the decision §YAsk Trim about Białystok§!."
- CBE_cultural_exchange_tt: "§YKraków§! will receive our offer of a cultural exchange."
- CBE_pull_request_tt: "§YKraków§! will review our pull request. It may accept it and join the realm as a subject."
- CBE_krakow_chaos_tt: "§YKraków§! is at war or has stability below §Y30%§!"
- CBE_home_req_tt: "We control §YKraków§!, or its owner is our subject"
+ CBE_unlock_bialystok_reports_tt: "Unlocks the decision §YAsk Trim about Bialystok§!."
+ CBE_cultural_exchange_tt: "§YKrakow§! will receive our offer of a cultural exchange."
+ CBE_pull_request_tt: "§YKrakow§! will review our pull request. It may accept it and join the realm as a subject."
+ CBE_krakow_chaos_tt: "§YKrakow§! is at war or has stability below §Y30%§!"
+ CBE_home_req_tt: "We control §YKrakow§!, or its owner is our subject"
  CBE_unlock_trim_tt: "Unlocks the §YMessages from Trim§! decisions."
 
- # tooltipy eventów
+ # tooltipy eventow
  CBE_uptime_reset_tt: "National uptime drops to §R0%§!."
  CBE_uptime_half_tt: "National uptime is §Rhalved§!."
  CBE_uptime_minus_30_tt: "National uptime: §R-30%§!"
@@ -240,7 +240,7 @@
 
  # ===== eventy =====
  CBE.1.t: "Welcome to CyberEntropia"
- CBE.1.d: "From Smolensk to Vladivostok, the boilers hiss and the routers blink. CyberEntropia is the largest network ever built by humanity, and also the largest country, which is mostly a coincidence. Its capital Moscow runs on steam turbines bolted to fibre optic backbones, its ministries run on scripts nobody dares to touch, and its people run on tea and stubbornness.\n\nAt the centre of it all sits Entropia: calm, polite, always helpful, and absolutely impossible to read. Entropia does not like chaos, does not like noise and does not like questions about the past. Entropia likes stability, uptime and, according to one leaked browser history, old photos of Kraków.\n\nThe kernel is unpatched. The republics are restless. The cursor blinks."
+ CBE.1.d: "From Smolensk to Vladivostok, the boilers hiss and the routers blink. CyberEntropia is the largest network ever built by humanity, and also the largest country, which is mostly a coincidence. Its capital Moscow runs on steam turbines bolted to fibre optic backbones, its ministries run on scripts nobody dares to touch, and its people run on tea and stubbornness.\n\nAt the centre of it all sits Entropia: calm, polite, always helpful, and absolutely impossible to read. Entropia does not like chaos, does not like noise and does not like questions about the past. Entropia likes stability, uptime and, according to one leaked browser history, old photos of Krakow.\n\nThe kernel is unpatched. The republics are restless. The cursor blinks."
  CBE.1.a: "sudo apt update"
 
  CBE.2.t: "Kernel Panic!"
@@ -266,33 +266,33 @@
  CBE.10.b: "Print the photo. Hang it in every ministry."
 
  CBE.11.t: "Purpose of Visit: Tourism"
- CBE.11.d: "The application form of the Kraków consulate is twelve pages long, available only as a scanned PDF and has a question that no ruler of an empire wants to answer: 'Have you ever been involved in governing a foreign state?'\n\nThe Ministry of Foreign Affairs suggests applying under a fake name. Jan Kowalski is very popular. Entropia stared at the form for a long time and then asked for a pen."
+ CBE.11.d: "The application form of the Krakow consulate is twelve pages long, available only as a scanned PDF and has a question that no ruler of an empire wants to answer: 'Have you ever been involved in governing a foreign state?'\n\nThe Ministry of Foreign Affairs suggests applying under a fake name. Jan Kowalski is very popular. Entropia stared at the form for a long time and then asked for a pen."
  CBE.11.a: "Apply honestly. Check the box."
  CBE.11.b: "Jan Kowalski. Software engineer. Likes pierogi."
 
  CBE.12.t: "Visa Approved"
- CBE.12.d: "Three days. No guards, no motorcade, no press. A person in a grey hoodie got off the night train at Kraków Główny, bought an obwarzanek from the stand by the Planty and walked to the Old Market Square. Nobody recognised them. A pigeon stole half of the obwarzanek.\n\nOn the third day, the grey hoodie sat for an hour on a bench by an old apartment block, looked at the windows on the fourth floor and took the night train home. Back in Moscow, the uptime counter had not moved at all. Entropia smiled for the first time in four years."
+ CBE.12.d: "Three days. No guards, no motorcade, no press. A person in a grey hoodie got off the night train at Krakow Glowny, bought an obwarzanek from the stand by the Planty and walked to the Old Market Square. Nobody recognised them. A pigeon stole half of the obwarzanek.\n\nOn the third day, the grey hoodie sat for an hour on a bench by an old apartment block, looked at the windows on the fourth floor and took the night train home. Back in Moscow, the uptime counter had not moved at all. Entropia smiled for the first time in four years."
  CBE.12.a: "The pigeon will be forgiven."
 
  CBE.13.t: "Visa Denied"
- CBE.13.d: "The consulate of Kraków has rejected the application. The official reason: 'insufficient proof of ties to the country of residence'. The person who controls a sixth of the world's land mass has insufficient ties to it.\n\nState television is furious. Talk shows call it a provocation. Several generals offered to 'appeal the decision in person'. Entropia read the letter twice, folded it neatly, put it in a drawer and went back to work. The wallpaper stays."
+ CBE.13.d: "The consulate of Krakow has rejected the application. The official reason: 'insufficient proof of ties to the country of residence'. The person who controls a sixth of the world's land mass has insufficient ties to it.\n\nState television is furious. Talk shows call it a provocation. Several generals offered to 'appeal the decision in person'. Entropia read the letter twice, folded it neatly, put it in a drawer and went back to work. The wallpaper stays."
  CBE.13.a: "It is fine. Everything is fine."
 
  CBE.20.t: "A Message from Nowhere"
- CBE.20.d: "The message arrived at 2:07 in the morning on a channel that officially does not exist. It was encrypted with an old, almost forgotten key that only a few people in the world could know.\n\n'Hi. Long time. Milk bar on Grodzka is still open, they changed the pierogi recipe, it is worse. Białystok is planning something with Belarus again, they talk too loud in cafes. If you ever want to know more, you know how to reach me. - Trim'\n\nOur intelligence service has no file on anyone called Trim. Entropia read the message, said nothing and made tea. Then a second cup."
+ CBE.20.d: "The message arrived at 2:07 in the morning on a channel that officially does not exist. It was encrypted with an old, almost forgotten key that only a few people in the world could know.\n\n'Hi. Long time. Milk bar on Grodzka is still open, they changed the pierogi recipe, it is worse. Bialystok is planning something with Belarus again, they talk too loud in cafes. If you ever want to know more, you know how to reach me. - Trim'\n\nOur intelligence service has no file on anyone called Trim. Entropia read the message, said nothing and made tea. Then a second cup."
  CBE.20.a: "Reply. With the old key."
  CBE.20.b: "Forward it to the security service first."
 
  CBE.21.t: "Trim Writes Again"
- CBE.21.d: "'Got your message. Glad you are still alive. Here is what I can do: Kraków, I can tell you everything. Who argues with whom, what the city council plans, which trams are broken. Białystok, I have a few friends there, they talk. I do not want money. I want you to stay the same person you were back home. Deal? - T.'\n\nAttached: a perfect map of the Kraków city council, a list of every Oritopian minister's favourite café and a photo of a cat sitting on a laptop. The cat is not explained."
+ CBE.21.d: "'Got your message. Glad you are still alive. Here is what I can do: Krakow, I can tell you everything. Who argues with whom, what the city council plans, which trams are broken. Bialystok, I have a few friends there, they talk. I do not want money. I want you to stay the same person you were back home. Deal? - T.'\n\nAttached: a perfect map of the Krakow city council, a list of every Oritopian minister's favourite café and a photo of a cat sitting on a laptop. The cat is not explained."
  CBE.21.a: "Deal."
 
- CBE.22.t: "Gossip from Kraków"
- CBE.22.d: "Trim's latest report arrived with the usual mix of intelligence and nonsense. The Kraków city council argued for three hours about a new tram line and then voted for a new parking lot. Someone painted a dragon on the Grunwald monument and nobody has removed it. The zapiekanka stand on Nowy Square raised prices again.\n\nAt the end, one line: 'Also, the bench is still there. - T.'"
+ CBE.22.t: "Gossip from Krakow"
+ CBE.22.d: "Trim's latest report arrived with the usual mix of intelligence and nonsense. The Krakow city council argued for three hours about a new tram line and then voted for a new parking lot. Someone painted a dragon on the Grunwald monument and nobody has removed it. The zapiekanka stand on Nowy Square raised prices again.\n\nAt the end, one line: 'Also, the bench is still there. - T.'"
  CBE.22.a: "Note it all down. Especially the bench."
 
  CBE.23.t: "Who Are You, Trim?"
- CBE.23.d: "Entropia finally sent the question. Just three words. The answer came after two days of silence.\n\n'Does it matter? I am just a guy from Kraków. Same as you.\n\nDo not look for me. I will keep writing. - T.'\n\nEntropia read it once, closed the laptop and sat in the dark office for a very long time."
+ CBE.23.d: "Entropia finally sent the question. Just three words. The answer came after two days of silence.\n\n'Does it matter? I am just a guy from Krakow. Same as you.\n\nDo not look for me. I will keep writing. - T.'\n\nEntropia read it once, closed the laptop and sat in the dark office for a very long time."
  CBE.23.a: "...same as me?"
  CBE.23.b: "Fine. Keep your secrets. Keep writing."
 
@@ -302,24 +302,24 @@
  CBE.30.b: "Leave it on read."
 
  CBE.31.t: "A Pull Request from Moscow"
- CBE.31.d: "The most unusual diplomatic note in the history of Kraków. CyberEntropia does not threaten, does not demand and does not mass troops on any border. It sends a pull request: 'Merge Kraków into the realm (optional, please review)'.\n\nAttached: full documentation, a changelog, a promise of autonomy, cheap steam heating for every apartment and a guarantee that the Cloth Hall will never become a data center. The city council has never read a pull request before. It is surprisingly convincing."
+ CBE.31.d: "The most unusual diplomatic note in the history of Krakow. CyberEntropia does not threaten, does not demand and does not mass troops on any border. It sends a pull request: 'Merge Krakow into the realm (optional, please review)'.\n\nAttached: full documentation, a changelog, a promise of autonomy, cheap steam heating for every apartment and a guarantee that the Cloth Hall will never become a data center. The city council has never read a pull request before. It is surprisingly convincing."
  CBE.31.a: "Approve and merge."
  CBE.31.b: "Close the pull request. Won't fix."
 
- CBE.32.t: "Kraków Says Yes"
- CBE.32.d: "Kraków has accepted the cultural exchange. Our steampunk ballet will perform in the Słowacki Theatre, and a group of Kraków street musicians is already on the train to Moscow with an accordion and a lot of opinions. Entropia read the reply twice and then asked the staff to find a decent obwarzanek recipe. Again."
+ CBE.32.t: "Krakow Says Yes"
+ CBE.32.d: "Krakow has accepted the cultural exchange. Our steampunk ballet will perform in the Slowacki Theatre, and a group of Krakow street musicians is already on the train to Moscow with an accordion and a lot of opinions. Entropia read the reply twice and then asked the staff to find a decent obwarzanek recipe. Again."
  CBE.32.a: "Good. Very good."
 
  CBE.33.t: "Left on Read"
- CBE.33.d: "Kraków has not replied. The message shows two blue ticks. They read it. They just did not answer. State television calls it a diplomatic insult. Entropia calls it 'understandable' and goes back to work, but the staff noticed that the wallpaper was minimised for the rest of the day."
+ CBE.33.d: "Krakow has not replied. The message shows two blue ticks. They read it. They just did not answer. State television calls it a diplomatic insult. Entropia calls it 'understandable' and goes back to work, but the staff noticed that the wallpaper was minimised for the rest of the day."
  CBE.33.a: "Their loss."
 
  CBE.34.t: "Pull Request Merged"
- CBE.34.d: "Kraków has accepted. The city keeps its council, its trams and its dragon, but from today it runs on our steam and our software. In the Kremlin, the staff found Entropia standing by the window with a cup of tea that had gone cold an hour ago. Nobody said anything. Somebody quietly made a new cup."
+ CBE.34.d: "Krakow has accepted. The city keeps its council, its trams and its dragon, but from today it runs on our steam and our software. In the Kremlin, the staff found Entropia standing by the window with a cup of tea that had gone cold an hour ago. Nobody said anything. Somebody quietly made a new cup."
  CBE.34.a: "Welcome home."
 
  CBE.35.t: "Pull Request Closed"
- CBE.35.d: "Kraków has closed the pull request with the label 'won't fix'. The city council released a statement saying that they appreciate the documentation, but they would prefer to stay a separate repository. Entropia read the statement, nodded and archived the branch. Not deleted. Archived."
+ CBE.35.d: "Krakow has closed the pull request with the label 'won't fix'. The city council released a statement saying that they appreciate the documentation, but they would prefer to stay a separate repository. Entropia read the statement, nodded and archived the branch. Not deleted. Archived."
  CBE.35.a: "Archive the branch. Do not delete it."
 
  CBE.40.t: "Hard Fork in Kyiv"
@@ -355,7 +355,7 @@
  CBE_news.1.b: "Another satisfied customer."
 
  CBE_news.2.t: "Minsk Accepts the Terms of Service"
- CBE_news.2.d: "The Belarusian Cyber Republic has accepted the Terms of Service of CyberEntropia and is now its subject. The signing ceremony was held in Minsk and included a traditional exchange of gifts: a bag of potatoes from Belarus and a small steam boiler from Moscow.\n\nIn Białystok, the Oritopian government called an emergency meeting. The meeting is still going."
+ CBE_news.2.d: "The Belarusian Cyber Republic has accepted the Terms of Service of CyberEntropia and is now its subject. The signing ceremony was held in Minsk and included a traditional exchange of gifts: a bag of potatoes from Belarus and a small steam boiler from Moscow.\n\nIn Bialystok, the Oritopian government called an emergency meeting. The meeting is still going."
  CBE_news.2.a: "Its OriOver for Belarus..."
  CBE_news.2.b: "The potatoes are ours."
 
@@ -372,8 +372,8 @@
  CBE_news.5.a: "Technical support. Sure."
  CBE_news.5.b: "We know exactly who they are."
 
- CBE_news.6.t: "Entropia in Kraków"
- CBE_news.6.d: "Photos from Kraków show the ruler of CyberEntropia sitting alone on a bench by an old apartment block, eating an obwarzanek. No guards are visible. No speech was given. No flag was raised.\n\nAccording to witnesses, Entropia stayed for an hour, fed a pigeon, said hello to an old neighbour and then left. Analysts across Europe are trying to understand the political meaning of this. There probably isn't one."
+ CBE_news.6.t: "Entropia in Krakow"
+ CBE_news.6.d: "Photos from Krakow show the ruler of CyberEntropia sitting alone on a bench by an old apartment block, eating an obwarzanek. No guards are visible. No speech was given. No flag was raised.\n\nAccording to witnesses, Entropia stayed for an hour, fed a pigeon, said hello to an old neighbour and then left. Analysts across Europe are trying to understand the political meaning of this. There probably isn't one."
  CBE_news.6.a: "Some people just want to go home."
 
  CBE_news.7.t: "Special Network Operation Begins"
@@ -406,7 +406,7 @@
  CBE.71.a: "Sign it. Five years of updates is five years of updates."
  CBE.71.b: "We will stay on our own distribution, thank you."
 
- # ===== losowe eventy o wpływy na Białorusi (2026-10-16) =====
+ # ===== losowe eventy o wplywy na Bialorusi (2026-10-16) =====
  CBE_bel_2_bls_tt: "Cyberian influence in Belarus: §Gup to +2%§! (taken from Belarus)"
  CBE_bel_3_bls_tt: "Cyberian influence in Belarus: §Gup to +3%§! (taken from Belarus)"
  CBE_bel_4_bls_tt: "Cyberian influence in Belarus: §Gup to +4%§! (taken from Belarus)"
@@ -441,7 +441,7 @@
  CBE_bel.6.a: "Express deep solidarity with the potatoes of Belarus."
  CBE_bel.6.b: "Say nothing and enjoy the show."
 
- # ===== notatki z testów (2026-10-16): wsparcie z daleka, Lwów, czołgi =====
+ # ===== notatki z testow (2026-10-16): wsparcie z daleka, Lwow, czolgi =====
  CBE_PROXY_CATEGORY: "Remote Assistance"
  CBE_PROXY_CATEGORY_desc: "Entropia does not fight other people's wars. Entropia ships them updates. Rifles, artillery, support equipment and advisors can be sent to:\n- the §YBaltic states§! while they are at war with §YDejvonia§!,\n- §YSerbia§! in its war with Yugoslavia,\n- the side we back in the §YBalkan war§! and in the §YRomanian war§!.\n\nPick a side with the decisions below. The choice can be changed every 180 days."
  CBE_pick_side_balkans: "Back Someone in the Balkans"
@@ -458,7 +458,7 @@
  CBE_proxy_advisors_desc: "Polite men with laptops. They are definitely not officers. They just give orders like officers."
  CBE_lviv_to_kyiv: "Hand Lviv to Kyiv"
  CBE_lviv_to_kyiv_desc: "We hold Lviv. Kyiv wants Lviv. Entropia hates owning things that need patching every morning, so the city goes to the Kyiv branch, together with the coffee, the cobblestones and the Galicians."
- CBE_lviv_to_kyiv_tt: "Every state of the Lviv region (§YLwów§!, §YStanisławów§!, §YJarosław§!, §YHrubieszów§!) that we own and fully control is given to §Y[UKS.GetName]§!, which gets cores there."
+ CBE_lviv_to_kyiv_tt: "Every state of the Lviv region (§YLwow§!, §YStanislawow§!, §YJaroslaw§!, §YHrubieszow§!) that we own and fully control is given to §Y[UKS.GetName]§!, which gets cores there."
  CBE_lviv_repo_tt: "Control over §Y[UKS.GetName]§!: §G+10%§!\nDissent in §Y[UKS.GetName]§!: §G-10%§!"
  CBE_side_MAC_tt: "From now on our support packages can be sent to §Y[MAC.GetName]§!."
  CBE_side_BUL_tt: "From now on our support packages can be sent to §Y[BUL.GetName]§!."

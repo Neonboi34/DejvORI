@@ -1,0 +1,115 @@
+# Update Oritopii: tabelka obrony miast w kategorii ORI_war
+
+defined_text = {
+	name = ORI_city_status_suwalki
+	text = {
+		trigger = { ORI_controls_suwalki = yes }
+		localization_key = ORI_city_defended
+	}
+	text = {
+		localization_key = ORI_city_lost
+	}
+}
+
+defined_text = {
+	name = ORI_city_status_rypin
+	text = {
+		trigger = { ORI_controls_rypin = yes }
+		localization_key = ORI_city_defended
+	}
+	text = {
+		localization_key = ORI_city_lost
+	}
+}
+
+defined_text = {
+	name = ORI_city_status_augustow
+	text = {
+		trigger = { ORI_controls_augustow = yes }
+		localization_key = ORI_city_defended
+	}
+	text = {
+		localization_key = ORI_city_lost
+	}
+}
+
+defined_text = {
+	name = ORI_city_status_bialystok
+	text = {
+		trigger = { ORI_controls_bialystok = yes }
+		localization_key = ORI_city_defended
+	}
+	text = {
+		localization_key = ORI_city_lost
+	}
+}
+
+defined_text = {
+	name = ORI_city_status_lomza
+	text = {
+		trigger = { ORI_controls_lomza = yes }
+		localization_key = ORI_city_defended
+	}
+	text = {
+		localization_key = ORI_city_lost
+	}
+}
+
+defined_text = {
+	name = ORI_city_status_choroszcz
+	text = {
+		trigger = { ORI_controls_choroszcz = yes }
+		localization_key = ORI_city_defended
+	}
+	text = {
+		localization_key = ORI_city_lost
+	}
+}
+
+defined_text = {
+	name = ORI_city_status_minsk
+	text = {
+		trigger = { ORI_controls_minsk = yes }
+		localization_key = ORI_city_defended
+	}
+	text = {
+		localization_key = ORI_city_lost
+	}
+}
+
+# ile z 7 miast jest w naszych rękach
+defined_text = {
+	name = ORI_cities_defended_count
+	text = {
+		trigger = { count_triggers = { amount = 7 ORI_controls_suwalki = yes ORI_controls_rypin = yes ORI_controls_augustow = yes ORI_controls_bialystok = yes ORI_controls_lomza = yes ORI_controls_choroszcz = yes ORI_controls_minsk = yes } }
+		localization_key = ORI_cities_defended_7
+	}
+	text = {
+		trigger = { count_triggers = { amount = 6 ORI_controls_suwalki = yes ORI_controls_rypin = yes ORI_controls_augustow = yes ORI_controls_bialystok = yes ORI_controls_lomza = yes ORI_controls_choroszcz = yes ORI_controls_minsk = yes } }
+		localization_key = ORI_cities_defended_6
+	}
+	text = {
+		trigger = { count_triggers = { amount = 5 ORI_controls_suwalki = yes ORI_controls_rypin = yes ORI_controls_augustow = yes ORI_controls_bialystok = yes ORI_controls_lomza = yes ORI_controls_choroszcz = yes ORI_controls_minsk = yes } }
+		localization_key = ORI_cities_defended_5
+	}
+	text = {
+		trigger = { count_triggers = { amount = 4 ORI_controls_suwalki = yes ORI_controls_rypin = yes ORI_controls_augustow = yes ORI_controls_bialystok = yes ORI_controls_lomza = yes ORI_controls_choroszcz = yes ORI_controls_minsk = yes } }
+		localization_key = ORI_cities_defended_4
+	}
+	text = {
+		trigger = { count_triggers = { amount = 3 ORI_controls_suwalki = yes ORI_controls_rypin = yes ORI_controls_augustow = yes ORI_controls_bialystok = yes ORI_controls_lomza = yes ORI_controls_choroszcz = yes ORI_controls_minsk = yes } }
+		localization_key = ORI_cities_defended_3
+	}
+	text = {
+		trigger = { count_triggers = { amount = 2 ORI_controls_suwalki = yes ORI_controls_rypin = yes ORI_controls_augustow = yes ORI_controls_bialystok = yes ORI_controls_lomza = yes ORI_controls_choroszcz = yes ORI_controls_minsk = yes } }
+		localization_key = ORI_cities_defended_2
+	}
+	text = {
+		trigger = { count_triggers = { amount = 1 ORI_controls_suwalki = yes ORI_controls_rypin = yes ORI_controls_augustow = yes ORI_controls_bialystok = yes ORI_controls_lomza = yes ORI_controls_choroszcz = yes ORI_controls_minsk = yes } }
+		localization_key = ORI_cities_defended_1
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = ORI_cities_defended_0
+	}
+}

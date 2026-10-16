@@ -597,6 +597,30 @@ country_event = {
 	}
 }
 
+# 120 dni po ORI_focus_58: koniec samej obrony, AI przechodzi do kontrataku, odblokowuje 3 fokusy
+country_event = {
+	id = ORI_war.2
+	title = ORI_war.2.t
+	desc = ORI_war.2.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	trigger = {
+		country_exists = DEJ
+		has_war_with = DEJ
+	}
+
+	option = {
+		name = ORI_war.2.a
+		set_country_flag = ORI_counteroffensive_unlocked
+		set_country_flag = ORI_counteroffensive_active
+		mark_focus_tree_layout_dirty = yes
+		custom_effect_tooltip = ORI_counter_unlocked_tt
+		add_timed_idea = { idea = ORI_counteroffensive days = 365 }
+		add_war_support = 0.05
+		ai_chance = { base = 100 }
+	}
+}
+
 # =====================================================================
 # FRONT (zaproszenia)
 # =====================================================================

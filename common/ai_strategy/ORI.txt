@@ -132,6 +132,7 @@ ORI_careful_with_DEJ = {
 	}
 
 	enable = {
+		NOT = { has_country_flag = ORI_counteroffensive_active }
 		ORI = {
 			is_ally_with = RYP
 			is_ally_with = SUW
@@ -139,6 +140,7 @@ ORI_careful_with_DEJ = {
 	}
 	abort = {
 		OR = {
+			has_country_flag = ORI_counteroffensive_active # po ORI_counter.1
 			NOT = { is_ally_with = RYP }
 			NOT = { is_ally_with = SUW }
 		}
@@ -181,6 +183,7 @@ ORI_full_defense_vs_DEJ = {
 		original_tag = ORI
 	}
 	enable = {
+		NOT = { has_country_flag = ORI_counteroffensive_active } # po ORI_counter.1 atak zamiast obrony
 		country_exists = DEJ
 		has_war_with = DEJ
 	}

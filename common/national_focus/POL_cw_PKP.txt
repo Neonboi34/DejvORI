@@ -502,6 +502,10 @@ focus_tree = {
 		add_political_power = 100
 		add_stability = 0.05
 		custom_effect_tooltip = PKP_dip_trans_komi_express_tt
+		if = {
+			limit = { has_idea = POL_cw_ruined_politics }
+			remove_ideas = POL_cw_ruined_politics
+		}
 		}
 
 		ai_will_do = {
@@ -688,6 +692,10 @@ focus_tree = {
 				instant_build = yes
 			}
 		}
+		if = {
+			limit = { has_idea = POL_cw_ruined_economy }
+			remove_ideas = POL_cw_ruined_economy
+		}
 		}
 
 		ai_will_do = {
@@ -810,6 +818,10 @@ focus_tree = {
 		completion_reward = {
 		add_ideas = PKP_mil_idea
 		army_experience = 20
+		if = {
+			limit = { has_idea = POL_cw_ruined_army }
+			remove_ideas = POL_cw_ruined_army
+		}
 		}
 
 		ai_will_do = {

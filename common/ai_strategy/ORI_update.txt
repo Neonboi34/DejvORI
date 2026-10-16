@@ -33,21 +33,21 @@ ORI_defend_all_podlasie = {
 # trwa misja „utrzymaj region”: więcej wojska właśnie tam
 ORI_hold_mission_rypin = {
 	allowed = { original_tag = ORI }
-	enable = { has_decision = ORI_hold_rypin }
+	enable = { has_active_mission = ORI_defend_rypin }
 	abort_when_not_enabled = yes
 	ai_strategy = { type = front_unit_request state = 1097 value = 80 }
 	ai_strategy = { type = force_defend_ally_borders id = RYP value = 100 }
 }
 ORI_hold_mission_suwalki = {
 	allowed = { original_tag = ORI }
-	enable = { has_decision = ORI_hold_suwalki }
+	enable = { has_active_mission = ORI_defend_suwalki }
 	abort_when_not_enabled = yes
 	ai_strategy = { type = front_unit_request state = 1090 value = 80 }
 	ai_strategy = { type = force_defend_ally_borders id = SUW value = 100 }
 }
 ORI_hold_mission_bialystok = {
 	allowed = { original_tag = ORI }
-	enable = { has_decision = ORI_hold_bialystok }
+	enable = { has_active_mission = ORI_defend_bialystok }
 	abort_when_not_enabled = yes
 	ai_strategy = { type = front_unit_request state = 97 value = 80 }
 	ai_strategy = {
@@ -59,15 +59,60 @@ ORI_hold_mission_bialystok = {
 }
 ORI_hold_mission_augustow = {
 	allowed = { original_tag = ORI }
-	enable = { has_decision = ORI_hold_augustow }
+	enable = { has_active_mission = ORI_defend_augustow }
 	abort_when_not_enabled = yes
 	ai_strategy = { type = front_unit_request state = 1089 value = 80 }
 }
 ORI_hold_mission_minsk = {
 	allowed = { original_tag = ORI }
-	enable = { has_decision = ORI_hold_minsk }
+	enable = { has_active_mission = ORI_defend_minsk }
 	abort_when_not_enabled = yes
 	ai_strategy = { type = front_unit_request state = 206 value = 80 }
+}
+
+ORI_hold_mission_lomza = {
+	allowed = { original_tag = ORI }
+	enable = { has_active_mission = ORI_defend_lomza }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = front_unit_request state = 1101 value = 60 }
+}
+ORI_hold_mission_choroszcz = {
+	allowed = { original_tag = ORI }
+	enable = { has_active_mission = ORI_defend_choroszcz }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = front_unit_request state = 1101 value = 60 }
+}
+
+# kontratak po evencie ORI_counter.1 (120 dni po ORI_focus_58): koniec obrony, pełne natarcie na DEJ
+ORI_counteroffensive_vs_DEJ = {
+	allowed = { original_tag = ORI }
+	enable = {
+		has_country_flag = ORI_counteroffensive_active
+		country_exists = DEJ
+		has_war_with = DEJ
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = DEJ
+		country_trigger = {
+			OR = {
+				is_subject_of = DEJ
+				is_in_faction_with = DEJ
+			}
+		}
+		ratio = 0
+		priority = 1500
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = { type = front_unit_request tag = DEJ value = 150 }
+	ai_strategy = { type = invade id = DEJ value = 400 }
+	ai_strategy = { type = conquer id = DEJ value = 400 }
+	ai_strategy = { type = antagonize id = DEJ value = 200 }
 }
 
 # Rypin i Suwałki: trzymać się Oritopii, bronić się przed Dejvonią
