@@ -7,6 +7,9 @@ add_namespace = ORI_bel
 add_namespace = BLS_indep
 add_namespace = RYP_astra
 add_namespace = SUW_baku
+add_namespace = ORI_warn
+add_namespace = ORI_fox
+add_namespace = ORI_lore
 
 # =====================================================================
 # KAMPANIA WYBORCZA
@@ -925,5 +928,178 @@ news_event = {
 
 	option = {
 		name = BLS_indep.1.a
+	}
+}
+
+# =====================================================================
+# FOX, LORE I OSTRZEŻENIE DLA DEJVONII (sesja 8)
+# =====================================================================
+
+# Dejvonia widzi, że ORI szykuje cel wojenny (select_effect ORI_focus_17, tylko informacja)
+country_event = {
+	id = ORI_warn.1
+	title = ORI_warn.1.t
+	desc = ORI_warn.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ORI_warn.1.a
+	}
+}
+
+# 1. kampania: Fox ma dramę z Komi, więc pomaga Ori
+country_event = {
+	id = ORI_fox.1
+	title = ORI_fox.1.t
+	desc = ORI_fox.1.d
+	picture = GFX_report_event_generic_research_lab
+	is_triggered_only = yes
+	trigger = { ORI_campaign_running = yes }
+
+	option = {
+		name = ORI_fox.1.a
+		set_country_flag = ORI_fox_helped_ori
+		add_power_balance_value = { id = ORI_political_balance value = -0.06 tooltip_side = ORI_bop_left_side }
+		ai_chance = { base = 70 modifier = { factor = 0.3 has_country_flag = choosed_haj } }
+	}
+	option = {
+		name = ORI_fox.1.b
+		add_political_power = -25
+		add_power_balance_value = { id = ORI_political_balance value = -0.02 tooltip_side = ORI_bop_left_side }
+		ai_chance = { base = 30 modifier = { factor = 3 has_country_flag = choosed_haj } }
+	}
+}
+
+# 2. kampania: Fox pogodził się z Komi i może zmienić stronę
+country_event = {
+	id = ORI_fox.2
+	title = ORI_fox.2.t
+	desc = ORI_fox.2.d
+	picture = GFX_report_event_generic_research_lab
+	is_triggered_only = yes
+	trigger = { ORI_campaign_running = yes }
+
+	option = {
+		name = ORI_fox.2.a
+		trigger = { has_country_flag = choosed_ori }
+		add_political_power = -50
+		set_country_flag = ORI_fox_helped_ori
+		add_power_balance_value = { id = ORI_political_balance value = -0.04 tooltip_side = ORI_bop_left_side }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = ORI_fox.2.c
+		trigger = { has_country_flag = choosed_haj }
+		add_political_power = -50
+		set_country_flag = ORI_fox_with_komi
+		add_power_balance_value = { id = ORI_political_balance value = 0.04 tooltip_side = ORI_bop_right_side }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = ORI_fox.2.b
+		random_list = {
+			50 = {
+				set_country_flag = ORI_fox_helped_ori
+				add_power_balance_value = { id = ORI_political_balance value = -0.04 tooltip_side = ORI_bop_left_side }
+			}
+			50 = {
+				set_country_flag = ORI_fox_with_komi
+				add_power_balance_value = { id = ORI_political_balance value = 0.06 tooltip_side = ORI_bop_right_side }
+			}
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+# pluszak Soyuz (z ORI_call_maksymilian)
+country_event = {
+	id = ORI_lore.1
+	title = ORI_lore.1.t
+	desc = ORI_lore.1.d
+	picture = GFX_report_event_generic_dancing
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_lore.1.a
+		add_power_balance_value = { id = ORI_political_balance value = 0.02 tooltip_side = ORI_bop_right_side }
+		if = {
+			limit = { country_exists = SUW }
+			SUW = { add_opinion_modifier = { target = ORI modifier = small_increase } }
+		}
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = ORI_lore.1.b
+		add_political_power = -10
+		add_stability = 0.02
+		ai_chance = { base = 50 }
+	}
+}
+
+# Krupniki (z ORI_krupniki_never_again)
+country_event = {
+	id = ORI_lore.2
+	title = ORI_lore.2.t
+	desc = ORI_lore.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_lore.2.a
+		add_stability = 0.05
+		add_to_variable = { ORI_mood = -15 }
+		custom_effect_tooltip = ORI_mood_serious_tt
+		ORI_update_mood = yes
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = ORI_lore.2.b
+		add_war_support = 0.03
+		add_to_variable = { ORI_mood = 15 }
+		custom_effect_tooltip = ORI_mood_palm_tt
+		ORI_update_mood = yes
+		ai_chance = { base = 40 }
+	}
+}
+
+# maraton Yakuzy
+country_event = {
+	id = ORI_mood.7
+	title = ORI_mood.7.t
+	desc = ORI_mood.7.d
+	picture = GFX_report_event_generic_dancing
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_mood.7.a
+		add_to_variable = { ORI_mood = 15 }
+		custom_effect_tooltip = ORI_mood_palm_tt
+		ORI_update_mood = yes
+		add_political_power = 20
+	}
+	option = {
+		name = ORI_mood.7.b
+		add_to_variable = { ORI_mood = -10 }
+		custom_effect_tooltip = ORI_mood_serious_tt
+		ORI_update_mood = yes
+		add_stability = 0.01
+	}
+}
+
+# Wielkie Prawo Pokoju Haudenosaunee
+country_event = {
+	id = ORI_mood.8
+	title = ORI_mood.8.t
+	desc = ORI_mood.8.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_mood.8.a
+		ORI_mood_toward_center = yes
+		custom_effect_tooltip = ORI_mood_center_tt
+		add_stability = 0.02
 	}
 }

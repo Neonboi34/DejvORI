@@ -63,6 +63,15 @@ ORI_push_rival_medium = {
 ORI_start_campaign = {
 	set_country_flag = ORI_campaign_active
 	add_to_variable = { ORI_campaigns = 1 }
+	# Fox: w 1. kampanii pomaga Ori (drama z Komi), w 2. może zmienić stronę
+	if = {
+		limit = { check_variable = { ORI_campaigns = 1 } }
+		country_event = { id = ORI_fox.1 days = 10 }
+	}
+	else_if = {
+		limit = { check_variable = { ORI_campaigns = 2 } }
+		country_event = { id = ORI_fox.2 days = 10 }
+	}
 	hidden_effect = {
 		# losowe eventy kampanii mogą wrócić w nowej kampanii
 		clr_country_flag = ORI_ce_20
@@ -435,6 +444,8 @@ ORI_monthly_random_events = {
 				10 = { country_event = { id = ORI_mood.4 days = 3 } }
 				10 = { country_event = { id = ORI_mood.5 days = 3 } }
 				10 = { country_event = { id = ORI_mood.6 days = 3 } }
+				10 = { country_event = { id = ORI_mood.7 days = 3 } }
+				10 = { country_event = { id = ORI_mood.8 days = 3 } }
 			}
 		}
 		88 = { }

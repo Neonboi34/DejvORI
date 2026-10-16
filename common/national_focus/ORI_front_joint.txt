@@ -1,11 +1,11 @@
 # Wspólne drzewko Anti-Dejvonian Front (ORI, SUW, RYP, WSC), wzór: Habsburgowie z Götterdämmerung
-# Pojawia się po fladze ORI_front_tree_unlocked (ORI założyła frakcję). Fokus robi jeden kraj, dostają wszyscy z frontu.
+# Widoczne od startu, fokusy dostępne, gdy ORI prowadzi frakcję (ORI_front_joint_available). Fokus robi jeden kraj, dostają wszyscy z frontu.
 # Drzewka dołączają przez shared_focus = ADF_charter (05_ORI, 05_RYP, SUW, POL_cw_WSC).
 
 joint_focus = {
 	id = ADF_charter
 	icon = GFX_goal_generic_major_alliance
-	allow_branch = { has_global_flag = ORI_front_tree_unlocked }
+	# allow_branch = { has_global_flag = ORI_front_tree_unlocked } # drzewko ma być zawsze widoczne
 	x = 0
 	y = 0
 	offset = { x = 37 y = 0 trigger = { has_focus_tree = oritopia_focus } }
