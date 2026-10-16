@@ -159,12 +159,13 @@ completion_reward = {
 		prerequisite = { focus = DEJ_focus_32 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-			available = {
-			NOT = {
-			country_exists = NSP
-			country_exists = NSE
-			}
-		}
+		available = { always = no } # kończy go event NSP_invasion.4 po wygranej z NSP
+		#	available = {
+		#	NOT = {
+		#	country_exists = NSP
+		#	country_exists = NSE
+		#	}
+		#}
 
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus DEJ_focus_33"
@@ -179,7 +180,7 @@ completion_reward = {
 	focus = {
 		id = Dejv_Idea
 		icon = GFX_focus_generic_reduce_unneccessary_expenditure
-		x = 8
+		x = 18
 		y = 2
 		cost = 5
 		prerequisite = { focus = NSP_is_no_more }
@@ -213,7 +214,7 @@ completion_reward = {
 	focus = {
 		id = Dejv_Methods
 		icon = GFX_focus_focus_fra_maquis
-		x = 19
+		x = 29
 		y = 2
 		cost = 5
 		prerequisite = { focus = NSP_is_no_more }
@@ -250,7 +251,7 @@ completion_reward = {
 	focus = {
 		id = NSP_is_no_more
 		icon = GFX_focus_SWE_neither_death_nor_dishonor
-		x = 14
+		x = 24
 		y = 0
 		cost = 700
 		mutually_exclusive = { focus = DEJ_alt1 }
@@ -274,7 +275,7 @@ completion_reward = {
 	focus = {
 		id = DEJ_focus_37
 		icon = GFX_focus_generic_tank_air_support
-		x = 10
+		x = 20
 		y = 3
 		cost = 5
 		prerequisite = { focus = Dejv_Idea }
@@ -337,7 +338,7 @@ completion_reward = {
 	focus = {
 		id = DEJ_focus_38
 		icon = GFX_focus_generic_stockpile_currency
-		x = 8
+		x = 18
 		y = 3
 		cost = 5
 		prerequisite = { focus = Dejv_Idea }
@@ -393,7 +394,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_39
 		icon = GFX_focus_generic_uranium_extraction
-		x = 6
+		x = 16
 		y = 3
 		cost = 5
 		prerequisite = { focus = Dejv_Idea }
@@ -441,7 +442,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_40
 		icon = GFX_focus_generic_little_entente
-		x = 18
+		x = 28
 		y = 3
 		cost = 5
 		prerequisite = { focus = Dejv_Methods }
@@ -475,7 +476,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_41
 		icon = GFX_focus_generic_little_entente
-		x = 20
+		x = 30
 		y = 3
 		cost = 5
 		prerequisite = { focus = Dejv_Methods }
@@ -509,7 +510,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_42
 		icon = GFX_goal_fortify_the_westwall
-		x = 18
+		x = 28
 		y = 4
 		cost = 5
 		prerequisite = { focus = DEJ_focus_40 }
@@ -567,7 +568,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_43
 		icon = GFX_goal_demand_sudetenland
-		x = 20
+		x = 30
 		y = 4
 		cost = 5
 		prerequisite = { focus = DEJ_focus_41 }
@@ -603,7 +604,7 @@ add_resource = {
 		id = No_more_Szczypiorks
 		icon = GFX_focus_SIA_sideline_disloyal_officers
 		available = { has_country_flag = baltic_pacified }
-		x = 22
+		x = 32
 		y = 4
 		cost = 4
 		prerequisite = { focus = DEJ_focus_41 }
@@ -623,7 +624,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_45
 		icon = GFX_focus_generic_tank_production
-		x = 10
+		x = 20
 		y = 4
 		cost = 5
 		prerequisite = { focus = DEJ_focus_37 }
@@ -679,7 +680,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_46
 		icon = GFX_SOV_reverse_the_collectivization_process_ccp_2d_sov_compatibility
-		x = 8
+		x = 18
 		y = 4
 		cost = 5
 		prerequisite = { focus = DEJ_focus_38 }
@@ -717,7 +718,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_47
 		icon = GFX_focus_generic_public_works
-		x = 6
+		x = 16
 		y = 4
 		cost = 5
 		prerequisite = { focus = DEJ_focus_39 }
@@ -889,7 +890,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_48
 		icon = GFX_SOV_oil_production_ccp_2d_sov_compatibility
-		x = 12
+		x = 22
 		y = 3
 		cost = 1
 		mutually_exclusive = { focus = DEJ_focus_50 focus = DEJ_focus_49 }
@@ -959,7 +960,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_49
 		icon = GFX_focus_ETH_adopt_the_lira
-		x = 16
+		x = 26
 		y = 3
 		cost = 1
 		mutually_exclusive = { focus = DEJ_focus_48 focus = DEJ_focus_50 }
@@ -990,7 +991,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_50
 		icon = GFX_goal_generic_neutrality_focus
-		x = 14
+		x = 24
 		y = 3
 		cost = 1
 		mutually_exclusive = { focus = DEJ_focus_48 focus = DEJ_focus_49 }
@@ -1016,7 +1017,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_51
 		icon = GFX_focus_generic_jungle_training
-		x = 15
+		x = 25
 		y = 4
 		cost = 3
 		mutually_exclusive = { focus = DEJ_focus_53 }
@@ -1037,7 +1038,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_52
 		icon = GFX_focus_generic_forest_brothers
-		x = 14
+		x = 24
 		y = 5
 		cost = 7
 		will_lead_to_war_with = LIT
@@ -1119,7 +1120,7 @@ completion_reward = {
 	focus = {
 		id = DEJ_focus_53
 		icon = GFX_focus_SWI_issue_war_bonds
-		x = 13
+		x = 23
 		y = 4
 		cost = 3
 		mutually_exclusive = { focus = DEJ_focus_51 }
@@ -1139,7 +1140,7 @@ completion_reward = {
 	focus = {
 		id = DEJ_focus_54
 		icon = GFX_focus_generic_army_doctrines_2
-		x = 19
+		x = 29
 		y = 5
 		cost = 5
 		prerequisite = { focus = DEJ_focus_42 focus = DEJ_focus_43 }
@@ -1158,7 +1159,7 @@ completion_reward = {
 	focus = {
 		id = DEJ_focus_55
 		icon = GFX_focus_IRQ_attempted_assasination_of_sidqi
-		x = 16
+		x = 26
 		y = 10
 		cost = 2
 		prerequisite = { focus = DEJ_focus_62 focus = DEJ_focus_69 }
@@ -1180,7 +1181,7 @@ completion_reward = {
 	focus = {
 		id = DEJ_focus_56
 		icon = GFX_goal_generic_more_territorial_claims
-		x = 14
+		x = 24
 		y = 7
 		cost = 2
 		prerequisite = { focus = DEJ_focus_68 }
@@ -1224,7 +1225,7 @@ completion_reward = {
 	focus = {
 		id = DEJ_focus_57
 		icon = GFX_goal_generic_propaganda
-		x = 13
+		x = 23
 		y = 9
 		cost = 2
 		prerequisite = { focus = DEJ_focus_58 }
@@ -1242,7 +1243,7 @@ completion_reward = {
 	focus = {
 		id = DEJ_focus_58
 		icon = GFX_focus_generic_befriend_sweden
-		x = 13
+		x = 23
 		y = 8
 		cost = 5
 		prerequisite = { focus = DEJ_focus_56 }
@@ -1260,7 +1261,7 @@ completion_reward = {
 	focus = {
 		id = DEJ_focus_59
 		icon = GFX_focus_NORDIC_mon_research
-		x = 10
+		x = 20
 		y = 8
 		cost = 5
 		prerequisite = { focus = DEJ_focus_56 }
@@ -1278,7 +1279,7 @@ completion_reward = {
 	focus = {
 		id = DEJ_focus_60
 		icon = GFX_focus_AUS_frontmiliz_focus
-		x = 18
+		x = 28
 		y = 8
 		cost = 5
 		prerequisite = { focus = DEJ_focus_56 }
@@ -1296,7 +1297,7 @@ completion_reward = {
 	focus = {
 		id = DEJ_focus_61
 		icon = GFX_focus_CHL_enlarge_the_textile_industries
-		x = 11
+		x = 21
 		y = 9
 		cost = 2
 		prerequisite = { focus = DEJ_focus_59 }
@@ -1337,7 +1338,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_62
 		icon = GFX_focus_generic_public_meetings
-		x = 15
+		x = 25
 		y = 9
 		cost = 2
 		prerequisite = { focus = DEJ_focus_66 }
@@ -1356,7 +1357,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_63
 		icon = GFX_focus_PER_strengthen_the_tudeh
-		x = 12
+		x = 22
 		y = 10
 		cost = 2
 		prerequisite = { focus = DEJ_focus_57 focus = DEJ_focus_61 }
@@ -1378,7 +1379,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_64
 		icon = GFX_goal_generic_cavalry
-		x = 19
+		x = 29
 		y = 9
 		cost = 2
 		prerequisite = { focus = DEJ_focus_60 }
@@ -1396,7 +1397,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_65
 		icon = GFX_focus_generic_money_for_equipment
-		x = 14
+		x = 24
 		y = 10
 		cost = 2
 		prerequisite = { focus = DEJ_focus_57 focus = DEJ_focus_62 }
@@ -1418,7 +1419,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_66
 		icon = GFX_goal_generic_territory_or_war
-		x = 15
+		x = 25
 		y = 8
 		cost = 5
 		prerequisite = { focus = DEJ_focus_56 }
@@ -1436,7 +1437,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_67
 		icon = GFX_focus_generic_italy_propaganda
-		x = 18
+		x = 28
 		y = 10
 		cost = 2
 		prerequisite = { focus = DEJ_focus_64 }
@@ -1455,7 +1456,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_68
 		icon = GFX_focus_POL_belarus_army
-		x = 14
+		x = 24
 		y = 6
 		cost = 5
 		prerequisite = { focus = DEJ_focus_52 }
@@ -1532,7 +1533,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_69
 		icon = GFX_focus_generic_soldier_salute
-		x = 17
+		x = 27
 		y = 9
 		cost = 2
 		prerequisite = { focus = DEJ_focus_60 }
@@ -1550,7 +1551,7 @@ add_resource = {
 	focus = {
 		id = Dejv_Dreams
 		icon = GFX_goal_generic_attack_allies
-		x = 14
+		x = 24
 		y = 2
 		cost = 5
 		prerequisite = { focus = NSP_is_no_more }
@@ -1576,7 +1577,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_72
 		icon = GFX_focus_mex_privatisation
-		x = 8
+		x = 18
 		y = 5
 		cost = 5
 		prerequisite = { focus = DEJ_focus_45 }
@@ -1616,7 +1617,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_73
 		icon = GFX_focus_generic_price_controls
-		x = 10
+		x = 20
 		y = 10
 		cost = 2
 		prerequisite = { focus = DEJ_focus_74 }
@@ -1636,7 +1637,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_74
 		icon = GFX_focus_CONGO_gold_and_diamonds
-		x = 9
+		x = 19
 		y = 9
 		cost = 2
 		prerequisite = { focus = DEJ_focus_59 }
@@ -1654,7 +1655,7 @@ add_resource = {
 	focus = {
 		id = DEJ_focus_75
 		icon = GFX_focus_PER_communist_afghanistan_intervention
-		x = 14
+		x = 24
 		y = 11
 		cost = 7
 		available = {
@@ -1675,6 +1676,7 @@ add_resource = {
 
 		completion_reward = {
 			add_threat = 10
+			set_global_flag = rospuda_war_declared # start wojny nad Rospudą, wynik sprawdza event rospuda_war.1
 			add_timed_idea = {
             idea = DEJ_war
             days = 30
@@ -1703,7 +1705,7 @@ add_resource = {
 		focus = {
 		id = DEJ_focus_76
 		icon = GFX_focus_ETH_invite_italian_settlers
-		x = 28
+		x = 38
 		y = 1
 		cost = 3
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1723,7 +1725,7 @@ add_resource = {
 		id = DEJ_focus_77
 		icon = GFX_focus_PHI_battalion_combat_teams
 		prerequisite = { focus = DEJ_focus_76 }
-		x = 25
+		x = 35
 		y = 2
 		cost = 2
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1756,7 +1758,7 @@ add_resource = {
 		id = DEJ_focus_78
 		icon = GFX_focus_PHI_declare_military_emergency
 		prerequisite = { focus = DEJ_focus_76 }
-		x = 27
+		x = 37
 		y = 2
 		cost = 2
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1775,7 +1777,7 @@ add_resource = {
 		id = DEJ_focus_79
 		icon = GFX_focus_PER_stage_mass_protests
 		prerequisite = { focus = DEJ_focus_76 }
-		x = 29
+		x = 39
 		y = 2
 		cost = 3
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1796,7 +1798,7 @@ add_resource = {
 		prerequisite = { focus = DEJ_focus_79 }
 		mutually_exclusive = { focus = DEJ_focus_82 }
 		available = { 763 = { compliance > 35	} }
-		x = 31
+		x = 41
 		y = 3
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1820,12 +1822,13 @@ add_resource = {
 		icon = GFX_focus_RAJ_i_am_death
 		prerequisite = { focus = DEJ_focus_77 }
 		prerequisite = { focus = DEJ_focus_78 }
-		x = 26
+		x = 36
 		y = 3
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
+			custom_effect_tooltip = DEJ_focus_81_tt
 		}
 
 		ai_will_do = {
@@ -1839,7 +1842,7 @@ add_resource = {
 		prerequisite = { focus = DEJ_focus_76 }
 		mutually_exclusive = { focus = DEJ_focus_80 }
 		available = { 763 = { compliance > 35	} }
-		x = 28
+		x = 38
 		y = 3
 		cost = 7
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1867,7 +1870,7 @@ add_resource = {
 		id = DEJ_focus_83
 		icon = GFX_focus_FIN_keepers_of_the_baltic_countries
 		prerequisite = { focus = DEJ_focus_82 focus = DEJ_focus_80 }
-		x = 30
+		x = 40
 		y = 4
 		cost = 7
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1960,7 +1963,7 @@ add_resource = {
 		has_country_flag = DEJ_stability2_done
 		has_country_flag = DEJ_stability3_done
 		}
-		x = 28
+		x = 38
 		y = 4
 		cost = 8
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1978,7 +1981,7 @@ add_resource = {
 		id = DEJ_focus_85
 		icon = GFX_focus_POL_riot_of_37
 		prerequisite = { focus = DEJ_focus_86 }
-		x = 23
+		x = 33
 		y = 9
 		cost = 2
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1997,7 +2000,7 @@ add_resource = {
 		icon = GFX_focus_GER_factories_for_resources
 		prerequisite = { focus = DEJ_focus_87 }
 		available = { has_country_flag = choosed_urban }
-		x = 24
+		x = 34
 		y = 8
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2029,7 +2032,7 @@ add_resource = {
 					focus = {
 		id = DEJ_focus_87
 		icon = GFX_focus_GER_customs_union
-		x = 26
+		x = 36
 		y = 7
 		cost = 7
 		available = {	has_idea = DEJ_eco has_idea = DEJ_eco2 num_of_civilian_factories > 20	}
@@ -2052,7 +2055,7 @@ add_resource = {
 		icon = GFX_focus_INS_import_lumber
 		prerequisite = { focus = DEJ_focus_87 }
 		available = { has_country_flag = choosed_farm }
-		x = 28
+		x = 38
 		y = 8
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2071,7 +2074,7 @@ add_resource = {
 		id = DEJ_focus_89
 		icon = GFX_focus_GER_integrated_economies
 		prerequisite = { focus = DEJ_focus_86 }
-		x = 25
+		x = 35
 		y = 9
 		cost = 7
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2157,7 +2160,7 @@ add_resource = {
 		icon = GFX_focus_PRC_rural_region_development
 		prerequisite = { focus = DEJ_focus_88 }
 		prerequisite = { focus = DEJ_focus_91 }
-		x = 27
+		x = 37
 		y = 9
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2177,7 +2180,7 @@ add_resource = {
 		icon = GFX_focus_GER_the_peoples_victory
 		prerequisite = { focus = DEJ_focus_87 }
 		available = { has_country_flag = choosed_farm }
-		x = 30
+		x = 40
 		y = 8
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2204,7 +2207,7 @@ add_resource = {
 		prerequisite = { focus = DEJ_focus_96 }
 		prerequisite = { focus = DEJ_focus_97 }
 		mutually_exclusive = { focus = DEJ_focus_93 }
-		x = 28
+		x = 38
 		y = 10
 		cost = 10
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2224,7 +2227,7 @@ add_resource = {
 		prerequisite = { focus = DEJ_focus_85 }
 		prerequisite = { focus = DEJ_focus_89 }
 		mutually_exclusive = { focus = DEJ_focus_92 }
-		x = 26
+		x = 36
 		y = 10
 		cost = 15
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2365,7 +2368,7 @@ add_resource = {
 		available = { has_country_flag = baltic_pacified }
 		prerequisite = { focus = DEJ_focus_83 }
 		mutually_exclusive = { focus = DEJ_focus_95 }
-		x = 29
+		x = 39
 		y = 5
 		cost = 2
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2387,7 +2390,7 @@ add_resource = {
 		available = {
 			always = no
 		}
-		x = 31
+		x = 41
 		y = 5
 		cost = 2
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2407,7 +2410,7 @@ add_resource = {
 		icon = GFX_focus_GER_autarky_ambitions
 		prerequisite = { focus = DEJ_focus_88 }
 		prerequisite = { focus = DEJ_focus_91 }
-		x = 29
+		x = 39
 		y = 9
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2428,7 +2431,7 @@ add_resource = {
 		icon = GFX_focus_ITA_italian_irredentism
 		prerequisite = { focus = DEJ_focus_88 }
 		prerequisite = { focus = DEJ_focus_91 }
-		x = 31
+		x = 41
 		y = 9
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2508,7 +2511,7 @@ add_resource = {
 		available = {
 		has_war_with = ORI
 		}
-		x = 14
+		x = 24
 		y = 12
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2529,7 +2532,7 @@ add_resource = {
 		available = {
 		has_war_with = ORI
 		}
-		x = 12
+		x = 22
 		y = 13
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2550,7 +2553,7 @@ add_resource = {
 		available = {
 		has_war_with = ORI
 		}
-		x = 14
+		x = 24
 		y = 13
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2571,7 +2574,7 @@ add_resource = {
 		available = {
 		has_war_with = ORI
 		}
-		x = 16
+		x = 26
 		y = 13
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2589,7 +2592,7 @@ add_resource = {
 		id = DEJ_focus_105
 		icon = GFX_SOV_romanov_reconstruction_ccp_2d_sov_compatibility
 		prerequisite = { focus =  DEJ_focus_76 focus =  DEJ_focus_114 }
-		x = 33
+		x = 43
 		y = 3
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2610,7 +2613,7 @@ add_resource = {
 		icon = GFX_focus_AFG_scavenging
 		prerequisite = { focus =  DEJ_focus_80 }
 		prerequisite = { focus =  DEJ_focus_105 }
-		x = 32
+		x = 42
 		y = 4
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2646,7 +2649,7 @@ add_resource = {
 			1108 = { compliance > 50	}
 			1087 = { compliance > 50	}
 			}
-		x = 33
+		x = 43
 		y = 5
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2673,7 +2676,7 @@ add_resource = {
 		id = DEJ_focus_108
 		icon = GFX_focus_CHI_promote_national_currency
 		prerequisite = { focus =  DEJ_focus_114 }
-		x = 35
+		x = 45
 		y = 2
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2696,7 +2699,7 @@ add_resource = {
 		id = DEJ_focus_109
 		icon = GFX_focus_CONGO_copper_cartridges
 		prerequisite = { focus =  DEJ_focus_108 }
-		x = 35
+		x = 45
 		y = 3
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2746,7 +2749,7 @@ add_resource = {
 		id = DEJ_focus_110
 		icon = GFX_focus_CHI_planned_economy
 		prerequisite = { focus =  DEJ_focus_114 }
-		x = 37
+		x = 47
 		y = 3
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2766,7 +2769,7 @@ add_resource = {
 		id = DEJ_focus_111
 		icon = GFX_focus_PRC_allow_special_goods_trade
 		prerequisite = { focus =  DEJ_focus_105 focus =  DEJ_focus_109 }
-		x = 34
+		x = 44
 		y = 4
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2786,7 +2789,7 @@ add_resource = {
 		icon = GFX_focus_generic_field_hostpital
 		prerequisite = { focus =  DEJ_focus_109 }
 		prerequisite = { focus =  DEJ_focus_110 }
-		x = 36
+		x = 46
 		y = 4
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2805,7 +2808,7 @@ add_resource = {
 		icon = GFX_focus_rom_royal_dictatorship
 		prerequisite = { focus =  DEJ_focus_111 }
 		prerequisite = { focus =  DEJ_focus_112 }
-		x = 35
+		x = 45
 		y = 5
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2827,7 +2830,7 @@ add_resource = {
 			focus = {
 		id = DEJ_focus_114
 		icon = GFX_focus_generic_low_cost_housing
-		x = 35
+		x = 45
 		y = 1
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2882,7 +2885,7 @@ add_resource = {
 		id = DEJ_focus_115
 		icon = GFX_focus_INS_fund_ml_knil
 		prerequisite = { focus =  DEJ_focus_110 }
-		x = 38
+		x = 48
 		y = 4
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2901,7 +2904,7 @@ add_resource = {
 		id = DEJ_focus_116
 		icon = GFX_focus_generic_self_propelled_gun
 		prerequisite = { focus =  DEJ_focus_110 }
-		x = 37
+		x = 47
 		y = 5
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2921,7 +2924,7 @@ add_resource = {
 		icon = GFX_focus_generic_tank_assault
 		prerequisite = { focus =  DEJ_focus_109 }
 		prerequisite = { focus =  DEJ_focus_110 }
-		x = 39
+		x = 49
 		y = 5
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2946,7 +2949,7 @@ add_resource = {
 		prerequisite = { focus =  DEJ_focus_113 }
 		prerequisite = { focus =  DEJ_focus_116 }
 		prerequisite = { focus =  DEJ_focus_117 }
-		x = 36
+		x = 46
 		y = 6
 		cost = 1
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2969,7 +2972,7 @@ add_resource = {
 		icon = GFX_SOV_national_specialists_ccp_2d_sov_compatibility
 		prerequisite = { focus =  DEJ_focus_72 }
 		mutually_exclusive = { focus = DEJ_focus_120 }
-		x = 7
+		x = 17
 		y = 6
 		cost = 7
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2988,7 +2991,7 @@ add_resource = {
 		icon = GFX_SOV_paced_industrialization_ccp_2d_sov_compatibility
 		prerequisite = { focus =  DEJ_focus_72 }
 		mutually_exclusive = { focus = DEJ_focus_119 }
-		x = 9
+		x = 19
 		y = 6
 		cost = 7
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -3024,7 +3027,7 @@ add_resource = {
 		id = DEJ_focus_121
 		icon = GFX_focus_DEJ_viva_dejvonia
 		prerequisite = { focus =  DEJ_focus_54 }
-		x = 20
+		x = 30
 		y = 6
 		cost = 2
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -3045,7 +3048,7 @@ add_resource = {
 		icon = GFX_focus_RAJ_a_private_military
 		prerequisite = { focus =  DEJ_focus_54 }
 		available = { surrender_progress > 0.1 }
-		x = 18
+		x = 28
 		y = 6
 		cost = 2
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -3066,7 +3069,7 @@ add_resource = {
 		icon = GFX_focus_ETH_freedom_at_gunpoint
 		prerequisite = { focus =  No_more_Szczypiorks }
 		available = { surrender_progress > 0.05 }
-		x = 21
+		x = 31
 		y = 5
 		cost = 2
 		search_filters = { FOCUS_FILTER_POLITICAL }

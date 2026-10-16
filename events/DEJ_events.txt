@@ -6,6 +6,7 @@ add_namespace = DEJ_miasto
 add_namespace = DEJ_timed_events
 add_namespace = DEJ_random
 add_namespace = DEJ_crisis
+add_namespace = rospuda_war
 
 country_event = {
 	id = DEJ_crisis.1
@@ -1017,6 +1018,115 @@ country_event = {
 			remove_ideas = DEJ_fas1
 		}
 		custom_effect_tooltip = DEJ_won_dejvonian_war_tt
+		if = {
+			limit = { NOT = { has_completed_focus = DEJ_focus_33 } }
+			complete_national_focus = DEJ_focus_33
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# wojna nad Rospudą (start: DEJ_focus_75). Flagi wyniku:
+# DEJ_won_rospuda_war = tier 2 fokusów DEJ (pacyfikacja ORI, przygotowania do wojny z UE i CBE)
+# ORI_won_rospuda_war = powojenne fokusy ORI i frontu
+# ukryty: sprawdza wynik wojny, odpalany w scope DEJ (on_actions DEJ)
+country_event = {
+	id = rospuda_war.1
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				tag = DEJ
+				has_global_flag = rospuda_war_declared
+				NOT = { has_global_flag = rospuda_war_over }
+			}
+			# wojna faktycznie wybuchła
+			if = {
+				limit = {
+					has_war_with = ORI
+					NOT = { has_global_flag = rospuda_war_active }
+				}
+				set_global_flag = rospuda_war_active
+			}
+			if = {
+				# wygrana DEJ: ORI rozbita, sojusznicy rozbici albo już nie walczą
+				limit = {
+					ORI = {
+						OR = {
+							exists = no
+							is_subject_of = DEJ
+							has_capitulated = yes
+						}
+					}
+					RYP = {
+						OR = {
+							exists = no
+							is_subject_of = DEJ
+							has_capitulated = yes
+							NOT = { has_war_with = DEJ }
+						}
+					}
+					SUW = {
+						OR = {
+							exists = no
+							is_subject_of = DEJ
+							has_capitulated = yes
+							NOT = { has_war_with = DEJ }
+						}
+					}
+				}
+				set_country_flag = DEJ_won_rospuda_war
+				set_global_flag = rospuda_war_over
+				country_event = { id = rospuda_war.2 days = 1 }
+			}
+			else_if = {
+				# wygrana ORI: DEJ skapitulowała albo wojna skończyła się bez podboju ORI
+				limit = {
+					has_global_flag = rospuda_war_active
+					country_exists = ORI
+					OR = {
+						has_capitulated = yes
+						NOT = { has_war_with = ORI }
+					}
+				}
+				set_global_flag = rospuda_war_over
+				ORI = {
+					set_country_flag = ORI_won_rospuda_war
+					country_event = { id = rospuda_war.3 days = 1 }
+				}
+			}
+		}
+	}
+}
+
+# DEJ wygrywa wojnę nad Rospudą
+country_event = {
+	id = rospuda_war.2
+	title = rospuda_war.2.t
+	desc = rospuda_war.2.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = rospuda_war.2.a
+		custom_effect_tooltip = DEJ_won_rospuda_war_tt
+		ai_chance = { base = 100 }
+	}
+}
+
+# ORI odpiera inwazję DEJ
+country_event = {
+	id = rospuda_war.3
+	title = rospuda_war.3.t
+	desc = rospuda_war.3.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = rospuda_war.3.a
+		custom_effect_tooltip = ORI_won_rospuda_war_tt
 		ai_chance = { base = 100 }
 	}
 }

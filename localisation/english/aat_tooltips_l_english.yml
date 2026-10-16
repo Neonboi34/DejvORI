@@ -294,3 +294,6 @@
  DEJ_industrial_decision_focus_tt: "§GUnlocks Novus Magrabbowa Projectus§!"
  DEJ_infra_tt: "Add maximum infrastructure in §OOlecko§!, §OGiżycko§! and §OEłk§!. VERY BROKEN SUS"
  DEJ_won_dejvonian_war_tt: "§YThe Dejvonian War is won.§! Focuses that need the victory are now available."
+ DEJ_focus_81_tt: "§YRequired to pacify Oritopia and its allies§! after winning the §YWar on the Rospuda§!.\nAllows us to create a §Opuppet region in Białystok§!."
+ DEJ_won_rospuda_war_tt: "§YThe War on the Rospuda is won.§! The pacification of Oritopia can begin."
+ ORI_won_rospuda_war_tt: "§YThe War on the Rospuda is won.§! Oritopia and its allies can now plan the post-war order."

@@ -45,6 +45,16 @@ on_actions = {
                 }
                 DEJ = { country_event = { id = NSP_invasion.3 days = 1 } }
             }
+            # wojna nad Rospudą: kapitulacja strony konfliktu
+            if = {
+                limit = {
+                    OR = { tag = ORI tag = RYP tag = SUW tag = DEJ }
+                    has_global_flag = rospuda_war_declared
+                    NOT = { has_global_flag = rospuda_war_over }
+                    country_exists = DEJ
+                }
+                DEJ = { country_event = { id = rospuda_war.1 days = 1 } }
+            }
         }
     }
     on_annex = {
@@ -56,6 +66,30 @@ on_actions = {
                 }
                 DEJ = { country_event = { id = NSP_invasion.3 days = 1 } }
             }
+            # wojna nad Rospudą: aneksja ORI/sojusznika albo samej DEJ
+            if = {
+                limit = {
+                    has_global_flag = rospuda_war_declared
+                    NOT = { has_global_flag = rospuda_war_over }
+                    FROM = { OR = { tag = ORI tag = RYP tag = SUW } }
+                    country_exists = DEJ
+                }
+                DEJ = { country_event = { id = rospuda_war.1 days = 1 } }
+            }
+            if = {
+                limit = {
+                    has_global_flag = rospuda_war_declared
+                    has_global_flag = rospuda_war_active
+                    NOT = { has_global_flag = rospuda_war_over }
+                    FROM = { tag = DEJ }
+                    country_exists = ORI
+                }
+                set_global_flag = rospuda_war_over
+                ORI = {
+                    set_country_flag = ORI_won_rospuda_war
+                    country_event = { id = rospuda_war.3 days = 1 }
+                }
+            }
         }
     }
     on_weekly_DEJ = {
@@ -63,6 +97,13 @@ on_actions = {
             if = {
                 limit = { NOT = { has_country_flag = DEJ_won_dejvonian_war } }
                 country_event = { id = NSP_invasion.3 }
+            }
+            if = {
+                limit = {
+                    has_global_flag = rospuda_war_declared
+                    NOT = { has_global_flag = rospuda_war_over }
+                }
+                country_event = { id = rospuda_war.1 }
             }
         }
     }
