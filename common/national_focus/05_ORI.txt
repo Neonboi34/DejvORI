@@ -2162,18 +2162,21 @@ focus_tree = {
 			base = 1000
 		}
 	}
-	# kontratak na Dejvonię: odblokowuje event ORI_war.2 (120 dni po ORI_focus_58)
+	# kontratak na Dejvonię: zawsze widoczne, dostępne po evencie ORI_war.2 (120 dni po ORI_focus_58)
 	focus = {
 		id = ORI_counter_operation_lipowa
 		icon = GFX_goal_generic_occupy_states_ongoing_war
 		prerequisite = { focus = ORI_focus_58 }
-		allow_branch = { has_country_flag = ORI_counteroffensive_unlocked }
 		x = 18
 		y = 13
 		cost = 5
 		available = {
 			country_exists = DEJ
 			has_war_with = DEJ
+			custom_trigger_tooltip = {
+				tooltip = ORI_counter_locked_tt
+				has_country_flag = ORI_counteroffensive_unlocked
+			}
 		}
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
 		completion_reward = {
@@ -2188,13 +2191,16 @@ focus_tree = {
 		id = ORI_counter_every_bus
 		icon = GFX_goal_generic_army_motorized
 		prerequisite = { focus = ORI_focus_58 }
-		allow_branch = { has_country_flag = ORI_counteroffensive_unlocked }
 		x = 20
 		y = 13
 		cost = 5
 		available = {
 			country_exists = DEJ
 			has_war_with = DEJ
+			custom_trigger_tooltip = {
+				tooltip = ORI_counter_locked_tt
+				has_country_flag = ORI_counteroffensive_unlocked
+			}
 		}
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
 		completion_reward = {
@@ -2210,13 +2216,16 @@ focus_tree = {
 		id = ORI_counter_road_to_olecko
 		icon = GFX_goal_generic_attack_allies
 		prerequisite = { focus = ORI_focus_58 }
-		allow_branch = { has_country_flag = ORI_counteroffensive_unlocked }
 		x = 22
 		y = 13
 		cost = 5
 		available = {
 			country_exists = DEJ
 			has_war_with = DEJ
+			custom_trigger_tooltip = {
+				tooltip = ORI_counter_locked_tt
+				has_country_flag = ORI_counteroffensive_unlocked
+			}
 		}
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
 		completion_reward = {
