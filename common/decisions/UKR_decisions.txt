@@ -49,3 +49,122 @@ UKR_liberation_category = {
 		}
 	}
 }
+
+# Ukraina: odbudowa wschodu (odblokowane fokusami Rebuild the East)
+UKR_rebuild_category = {
+
+	# odbudowa pojedynczego regionu (core'y dawnej UKS), raz na stan
+	UKR_rebuild_region = {
+		icon = generic_construction
+		allowed = { original_tag = UKR }
+		state_target = yes
+		targets = { 192 197 198 199 201 202 203 226 834 93 }
+		target_trigger = {
+			FROM = {
+				is_owned_by = ROOT
+				NOT = { has_state_flag = UKR_region_rebuilt }
+			}
+		}
+		visible = { has_completed_focus = UKR_rebuild_the_east }
+		cost = 40
+		days_remove = 45
+		complete_effect = {
+			FROM = { set_state_flag = UKR_region_rebuilt }
+		}
+		remove_effect = {
+			FROM = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		ai_will_do = { base = 50 }
+	}
+
+	# rozbiórka rur parowych Cyberentropii
+	UKR_dismantle_steam_pipes = {
+		icon = generic_industry
+		allowed = { original_tag = UKR }
+		visible = { has_completed_focus = UKR_rebuild_the_east }
+		cost = 25
+		days_re_enable = 90
+		complete_effect = {
+			add_stability = 0.02
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 300
+				producer = UKR
+			}
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	# powrót uchodźców do wschodnich miast
+	UKR_bring_people_home = {
+		icon = generic_civil_support
+		allowed = { original_tag = UKR }
+		visible = { has_completed_focus = UKR_breadbasket_reborn }
+		cost = 50
+		days_re_enable = 180
+		complete_effect = {
+			add_manpower = 15000
+			add_stability = 0.03
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	# handel na Morzu Czarnym
+	UKR_black_sea_trade = {
+		icon = generic_naval
+		allowed = { original_tag = UKR }
+		visible = { has_completed_focus = UKR_odesa_reopens }
+		available = { 192 = { is_owned_by = ROOT } }
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = convoy_1
+				amount = 20
+				producer = UKR
+			}
+			add_political_power = 50
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	# odbudowa Kijowa jako stolicy całej Ukrainy
+	UKR_restore_kyiv = {
+		icon = generic_construction
+		allowed = { original_tag = UKR }
+		visible = { has_completed_focus = UKR_kyiv_it_cluster }
+		available = { 202 = { is_owned_by = ROOT } }
+		cost = 75
+		fire_only_once = yes
+		days_remove = 60
+		remove_effect = {
+			202 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_stability = 0.05
+		}
+		ai_will_do = { base = 60 }
+	}
+}

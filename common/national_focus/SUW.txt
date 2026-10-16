@@ -10,7 +10,7 @@ focus_tree = {
 	}
 
 	default = no
-	continuous_focus_position = { x = 1 y = 8 }
+	continuous_focus_position = { x = 50 y = 1200 } # na dole (było x = 1 y = 8)
 
 	shared_focus = ADF_charter # wspólne drzewko frontu (ORI_front_joint.txt)
 
@@ -29,7 +29,7 @@ focus_tree = {
 	focus = {
 		id = SUW_baku_takes_charge
 		icon = GFX_goal_generic_national_unity
-		x = 3
+		x = 13
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -43,7 +43,7 @@ focus_tree = {
 		id = SUW_project_board_focus
 		icon = GFX_goal_generic_construction
 		prerequisite = { focus = SUW_baku_takes_charge }
-		x = 1
+		x = 11
 		y = 1
 		cost = 7
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -57,7 +57,7 @@ focus_tree = {
 		id = SUW_rolodex_focus
 		icon = GFX_goal_generic_intelligence_exchange
 		prerequisite = { focus = SUW_baku_takes_charge }
-		x = 3
+		x = 13
 		y = 1
 		cost = 7
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -72,7 +72,7 @@ focus_tree = {
 		id = SUW_rospuda_wall
 		icon = GFX_goal_generic_fortify_city
 		prerequisite = { focus = SUW_baku_takes_charge }
-		x = 5
+		x = 15
 		y = 1
 		cost = 7
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -99,7 +99,7 @@ focus_tree = {
 		id = SUW_even_more_projects
 		icon = GFX_focus_generic_industry_1
 		prerequisite = { focus = SUW_project_board_focus }
-		x = 1
+		x = 11
 		y = 2
 		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -114,7 +114,7 @@ focus_tree = {
 		id = SUW_humour_hour_focus
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = SUW_rolodex_focus }
-		x = 3
+		x = 13
 		y = 2
 		cost = 5
 		search_filters = { FOCUS_FILTER_STABILITY }
@@ -128,7 +128,7 @@ focus_tree = {
 		id = SUW_suwalki_gap_focus
 		icon = GFX_goal_generic_defence
 		prerequisite = { focus = SUW_rospuda_wall }
-		x = 5
+		x = 15
 		y = 2
 		cost = 7
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
@@ -142,7 +142,7 @@ focus_tree = {
 		id = SUW_wigry_kayak_brigade
 		icon = GFX_goal_generic_special_forces
 		prerequisite = { focus = SUW_even_more_projects }
-		x = 1
+		x = 11
 		y = 3
 		cost = 5
 		search_filters = { FOCUS_FILTER_MANPOWER }
@@ -157,7 +157,7 @@ focus_tree = {
 		id = SUW_join_the_front
 		icon = GFX_goal_generic_major_alliance
 		prerequisite = { focus = SUW_humour_hour_focus }
-		x = 3
+		x = 13
 		y = 3
 		cost = 5
 		available = {
@@ -178,7 +178,7 @@ focus_tree = {
 		id = SUW_contacts_everywhere
 		icon = GFX_goal_generic_improve_relations
 		prerequisite = { focus = SUW_join_the_front focus = SUW_suwalki_gap_focus }
-		x = 4
+		x = 14
 		y = 4
 		cost = 7
 		search_filters = { FOCUS_FILTER_POLITICAL }

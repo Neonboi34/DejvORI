@@ -150,3 +150,18 @@
  UKR.10.a: "Slava Ukraini!"
  UKR.10.b: "the operation achieved all its goals"
  UKR.10.c: "the village did not fall after all"
+
+ # Decyzje: odbudowa wschodu
+ UKR_unlock_rebuild_decisions_tt: "Unlocks §YRebuild the East§! decisions for the liberated regions."
+ UKR_rebuild_category: "Rebuild the East"
+ UKR_rebuild_category_desc: "Cyberentropia left the East full of steam pipes, broken routers and a very confused population. Every region we rebuild is one more place where the coffee machines work again."
+ UKR_rebuild_region: "Rebuild [FROM.GetName]"
+ UKR_rebuild_region_desc: "Engineers from Lviv, volunteers from the IT Army and every babushka with a shovel go to [FROM.GetName]. In a month and a half the roads are fixed and a new factory opens where the steam boiler used to be."
+ UKR_dismantle_steam_pipes: "Dismantle the Steam Pipes"
+ UKR_dismantle_steam_pipes_desc: "Kilometres of Cyberentropian steam pipes still run through our cities. The scrap goes to the arms workshops. The pipes go to collectors in Kraków, who pay surprisingly well."
+ UKR_bring_people_home: "Bring People Home"
+ UKR_bring_people_home_desc: "Millions left the East when the steam tanks came. Now the trains run the other way. Every train is late, every train is full and every train has someone crying at the window."
+ UKR_black_sea_trade: "Black Sea Trade"
+ UKR_black_sea_trade_desc: "Odesa is open, the grain is ready and the ships are waiting. The Turkish captain who came only to look has decided to stay and is now running a shipping company."
+ UKR_restore_kyiv: "Restore Kyiv"
+ UKR_restore_kyiv_desc: "The last steam pipe on the Khreshchatyk is removed live on national television. The Kyiv city council celebrates by opening two new factories and, for the first time in years, a café without a router in the ceiling."

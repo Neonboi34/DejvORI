@@ -9,8 +9,8 @@ joint_focus = {
 	x = 0
 	y = 0
 	offset = { x = 37 y = 0 trigger = { has_focus_tree = oritopia_focus } }
-	offset = { x = 10 y = 0 trigger = { has_focus_tree = RYP_focus_tree } }
-	offset = { x = 10 y = 0 trigger = { has_focus_tree = SUW_focus_tree } }
+	offset = { x = 24 y = 0 trigger = { has_focus_tree = RYP_focus_tree } } # było 10, własne fokusy przesunięte na x 10-15
+	offset = { x = 24 y = 0 trigger = { has_focus_tree = SUW_focus_tree } } # było 10, własne fokusy przesunięte na x 10-15
 	offset = { x = 24 y = 0 trigger = { has_focus_tree = WSC_cw_focus_tree } }
 	cost = 5
 	available = { ORI_front_joint_available = yes }

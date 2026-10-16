@@ -1688,6 +1688,9 @@ focus_tree = {
 		x = 36
 		y = 0
 		cost = 5
+		available = {
+			always = no # na razie wyłączone
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {

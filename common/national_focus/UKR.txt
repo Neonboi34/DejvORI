@@ -12,7 +12,7 @@ focus_tree = {
 		}
 	}
 
-	continuous_focus_position = { x = 50 y = 1200 }
+	continuous_focus_position = { x = 50 y = 3200 } # o 2000 niżej (było y = 1200)
 
 	# ===== Start =====
 	focus = {
@@ -718,13 +718,13 @@ focus_tree = {
 		}
 	}
 
-	# ===== Odbudowa wschodu (x 13-17), ukryte do pokonania UKS =====
+	# ===== Odbudowa wschodu (x 13-17), dostępne po pokonaniu UKS, krótkie fokusy + decyzje odbudowy =====
 	focus = {
 		id = UKR_rebuild_the_east
 		icon = GFX_goal_generic_construct_civ_factory
 		x = 15
 		y = 0
-		cost = 7
+		cost = 3
 		# gałąź widoczna od startu, dostępna po pokonaniu UKS (decyzja albo aneksja w pokoju)
 		# wyłączone na prośbę autora: ukrywanie gałęzi do pokonania UKS
 		#allow_branch = { UKR_east_liberated = yes }
@@ -737,6 +737,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
+			custom_effect_tooltip = UKR_unlock_rebuild_decisions_tt
 			if = {
 				limit = { 202 = { is_owned_by = ROOT } }
 				202 = {
@@ -770,7 +771,7 @@ focus_tree = {
 		icon = GFX_focus_generic_modernizing_agriculture
 		x = 14
 		y = 1
-		cost = 7
+		cost = 3
 		prerequisite = { focus = UKR_rebuild_the_east }
 		search_filters = { FOCUS_FILTER_STABILITY }
 
@@ -788,7 +789,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_naval_dockyard
 		x = 16
 		y = 1
-		cost = 7
+		cost = 3
 		prerequisite = { focus = UKR_rebuild_the_east }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
@@ -824,7 +825,7 @@ focus_tree = {
 		icon = GFX_goal_generic_production
 		x = 14
 		y = 2
-		cost = 7
+		cost = 3
 		prerequisite = { focus = UKR_breadbasket_reborn }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 
@@ -847,7 +848,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_infrastructure
 		x = 16
 		y = 2
-		cost = 7
+		cost = 3
 		prerequisite = { focus = UKR_odesa_reopens }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
@@ -880,7 +881,7 @@ focus_tree = {
 		icon = GFX_focus_generic_socialist_science
 		x = 15
 		y = 3
-		cost = 10
+		cost = 5
 		prerequisite = { focus = UKR_dnipro_hydro }
 		prerequisite = { focus = UKR_kryvyi_rih_steel }
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -899,7 +900,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_mil_factory
 		x = 14
 		y = 4
-		cost = 7
+		cost = 3
 		prerequisite = { focus = UKR_kyiv_it_cluster }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
@@ -924,7 +925,7 @@ focus_tree = {
 		icon = GFX_goal_generic_major_alliance
 		x = 16
 		y = 4
-		cost = 7
+		cost = 3
 		prerequisite = { focus = UKR_kyiv_it_cluster }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
