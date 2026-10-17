@@ -31,4 +31,14 @@ leader_traits = {
 			factor = 1
 		}
 	}
+
+	# z eventu CBE.91: lider na topce trendów
+	CBE_trending_leader = {
+		random = no
+		political_power_gain = 0.15
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
 }

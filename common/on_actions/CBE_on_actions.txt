@@ -8,6 +8,13 @@ on_actions = {
 				SOV = {
 					CBE_init_variables = yes
 					country_event = { id = CBE.1 days = 2 }
+					# losowe eventy 2026-2028, ~150 PP
+					country_event = { id = CBE.90 days = 60 random_days = 90 }
+					country_event = { id = CBE.91 days = 200 random_days = 120 }
+					country_event = { id = CBE.92 days = 380 random_days = 120 }
+					country_event = { id = CBE.93 days = 540 random_days = 120 }
+					country_event = { id = CBE.94 days = 720 random_days = 120 }
+					country_event = { id = CBE.95 days = 900 random_days = 150 }
 				}
 			}
 		}

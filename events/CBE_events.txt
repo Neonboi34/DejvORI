@@ -879,3 +879,126 @@ country_event = {
 		ai_chance = { base = 5 }
 	}
 }
+
+# ===== Losowe eventy SOV 2026-2028 (~150 PP każdy), odpalane z CBE_on_actions =====
+
+country_event = {
+	id = CBE.90
+	title = CBE.90.t
+	desc = CBE.90.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = CBE.90.a
+		add_political_power = 150
+		ai_chance = { base = 70 }
+	}
+	option = {
+		name = CBE.90.b
+		add_political_power = 100
+		add_stability = 0.03
+		ai_chance = { base = 30 }
+	}
+}
+
+country_event = {
+	id = CBE.91
+	title = CBE.91.t
+	desc = CBE.91.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = CBE.91.a
+		add_political_power = 150
+		add_country_leader_trait = CBE_trending_leader
+		ai_chance = { base = 70 }
+	}
+}
+
+country_event = {
+	id = CBE.92
+	title = CBE.92.t
+	desc = CBE.92.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = CBE.92.a
+		add_political_power = 150
+		ai_chance = { base = 70 }
+	}
+	option = {
+		name = CBE.92.b
+		add_political_power = 100
+		add_war_support = 0.03
+		ai_chance = { base = 30 }
+	}
+}
+
+country_event = {
+	id = CBE.93
+	title = CBE.93.t
+	desc = CBE.93.d
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = CBE.93.a
+		add_political_power = 150
+		ai_chance = { base = 70 }
+	}
+	option = {
+		name = CBE.93.b
+		add_political_power = 120
+		army_experience = 10
+		ai_chance = { base = 30 }
+	}
+}
+
+country_event = {
+	id = CBE.94
+	title = CBE.94.t
+	desc = CBE.94.d
+	picture = GFX_report_event_worker_protests
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = CBE.94.a
+		add_political_power = 150
+		ai_chance = { base = 70 }
+	}
+	option = {
+		name = CBE.94.b
+		add_political_power = 100
+		add_stability = 0.03
+		ai_chance = { base = 30 }
+	}
+}
+
+country_event = {
+	id = CBE.95
+	title = CBE.95.t
+	desc = CBE.95.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = CBE.95.a
+		add_political_power = 150
+		ai_chance = { base = 70 }
+	}
+	option = {
+		name = CBE.95.b
+		add_political_power = 125
+		add_war_support = 0.02
+		ai_chance = { base = 30 }
+	}
+}
