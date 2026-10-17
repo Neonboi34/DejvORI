@@ -92,7 +92,7 @@ bookmarks = {
 		}
 		"SOV"={
 			history = "SOV_GATHERING_STORM_DESC"
-			ideology = neutrality # było democratic, SOV rządzi neutrality
+			ideology = democratic # SOV to demokracja Entropii
 			version = base_game
 			ideas = {
 			}

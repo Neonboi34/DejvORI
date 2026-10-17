@@ -8,7 +8,7 @@ characters = {
 		}
 
 		country_leader = {
-			ideology = despotism
+			ideology = liberalism # demokracja, despotism to neutrality
 			traits = {
 				CBE_root_user
 			}
