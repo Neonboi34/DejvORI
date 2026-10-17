@@ -432,3 +432,8 @@ NRU = "countries/NewRussia.txt"
 KAP = "countries/KapitanArmy.txt"
 HRD = "countries/HudsonRiverDefenders.txt"
 
+# Birma: frakcje wojny domowej (CHI/BRM update)
+NUG = "countries/NationalUnityGov.txt"
+ARK = "countries/ArakanArmy.txt"
+NAL = "countries/NorthernAlliance.txt"
+UWS = "countries/UnitedWa.txt"

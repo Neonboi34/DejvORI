@@ -1,0 +1,51 @@
+﻿capital = 608 # Pekin (w grze bazowej 1035 Nanjing)
+
+# Chiny Gustawa: nadpisuje historię z gry (Czang Kaj-szek i 1936 tu nie pasują)
+oob = "CHI_2026"
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_trucks = 1
+	motorised_infantry = 1
+	gw_artillery = 1
+	interwar_antiair = 1
+	basic_train = 1
+	fuel_silos = 1
+	fuel_refining = 1
+}
+
+set_grand_doctrine = mass_assault
+set_grand_doctrine = new_fleet_in_being
+
+set_research_slots = 3
+set_convoys = 40
+set_stability = 0.35
+set_war_support = 0.2
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "2025.6.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 60
+	democratic = 25
+	communism = 10
+	fascism = 5
+}
+
+add_ideas = {
+	CHI_ruins_of_the_old_order
+	CHI_gustaw_charisma
+}
+
+# wpływy na świecie i polska kultura w Chinach (0-100), pokazywane w decyzjach
+set_variable = { CHI_influence = 5 }
+set_variable = { CHI_polonization = 0 }
+
+recruit_character = CHI_gustaw_chiny

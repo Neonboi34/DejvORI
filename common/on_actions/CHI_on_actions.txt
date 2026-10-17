@@ -1,0 +1,32 @@
+# Chiny Gustawa, wojna w Birmie, "schizo" przewroty w Azji i wojna na Pacyfiku
+on_actions = {
+	on_startup = {
+		effect = {
+			BRM_civil_war_setup = yes
+
+			if = {
+				limit = { NOT = { has_global_flag = CHI_setup_done } }
+				set_global_flag = CHI_setup_done
+				CHI = {
+					add_dynamic_modifier = { modifier = CHI_soft_power_modifier }
+					CHI_recalc_soft_power = yes
+					country_event = { id = CHI.1 days = 1 }
+					country_event = { id = CHI.2 days = 14 } # telefon z Mar-a-Lago, gwarancja USA
+				}
+				BRM = { news_event = { id = BRM_cw.1 days = 2 } }
+
+				# przewroty: Japonia ~luty 2027, Mongolia ~lipiec 2027, Indie ~grudzień 2027, pakt ~marzec 2028
+				JAP = { country_event = { id = ASIA_schizo.1 days = 400 random_days = 30 } }
+				MON = { country_event = { id = ASIA_schizo.2 days = 560 random_days = 30 } }
+				RAJ = { country_event = { id = ASIA_schizo.3 days = 700 random_days = 30 } }
+				JAP = { country_event = { id = ASIA_schizo.4 days = 800 random_days = 20 } }
+			}
+		}
+	}
+
+	on_monthly_CHI = {
+		effect = {
+			CHI_recalc_soft_power = yes
+		}
+	}
+}

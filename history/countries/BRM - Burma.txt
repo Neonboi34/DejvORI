@@ -5,23 +5,37 @@ oob = "BRM_2026"
 # Starting tech
 set_technology = {
 	infantry_weapons = 1
+	infantry_weapons1 = 1
 	tech_support = 1
 	tech_engineers = 1
+	tech_recon = 1
 }
 
 set_convoys = 5
 
-set_cosmetic_tag = BRM_british # Gets them the correct starting flag
+# set_cosmetic_tag = BRM_british # Gets them the correct starting flag
+# wyłączone: od update'u CHI/BRM Birma to junta, nie brytyjska kolonia
 
+set_stability = 0.25
+set_war_support = 0.4
+
+# junta: wybory "wygrane" w 2026, dalej rządzi ten sam generał
 set_politics = {
-	ruling_party = democratic
-	last_election = "1936.1.1"
+	ruling_party = neutrality
+	last_election = "2026.1.1"
 	election_frequency = 48
-	elections_allowed = yes
+	elections_allowed = no
 }
 set_popularities = {
-	democratic = 72
-	fascism = 2
-	communism = 14
-	neutrality = 12
+	democratic = 40
+	fascism = 5
+	communism = 5
+	neutrality = 50
 }
+
+add_ideas = {
+	BRM_junta_conscription
+	BRM_jets_vs_villages
+}
+
+recruit_character = BRM_min_aung_hlaing

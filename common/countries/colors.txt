@@ -1475,3 +1475,23 @@ HRD = {
 	color_ui = rgb { 60 130 160 }
 }
 
+NUG = {
+	color = rgb { 176 40 48 }
+	color_ui = rgb { 176 40 48 }
+}
+
+ARK = {
+	color = rgb { 40 140 130 }
+	color_ui = rgb { 40 140 130 }
+}
+
+NAL = {
+	color = rgb { 90 120 40 }
+	color_ui = rgb { 90 120 40 }
+}
+
+UWS = {
+	color = rgb { 200 150 60 }
+	color_ui = rgb { 200 150 60 }
+}
+

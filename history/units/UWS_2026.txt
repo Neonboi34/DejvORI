@@ -1,0 +1,48 @@
+﻿division_template = {
+	name = "Wa Gentlemen's Battalion"		# UWSA, neutralni
+
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+	}
+}
+
+units = {
+	division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 7909 # Kengtung
+		division_template = "Wa Gentlemen's Battalion"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.8
+	}
+	division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 2
+		}
+		location = 7909 # Kengtung
+		division_template = "Wa Gentlemen's Battalion"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.8
+	}
+	division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 3
+		}
+		location = 4175 # Kengtung
+		division_template = "Wa Gentlemen's Battalion"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.8
+	}
+}

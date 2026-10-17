@@ -1,0 +1,100 @@
+# Birma: start wojny domowej (wołane z CHI_on_actions, on_startup)
+# Stany: junta (BRM) Rangun, Irawadi, Mandalaj, Magwe, Tenasserim; NUG Sagaing; ARK Arakan; NAL Szan; UWS Kengtung (neutralni)
+BRM_civil_war_setup = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = BRM_civil_war_started }
+			country_exists = BRM
+		}
+		set_global_flag = BRM_civil_war_started
+
+		NUG = { transfer_state = 998 }
+		ARK = { transfer_state = 997 }
+		NAL = { transfer_state = 999 }
+		UWS = { transfer_state = 993 }
+
+		BRM = {
+			declare_war_on = { target = NUG type = annex_everything }
+			declare_war_on = { target = ARK type = annex_everything }
+			declare_war_on = { target = NAL type = annex_everything }
+		}
+		# NUG i Północ trzymają się razem, Arakan robi swoje
+		NUG = {
+			create_faction = NUG_spring_revolution
+			add_to_faction = NAL
+		}
+
+		# front na starcie: prowincje w cudzych stanach (dobrane z mapy sąsiedztwa, do poprawki na mapie)
+		BRM = {
+			set_province_controller = 12090 # Sittwe w Arakanie
+			set_province_controller = 1566 # zachodni Szan przy Mandalaju
+			set_province_controller = 1607
+			set_province_controller = 4654
+		}
+		NUG = {
+			set_province_controller = 4454 # Magwe, północ
+			set_province_controller = 7163
+			set_province_controller = 7534
+			set_province_controller = 4541
+			set_province_controller = 7469 # Mandalaj, zaplecze
+			set_province_controller = 1296 # Tenasserim przy Tajlandii (KNU)
+			set_province_controller = 1385
+			set_province_controller = 4275
+		}
+		ARK = {
+			set_province_controller = 7190 # Magwe przy Arakanie
+			set_province_controller = 10223 # Irawadi przy Arakanie
+		}
+
+		NUG = {
+			load_oob = "NUG_2026"
+			add_ideas = { BURMA_jungle_guerrilla NUG_crowdfunded_revolution }
+		}
+		ARK = {
+			load_oob = "ARK_2026"
+			add_ideas = { BURMA_jungle_guerrilla ARK_rakhine_momentum }
+		}
+		NAL = {
+			load_oob = "NAL_2026"
+			add_ideas = BURMA_jungle_guerrilla
+		}
+		UWS = {
+			load_oob = "UWS_2026"
+			add_ideas = UWS_mountain_neutrality
+		}
+	}
+}
+
+# Chiny: soft power z wpływów i polonizacji (0-100), max +20% PP, +10% stabilności, +5% badań
+CHI_recalc_soft_power = {
+	clamp_variable = { var = CHI_influence min = 0 max = 100 }
+	clamp_variable = { var = CHI_polonization min = 0 max = 100 }
+	set_variable = { CHI_sp_pp = CHI_influence }
+	multiply_variable = { CHI_sp_pp = 0.002 }
+	set_variable = { CHI_sp_stab = CHI_polonization }
+	multiply_variable = { CHI_sp_stab = 0.001 }
+	set_variable = { CHI_sp_research = CHI_polonization }
+	multiply_variable = { CHI_sp_research = 0.0005 }
+}
+
+# +wpływy i +polonizacja z jednego miejsca (tooltip pokazuje zmienną)
+CHI_add_influence_small = {
+	add_to_variable = { CHI_influence = 5 }
+	custom_effect_tooltip = CHI_influence_5_tt
+	CHI_recalc_soft_power = yes
+}
+CHI_add_influence_big = {
+	add_to_variable = { CHI_influence = 10 }
+	custom_effect_tooltip = CHI_influence_10_tt
+	CHI_recalc_soft_power = yes
+}
+CHI_add_polonization_small = {
+	add_to_variable = { CHI_polonization = 5 }
+	custom_effect_tooltip = CHI_polonization_5_tt
+	CHI_recalc_soft_power = yes
+}
+CHI_add_polonization_big = {
+	add_to_variable = { CHI_polonization = 10 }
+	custom_effect_tooltip = CHI_polonization_10_tt
+	CHI_recalc_soft_power = yes
+}

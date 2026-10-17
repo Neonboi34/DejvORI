@@ -1,0 +1,73 @@
+# Birma: przywódcy stron wojny domowej (portrety tymczasowe)
+characters = {
+	BRM_min_aung_hlaing = {
+		name = BRM_min_aung_hlaing
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Asia/Portrait_Asia_Generic_land_1.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = {
+			}
+			expire = "2150.1.1"
+		}
+	}
+	NUG_duwa_lashi_la = {
+		name = NUG_duwa_lashi_la
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Asia/Portrait_Asia_Generic_democracy.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = {
+			}
+			expire = "2150.1.1"
+		}
+	}
+	ARK_twan_mrat_naing = {
+		name = ARK_twan_mrat_naing
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Asia/Portrait_Asia_Generic_land_2.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = {
+			}
+			expire = "2150.1.1"
+		}
+	}
+	NAL_n_ban_la = {
+		name = NAL_n_ban_la
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Asia/Portrait_Asia_Generic_land_3.dds"
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+			traits = {
+			}
+			expire = "2150.1.1"
+		}
+	}
+	UWS_bao_youxiang = {
+		name = UWS_bao_youxiang
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Asia/Portrait_Asia_Generic_warlord1.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = {
+			}
+			expire = "2150.1.1"
+		}
+	}
+}

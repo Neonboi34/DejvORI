@@ -1,0 +1,9 @@
+# Soft power Chin: rośnie z CHI_influence i CHI_polonization (liczone w CHI_on_actions)
+CHI_soft_power_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_generic_immigration_promoted
+
+	political_power_factor = CHI_sp_pp
+	stability_factor = CHI_sp_stab
+	research_speed_factor = CHI_sp_research
+}

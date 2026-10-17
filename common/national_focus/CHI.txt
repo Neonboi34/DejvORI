@@ -1,24 +1,865 @@
+# Chiny (Gustaw Chiny): podstawy drzewka
+# Gałęzie: odbudowa (x 0-4), Gustaw i polska kultura (x 6-9), wpływy na świecie (x 10-13), Birma (x 15-18), Trump i Pacyfik (x 20-24)
 focus_tree = {
-    id = CHI_focus_tree
+	id = CHI_focus_tree
 
-    country = {
-        factor = 0
-        modifier = {
-            add = 10
-            original_tag = CHI
-        }
-    }
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			original_tag = CHI
+		}
+	}
 
-    focus = {
-        id = CHI_test_focus
-        icon = GFX_goal_generic_political_pressure
-        x = 0
-        y = 0
+	continuous_focus_position = { x = 50 y = 1300 }
 
-        cost = 1
+	# stary fokus testowy, zastąpiony drzewkiem Gustawa
+	# focus = {
+	# 	id = CHI_test_focus
+	# 	icon = GFX_goal_generic_political_pressure
+	# 	x = 0
+	# 	y = 0
+	# 	cost = 1
+	# 	completion_reward = {
+	# 		add_political_power = 50
+	# 	}
+	# }
 
-        completion_reward = {
-            add_political_power = 50
-        }
-    }
+	# ===== Start =====
+	focus = {
+		id = CHI_just_a_vlog_from_china
+		icon = GFX_goal_generic_political_pressure
+		x = 11
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# ===== Odbudowa =====
+	focus = {
+		id = CHI_sweep_the_rubble
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 2
+		y = 1
+		cost = 7
+		prerequisite = { focus = CHI_just_a_vlog_from_china }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_stability = 0.05
+			608 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_reopen_the_factories
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 1
+		y = 2
+		cost = 10
+		prerequisite = { focus = CHI_sweep_the_rubble }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_rails_of_the_middle_kingdom
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 3
+		y = 2
+		cost = 10
+		prerequisite = { focus = CHI_sweep_the_rubble }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			608 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			1035 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			325 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_shenzhen_reboot
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 2
+		y = 3
+		cost = 10
+		prerequisite = { focus = CHI_reopen_the_factories }
+		prerequisite = { focus = CHI_rails_of_the_middle_kingdom }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = CHI_ruins_of_the_old_order
+				add_idea = CHI_ruins_of_the_old_order_2
+			}
+			592 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_end_of_the_ruins
+		icon = GFX_goal_generic_production
+		x = 2
+		y = 4
+		cost = 10
+		prerequisite = { focus = CHI_shenzhen_reboot }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			remove_ideas = CHI_ruins_of_the_old_order_2
+			add_research_slot = 1
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_arsenal_of_the_east
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 1
+		y = 5
+		cost = 10
+		prerequisite = { focus = CHI_end_of_the_ruins }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_made_in_china_again
+		icon = GFX_goal_generic_consumer_goods
+		x = 3
+		y = 5
+		cost = 10
+		prerequisite = { focus = CHI_end_of_the_ruins }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = CHI_made_in_china_again
+				bonus = 1.0
+				uses = 2
+				category = industry
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# ===== Gustaw i polska kultura =====
+	focus = {
+		id = CHI_the_vlogger_president
+		icon = GFX_goal_generic_propaganda
+		x = 7
+		y = 1
+		cost = 7
+		prerequisite = { focus = CHI_just_a_vlog_from_china }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 100
+			custom_effect_tooltip = CHI_unlocks_soft_power_tt
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_polish_language_hour
+		icon = GFX_goal_generic_scientific_exchange
+		x = 6
+		y = 2
+		cost = 7
+		prerequisite = { focus = CHI_the_vlogger_president }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			CHI_add_polonization_big = yes
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_pierogi_diplomacy
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 8
+		y = 2
+		cost = 7
+		prerequisite = { focus = CHI_the_vlogger_president }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			CHI_add_influence_small = yes
+			CHI_add_polonization_small = yes
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_disco_polo_state_radio
+		icon = GFX_goal_generic_propaganda
+		x = 6
+		y = 3
+		cost = 10
+		prerequisite = { focus = CHI_polish_language_hour }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			CHI_add_polonization_big = yes
+			add_stability = 0.05
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_wroclaw_on_the_yangtze
+		icon = GFX_goal_generic_scientific_exchange
+		x = 8
+		y = 3
+		cost = 10
+		prerequisite = { focus = CHI_pierogi_diplomacy }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			CHI_add_polonization_small = yes
+			add_research_slot = 1
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_second_homeland_focus
+		icon = GFX_goal_generic_national_unity
+		x = 7
+		y = 4
+		cost = 10
+		prerequisite = { focus = CHI_disco_polo_state_radio }
+		prerequisite = { focus = CHI_wroclaw_on_the_yangtze }
+		available = {
+			check_variable = { CHI_polonization > 49 }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_ideas = CHI_second_homeland
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# ===== Wpływy na świecie =====
+	focus = {
+		id = CHI_back_on_the_world_stage
+		icon = GFX_goal_generic_improve_relations
+		x = 11
+		y = 1
+		cost = 7
+		prerequisite = { focus = CHI_just_a_vlog_from_china }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			CHI_add_influence_big = yes
+			custom_effect_tooltip = CHI_unlocks_soft_power_tt
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_belt_and_pierogi_initiative
+		icon = GFX_goal_generic_trade
+		x = 10
+		y = 2
+		cost = 10
+		prerequisite = { focus = CHI_back_on_the_world_stage }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			CHI_add_influence_big = yes
+			add_offsite_building = { type = industrial_complex level = 1 }
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_friends_in_europe
+		icon = GFX_goal_generic_alliance
+		x = 12
+		y = 2
+		cost = 10
+		prerequisite = { focus = CHI_back_on_the_world_stage }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			CHI_add_influence_small = yes
+			add_political_power = 75
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_reclaim_the_un_seat
+		icon = GFX_goal_generic_neutrality_focus
+		x = 11
+		y = 3
+		cost = 10
+		prerequisite = { focus = CHI_belt_and_pierogi_initiative }
+		prerequisite = { focus = CHI_friends_in_europe }
+		available = {
+			check_variable = { CHI_influence > 39 }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			CHI_add_influence_big = yes
+			add_stability = 0.05
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_regional_hegemon
+		icon = GFX_goal_generic_major_alliance
+		x = 11
+		y = 4
+		cost = 10
+		prerequisite = { focus = CHI_reclaim_the_un_seat }
+		available = {
+			check_variable = { CHI_influence > 69 }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 150
+			add_war_support = 0.05
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# ===== Birma =====
+	focus = {
+		id = CHI_the_myanmar_question
+		icon = GFX_goal_generic_position_armies
+		x = 16
+		y = 1
+		cost = 7
+		prerequisite = { focus = CHI_just_a_vlog_from_china }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			custom_effect_tooltip = CHI_unlocks_myanmar_tt
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_stability_above_all
+		icon = GFX_goal_generic_dangerous_deal
+		x = 15
+		y = 2
+		cost = 7
+		prerequisite = { focus = CHI_the_myanmar_question }
+		mutually_exclusive = { focus = CHI_spring_comes_to_rangoon }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			set_country_flag = CHI_backs_junta
+			if = {
+				limit = { country_exists = BRM }
+				BRM = { add_opinion_modifier = { target = CHI modifier = medium_increase } }
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_spring_comes_to_rangoon
+		icon = GFX_goal_generic_improve_relations
+		x = 17
+		y = 2
+		cost = 7
+		prerequisite = { focus = CHI_the_myanmar_question }
+		mutually_exclusive = { focus = CHI_stability_above_all }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			set_country_flag = CHI_backs_nug
+			if = {
+				limit = { country_exists = NUG }
+				NUG = { add_opinion_modifier = { target = CHI modifier = medium_increase } }
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_kyaukphyu_corridor
+		icon = GFX_goal_generic_trade
+		x = 16
+		y = 3
+		cost = 10
+		prerequisite = { focus = CHI_stability_above_all focus = CHI_spring_comes_to_rangoon }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			custom_effect_tooltip = CHI_unlocks_pipeline_tt
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_monsoon_corps_focus
+		icon = GFX_goal_generic_special_forces
+		x = 16
+		y = 4
+		cost = 10
+		prerequisite = { focus = CHI_kyaukphyu_corridor }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_ideas = CHI_monsoon_corps
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# interwencja: Chiny wchodzą do wojny po wybranej stronie
+	focus = {
+		id = CHI_operation_monsoon
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = 16
+		y = 5
+		cost = 10
+		prerequisite = { focus = CHI_monsoon_corps_focus }
+		available = {
+			has_war = no
+			OR = {
+				AND = {
+					has_country_flag = CHI_backs_junta
+					country_exists = BRM
+					BRM = { has_war_with = NUG }
+				}
+				AND = {
+					has_country_flag = CHI_backs_nug
+					country_exists = NUG
+					NUG = { has_war_with = BRM }
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = CHI_backs_junta }
+				add_to_war = {
+					targeted_alliance = BRM
+					enemy = NUG
+					hostility_reason = asked_to_join
+				}
+			}
+			else = {
+				add_to_war = {
+					targeted_alliance = NUG
+					enemy = BRM
+					hostility_reason = asked_to_join
+				}
+			}
+			news_event = { id = BRM_cw.4 hours = 6 }
+		}
+
+		ai_will_do = {
+			base = 5
+		}
+	}
+
+	# Birma (wybrana strona) wchodzi do frakcji Chin
+	focus = {
+		id = CHI_burmese_brothers
+		icon = GFX_goal_generic_major_alliance
+		x = 16
+		y = 6
+		cost = 10
+		prerequisite = { focus = CHI_operation_monsoon }
+		available = {
+			OR = {
+				AND = {
+					has_country_flag = CHI_backs_junta
+					country_exists = BRM
+					NOT = { has_war_with = BRM }
+				}
+				AND = {
+					has_country_flag = CHI_backs_nug
+					country_exists = NUG
+					NOT = { has_war_with = NUG }
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			if = {
+				limit = { is_in_faction = no }
+				create_faction = CHI_pierogi_sphere
+			}
+			if = {
+				limit = { has_country_flag = CHI_backs_junta }
+				BRM = {
+					if = {
+						limit = { is_in_faction = yes }
+						leave_faction = yes
+					}
+				}
+				add_to_faction = BRM
+			}
+			else = {
+				NUG = {
+					if = {
+						limit = { is_in_faction = yes }
+						leave_faction = yes
+					}
+				}
+				add_to_faction = NUG
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# ===== Trump i Pacyfik =====
+	focus = {
+		id = CHI_golf_with_the_donald
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 22
+		y = 1
+		cost = 7
+		prerequisite = { focus = CHI_just_a_vlog_from_china }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_eyes_on_the_neighbours
+		icon = GFX_goal_generic_position_armies
+		x = 22
+		y = 2
+		cost = 7
+		prerequisite = { focus = CHI_golf_with_the_donald }
+		available = {
+			has_country_flag = CHI_knows_about_pact
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_war_support = 0.05
+			army_experience = 10
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_alone_in_the_east_focus
+		icon = GFX_goal_generic_army_doctrines
+		x = 22
+		y = 3
+		cost = 7
+		prerequisite = { focus = CHI_eyes_on_the_neighbours }
+		available = {
+			has_country_flag = CHI_guarantee_ended
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			army_experience = 25
+			add_manpower = 50000
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_great_wall_2
+		icon = GFX_goal_generic_defence
+		x = 20
+		y = 4
+		cost = 10
+		prerequisite = { focus = CHI_alone_in_the_east_focus }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			every_owned_state = {
+				limit = {
+					any_neighbor_state = { owner = { original_tag = MON } }
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = { all_provinces = yes limit_to_border = yes }
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_himalayan_line
+		icon = GFX_goal_generic_fortify_city
+		x = 22
+		y = 4
+		cost = 10
+		prerequisite = { focus = CHI_alone_in_the_east_focus }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			every_owned_state = {
+				limit = {
+					any_neighbor_state = { owner = { original_tag = RAJ } }
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = { all_provinces = yes limit_to_border = yes }
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_coastal_batteries
+		icon = GFX_goal_generic_defence
+		x = 24
+		y = 4
+		cost = 10
+		prerequisite = { focus = CHI_alone_in_the_east_focus }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			every_owned_state = {
+				limit = {
+					is_coastal = yes
+					is_core_of = ROOT
+				}
+				add_building_construction = {
+					type = coastal_bunker
+					level = 1
+					province = { all_provinces = yes limit_to_coastal = yes }
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_army_of_subscribers
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 20
+		y = 5
+		cost = 10
+		prerequisite = { focus = CHI_great_wall_2 }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_manpower = 100000
+			army_experience = 20
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_pacific_fleet
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 24
+		y = 5
+		cost = 10
+		prerequisite = { focus = CHI_coastal_batteries }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = CHI_total_mobilisation_focus
+		icon = GFX_goal_generic_small_arms
+		x = 22
+		y = 6
+		cost = 10
+		prerequisite = { focus = CHI_army_of_subscribers }
+		prerequisite = { focus = CHI_himalayan_line }
+		prerequisite = { focus = CHI_pacific_fleet }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = CHI_total_mobilisation
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
 }

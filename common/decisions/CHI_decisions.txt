@@ -1,0 +1,271 @@
+# Chiny: decyzje soft power i Birmy (kategorie w categories/CHI_categories.txt)
+
+CHI_soft_power_category = {
+
+	# vlog z chińskiej wsi: polska kultura w Chinach
+	CHI_vlog_from_the_village = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = {
+			original_tag = CHI
+		}
+		available = {
+			has_completed_focus = CHI_the_vlogger_president
+		}
+
+		cost = 30
+		days_re_enable = 45
+
+		complete_effect = {
+			CHI_add_polonization_small = yes
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# chińsko-polskie wesele w telewizji państwowej
+	CHI_televised_wedding = {
+		icon = GFX_decision_generic_civil_support
+		allowed = {
+			original_tag = CHI
+		}
+		available = {
+			has_completed_focus = CHI_pierogi_diplomacy
+		}
+
+		cost = 75
+		days_re_enable = 90
+
+		complete_effect = {
+			CHI_add_polonization_big = yes
+			add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# trasa ambasad z pierogami: wpływy na świecie
+	CHI_pierogi_embassy_tour = {
+		icon = GFX_decision_generic_nationalism
+		allowed = {
+			original_tag = CHI
+		}
+		available = {
+			has_completed_focus = CHI_back_on_the_world_stage
+		}
+
+		cost = 40
+		days_re_enable = 60
+
+		complete_effect = {
+			CHI_add_influence_small = yes
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# miasta partnerskie z Wrocławiem
+	CHI_wroclaw_twin_cities = {
+		icon = GFX_decision_generic_nationalism
+		allowed = {
+			original_tag = CHI
+		}
+		available = {
+			has_completed_focus = CHI_friends_in_europe
+		}
+
+		cost = 75
+		days_re_enable = 120
+
+		complete_effect = {
+			CHI_add_influence_big = yes
+			CHI_add_polonization_small = yes
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+}
+
+CHI_myanmar_category = {
+
+	# rozmowy w Haigeng: Chiny wymuszają rozejm junty z Sojuszem Północy
+	CHI_myanmar_haigeng_talks = {
+		icon = GFX_decision_generic_civil_support
+		allowed = {
+			original_tag = CHI
+		}
+		visible = {
+			country_exists = NAL
+			country_exists = BRM
+		}
+		available = {
+			has_completed_focus = CHI_the_myanmar_question
+			NAL = { has_war_with = BRM }
+			NOT = { has_war_with = BRM }
+			NOT = { has_war_with = NAL }
+		}
+
+		cost = 75
+		fire_only_once = yes
+
+		complete_effect = {
+			BRM = { white_peace = NAL }
+			CHI_add_influence_big = yes
+			news_event = { id = BRM_cw.2 hours = 6 }
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# naloty na fabryki scamu przy granicy
+	CHI_myanmar_scam_raids = {
+		icon = GFX_decision_generic_police_action
+		allowed = {
+			original_tag = CHI
+		}
+		available = {
+			has_completed_focus = CHI_the_myanmar_question
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			CHI_add_influence_small = yes
+			add_stability = 0.03
+			news_event = { id = BRM_cw.3 hours = 6 }
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# sprzęt dla junty
+	CHI_myanmar_arm_the_junta = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			original_tag = CHI
+		}
+		visible = {
+			has_country_flag = CHI_backs_junta
+		}
+		available = {
+			country_exists = BRM
+			BRM = { has_war = yes }
+		}
+
+		cost = 50
+		days_re_enable = 90
+
+		complete_effect = {
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 1000
+				target = BRM
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# sprzęt dla NUG
+	CHI_myanmar_arm_the_spring = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			original_tag = CHI
+		}
+		visible = {
+			has_country_flag = CHI_backs_nug
+		}
+		available = {
+			country_exists = NUG
+			NUG = { has_war = yes }
+		}
+
+		cost = 50
+		days_re_enable = 90
+
+		complete_effect = {
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 1000
+				target = NUG
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# rurociąg z Kyaukphyu do Junnanu
+	CHI_myanmar_kyaukphyu_pipeline = {
+		icon = GFX_decision_oil
+		allowed = {
+			original_tag = CHI
+		}
+		available = {
+			has_completed_focus = CHI_kyaukphyu_corridor
+			997 = {
+				NOT = { CONTROLLER = { has_war_with = ROOT } }
+			}
+		}
+
+		cost = 100
+		fire_only_once = yes
+
+		complete_effect = {
+			325 = {
+				add_resource = {
+					type = oil
+					amount = 10
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# Wa: najulubieńsi sąsiedzi Chin
+	CHI_myanmar_wa_protectorate = {
+		icon = GFX_decision_generic_protection
+		allowed = {
+			original_tag = CHI
+		}
+		visible = {
+			country_exists = UWS
+		}
+		available = {
+			has_completed_focus = CHI_the_myanmar_question
+			UWS = {
+				has_war = no
+				is_subject = no
+			}
+		}
+
+		cost = 100
+		fire_only_once = yes
+
+		complete_effect = {
+			puppet = UWS
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+}

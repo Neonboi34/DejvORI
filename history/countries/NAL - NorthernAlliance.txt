@@ -1,0 +1,28 @@
+﻿capital = 999
+
+# OOB ładowane w BRM_civil_war_setup (on_startup), bo na starcie tag nie ma stanów
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+}
+
+set_stability = 0.5
+set_war_support = 0.8
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "2021.2.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 70
+	democratic = 15
+	communism = 15
+}
+
+recruit_character = NAL_n_ban_la

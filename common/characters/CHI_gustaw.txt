@@ -1,0 +1,17 @@
+# Chiny: Gustaw Chiny (portret tymczasowy, do podmiany)
+characters = {
+	CHI_gustaw_chiny = {
+		name = CHI_gustaw_chiny
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Asia/Portrait_Asia_Generic_democracy.dds" # tymczasowy
+			}
+		}
+		country_leader = {
+			ideology = moderatism
+			traits = {
+			}
+			expire = "2150.1.1"
+		}
+	}
+}

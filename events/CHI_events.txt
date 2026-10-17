@@ -1,0 +1,381 @@
+############################################
+# Chiny Gustawa, wojna w Birmie, "schizo" Azja, wojna na Pacyfiku
+############################################
+add_namespace = CHI
+add_namespace = BRM_cw
+add_namespace = ASIA_schizo
+
+# ===== Chiny =====
+
+# start: Gustaw przejmuje Chiny
+country_event = {
+	id = CHI.1
+	title = CHI.1.t
+	desc = CHI.1.d
+	picture = GFX_report_event_chinese_soldiers_city_ruin
+	is_triggered_only = yes
+
+	option = {
+		name = CHI.1.a
+		add_political_power = 50
+	}
+}
+
+# telefon z Mar-a-Lago: gwarancja USA
+country_event = {
+	id = CHI.2
+	title = CHI.2.t
+	desc = CHI.2.d
+	picture = GFX_report_event_FDR_speech
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			USA = { give_guarantee = CHI }
+		}
+	}
+
+	option = {
+		name = CHI.2.a
+		add_ideas = CHI_trump_guarantee
+		custom_effect_tooltip = CHI.2.tt
+	}
+}
+
+# pakt "schizo" sąsiadów powstał
+country_event = {
+	id = CHI.5
+	title = CHI.5.t
+	desc = CHI.5.d
+	picture = GFX_report_event_chinese_officers
+	is_triggered_only = yes
+
+	option = {
+		name = CHI.5.a
+		set_country_flag = CHI_knows_about_pact
+		add_war_support = 0.05
+	}
+}
+
+# USA się rozpada: gwarancja Trumpa przestaje działać
+country_event = {
+	id = CHI.10
+	title = CHI.10.t
+	desc = CHI.10.d
+	picture = GFX_report_event_chinese_soldiers_mountain
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+		has_global_flag = usa_civil_war_MOD
+		NOT = { has_country_flag = CHI_guarantee_ended }
+	}
+
+	mean_time_to_happen = {
+		days = 7
+	}
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = CHI_guarantee_ended
+			set_global_flag = CHI_alone
+			if = {
+				limit = { country_exists = USA }
+				USA = {
+					diplomatic_relation = {
+						country = CHI
+						relation = guarantee
+						active = no
+					}
+				}
+			}
+			# pakt atakuje po ~5-7 miesiącach
+			if = {
+				limit = { has_global_flag = ASIA_schizo_pact_formed }
+				JAP = { country_event = { id = ASIA_schizo.5 days = 150 random_days = 60 } }
+			}
+		}
+	}
+
+	option = {
+		name = CHI.10.a
+		remove_ideas = CHI_trump_guarantee
+		add_ideas = CHI_alone_in_the_east
+	}
+}
+
+# ===== Birma =====
+
+# wiadomość na start gry
+news_event = {
+	id = BRM_cw.1
+	title = BRM_cw.1.t
+	desc = BRM_cw.1.d
+	picture = GFX_report_event_burma_road
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = BRM_cw.1.a
+	}
+}
+
+# Chiny wymuszają rozejm (decyzja CHI_myanmar_haigeng_talks)
+news_event = {
+	id = BRM_cw.2
+	title = BRM_cw.2.t
+	desc = BRM_cw.2.d
+	picture = GFX_news_event_generic_sign_treaty1
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = BRM_cw.2.a
+	}
+}
+
+# naloty na fabryki scamu (decyzja CHI_myanmar_scam_raids)
+news_event = {
+	id = BRM_cw.3
+	title = BRM_cw.3.t
+	desc = BRM_cw.3.d
+	picture = GFX_news_event_generic_riot
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = BRM_cw.3.a
+	}
+}
+
+# Chiny wchodzą do wojny w Birmie (fokus CHI_operation_monsoon)
+news_event = {
+	id = BRM_cw.4
+	title = BRM_cw.4.t
+	desc = BRM_cw.4.d
+	picture = GFX_report_event_chinese_soldiers_running
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = BRM_cw.4.a
+	}
+}
+
+# ===== Przewroty "schizo" =====
+
+# Japonia
+country_event = {
+	id = ASIA_schizo.1
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_party_name = { ideology = fascism long_name = JAP_lucid_front_long name = JAP_lucid_front }
+		create_country_leader = {
+			name = JAP_kaito_yumeno
+			picture = "gfx/leaders/Asia/Portrait_Asia_Generic_fascism.dds"
+			expire = "2150.1.1"
+			ideology = fascism_ideology
+			traits = { }
+		}
+		set_popularities = { fascism = 70 democratic = 20 communism = 5 neutrality = 5 }
+		set_politics = { ruling_party = fascism elections_allowed = no }
+		add_ideas = JAP_isekai_regime
+		set_global_flag = ASIA_schizo_JAP
+		news_event = { id = ASIA_schizo.11 hours = 6 }
+	}
+}
+
+# Mongolia
+country_event = {
+	id = ASIA_schizo.2
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_party_name = { ideology = fascism long_name = MON_sky_bureau_long name = MON_sky_bureau }
+		create_country_leader = {
+			name = MON_batbayar_undeleted
+			picture = "gfx/leaders/Asia/Portrait_Asia_Generic_warlord2.dds"
+			expire = "2150.1.1"
+			ideology = fascism_ideology
+			traits = { }
+		}
+		set_popularities = { fascism = 70 democratic = 15 communism = 10 neutrality = 5 }
+		set_politics = { ruling_party = fascism elections_allowed = no }
+		add_ideas = MON_eternal_sky_regime
+		set_global_flag = ASIA_schizo_MON
+		news_event = { id = ASIA_schizo.12 hours = 6 }
+	}
+}
+
+# Indie
+country_event = {
+	id = ASIA_schizo.3
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# Raj pod Brytanią: najpierw wychodzi z wasalstwa i frakcji
+		if = {
+			limit = { is_subject = yes }
+			OVERLORD = { end_puppet = ROOT }
+		}
+		if = {
+			limit = { is_in_faction = yes }
+			leave_faction = yes
+		}
+		set_party_name = { ideology = fascism long_name = RAJ_frequency_ministry_long name = RAJ_frequency_ministry }
+		create_country_leader = {
+			name = RAJ_vikram_wavelength_rao
+			picture = "gfx/leaders/Asia/Portrait_Asia_Generic_2.dds"
+			expire = "2150.1.1"
+			ideology = fascism_ideology
+			traits = { }
+		}
+		set_popularities = { fascism = 70 democratic = 20 communism = 5 neutrality = 5 }
+		set_politics = { ruling_party = fascism elections_allowed = no }
+		add_ideas = RAJ_astral_regime
+		set_global_flag = ASIA_schizo_RAJ
+		news_event = { id = ASIA_schizo.13 hours = 6 }
+	}
+}
+
+# Pakt Jasnych Umysłów: Japonia zakłada frakcję z Mongolią i Indiami
+country_event = {
+	id = ASIA_schizo.4
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_global_flag = ASIA_schizo_JAP
+				has_global_flag = ASIA_schizo_MON
+				has_global_flag = ASIA_schizo_RAJ
+				NOT = { has_global_flag = ASIA_schizo_pact_formed }
+			}
+			set_global_flag = ASIA_schizo_pact_formed
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			create_faction = ASIA_clear_minds_pact
+			MON = {
+				if = {
+					limit = { is_in_faction = yes }
+					leave_faction = yes
+				}
+			}
+			add_to_faction = MON
+			add_to_faction = RAJ
+			news_event = { id = ASIA_schizo.14 hours = 6 }
+			CHI = { country_event = { id = CHI.5 days = 3 } }
+			# jeśli USA już się rozpadło, nie czekamy na CHI.10
+			if = {
+				limit = { has_global_flag = CHI_alone }
+				country_event = { id = ASIA_schizo.5 days = 150 random_days = 60 }
+			}
+		}
+	}
+}
+
+# Pakt atakuje Chiny
+country_event = {
+	id = ASIA_schizo.5
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_global_flag = ASIA_schizo_pact_formed
+				NOT = { has_global_flag = ASIA_pacific_war_started }
+				country_exists = CHI
+				NOT = { has_war_with = CHI }
+			}
+			set_global_flag = ASIA_pacific_war_started
+			declare_war_on = { target = CHI type = annex_everything }
+			MON = {
+				if = {
+					limit = { NOT = { has_war_with = CHI } }
+					declare_war_on = { target = CHI type = annex_everything }
+				}
+			}
+			RAJ = {
+				if = {
+					limit = { NOT = { has_war_with = CHI } }
+					declare_war_on = { target = CHI type = annex_everything }
+				}
+			}
+			news_event = { id = ASIA_schizo.15 hours = 6 }
+		}
+	}
+}
+
+# wiadomości do przewrotów i wojny
+news_event = {
+	id = ASIA_schizo.11
+	title = ASIA_schizo.11.t
+	desc = ASIA_schizo.11.d
+	picture = GFX_news_event_japanese_parade
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ASIA_schizo.11.a
+	}
+}
+
+news_event = {
+	id = ASIA_schizo.12
+	title = ASIA_schizo.12.t
+	desc = ASIA_schizo.12.d
+	picture = GFX_news_event_chinese_soldiers_mountain
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ASIA_schizo.12.a
+	}
+}
+
+news_event = {
+	id = ASIA_schizo.13
+	title = ASIA_schizo.13.t
+	desc = ASIA_schizo.13.d
+	picture = GFX_news_event_india_protests
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ASIA_schizo.13.a
+	}
+}
+
+news_event = {
+	id = ASIA_schizo.14
+	title = ASIA_schizo.14.t
+	desc = ASIA_schizo.14.d
+	picture = GFX_news_event_generic_sign_treaty2
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ASIA_schizo.14.a
+	}
+}
+
+news_event = {
+	id = ASIA_schizo.15
+	title = ASIA_schizo.15.t
+	desc = ASIA_schizo.15.d
+	picture = GFX_news_event_japanese_army_parade
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ASIA_schizo.15.a
+	}
+}
