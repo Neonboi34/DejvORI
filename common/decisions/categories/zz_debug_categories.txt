@@ -1,11 +1,21 @@
-# debug: pokój na Pacyfiku (tylko z -debug)
+# debug: wszystkie decyzje testowe są u gracza BHU (wcześniej is_debug = yes u każdego)
+# pokój na Pacyfiku
 ASIA_debug_category = {
 	icon = GFX_decision_category_generic_foreign_policy
-	visible = { is_debug = yes }
+	allowed = { tag = BHU }
+	visible = { is_ai = no }
 }
 
-# debug: wojna UKR z UKS i SOV (tylko z -debug)
+# wojna UKR z UKS i SOV
 UKR_debug_category = {
 	icon = GFX_decision_category_military_operation
-	visible = { is_debug = yes }
+	allowed = { tag = BHU }
+	visible = { is_ai = no }
+}
+
+# balans polityczny ORI (przeniesione z ORI_decisions.txt)
+ORI_debug_category = {
+	icon = GFX_decision_category_generic_political_actions
+	allowed = { tag = BHU }
+	visible = { is_ai = no }
 }

@@ -1,0 +1,31 @@
+# debug: balans polityczny ORI (u gracza BHU, działa na ORI)
+
+ORI_debug_category = {
+	ORI_support_right_side_test = {
+		icon = GFX_decision_eng_trade_unions_support
+		available = { country_exists = ORI }
+		complete_effect = {
+			ORI = {
+				add_power_balance_value = {
+					id = ORI_political_balance
+					value = 0.5
+				}
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	ORI_support_left_side_test = {
+		icon = GFX_decision_eng_trade_unions_support
+		available = { country_exists = ORI }
+		complete_effect = {
+			ORI = {
+				add_power_balance_value = {
+					id = ORI_political_balance
+					value = -0.5
+				}
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+}

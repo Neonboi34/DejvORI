@@ -8,7 +8,7 @@ UKR_total_victory_effect = {
 	}
 	every_state = {
 		limit = { UKR_victory_state_to_take = yes }
-		ROOT = { transfer_state = PREV }
+		UKR = { transfer_state = PREV } # nie ROOT: z decyzji debug ROOT to BHU
 	}
 
 	# Republika Biełgorodu (240), Mandat Rostowski (218), Okręg Krymski (137)

@@ -292,41 +292,42 @@ ORI_bop = {
 		}
 	}
 
-	ORI_support_right_side_test = {
-		icon = GFX_decision_eng_trade_unions_support
-		visible = {
-			is_debug = yes # testowa, widoczna tylko z -debug (wcześniej zawsze)
-		}
-		available = {
-			is_ai = no
-		}
-		cost = 50
+	# przeniesione do ORI_debug_decisions.txt (u BHU)
+#	ORI_support_right_side_test = {
+#		icon = GFX_decision_eng_trade_unions_support
+#		visible = {
+#			is_debug = yes # testowa, widoczna tylko z -debug (wcześniej zawsze)
+#		}
+#		available = {
+#			is_ai = no
+#		}
+#		cost = 50
 
-		complete_effect = {
-			add_power_balance_value = {
-				id = ORI_political_balance
-				value = 0.5
-			}
-		}
-	}
+#		complete_effect = {
+#			add_power_balance_value = {
+#				id = ORI_political_balance
+#				value = 0.5
+#			}
+#		}
+#	}
 
-	ORI_support_left_side_test = {
-		icon = GFX_decision_eng_trade_unions_support
-		visible = {
-			is_debug = yes # testowa, widoczna tylko z -debug (wcześniej zawsze)
-		}
-		available = {
-			is_ai = no
-		}
-		cost = 50
+#	ORI_support_left_side_test = {
+#		icon = GFX_decision_eng_trade_unions_support
+#		visible = {
+#			is_debug = yes # testowa, widoczna tylko z -debug (wcześniej zawsze)
+#		}
+#		available = {
+#			is_ai = no
+#		}
+#		cost = 50
 
-		complete_effect = {
-			add_power_balance_value = {
-				id = ORI_political_balance
-				value = -0.5
-			}
-		}
-	}
+#		complete_effect = {
+#			add_power_balance_value = {
+#				id = ORI_political_balance
+#				value = -0.5
+#			}
+#		}
+#	}
 
 	# wyłączone: zastąpione misją ORI_opponent_campaign (ORI_update_decisions.txt)
 #	ORI_left_side_timer = {

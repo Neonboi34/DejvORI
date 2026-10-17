@@ -187,7 +187,7 @@
  TX_tt_owns_west: "We own all of §YWest Texas§!"
  TX_tt_owns_east: "We own all of §YEast Texas§!"
  USA_civil_war.22.t: "The Lone Star Rises Again"
- USA_civil_war.22.d: "The war for Texas is over. [FROM.GetName] rules every county from El Paso to Beaumont, and the Lone Star flag flies over Austin and Houston alike.\n\nThe Kantian philosophers have issued a final statement that the war was morally impermissible as a universal law. The winners have issued a statement that it was fun."
+ USA_civil_war.22.d: "The war for Texas is over. [TX_unifier.GetName] rules every county from El Paso to Beaumont, and the Lone Star flag flies over Austin and Houston alike.\n\nThe Kantian philosophers have issued a final statement that the war was morally impermissible as a universal law. The winners have issued a statement that it was fun."
  USA_civil_war.22.a: "everything is bigger in Texas, including us"
  USA_civil_war.22.b: "now there is one big Texas next door"
  USA_civil_war_southern_holdouts: "Swamp Stubbornness"

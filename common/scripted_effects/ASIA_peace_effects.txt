@@ -67,6 +67,8 @@ if = { limit = { country_exists = RAJ has_war_with = RAJ } RAJ = { white_peace =
 		if = { limit = { 596 = { is_owned_by = CHI } } JAP = { transfer_state = 596 } }
 		if = { limit = { 591 = { is_owned_by = CHI } } JAP = { transfer_state = 591 } }
 		if = { limit = { 609 = { is_owned_by = CHI } } JAP = { transfer_state = 609 } }
+		if = { limit = { 1033 = { is_owned_by = CHI } } JAP = { transfer_state = 1033 } }
+		if = { limit = { 593 = { is_owned_by = CHI } } JAP = { transfer_state = 593 } }
 	}
 	if = {
 		limit = { country_exists = MON }
@@ -77,6 +79,9 @@ if = { limit = { country_exists = RAJ has_war_with = RAJ } RAJ = { white_peace =
 		if = { limit = { 1040 = { is_owned_by = CHI } } MON = { transfer_state = 1040 } }
 		if = { limit = { 746 = { is_owned_by = CHI } } MON = { transfer_state = 746 } }
 		if = { limit = { 761 = { is_owned_by = CHI } } MON = { transfer_state = 761 } }
+		if = { limit = { 618 = { is_owned_by = CHI } } MON = { transfer_state = 618 } }
+		if = { limit = { 756 = { is_owned_by = CHI } } MON = { transfer_state = 756 } }
+		if = { limit = { 760 = { is_owned_by = CHI } } MON = { transfer_state = 760 } }
 	}
 	if = {
 		limit = { country_exists = RAJ }
@@ -85,7 +90,11 @@ if = { limit = { country_exists = RAJ has_war_with = RAJ } RAJ = { white_peace =
 		if = { limit = { 757 = { is_owned_by = CHI } } 757 = { add_core_of = TIB } RAJ = { transfer_state = 757 } }
 		if = { limit = { 758 = { is_owned_by = CHI } } 758 = { add_core_of = TIB } RAJ = { transfer_state = 758 } }
 		RAJ = { release_puppet = TIB }
+		# Tybet w kolorze Indii
+		if = { limit = { country_exists = TIB } TIB = { set_cosmetic_tag = TIB_RAJ } }
 	}
+	# reszta Chin jako Chongqing State
+	set_cosmetic_tag = CHI_CHONGQING
 	add_ideas = ASIA_century_of_humiliation
 	add_stability = -0.1
 	every_country = { news_event = { id = ASIA_peace.2 days = 1 } }

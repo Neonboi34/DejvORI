@@ -1,6 +1,6 @@
 ﻿l_english:
  ASIA_debug_category: "[DEBUG] Pacific War"
- ASIA_debug_category_desc: "Shortcuts for testing. If you can see this, you launched the game with -debug, you cheater."
+ ASIA_debug_category_desc: "Shortcuts for testing. If you can see this, you are playing Bhutan, the official test kingdom of DejvORI. Cheater."
  ASIA_debug_start_war: "[DEBUG] Start the Pacific War"
  ASIA_debug_start_war_desc: "Coups in Japan, Mongolia and India, the Pact of Clear Minds, and the attack on China in two days."
  ASIA_debug_chi_wins: "[DEBUG] China Wins"
@@ -13,3 +13,5 @@
  UKR_debug_beat_UKS_desc: "Ukraine annexes UKS on the spot."
  UKR_debug_beat_SOV: "[DEBUG] Ukraine Beats CyberEntropia"
  UKR_debug_beat_SOV_desc: "Total victory in the east: white peace, the whole of Ukraine and three puppets."
+ ORI_debug_category: "[DEBUG] Oritopian Politics"
+ ORI_debug_category_desc: "Move the Oritopian balance of power from the comfort of the Himalayas."

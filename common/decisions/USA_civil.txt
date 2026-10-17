@@ -1601,6 +1601,7 @@ USA_civil = {
 				add_core_of = ROOT
 			}
 			set_global_flag = TX_united
+			save_global_event_target_as = TX_unifier # dla loc USA_civil_war.22 (FROM u widzów major eventu to ich własny kraj)
 			add_stability = 0.10
 			add_war_support = 0.05
 			add_political_power = 50
