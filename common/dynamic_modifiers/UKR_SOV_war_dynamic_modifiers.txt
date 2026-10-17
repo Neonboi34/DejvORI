@@ -1,0 +1,29 @@
+# Wojna UKR z CyberEntropią: modyfikatory stanów
+
+# Dniepr: kto trzyma brzeg, ten spowalnia wroga (stany nad Dnieprem, od startu)
+UKR_dnipro_banks_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_generic_defense
+
+	enemy_army_speed_factor = -0.25
+	enemy_attrition = 0.05
+}
+
+# decyzja UKR_op_crimean_bridge: Krym odcięty od zaopatrzenia (bije w tego, kto go trzyma)
+UKR_crimea_cut_off_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_generic_supply
+
+	supply_factor = -0.40
+	truck_attrition_factor = 0.30
+}
+
+# decyzja UKR_op_partisans_of_melitopol: sabotaż na tyłach SOV
+UKR_partisan_sabotage_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_generic_resistance
+
+	supply_factor = -0.20
+	truck_attrition_factor = 0.30
+	army_speed_factor_for_controller = -0.10
+}

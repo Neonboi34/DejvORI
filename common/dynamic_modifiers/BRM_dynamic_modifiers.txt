@@ -10,12 +10,3 @@ BRM_jungle_war_modifier = {
 	supply_factor = -0.15
 	truck_attrition_factor = 0.25
 }
-
-# Dniepr: przeprawa pod ostrzałem, kto trzyma brzeg, ten spowalnia wroga
-UKR_dnipro_banks_modifier = {
-	enable = { always = yes }
-	icon = GFX_modifiers_generic_defense
-
-	enemy_army_speed_factor = -0.25
-	enemy_attrition = 0.05
-}

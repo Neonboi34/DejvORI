@@ -116,7 +116,7 @@ CHI_myanmar_category = {
 		fire_only_once = yes
 
 		complete_effect = {
-			BRM = { white_peace = NAL }
+			BRM = { white_peace = { tag = NAL } }
 			CHI_add_influence_big = yes
 			news_event = { id = BRM_cw.2 hours = 6 }
 		}

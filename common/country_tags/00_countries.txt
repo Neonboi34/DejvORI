@@ -437,3 +437,7 @@ NUG = "countries/NationalUnityGov.txt"
 ARK = "countries/ArakanArmy.txt"
 NAL = "countries/NorthernAlliance.txt"
 UWS = "countries/UnitedWa.txt"
+# Ukraina: marionetki po zwycięstwie nad CyberEntropią (UKR_total_victory_effect)
+BGR = "countries/BelgorodRepublic.txt"
+RMD = "countries/RostovMandate.txt"
+KRO = "countries/CrimeanDistrict.txt"

@@ -1,0 +1,32 @@
+# Wojna UKR z CyberEntropią: lekkie czołgi SOV, Dniepr i automatyczne zwycięstwo UKR
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = UKR_SOV_war_setup_done } }
+				set_global_flag = UKR_SOV_war_setup_done
+				SOV = { add_ideas = CBE_boilers_hate_water }
+				# stany nad Dnieprem
+				193 = { add_dynamic_modifier = { modifier = UKR_dnipro_banks_modifier } }
+				202 = { add_dynamic_modifier = { modifier = UKR_dnipro_banks_modifier } }
+				203 = { add_dynamic_modifier = { modifier = UKR_dnipro_banks_modifier } }
+				226 = { add_dynamic_modifier = { modifier = UKR_dnipro_banks_modifier } }
+				200 = { add_dynamic_modifier = { modifier = UKR_dnipro_banks_modifier } }
+				196 = { add_dynamic_modifier = { modifier = UKR_dnipro_banks_modifier } }
+			}
+		}
+	}
+
+	on_weekly_UKR = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = UKR_total_victory }
+					has_war_with = SOV
+					UKR_holds_the_eastern_front = yes
+				}
+				UKR_total_victory_effect = yes
+			}
+		}
+	}
+}

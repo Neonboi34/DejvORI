@@ -1,0 +1,13 @@
+# Ukraina: ofensywy na wschodzie przeciw CyberEntropii
+UKR_eastern_offensive_category = {
+	icon = GFX_decision_category_border_war
+	priority = 110
+	allowed = { original_tag = UKR }
+	visible = {
+		OR = {
+			has_war_with = SOV
+			has_completed_focus = UKR_cyber_warship_go_fuck_yourself
+		}
+		NOT = { has_global_flag = UKR_total_victory }
+	}
+}

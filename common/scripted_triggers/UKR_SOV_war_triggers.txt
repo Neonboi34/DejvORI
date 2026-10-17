@@ -1,0 +1,23 @@
+# Ukraina: totalne zwycięstwo nad CyberEntropią = kontrola Charkowa, Donbasu, Zaporoża i Krymu
+UKR_holds_the_eastern_front = {
+	controls_state = 221 # Charków
+	controls_state = 227 # Donbas: Donieck
+	controls_state = 228 # Donbas: Ługańsk
+	controls_state = 200 # Zaporoże i Melitopol
+	controls_state = 137 # Krym
+}
+
+# stany, które UKR dostaje po zwycięstwie: core'y UKR trzymane przez SOV, UKS albo ich wasali
+# (Krym 137 idzie do marionetki KRO, nie do UKR)
+UKR_victory_state_to_take = {
+	is_core_of = UKR
+	NOT = { state = 137 }
+	NOT = { is_owned_by = UKR }
+	OWNER = {
+		OR = {
+			tag = SOV
+			tag = UKS
+			is_subject_of = SOV
+		}
+	}
+}

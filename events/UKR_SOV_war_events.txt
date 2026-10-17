@@ -1,0 +1,30 @@
+############################################
+# Wojna UKR z CyberEntropią
+############################################
+add_namespace = UKR_sov
+
+# totalne zwycięstwo Ukrainy (UKR_total_victory_effect)
+news_event = {
+	id = UKR_sov.10
+	title = UKR_sov.10.t
+	desc = UKR_sov.10.d
+	picture = GFX_news_event_generic_rally
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = UKR_sov.10.a
+		trigger = { tag = UKR }
+	}
+	option = {
+		name = UKR_sov.10.b
+		trigger = { tag = SOV }
+	}
+	option = {
+		name = UKR_sov.10.c
+		trigger = {
+			NOT = { tag = UKR }
+			NOT = { tag = SOV }
+		}
+	}
+}

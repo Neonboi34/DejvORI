@@ -1,0 +1,45 @@
+# Ukraina: przywódcy marionetek po zwycięstwie nad CyberEntropią (imiona i portrety tymczasowe)
+characters = {
+	UKR_bgr_leader = {
+		name = UKR_bgr_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Europe/Portrait_Europe_Generic_1.dds" # tymczasowy
+			}
+		}
+		country_leader = {
+			ideology = anarchist_communism
+			traits = {
+			}
+			expire = "2150.1.1"
+		}
+	}
+	UKR_rmd_leader = {
+		name = UKR_rmd_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Europe/Portrait_Europe_Generic_2.dds" # tymczasowy
+			}
+		}
+		country_leader = {
+			ideology = anarchist_communism
+			traits = {
+			}
+			expire = "2150.1.1"
+		}
+	}
+	UKR_kro_leader = {
+		name = UKR_kro_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Europe/Portrait_Europe_Generic_3.dds" # tymczasowy
+			}
+		}
+		country_leader = {
+			ideology = anarchist_communism
+			traits = {
+			}
+			expire = "2150.1.1"
+		}
+	}
+}

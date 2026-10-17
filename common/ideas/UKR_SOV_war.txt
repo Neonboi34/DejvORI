@@ -1,0 +1,31 @@
+# Wojna UKR z CyberEntropią: idee SOV (lekkie czołgi parowe) i UKR (po zwycięstwie)
+
+ideas = {
+	country = {
+		# SOV od startu: lekkie czołgi na parze, kotły nie lubią rzek (nakładane w UKR_SOV_war_on_actions)
+		CBE_boilers_hate_water = {
+			picture = generic_armor
+			allowed = {
+				original_tag = SOV
+			}
+			modifier = {
+				river_crossing_factor = -0.30
+				army_armor_speed_factor = 0.10
+				army_armor_defence_factor = -0.10
+			}
+		}
+
+		# UKR po totalnym zwycięstwie
+		UKR_victors_of_the_east = {
+			picture = generic_morale_bonus
+			allowed = {
+				original_tag = UKR
+			}
+			modifier = {
+				stability_factor = 0.10
+				war_support_factor = 0.05
+				political_power_factor = 0.10
+			}
+		}
+	}
+}

@@ -1495,3 +1495,18 @@ UWS = {
 	color_ui = rgb { 200 150 60 }
 }
 
+BGR = {
+	color = rgb { 0 80 230 }
+	color_ui = rgb { 0 80 230 }
+}
+
+RMD = {
+	color = rgb { 0 80 230 }
+	color_ui = rgb { 0 80 230 }
+}
+
+KRO = {
+	color = rgb { 0 80 230 }
+	color_ui = rgb { 0 80 230 }
+}
+

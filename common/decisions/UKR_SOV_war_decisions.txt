@@ -1,0 +1,174 @@
+# Ukraina: ofensywy przeciw CyberEntropii (kategoria w categories/UKR_SOV_war_categories.txt)
+# Bonusy z "modifier" działają tylko przez days_remove
+UKR_eastern_offensive_category = {
+
+	UKR_op_kharkiv_counteroffensive = {
+		icon = GFX_decision_border_war
+		allowed = { original_tag = UKR }
+		available = { has_war_with = SOV }
+
+		cost = 50
+		days_remove = 60
+		days_re_enable = 120
+
+		modifier = {
+			army_attack_factor = 0.15
+			army_speed_factor = 0.10
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	UKR_op_donbas_grinder = {
+		icon = GFX_decision_generic_military
+		allowed = { original_tag = UKR }
+		available = { has_war_with = SOV }
+
+		cost = 50
+		days_remove = 90
+		days_re_enable = 120
+
+		modifier = {
+			breakthrough_factor = 0.15
+			army_org_regain = 0.10
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	UKR_op_zaporizhzhia_push = {
+		icon = GFX_decision_generic_army_support
+		allowed = { original_tag = UKR }
+		available = { has_war_with = SOV }
+
+		cost = 50
+		days_remove = 60
+		days_re_enable = 120
+
+		modifier = {
+			army_attack_factor = 0.10
+			river_crossing_factor = 0.30
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	UKR_op_dnipro_crossing = {
+		icon = GFX_decision_generic_fortification
+		allowed = { original_tag = UKR }
+		available = { has_war_with = SOV }
+
+		cost = 35
+		days_remove = 45
+		days_re_enable = 90
+
+		modifier = {
+			river_crossing_factor = 0.50
+			army_speed_factor = 0.05
+		}
+
+		ai_will_do = {
+			base = 15
+		}
+	}
+
+	# polowanie dronami na lekkie czołgi parowe
+	UKR_op_steam_tank_hunt = {
+		icon = GFX_decision_generic_tank
+		allowed = { original_tag = UKR }
+		available = { has_war_with = SOV }
+
+		cost = 40
+		days_remove = 60
+		days_re_enable = 90
+
+		targeted_modifier = {
+			tag = SOV
+			attack_bonus_against = 0.15
+			defense_bonus_against = 0.10
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	# uderzenie w most krymski: Krym bez zaopatrzenia na 90 dni
+	UKR_op_crimean_bridge = {
+		icon = GFX_decision_generic_air
+		allowed = { original_tag = UKR }
+		available = {
+			has_war_with = SOV
+			OR = {
+				controls_state = 200
+				controls_state = 196
+			}
+			137 = { is_controlled_by = SOV }
+		}
+
+		cost = 75
+		days_re_enable = 180
+
+		complete_effect = {
+			137 = { add_dynamic_modifier = { modifier = UKR_crimea_cut_off_modifier days = 90 } }
+		}
+
+		ai_will_do = {
+			base = 15
+		}
+	}
+
+	# partyzanci na tyłach SOV, w okupowanych regionach Ukrainy
+	UKR_op_partisans_of_melitopol = {
+		icon = GFX_decision_generic_ignite_civil_war
+		allowed = { original_tag = UKR }
+		available = { has_war_with = SOV }
+
+		cost = 50
+		days_re_enable = 120
+
+		complete_effect = {
+			every_state = {
+				limit = {
+					is_core_of = ROOT
+					is_controlled_by = SOV
+				}
+				add_dynamic_modifier = { modifier = UKR_partisan_sabotage_modifier days = 60 }
+			}
+		}
+
+		ai_will_do = {
+			base = 15
+		}
+	}
+
+	# ręczne zakończenie wojny; to samo odpala się co tydzień automatycznie (UKR_SOV_war_on_actions)
+	UKR_total_victory = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = { original_tag = UKR }
+		available = {
+			has_war_with = SOV
+			custom_trigger_tooltip = {
+				tooltip = UKR_holds_the_eastern_front_tt
+				UKR_holds_the_eastern_front = yes
+			}
+		}
+		fire_only_once = yes
+		cost = 0
+
+		complete_effect = {
+			custom_effect_tooltip = UKR_total_victory_tt
+			hidden_effect = { UKR_total_victory_effect = yes }
+		}
+
+		ai_will_do = {
+			base = 1000
+		}
+	}
+}

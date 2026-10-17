@@ -1,0 +1,54 @@
+﻿l_english:
+ # Wojna UKR z CyberEntropia: ofensywy, zwyciestwo i marionetki. Imiona przywodcow tymczasowe
+
+ # ===== Kraje =====
+ BGR: "Republic of Belgorod"
+ BGR_DEF: "the Republic of Belgorod"
+ BGR_ADJ: "Belgorodian"
+ RMD: "Rostov Mandate"
+ RMD_DEF: "the Rostov Mandate"
+ RMD_ADJ: "Rostovian"
+ KRO: "Crimean District"
+ KRO_DEF: "the Crimean District"
+ KRO_ADJ: "Crimean"
+ UKR_bgr_leader: "Oleksandr Prykordonnyi"
+ UKR_rmd_leader: "Bohdan Donchenko"
+ UKR_kro_leader: "Olena Morska"
+
+ # ===== Idee i modyfikatory =====
+ CBE_boilers_hate_water: "Boilers Hate Water"
+ CBE_boilers_hate_water_desc: "The pride of Cyberentropia: light steam tanks, fast on the steppe and fully networked. They have one problem. Every time they try to ford a river, the boiler meets cold water, makes a very loud noise and the crew has to be fished out by the engineers. The Dnipro is a very wide river."
+ UKR_victors_of_the_east: "Victors of the East"
+ UKR_victors_of_the_east_desc: "From Lviv to Luhansk and from Chernihiv to Sevastopol, Ukraine is whole again. The cafes in Lviv are full, the tractors in the east are working, and somewhere in Moscow a steam tank is still trying to cross the Dnipro."
+ UKR_dnipro_banks_modifier: "Banks of the Dnipro"
+ UKR_crimea_cut_off_modifier: "Crimea Cut Off"
+ UKR_partisan_sabotage_modifier: "Partisan Sabotage"
+
+ # ===== Decyzje =====
+ UKR_eastern_offensive_category: "The Eastern Offensive"
+ UKR_eastern_offensive_category_desc: "Cyberentropia still holds the east. To win the war we must take:\n- §YKharkiv§!\n- §YDonbas§! (Donetsk and Luhansk)\n- §YZaporizhzhia§!\n- §YCrimea§!\n\nOnce all of them are under our control, Cyberentropia will have to sign the peace, whether its servers like it or not."
+ UKR_op_kharkiv_counteroffensive: "Kharkiv Counteroffensive"
+ UKR_op_kharkiv_counteroffensive_desc: "Kharkiv has survived worse than steam tanks. Fast columns, drones overhead and a lot of very angry people from Saltivka."
+ UKR_op_donbas_grinder: "The Donbas Grinder"
+ UKR_op_donbas_grinder_desc: "Slag heaps, mines and trenches older than the soldiers in them. The Donbas is won metre by metre, and the boilers of Cyberentropia do not like the dust."
+ UKR_op_zaporizhzhia_push: "Zaporizhzhia Push"
+ UKR_op_zaporizhzhia_push_desc: "Cossacks did this on horseback. We have pickups, pontoons and a lot of coffee."
+ UKR_op_dnipro_crossing: "Cross the Dnipro"
+ UKR_op_dnipro_crossing_desc: "Our engineers have been studying how not to drown since the first day of the war. Unlike Cyberentropia, they learned."
+ UKR_op_steam_tank_hunt: "Steam Tank Hunt"
+ UKR_op_steam_tank_hunt_desc: "A light steam tank is fast, loud and visible from space because of the smoke. A drone with a grenade costs less than one of its gauges."
+ UKR_op_crimean_bridge: "Hit the Crimean Bridge"
+ UKR_op_crimean_bridge_desc: "Every Cyberentropian supply train to Crimea goes over one bridge. It is a beautiful bridge. It was."
+ UKR_op_partisans_of_melitopol: "Partisans of Melitopol"
+ UKR_op_partisans_of_melitopol_desc: "In the occupied towns, the trains derail by themselves, the fuel turns into sugar water and every steam tank parked overnight has a potato in its chimney in the morning."
+ UKR_total_victory: "Victory over Cyberentropia"
+ UKR_total_victory_desc: "Kharkiv, the Donbas, Zaporizhzhia and Crimea are ours. It is time to make Entropia sign."
+ UKR_holds_the_eastern_front_tt: "We control §YKharkiv§!, §YDonetsk§!, §YLuhansk§!, §YZaporizhzhia§! and §YCrimea§!."
+ UKR_total_victory_tt: "§YCyberentropia§! signs a §Ywhite peace§!. We get §Yall Ukrainian lands and Crimea§!.\nNew states under our protection: §YRepublic of Belgorod§!, §YRostov Mandate§! and §YCrimean District§!."
+
+ # ===== Eventy =====
+ UKR_sov.10.t: "Ukraine Wins the War"
+ UKR_sov.10.d: "The steam tanks are going home. After months of fighting from Kharkiv to the Crimean bridge, Cyberentropia has signed a peace treaty, printed on its own servers, so it took four tries.\n\nUkraine is whole again, from the Carpathians to Crimea. Three new states appear on the border under Kyiv's protection: the Republic of Belgorod, the Rostov Mandate and the Crimean District. All three use Ukrainian hryvnia, Ukrainian colours and, according to the locals, Ukrainian Wi-Fi, which actually works.\n\nIn Moscow, Entropia announced that 'the special operation was a full success' and then went offline."
+ UKR_sov.10.a: "Slava Ukraini!"
+ UKR_sov.10.b: "Its fucked up man"
+ UKR_sov.10.c: "Didnt see that coming"
