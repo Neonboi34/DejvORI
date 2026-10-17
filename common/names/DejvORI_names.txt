@@ -1,0 +1,19 @@
+﻿# NSP: imiona dla generowanych postaci (kopia polskich z gry), bez tego log sypie "Failed to generate a name"
+NSP = {
+	male = {
+		names = { Jakub Kacper Filip Szymon Jan Antoni Michal Wojciech Mateusz
+			 Bartosz Tomasz Grzegorz Zbigniew Piotr Maksymilian Pawel Lukasz Marcin Igor
+			 Leszek
+		}
+		surnames = {
+			Nowak Kowalski Wisniewski Kaminski Lewandowski Zielinski Szymanski
+		 	Dabrowski Kozlowski Jankowski Kwiatkowski Wojciechowski Piotrowski Grabowski
+		 	Aleksandrowicz Koter
+		  }
+	}
+	female = {
+		names = { "Zofia" "Wiktoria" "Natalia" "Renata" "Elzbieta" }
+		surnames = { "Nowakowska" "Kowalska" "Wisniewska" "Kaminska" "Lewandowska" "Zielinska" "Szymanska" "Dabrowska" "Kozlowska" "Jankowska" "Kwiatkowska" "Wojciechowska" "Piotrowska" "Grabowska" }
+	}
+	surnames = { "Kowalczyk" "Wojcik" "Wozniak" "Mazur" "Krawczyk" "Kaczmarek" }
+}
