@@ -1049,6 +1049,7 @@ USA_civil = {
 			set_country_flag = NE_united
 			remove_ideas = USA_civil_war_NE_chaos
 			hidden_effect = {
+				save_global_event_target_as = NE_unifier # dla loc USA_civil_war.18 (major: widzowie mają inny FROM)
 				every_country = {
 					limit = { is_USA_civil_war_warlord = yes }
 					news_event = { id = USA_civil_war.18 }
@@ -1230,6 +1231,7 @@ USA_civil = {
 					}
 					add_claim_by = ROOT
 				}
+				save_global_event_target_as = EAST_unifier # dla loc USA_civil_war.21 (major: widzowie mają inny FROM)
 				every_country = {
 					limit = { is_USA_civil_war_warlord = yes }
 					news_event = { id = USA_civil_war.21 }
