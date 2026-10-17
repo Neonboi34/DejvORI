@@ -1,0 +1,5 @@
+# debug: pokój na Pacyfiku (tylko z -debug)
+ASIA_debug_category = {
+	icon = GFX_decision_category_generic_foreign_policy
+	visible = { is_debug = yes }
+}

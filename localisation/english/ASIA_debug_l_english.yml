@@ -1,0 +1,9 @@
+﻿l_english:
+ ASIA_debug_category: "[DEBUG] Pacific War"
+ ASIA_debug_category_desc: "Shortcuts for testing. If you can see this, you launched the game with -debug, you cheater."
+ ASIA_debug_start_war: "[DEBUG] Start the Pacific War"
+ ASIA_debug_start_war_desc: "Coups in Japan, Mongolia and India, the Pact of Clear Minds, and the attack on China in two days."
+ ASIA_debug_chi_wins: "[DEBUG] China Wins"
+ ASIA_debug_chi_wins_desc: "Gustaw dictates the peace."
+ ASIA_debug_pact_wins: "[DEBUG] The Pact Wins"
+ ASIA_debug_pact_wins_desc: "The Pact of Clear Minds dictates the peace."

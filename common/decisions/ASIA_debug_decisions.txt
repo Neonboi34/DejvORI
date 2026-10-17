@@ -1,0 +1,41 @@
+# debug: skróty do wojny i pokoju na Pacyfiku (tylko z -debug)
+
+ASIA_debug_category = {
+	ASIA_debug_start_war = {
+		icon = GFX_decision_generic_military
+		available = { NOT = { has_global_flag = ASIA_pacific_war_started } }
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				JAP = { country_event = { id = ASIA_schizo.1 } }
+				MON = { country_event = { id = ASIA_schizo.2 } }
+				RAJ = { country_event = { id = ASIA_schizo.3 } }
+				JAP = { country_event = { id = ASIA_schizo.4 days = 1 } }
+				JAP = { country_event = { id = ASIA_schizo.5 days = 2 } }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	ASIA_debug_chi_wins = {
+		icon = GFX_decision_generic_political_discourse
+		available = { NOT = { has_global_flag = ASIA_pacific_war_over } }
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = ASIA_peace_chi_wins_tt
+			hidden_effect = { CHI = { ASIA_peace_chi_wins = yes } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	ASIA_debug_pact_wins = {
+		icon = GFX_decision_generic_political_discourse
+		available = { NOT = { has_global_flag = ASIA_pacific_war_over } }
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = ASIA_peace_pact_wins_tt
+			hidden_effect = { CHI = { ASIA_peace_pact_wins = yes } }
+		}
+		ai_will_do = { base = 0 }
+	}
+}
