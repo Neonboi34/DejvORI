@@ -33,7 +33,9 @@ BRM_civil_war_setup = {
 		}
 		NUG = {
 			set_province_controller = 4454 # Magwe, północ
+			set_province_controller = 13449 # nowa połówka 4454
 			set_province_controller = 7163
+			set_province_controller = 13454 # nowa połówka 7163
 			set_province_controller = 7534
 			set_province_controller = 4541
 			set_province_controller = 7469 # Mandalaj, zaplecze
@@ -45,6 +47,17 @@ BRM_civil_war_setup = {
 			set_province_controller = 7190 # Magwe przy Arakanie
 			set_province_controller = 10223 # Irawadi przy Arakanie
 		}
+
+		# dżungla: wolna walka w całym regionie
+		288 = { add_dynamic_modifier = { modifier = BRM_jungle_war_modifier } }
+		640 = { add_dynamic_modifier = { modifier = BRM_jungle_war_modifier } }
+		993 = { add_dynamic_modifier = { modifier = BRM_jungle_war_modifier } }
+		994 = { add_dynamic_modifier = { modifier = BRM_jungle_war_modifier } }
+		995 = { add_dynamic_modifier = { modifier = BRM_jungle_war_modifier } }
+		996 = { add_dynamic_modifier = { modifier = BRM_jungle_war_modifier } }
+		997 = { add_dynamic_modifier = { modifier = BRM_jungle_war_modifier } }
+		998 = { add_dynamic_modifier = { modifier = BRM_jungle_war_modifier } }
+		999 = { add_dynamic_modifier = { modifier = BRM_jungle_war_modifier } }
 
 		NUG = {
 			load_oob = "NUG_2026"
