@@ -1,0 +1,24 @@
+# debug: pokój na Pacyfiku bez czekania na wojnę (konsola: event ASIA_peace.91 CHI)
+add_namespace = ASIA_peace
+
+# CHI wygrywa
+country_event = {
+	id = ASIA_peace.91
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = { limit = { NOT = { tag = CHI } } CHI = { ASIA_peace_chi_wins = yes } }
+		else = { ASIA_peace_chi_wins = yes }
+	}
+}
+
+# pakt wygrywa
+country_event = {
+	id = ASIA_peace.92
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = { limit = { NOT = { tag = CHI } } CHI = { ASIA_peace_pact_wins = yes } }
+		else = { ASIA_peace_pact_wins = yes }
+	}
+}
