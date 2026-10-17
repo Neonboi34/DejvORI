@@ -1,4 +1,4 @@
-﻿# Jugosławia: koniec buntu Serbii (wołane z YUG_on_actions, scope YUG)
+# Jugosławia: koniec buntu Serbii (wołane z YUG_on_actions, scope YUG)
 YUG_annex_serbia = {
 	annex_country = {
 		target = SER

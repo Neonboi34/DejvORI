@@ -5,3 +5,5 @@
  YUG_civil_war_news.10.a: "Balkania stays Balkania"
  joining_rule_unia_closed: "Closed Union"
  joining_rule_unia_closed_desc: "Only the original members and subjects of the Union can join. Brussels does not do walk-ins."
+ joining_rule_dejvori_scripted_only: "Invitation Only (By Script)"
+ joining_rule_dejvori_scripted_only_desc: "Nobody just walks into an alliance anymore. Membership is decided by history, treaties and whoever writes the events. Subjects of the leader may still tag along."

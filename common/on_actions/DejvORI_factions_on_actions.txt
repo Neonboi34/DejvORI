@@ -1,0 +1,20 @@
+# blokada ręcznego dołączania do frakcji: każda frakcja dostaje zasadę joining_rule_dejvori_scripted_only
+# (grupa rule_group_dejvori_no_manual_join daje ją domyślnie, to jest zapas na szablony z własnymi zasadami)
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = { is_faction_leader = yes }
+				set_faction_rule = joining_rule_dejvori_scripted_only
+			}
+		}
+	}
+	on_monthly = { # zakres: każdy kraj osobno
+		effect = {
+			if = {
+				limit = { is_faction_leader = yes }
+				set_faction_rule = joining_rule_dejvori_scripted_only
+			}
+		}
+	}
+}

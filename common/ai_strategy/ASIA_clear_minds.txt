@@ -1,4 +1,4 @@
-﻿# Pakt Jasnych Umysłów (JAP, MON, RAJ) przeciw Chinom Gustawa
+# Pakt Jasnych Umysłów (JAP, MON, RAJ) przeciw Chinom Gustawa
 
 # Japonia: przed wojną szykuje flotę i desanty
 JAP_prepare_pacific_invasion = {

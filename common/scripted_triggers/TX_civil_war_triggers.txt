@@ -1,4 +1,4 @@
-﻿# Wojna o Teksas (USA_civil_war): TEX (zachód) kontra KET (wschód)
+# Wojna o Teksas (USA_civil_war): TEX (zachód) kontra KET (wschód)
 is_TX_west_state = {
 	OR = {
 		state = 375
