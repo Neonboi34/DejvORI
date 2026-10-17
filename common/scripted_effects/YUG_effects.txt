@@ -1,0 +1,9 @@
+﻿# Jugosławia: koniec buntu Serbii (wołane z YUG_on_actions, scope YUG)
+YUG_annex_serbia = {
+	annex_country = {
+		target = SER
+		transfer_troops = no
+	}
+	set_global_flag = YUG_serbia_reunited
+	news_event = { id = YUG_civil_war_news.10 hours = 6 }
+}

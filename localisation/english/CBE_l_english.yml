@@ -485,3 +485,13 @@
  CBE_boiler_blitz_idea_desc: "If the tank is still hot, it is still attacking."
  CBE_armoured_samovars_idea: "Armoured Samovars"
  CBE_armoured_samovars_idea_desc: "Heavy tanks, warm boilers, infinite tea. They can wait forever."
+ # Wojna o Teksas: wybor strony
+ CBE_pick_side_texas: "Back Someone in Texas"
+ CBE_pick_side_texas_desc: "Texas is at war with East Texas over who gets to be Texas. It is far away, but our rifles travel well."
+ CBE.82.t: "The Texas Question"
+ CBE.82.d: "Two Texases, one Lone Star and zero chance they will share it. Texas proper has the oil and the cowboys. The Kantian Republic of East Texas has Houston and a philosophy department with an army.\n\nBoth have asked our helpdesk for rifles. Entropia says supporting philosophers is good for the brand. The generals say cowboys shoot better."
+ CBE.82.TEX: "Back Texas"
+ CBE.82.KET: "Back the Kantian Republic"
+ CBE.82.none: "Texas can sort itself out"
+ CBE_side_TEX_tt: "Our support packages go to §YTexas§!."
+ CBE_side_KET_tt: "Our support packages go to the §YKantian Republic of East Texas§!."

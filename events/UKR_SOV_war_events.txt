@@ -28,3 +28,57 @@ news_event = {
 		}
 	}
 }
+
+# oferta kupna południowej Besarabii (decyzja UKR_buy_southern_bessarabia, FROM = UKR)
+country_event = {
+	id = UKR_sov.11
+	title = UKR_sov.11.t
+	desc = UKR_sov.11.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = { # sprzedajemy
+		name = UKR_sov.11.a
+		add_political_power = 100
+		FROM = {
+			transfer_state = 766
+			country_event = { id = UKR_sov.12 hours = 12 }
+		}
+		ai_chance = {
+			base = 60
+			modifier = { factor = 2 has_war = yes }
+		}
+	}
+	option = { # odmowa
+		name = UKR_sov.11.b
+		FROM = { country_event = { id = UKR_sov.13 hours = 12 } }
+		ai_chance = { base = 40 }
+	}
+}
+
+# zgoda
+country_event = {
+	id = UKR_sov.12
+	title = UKR_sov.12.t
+	desc = UKR_sov.12.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = UKR_sov.12.a
+		add_stability = 0.03
+	}
+}
+
+# odmowa
+country_event = {
+	id = UKR_sov.13
+	title = UKR_sov.13.t
+	desc = UKR_sov.13.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = UKR_sov.13.a
+	}
+}

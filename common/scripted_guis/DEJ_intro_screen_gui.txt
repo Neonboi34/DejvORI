@@ -26,7 +26,7 @@ scripted_gui = {
 		window_name = "DEJ_intro_screen_container"
 		dirty = DEJ_intro_screen_refresh
 		ai_enabled = { always = no }
-		visible = { has_variable = DEJ_intro_screen_variable }
+		visible = { has_variable = DEJ_intro_screen_variable is_ai = no } # obserwator: kliknięcia nie działają, więc okno się chowa
 		triggers = {
 			tab_2_visible = { always = yes }
 			tab_1_click_enabled = { NOT = { check_variable = { DEJ_intro_screen_variable = 1 } } }

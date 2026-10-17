@@ -1503,3 +1503,24 @@ news_event = {
 		ai_chance = { base = 100 }
 	}
 }
+
+# Teksas zjednoczony (decyzja TX_unite_texas, FROM = zwycięzca)
+news_event = {
+	id = USA_civil_war.22
+	title = USA_civil_war.22.t
+	desc = USA_civil_war.22.d
+	picture = GFX_news_event_generic_rally
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = USA_civil_war.22.a
+		trigger = { tag = FROM }
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = USA_civil_war.22.b
+		trigger = { NOT = { tag = FROM } }
+		ai_chance = { base = 100 }
+	}
+}

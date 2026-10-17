@@ -19,6 +19,7 @@ faction_template_unia = {
 	default_rules = {
 		guarantee_threat_reduction_40
 		joining_rule_non_fascist
+		joining_rule_unia_closed # tylko członkowie ze skryptu i wasale BEL
 		joining_rule_has_no_offensive_war
 		faction_peace_rule_liberation_focus
 		government_in_exile_allowed

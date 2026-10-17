@@ -405,6 +405,7 @@ focus_tree = {
 				type = annex_everything
 				target = UKS
 			}
+			custom_effect_tooltip = UKR_eastern_offensive_unlock_tt # decyzje są w UKR_SOV_war_decisions
 		}
 
 		ai_will_do = {
@@ -595,6 +596,7 @@ focus_tree = {
 				limit = {
 					is_core_of = ROOT
 					is_controlled_by = SOV
+					has_resistance = yes # bez okupacyjnego ruchu oporu add_resistance sypie błędem
 				}
 				add_resistance = 15
 			}
@@ -674,6 +676,7 @@ focus_tree = {
 				type = topple_government
 				target = SOV
 			}
+			custom_effect_tooltip = UKR_eastern_offensive_unlock_tt # decyzje są w UKR_SOV_war_decisions
 			add_war_support = 0.10
 		}
 

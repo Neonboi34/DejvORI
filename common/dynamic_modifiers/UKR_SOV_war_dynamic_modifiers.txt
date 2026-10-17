@@ -12,15 +12,17 @@ UKR_dnipro_banks_modifier = {
 # decyzja UKR_op_crimean_bridge: Krym odcięty od zaopatrzenia (bije w tego, kto go trzyma)
 UKR_crimea_cut_off_modifier = {
 	enable = { always = yes }
+	remove_trigger = { NOT = { is_controlled_by = SOV } } # UKR nie odcina sam siebie
 	icon = GFX_modifiers_generic_supply
 
 	supply_factor = -0.40
 	truck_attrition_factor = 0.30
 }
 
-# decyzja UKR_op_partisans_of_melitopol: sabotaż na tyłach SOV
+# decyzja UKR_op_partisans: sabotaż na tyłach SOV, znika gdy SOV traci stan
 UKR_partisan_sabotage_modifier = {
 	enable = { always = yes }
+	remove_trigger = { NOT = { is_controlled_by = SOV } }
 	icon = GFX_modifiers_generic_resistance
 
 	supply_factor = -0.20

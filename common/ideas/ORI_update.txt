@@ -175,7 +175,7 @@ ideas = {
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
 			modifier = {
-				river_crossing_factor = 0.20
+				river_crossing_factor = -0.20 # minus = bonus (plus był karą)
 				army_speed_factor = 0.05
 			}
 		}

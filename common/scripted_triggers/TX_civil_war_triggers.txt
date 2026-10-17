@@ -1,0 +1,37 @@
+﻿# Wojna o Teksas (USA_civil_war): TEX (zachód) kontra KET (wschód)
+is_TX_west_state = {
+	OR = {
+		state = 375
+		state = 376
+		state = 1128
+	}
+}
+is_TX_east_state = {
+	OR = {
+		state = 1129
+		state = 1132
+	}
+}
+is_TX_warlord = {
+	OR = {
+		original_tag = TEX
+		original_tag = KET
+	}
+}
+# scope kraj: ma wszystkie stany danej części Teksasu
+TX_owns_west = {
+	NOT = {
+		any_state = {
+			is_TX_west_state = yes
+			NOT = { is_owned_by = PREV }
+		}
+	}
+}
+TX_owns_east = {
+	NOT = {
+		any_state = {
+			is_TX_east_state = yes
+			NOT = { is_owned_by = PREV }
+		}
+	}
+}

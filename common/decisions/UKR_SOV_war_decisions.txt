@@ -51,7 +51,7 @@ UKR_eastern_offensive_category = {
 
 		modifier = {
 			army_attack_factor = 0.10
-			river_crossing_factor = 0.30
+			river_crossing_factor = -0.30 # minus = mniejsza kara za przeprawę
 		}
 
 		ai_will_do = {
@@ -69,7 +69,7 @@ UKR_eastern_offensive_category = {
 		days_re_enable = 90
 
 		modifier = {
-			river_crossing_factor = 0.50
+			river_crossing_factor = -0.50 # minus = mniejsza kara za przeprawę
 			army_speed_factor = 0.05
 		}
 
@@ -124,27 +124,35 @@ UKR_eastern_offensive_category = {
 		}
 	}
 
-	# partyzanci na tyłach SOV, w okupowanych regionach Ukrainy
-	UKR_op_partisans_of_melitopol = {
+	# partyzanci: osobna decyzja dla każdego regionu Ukrainy (i Krymu) kontrolowanego przez SOV
+	# modyfikator znika sam, gdy SOV traci kontrolę nad stanem (remove_trigger w UKR_partisan_sabotage_modifier)
+	UKR_op_partisans = {
 		icon = GFX_decision_generic_ignite_civil_war
 		allowed = { original_tag = UKR }
 		available = { has_war_with = SOV }
 
-		cost = 50
+		state_target = yes
+		targets = { 73 80 89 91 93 137 192 193 196 197 198 199 200 201 202 203 221 225 226 227 228 259 766 834 1095 1096 1109 }
+		target_trigger = {
+			FROM = {
+				OR = {
+					is_core_of = ROOT
+					state = 137
+				}
+				is_controlled_by = SOV
+			}
+		}
+		on_map_mode = map_and_decisions_view
+
+		cost = 25
 		days_re_enable = 120
 
 		complete_effect = {
-			every_state = {
-				limit = {
-					is_core_of = ROOT
-					is_controlled_by = SOV
-				}
-				add_dynamic_modifier = { modifier = UKR_partisan_sabotage_modifier days = 60 }
-			}
+			FROM = { add_dynamic_modifier = { modifier = UKR_partisan_sabotage_modifier days = 60 } }
 		}
 
 		ai_will_do = {
-			base = 15
+			base = 10
 		}
 	}
 
@@ -169,6 +177,43 @@ UKR_eastern_offensive_category = {
 
 		ai_will_do = {
 			base = 1000
+		}
+	}
+}
+
+UKR_postwar_category = {
+
+	# kupno południowej Besarabii (766) jakiś czas po wygranej; wymaga istnienia MOL (później opcja najazdu na MOL)
+	UKR_buy_southern_bessarabia = {
+		icon = GFX_decision_generic_factory
+		allowed = { original_tag = UKR }
+		visible = {
+			NOT = { owns_state = 766 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = UKR_half_year_after_victory_tt
+				has_global_flag = { flag = UKR_total_victory days > 180 }
+			}
+			country_exists = MOL
+			766 = {
+				OWNER = {
+					NOT = { has_war_with = ROOT }
+					NOT = { tag = ROOT }
+				}
+			}
+		}
+
+		cost = 100
+		days_re_enable = 180
+
+		complete_effect = {
+			custom_effect_tooltip = UKR_buy_southern_bessarabia_tt
+			766 = { OWNER = { country_event = { id = UKR_sov.11 } } }
+		}
+
+		ai_will_do = {
+			base = 20
 		}
 	}
 }

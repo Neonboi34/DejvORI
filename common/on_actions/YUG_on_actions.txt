@@ -9,4 +9,31 @@ on_actions = {
                 }
             }
         }
-    }
+
+	# SER skapitulowała przed YUG: YUG anektuje SER (sojusznicy YUG nie są wzywani, więc wojna inaczej trwa wiecznie)
+	on_capitulation_immediate = {
+		effect = {
+			if = {
+				limit = {
+					tag = SER
+					country_exists = YUG
+					has_war_with = YUG
+				}
+				YUG = { YUG_annex_serbia = yes }
+			}
+		}
+	}
+	# zapas, gdyby kapitulacja przeszła bokiem
+	on_weekly_YUG = {
+		effect = {
+			if = {
+				limit = {
+					country_exists = SER
+					has_war_with = SER
+					SER = { has_capitulated = yes }
+				}
+				YUG_annex_serbia = yes
+			}
+		}
+	}
+}

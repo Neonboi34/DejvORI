@@ -1,0 +1,7 @@
+﻿l_english:
+ # Serbia skapitulowala, Unia zamknieta
+ YUG_civil_war_news.10.t: "Serbia Rejoins Yugoslavia"
+ YUG_civil_war_news.10.d: "The Serbian rebellion is over. The last Discord server of the revolution has been archived, the border fortifications are being sold as scrap and Belgrade is once again run from Belgrade.\n\nThe rebels say they lost because of lag. Yugoslavia says they lost because of Yugoslavia."
+ YUG_civil_war_news.10.a: "Balkania stays Balkania"
+ joining_rule_unia_closed: "Closed Union"
+ joining_rule_unia_closed_desc: "Only the original members and subjects of the Union can join. Brussels does not do walk-ins."

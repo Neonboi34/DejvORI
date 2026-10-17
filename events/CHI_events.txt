@@ -205,6 +205,18 @@ country_event = {
 		set_popularities = { fascism = 70 democratic = 15 communism = 10 neutrality = 5 }
 		set_politics = { ruling_party = fascism elections_allowed = no }
 		add_ideas = MON_eternal_sky_regime
+		# buff: armia, przemysł i sprzęt pod wojnę z Chinami
+		set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 tech_support = 1 tech_engineers = 1 tech_recon = 1 gw_artillery = 1 }
+		add_manpower = 300000
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 40000 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 2000 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 3000 }
+		330 = {
+			add_extra_state_shared_building_slots = 10
+			add_building_construction = { type = arms_factory level = 6 instant_build = yes }
+			add_building_construction = { type = industrial_complex level = 4 instant_build = yes }
+		}
+		load_oob = "MON_clear_minds"
 		set_global_flag = ASIA_schizo_MON
 		news_event = { id = ASIA_schizo.12 hours = 6 }
 	}
@@ -296,6 +308,11 @@ country_event = {
 				NOT = { has_war_with = CHI }
 			}
 			set_global_flag = ASIA_pacific_war_started
+			# pakt ma przewagę w pierwszym roku, Chiny są zaskoczone
+			add_timed_idea = { idea = ASIA_first_strike days = 365 }
+			MON = { add_timed_idea = { idea = ASIA_first_strike days = 365 } }
+			RAJ = { add_timed_idea = { idea = ASIA_first_strike days = 365 } }
+			CHI = { add_timed_idea = { idea = CHI_caught_off_guard days = 180 } }
 			declare_war_on = { target = CHI type = annex_everything }
 			MON = {
 				if = {

@@ -36,6 +36,8 @@ set_popularities = {
 	neutrality = 0
 }
 
+add_ideas = UKR_unbreakable_economy # ~5% do gospodarki
+
 recruit_character = UKR_mykhailo_omelianovych_pavlenko
 recruit_character = UKR_stepan_bandera
 recruit_character = UKR_nikita_krushchyov

@@ -1128,6 +1128,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 10
+			modifier = { factor = 20 CBE_proxy_war_running = yes } # UKR bije UKS: AI ma się skupić na Galicji
 		}
 	}
 
@@ -1222,6 +1223,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 10
+			modifier = { factor = 20 CBE_proxy_war_running = yes } # UKR bije UKS: AI ma się skupić na Galicji
 		}
 	}
 
@@ -1298,6 +1300,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 10
+			modifier = { factor = 20 CBE_proxy_war_running = yes } # UKR bije UKS: AI ma się skupić na Galicji
 		}
 	}
 
@@ -1372,6 +1375,7 @@ focus_tree = {
 
 		ai_will_do = {
 			base = 10
+			modifier = { factor = 20 CBE_proxy_war_running = yes } # UKR bije UKS: AI ma się skupić na Galicji
 		}
 	}
 

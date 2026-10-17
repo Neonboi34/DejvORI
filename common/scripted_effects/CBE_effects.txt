@@ -232,6 +232,11 @@ CBE_clear_balkan_sides = {
 	clr_country_flag = CBE_balkan_side_TUK
 }
 
+CBE_clear_texas_sides = {
+	clr_country_flag = CBE_texas_side_TEX
+	clr_country_flag = CBE_texas_side_KET
+}
+
 CBE_clear_romania_sides = {
 	clr_country_flag = CBE_romania_side_TRA
 	clr_country_flag = CBE_romania_side_ORL

@@ -238,3 +238,8 @@
  ASIA_schizo.15.t: "War in the Pacific"
  ASIA_schizo.15.d: "With America drowning in its own civil war, the Pact of Clear Minds has made its move. Japanese fleets sail for the Chinese coast, Mongolian columns pour across the Gobi, and Indian divisions in foil helmets climb into the Himalayas.\n\nThe Great Pacific War has begun. Gustaw Chiny turns on his camera, looks straight into the lens, and says only: 'Okay. Today's vlog will be a bit different.'"
  ASIA_schizo.15.a: "Here we go"
+ # Update 2031: pierwsze uderzenie paktu
+ ASIA_first_strike: "First Strike of Clear Minds"
+ ASIA_first_strike_desc: "The Pact has planned this war for years in dreams, visions and very long group calls. For the first year everything goes according to the vision. After that, nobody had the vision."
+ CHI_caught_off_guard: "Caught Off Guard"
+ CHI_caught_off_guard_desc: "Nobody in Beijing believed that a man who thinks he was reincarnated from an anime would actually invade. Gustaw believed it, but he was recording a vlog at the time."

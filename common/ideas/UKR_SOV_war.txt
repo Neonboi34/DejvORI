@@ -9,9 +9,45 @@ ideas = {
 				original_tag = SOV
 			}
 			modifier = {
-				river_crossing_factor = -0.30
+				river_crossing_factor = 0.30 # plus = większa kara za przeprawę
 				army_armor_speed_factor = 0.10
 				army_armor_defence_factor = -0.10
+			}
+		}
+
+		# UKR od startu: lekki bonus do gospodarki (~5%)
+		UKR_unbreakable_economy = {
+			picture = generic_production_bonus
+			allowed = {
+				original_tag = UKR
+			}
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+				production_speed_buildings_factor = 0.05
+				local_resources_factor = 0.05
+			}
+		}
+
+		# SOV po przegranej z UKR (UKR_total_victory_effect)
+		CBE_kernel_panic = {
+			picture = generic_disjointed_gov
+			allowed = {
+				original_tag = SOV
+			}
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.15
+				war_support_factor = -0.15
+				political_power_factor = -0.20
+				industrial_capacity_factory = -0.15
+				production_speed_buildings_factor = -0.15
+				research_speed_factor = -0.10
+				army_org_factor = -0.10
+				army_morale_factor = -0.10
+				consumer_goods_factor = 0.05
+				monthly_population = -0.10
 			}
 		}
 

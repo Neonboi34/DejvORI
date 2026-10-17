@@ -1,0 +1,99 @@
+﻿# Pakt Jasnych Umysłów (JAP, MON, RAJ) przeciw Chinom Gustawa
+
+# Japonia: przed wojną szykuje flotę i desanty
+JAP_prepare_pacific_invasion = {
+	allowed = { original_tag = JAP }
+	enable = {
+		has_global_flag = ASIA_schizo_pact_formed
+		country_exists = CHI
+		NOT = { has_war_with = CHI }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = antagonize
+		id = "CHI"
+		value = 200
+	}
+	ai_strategy = {
+		type = naval_invasion_dominance_weight
+		value = 60
+	}
+}
+
+# Japonia: w wojnie z Chinami bardzo chętnie desantuje, szczególnie na Tajwan (524)
+JAP_invade_china = {
+	allowed = { original_tag = JAP }
+	enable = {
+		has_war_with = CHI
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = invade
+		id = "CHI"
+		value = 300
+	}
+	ai_strategy = {
+		type = conquer
+		id = "CHI"
+		value = 200
+	}
+	ai_strategy = {
+		type = invasion_unit_request
+		tag = CHI
+		value = 100
+	}
+	ai_strategy = {
+		type = invasion_unit_request
+		state = 524
+		value = 300
+	}
+	ai_strategy = {
+		type = front_control
+		state = 524
+		priority = 100
+		ordertype = invasion
+		execute_order = yes
+	}
+	ai_strategy = {
+		type = naval_invasion_dominance_weight
+		value = 100
+	}
+}
+
+# Mongolia i Indie: parcie na Chiny, szczególnie w pierwszym roku (ASIA_first_strike)
+ASIA_pact_push_china = {
+	allowed = {
+		OR = {
+			original_tag = MON
+			original_tag = RAJ
+			original_tag = JAP
+		}
+	}
+	enable = {
+		has_war_with = CHI
+		has_idea = ASIA_first_strike
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = CHI
+		ratio = 0.1
+		priority = 50
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		tag = CHI
+		value = 60
+	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = CHI
+		value = 50
+	}
+}

@@ -32,6 +32,10 @@ UKR_total_victory_effect = {
 	}
 
 	add_ideas = UKR_victors_of_the_east
+	if = {
+		limit = { country_exists = SOV }
+		SOV = { add_ideas = CBE_kernel_panic }
+	}
 	mark_focus_tree_layout_dirty = yes
 	news_event = { id = UKR_sov.10 hours = 6 }
 }

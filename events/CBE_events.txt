@@ -843,3 +843,39 @@ country_event = {
 		ai_chance = { base = 5 }
 	}
 }
+
+# wybór strony w wojnie o Teksas (decyzja CBE_pick_side_texas)
+country_event = {
+	id = CBE.82
+	title = CBE.82.t
+	desc = CBE.82.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+
+	option = {
+		name = CBE.82.TEX
+		trigger = { country_exists = TEX }
+		custom_effect_tooltip = CBE_side_TEX_tt
+		hidden_effect = {
+			CBE_clear_texas_sides = yes
+			set_country_flag = CBE_texas_side_TEX
+		}
+		ai_chance = { base = 40 }
+	}
+	option = {
+		name = CBE.82.KET
+		trigger = { country_exists = KET }
+		custom_effect_tooltip = CBE_side_KET_tt
+		hidden_effect = {
+			CBE_clear_texas_sides = yes
+			set_country_flag = CBE_texas_side_KET
+		}
+		ai_chance = { base = 40 }
+	}
+	option = {
+		name = CBE.82.none
+		custom_effect_tooltip = CBE_side_none_tt
+		hidden_effect = { CBE_clear_texas_sides = yes }
+		ai_chance = { base = 5 }
+	}
+}

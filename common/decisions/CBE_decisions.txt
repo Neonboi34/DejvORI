@@ -472,7 +472,7 @@ CBE_ESCALATION_CATEGORY = {
 			}
 		}
 		ai_will_do = {
-			base = 20
+			base = 200 # SOV ma priorytetowo eskalować w Galicji
 		}
 	}
 
@@ -498,7 +498,7 @@ CBE_ESCALATION_CATEGORY = {
 			add_named_threat = { threat = 1 name = CBE_threat_advisors }
 		}
 		ai_will_do = {
-			base = 20
+			base = 200 # SOV ma priorytetowo eskalować w Galicji
 		}
 	}
 
@@ -522,7 +522,7 @@ CBE_ESCALATION_CATEGORY = {
 			hidden_effect = { news_event = { id = CBE_news.5 hours = 12 } }
 		}
 		ai_will_do = {
-			base = 15
+			base = 200 # SOV ma priorytetowo eskalować w Galicji
 		}
 	}
 
@@ -554,7 +554,7 @@ CBE_ESCALATION_CATEGORY = {
 			add_named_threat = { threat = 2 name = CBE_threat_lend_lease }
 		}
 		ai_will_do = {
-			base = 10
+			base = 200 # SOV ma priorytetowo eskalować w Galicji
 		}
 	}
 
@@ -578,7 +578,7 @@ CBE_ESCALATION_CATEGORY = {
 			country_event = { id = CBE.50 }
 		}
 		ai_will_do = {
-			base = 10
+			base = 100 # SOV ma priorytetowo eskalować w Galicji
 			modifier = { factor = 3 UKS = { surrender_progress > 0.4 } }
 		}
 	}
@@ -881,11 +881,31 @@ CBE_PROXY_CATEGORY = {
 		}
 	}
 
+	# wybór strony w wojnie o Teksas (event CBE.82)
+	CBE_pick_side_texas = {
+		icon = generic_political_discourse
+		cost = 10
+		days_re_enable = 180
+		available = {
+			has_global_flag = usa_civil_war_MOD
+			NOT = { has_global_flag = TX_united }
+			country_exists = TEX
+			country_exists = KET
+			TEX = { has_war_with = KET }
+		}
+		complete_effect = {
+			country_event = { id = CBE.82 }
+		}
+		ai_will_do = {
+			base = 20
+		}
+	}
+
 	CBE_proxy_rifles = {
 		icon = generic_military
 		cost = 15
 		days_re_enable = 30
-		targets = { LIT LAT EST SER MAC BUL ALB TUK TRA ORL CIG }
+		targets = { LIT LAT EST SER MAC BUL ALB TUK TRA ORL CIG TEX KET }
 		target_trigger = {
 			FROM = {
 				has_war = yes
@@ -903,6 +923,8 @@ CBE_PROXY_CATEGORY = {
 					AND = { tag = TRA ROOT = { has_country_flag = CBE_romania_side_TRA } }
 					AND = { tag = ORL ROOT = { has_country_flag = CBE_romania_side_ORL } }
 					AND = { tag = CIG ROOT = { has_country_flag = CBE_romania_side_CIG } }
+					AND = { tag = TEX ROOT = { has_country_flag = CBE_texas_side_TEX } }
+					AND = { tag = KET ROOT = { has_country_flag = CBE_texas_side_KET } }
 				}
 			}
 		}
@@ -932,7 +954,7 @@ CBE_PROXY_CATEGORY = {
 		icon = generic_tank
 		cost = 15
 		days_re_enable = 45
-		targets = { LIT LAT EST SER MAC BUL ALB TUK TRA ORL CIG }
+		targets = { LIT LAT EST SER MAC BUL ALB TUK TRA ORL CIG TEX KET }
 		target_trigger = {
 			FROM = {
 				has_war = yes
@@ -950,6 +972,8 @@ CBE_PROXY_CATEGORY = {
 					AND = { tag = TRA ROOT = { has_country_flag = CBE_romania_side_TRA } }
 					AND = { tag = ORL ROOT = { has_country_flag = CBE_romania_side_ORL } }
 					AND = { tag = CIG ROOT = { has_country_flag = CBE_romania_side_CIG } }
+					AND = { tag = TEX ROOT = { has_country_flag = CBE_texas_side_TEX } }
+					AND = { tag = KET ROOT = { has_country_flag = CBE_texas_side_KET } }
 				}
 			}
 		}
@@ -979,7 +1003,7 @@ CBE_PROXY_CATEGORY = {
 		icon = generic_consumer_goods
 		cost = 10
 		days_re_enable = 45
-		targets = { LIT LAT EST SER MAC BUL ALB TUK TRA ORL CIG }
+		targets = { LIT LAT EST SER MAC BUL ALB TUK TRA ORL CIG TEX KET }
 		target_trigger = {
 			FROM = {
 				has_war = yes
@@ -997,6 +1021,8 @@ CBE_PROXY_CATEGORY = {
 					AND = { tag = TRA ROOT = { has_country_flag = CBE_romania_side_TRA } }
 					AND = { tag = ORL ROOT = { has_country_flag = CBE_romania_side_ORL } }
 					AND = { tag = CIG ROOT = { has_country_flag = CBE_romania_side_CIG } }
+					AND = { tag = TEX ROOT = { has_country_flag = CBE_texas_side_TEX } }
+					AND = { tag = KET ROOT = { has_country_flag = CBE_texas_side_KET } }
 				}
 			}
 		}
@@ -1026,7 +1052,7 @@ CBE_PROXY_CATEGORY = {
 		icon = generic_army_support
 		cost = 10
 		days_re_enable = 60
-		targets = { LIT LAT EST SER MAC BUL ALB TUK TRA ORL CIG }
+		targets = { LIT LAT EST SER MAC BUL ALB TUK TRA ORL CIG TEX KET }
 		target_trigger = {
 			FROM = {
 				has_war = yes
@@ -1044,6 +1070,8 @@ CBE_PROXY_CATEGORY = {
 					AND = { tag = TRA ROOT = { has_country_flag = CBE_romania_side_TRA } }
 					AND = { tag = ORL ROOT = { has_country_flag = CBE_romania_side_ORL } }
 					AND = { tag = CIG ROOT = { has_country_flag = CBE_romania_side_CIG } }
+					AND = { tag = TEX ROOT = { has_country_flag = CBE_texas_side_TEX } }
+					AND = { tag = KET ROOT = { has_country_flag = CBE_texas_side_KET } }
 				}
 			}
 		}

@@ -1476,4 +1476,101 @@ USA_civil = {
 		}
 		ai_will_do = { base = 100 }
 	}
+
+	# ===== Wojna o Teksas: TEX i KET, na wzór Nowej Anglii =====
+	TX_integrate_west = {
+		icon = GFX_decision_generic_nationalism
+		visible = {
+			has_global_flag = usa_civil_war_MOD
+			is_TX_warlord = yes
+			any_state = {
+				is_TX_west_state = yes
+				NOT = { is_core_of = ROOT }
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = TX_tt_owns_west
+				TX_owns_west = yes
+			}
+		}
+		cost = 50
+		complete_effect = {
+			every_state = {
+				limit = { is_TX_west_state = yes }
+				add_core_of = ROOT
+			}
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	TX_integrate_east = {
+		icon = GFX_decision_generic_nationalism
+		visible = {
+			has_global_flag = usa_civil_war_MOD
+			is_TX_warlord = yes
+			any_state = {
+				is_TX_east_state = yes
+				NOT = { is_core_of = ROOT }
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = TX_tt_owns_east
+				TX_owns_east = yes
+			}
+		}
+		cost = 50
+		complete_effect = {
+			every_state = {
+				limit = { is_TX_east_state = yes }
+				add_core_of = ROOT
+			}
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	# zwycięzca ma cały Teksas: zjednoczenie
+	TX_unite_texas = {
+		icon = GFX_decision_generic_form_nation
+		visible = {
+			has_global_flag = usa_civil_war_MOD
+			is_TX_warlord = yes
+			NOT = { has_global_flag = TX_united }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = TX_tt_owns_west
+				TX_owns_west = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = TX_tt_owns_east
+				TX_owns_east = yes
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			every_state = {
+				limit = {
+					OR = {
+						is_TX_west_state = yes
+						is_TX_east_state = yes
+					}
+				}
+				add_core_of = ROOT
+			}
+			set_global_flag = TX_united
+			add_stability = 0.10
+			add_war_support = 0.05
+			add_political_power = 50
+			hidden_effect = {
+				every_country = {
+					limit = { is_USA_civil_war_warlord = yes }
+					news_event = { id = USA_civil_war.22 }
+				}
+			}
+		}
+		ai_will_do = { base = 100 }
+	}
 }

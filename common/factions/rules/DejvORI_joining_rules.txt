@@ -1,0 +1,19 @@
+﻿# Unia (BEL): zamknięta frakcja, bez ręcznego zapraszania i łączenia frakcji (np. ORI i Front Antydejwoński)
+# wchodzą tylko startowi członkowie, wasale BEL i kraje z flagą unia_scripted_join (do użycia w skryptach)
+joining_rule_unia_closed = {
+	type = joining_rules
+	visible = { always = yes }
+	can_remove = { always = no }
+	ai_will_do = {
+		base = 0
+	}
+	trigger = {
+		OR = {
+			tag = EUR
+			tag = SIL
+			tag = DNZ
+			is_subject_of = FROM
+			has_country_flag = unia_scripted_join
+		}
+	}
+}

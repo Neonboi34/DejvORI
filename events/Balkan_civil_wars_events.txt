@@ -589,4 +589,17 @@ country_event = {
 }
 	}
 
+# Serbia skapitulowała, YUG anektuje (YUG_annex_serbia w scripted_effects/YUG_effects.txt)
+news_event = {
+	id = YUG_civil_war_news.10
+	title = YUG_civil_war_news.10.t
+	desc = YUG_civil_war_news.10.d
+	picture = GFX_news_event_serbian_war
+	major = yes
+	is_triggered_only = yes
 
+	option = {
+		name = YUG_civil_war_news.10.a
+		ai_chance = { base = 100 }
+	}
+}
