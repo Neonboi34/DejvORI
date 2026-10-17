@@ -1,0 +1,41 @@
+# debug: wygrana UKR z UKS i SOV (tylko z -debug)
+
+UKR_debug_category = {
+	# to samo co UKR_victory_in_the_east, bez warunków
+	UKR_debug_beat_UKS = {
+		icon = GFX_decision_border_war
+		available = {
+			country_exists = UKR
+			country_exists = UKS
+		}
+		fire_only_once = yes
+		complete_effect = {
+			UKR = {
+				custom_effect_tooltip = UKR_victory_in_the_east_tt
+				annex_country = { target = UKS transfer_troops = no }
+				hidden_effect = {
+					set_country_flag = UKR_beat_UKS
+					mark_focus_tree_layout_dirty = yes
+					every_country = { news_event = { id = UKR.10 hours = 6 } }
+				}
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	UKR_debug_beat_SOV = {
+		icon = GFX_decision_generic_prepare_civil_war
+		available = {
+			country_exists = UKR
+			NOT = { has_global_flag = UKR_total_victory }
+		}
+		fire_only_once = yes
+		complete_effect = {
+			UKR = {
+				custom_effect_tooltip = UKR_total_victory_tt
+				hidden_effect = { UKR_total_victory_effect = yes }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+}
