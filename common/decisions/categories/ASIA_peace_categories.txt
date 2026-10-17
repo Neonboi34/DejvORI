@@ -1,0 +1,12 @@
+# pokój na Pacyfiku (gen_asia_peace.py)
+ASIA_peace_category = {
+	icon = GFX_decision_category_generic_foreign_policy
+	visible = {
+		has_global_flag = ASIA_pacific_war_started
+		NOT = { has_global_flag = ASIA_pacific_war_over }
+		OR = {
+			tag = CHI
+			tag = JAP
+		}
+	}
+}

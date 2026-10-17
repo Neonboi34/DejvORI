@@ -1,0 +1,126 @@
+# DEJ remake: cechy doradców i liderów (generowane przez gen_dej.py)
+leader_traits = {
+	DEJ_walking_wikipedia = {
+		random = no
+		research_speed_factor = 0.05
+		political_power_factor = 0.05
+		ai_will_do = { factor = 1 }
+	}
+	DEJ_maggots = {
+		random = no
+		army_attack_factor = 0.07
+		army_morale_factor = 0.05
+		ai_will_do = { factor = 1 }
+	}
+	DEJ_sus = {
+		random = no
+		civilian_intel_factor = 0.2
+		army_intel_factor = 0.2
+		stability_factor = -0.02
+		ai_will_do = { factor = 1 }
+	}
+	DEJ_grandmaster = {
+		random = no
+		planning_speed = 0.2
+		max_planning = 0.1
+		ai_will_do = { factor = 1 }
+	}
+	DEJ_burunyuu = {
+		random = no
+		improve_relations_maintain_cost_factor = -0.3
+		trade_opinion_factor = 0.2
+		political_power_gain = 0.05
+		ai_will_do = { factor = 1 }
+	}
+	DEJ_erm_actually = {
+		random = no
+		research_speed_factor = 0.05
+		ai_will_do = { factor = 1 }
+	}
+	DEJ_deep_thought = {
+		random = no
+		political_power_gain = 0.15
+		ai_will_do = { factor = 1 }
+	}
+	DEJ_pep_talk = {
+		random = no
+		war_support_factor = 0.1
+		stability_factor = 0.02
+		ai_will_do = { factor = 1 }
+	}
+	DEJ_carries_the_sun = {
+		random = no
+		stability_factor = 0.07
+		ai_will_do = { factor = 1 }
+	}
+	DEJ_collab_video = {
+		random = no
+		political_power_factor = 0.1
+		war_support_factor = 0.03
+		ai_will_do = { factor = 1 }
+	}
+	DEJ_fanta_economics = {
+		random = no
+		consumer_goods_factor = -0.03
+		ai_will_do = { factor = 1 }
+	}
+	DEJ_ice_cream_diplomacy = {
+		random = no
+		trade_opinion_factor = 0.3
+		improve_relations_maintain_cost_factor = -0.2
+		ai_will_do = { factor = 1 }
+	}
+	DEJ_removed_in_patch = {
+		random = no
+		army_core_defence_factor = 0.1
+		army_defence_factor = 0.03
+		stability_factor = -0.02
+		ai_will_do = { factor = 1 }
+	}
+	DEJ_razem_trait = {
+		random = no
+		stability_factor = 0.05
+		monthly_population = 0.1
+		ai_will_do = { factor = 1 }
+	}
+	DEJ_shareholder_value = {
+		random = no
+		industrial_capacity_factory = 0.1
+		stability_factor = -0.05
+		ai_will_do = { factor = 1 }
+	}
+	DEJ_pls_brussels = {
+		random = no
+		stability_factor = 0.05
+		improve_relations_maintain_cost_factor = -0.2
+		ai_will_do = { factor = 1 }
+	}
+	DEJ_back_from_the_grave = {
+		random = no
+		war_support_factor = 0.1
+		army_attack_factor = 0.05
+		ai_will_do = { factor = 1 }
+	}
+	DEJ_no_logs = {
+		random = no
+		research_speed_factor = 0.05
+		encryption_factor = 0.2
+		ai_will_do = { factor = 1 }
+	}
+	DEJ_lake_lord = {
+		random = no
+		naval_speed_factor = 0.05
+		ai_will_do = { factor = 1 }
+	}
+	DEJ_city_council = {
+		random = no
+		stability_factor = 0.05
+		ai_will_do = { factor = 1 }
+	}
+	DEJ_yellow_wallpaper = {
+		random = no
+		army_defence_factor = 0.1
+		stability_factor = -0.05
+		ai_will_do = { factor = 1 }
+	}
+}

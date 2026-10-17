@@ -1,0 +1,30 @@
+# USA civil war (gen_usa.py): rozbity watażka zachodu dostaje ofertę kapitulacji, żeby wojna nie stała w miejscu
+on_actions = {
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = usa_civil_war_MOD
+					is_USW_warlord = yes
+					has_war = yes
+					NOT = { has_country_flag = USW_refused_terms }
+					OR = {
+						has_capitulated = yes
+						num_of_controlled_states < 2
+					}
+					any_enemy_country = {
+						is_USA_civil_war_warlord = yes
+						num_of_controlled_states > 2
+					}
+				}
+				random_enemy_country = {
+					limit = {
+						is_USA_civil_war_warlord = yes
+						num_of_controlled_states > 2
+					}
+					ROOT = { country_event = { id = USW.1 } }
+				}
+			}
+		}
+	}
+}

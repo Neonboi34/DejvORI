@@ -1,0 +1,14 @@
+# Unia: drzewko członków bez własnego drzewka (gen_union.py)
+focus_tree = {
+	id = union_member_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 5
+			has_idea = Europa_union
+		}
+	}
+	default = no
+	shared_focus = UNI_root
+	continuous_focus_position = { x = 50 y = 800 }
+}

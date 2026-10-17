@@ -969,6 +969,7 @@ DEJ_nsp_war = {
 		activation = {
 			country_exists = NSP
 			    has_war = no
+			NOT = { has_country_flag = DEJ_lost_nsp_war } # DEJ remake: po przegranej wojna wraca tylko przez ścieżki alt
 		}
 		available = {
        		OR = {
@@ -1052,6 +1053,7 @@ DEJ_nsp_war = {
 		activation = {
 			country_exists = NSP
 			    has_war = no
+			NOT = { has_country_flag = DEJ_lost_nsp_war } # DEJ remake: po przegranej wojna wraca tylko przez ścieżki alt
 		}
 		available = {
        		OR = {

@@ -1,0 +1,18 @@
+# Afryka 2026 (gen_africa.py)
+ideas = {
+	country = {
+		AFR_dormant = {
+			picture = generic_disjointed_gov
+			allowed_civil_war = { always = yes }
+			modifier = {
+				production_speed_buildings_factor = -0.9
+				industrial_capacity_factory = -0.9
+				conscription_factor = -0.9
+				research_speed_factor = -0.9
+				political_power_factor = -0.5
+			}
+			cost = 0
+			removal_cost = -1
+		}
+	}
+}

@@ -13,7 +13,7 @@ state={
 	state_category = town
 
 	history={
-		owner = SAF
+		owner = EGY
 		
 		victory_points = {
 			4076 10 
@@ -32,7 +32,7 @@ state={
 			}
 		}
 
-		add_core_of = SAF
+		add_core_of = EGY
 	}
 
 	provinces={

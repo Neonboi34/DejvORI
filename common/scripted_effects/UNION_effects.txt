@@ -1,0 +1,74 @@
+# Unia Bartka Lina (gen_union.py)
+UNION_monthly_tick = {
+	set_variable = { global.union_drift = -0.5 }
+	every_country = {
+		limit = { has_idea = Europa_union }
+		random_list = {
+			40 = { add_to_variable = { union_stability = -1 } }
+			40 = { add_to_variable = { union_stability = -2 } }
+			20 = { add_to_variable = { union_stability = 1 } }
+		}
+		if = { limit = { has_war = yes } add_to_variable = { union_stability = -3 } }
+		if = { limit = { has_country_flag = UNION_supporter } add_to_variable = { union_stability = 1 } }
+		if = { limit = { has_country_flag = UNION_sovereigntist } add_to_variable = { union_stability = -1 } }
+		if = { limit = { has_stability < 0.4 } add_to_variable = { union_stability = -1 } }
+		clamp_variable = { var = union_stability min = 0 max = 100 }
+		if = {
+			limit = { check_variable = { union_stability < 40 } }
+			add_to_variable = { global.union_drift = -0.15 }
+		}
+		if = {
+			limit = {
+				check_variable = { union_stability < 1 }
+				NOT = { original_tag = BEL }
+			}
+			country_event = { id = union.2 days = 3 }
+		}
+	}
+	# kryzys na świecie
+	if = { limit = { threat > 0.5 } add_to_variable = { global.union_drift = -0.5 } }
+	add_to_variable = { global.union_cohesion = global.union_drift }
+	clamp_variable = { var = global.union_cohesion min = 0 max = 100 }
+	if = {
+		limit = {
+			check_variable = { global.union_cohesion < 30 }
+			NOT = { has_global_flag = UNION_crisis_announced }
+		}
+		set_global_flag = UNION_crisis_announced
+		every_country = { news_event = { id = union.1 days = 1 } }
+	}
+	if = {
+		limit = {
+			check_variable = { global.union_cohesion < 1 }
+			NOT = { has_global_flag = UNION_collapsed }
+		}
+		set_global_flag = UNION_collapsed
+		every_country = {
+			limit = {
+				has_idea = Europa_union
+				NOT = { original_tag = BEL }
+			}
+			UNION_leave_effect = yes
+		}
+		every_country = { news_event = { id = union.3 days = 1 } }
+	}
+}
+
+# członek wychodzi z Unii (scope członka)
+UNION_leave_effect = {
+	if = { limit = { has_idea = Europa_union } remove_ideas = Europa_union }
+	if = {
+		limit = { is_subject_of = BEL }
+		BEL = { end_puppet = PREV }
+	}
+	if = {
+		limit = {
+			is_in_faction_with = BEL
+			NOT = { is_faction_leader = yes }
+		}
+		leave_faction = yes
+	}
+	set_country_flag = UNION_left
+	add_to_variable = { global.union_cohesion = -5 }
+	clamp_variable = { var = global.union_cohesion min = 0 max = 100 }
+}

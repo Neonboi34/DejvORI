@@ -11,14 +11,14 @@ state = {
 
 	history = {
 
-		owner = SAF
+		owner = COG
 
 
 		buildings = {
 			infrastructure = 1
 		}
 
-		add_core_of = SAF
+		add_core_of = COG
 
 		victory_points = {
 			191 2 # Elizabehville

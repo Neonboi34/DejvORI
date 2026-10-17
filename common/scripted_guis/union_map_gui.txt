@@ -1,0 +1,73 @@
+scripted_gui = {
+	# okno w kategorii decyzji UNION_category
+	union_map_gui = {
+		context_type = decision_category
+		window_name = "union_map_gui"
+		visible = { always = yes }
+		properties = {
+			union_m_BEL = {
+				image = "[UNION_MARKER_BEL]"
+			}
+			union_m_EUR = {
+				image = "[UNION_MARKER_EUR]"
+			}
+			union_m_SIL = {
+				image = "[UNION_MARKER_SIL]"
+			}
+			union_m_DNZ = {
+				image = "[UNION_MARKER_DNZ]"
+			}
+			union_m_SLO = {
+				image = "[UNION_MARKER_SLO]"
+			}
+			union_m_ENG = {
+				image = "[UNION_MARKER_ENG]"
+			}
+			union_m_FRA = {
+				image = "[UNION_MARKER_FRA]"
+			}
+			union_m_SPR = {
+				image = "[UNION_MARKER_SPR]"
+			}
+			union_m_DEN = {
+				image = "[UNION_MARKER_DEN]"
+			}
+			union_m_NOR = {
+				image = "[UNION_MARKER_NOR]"
+			}
+			union_m_FIN = {
+				image = "[UNION_MARKER_FIN]"
+			}
+			union_m_HOL = {
+				image = "[UNION_MARKER_HOL]"
+			}
+			union_m_SWI = {
+				image = "[UNION_MARKER_SWI]"
+			}
+			union_m_SWE = {
+				image = "[UNION_MARKER_SWE]"
+			}
+			union_m_ITA = {
+				image = "[UNION_MARKER_ITA]"
+			}
+			union_m_AUS = {
+				image = "[UNION_MARKER_AUS]"
+			}
+			union_m_CZE = {
+				image = "[UNION_MARKER_CZE]"
+			}
+			union_m_YUG = {
+				image = "[UNION_MARKER_YUG]"
+			}
+			union_m_ROM = {
+				image = "[UNION_MARKER_ROM]"
+			}
+			union_m_HUN = {
+				image = "[UNION_MARKER_HUN]"
+			}
+			union_m_GRE = {
+				image = "[UNION_MARKER_GRE]"
+			}
+		}
+	}
+}

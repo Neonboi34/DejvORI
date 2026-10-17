@@ -1,0 +1,16 @@
+# USA civil war: pobór i zachód (gen_usa.py)
+USA_recruitment_category = {
+	icon = GFX_decision_category_generic_political_actions
+	visible = {
+		has_global_flag = usa_civil_war_MOD
+		is_USA_civil_war_warlord = yes
+	}
+}
+
+USW_category = {
+	icon = GFX_decision_category_generic_formable_nations
+	visible = {
+		has_global_flag = usa_civil_war_MOD
+		is_USW_warlord = yes
+	}
+}

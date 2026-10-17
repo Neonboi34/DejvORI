@@ -10,7 +10,8 @@ state = {
 	
 	history = {
 
-		owner = SAF
+		owner = COG
+		add_core_of = COG
 
 
 		victory_points = {
@@ -23,8 +24,9 @@ state = {
 
 	}
 	
+	# jeziora usunięte z listy (psuły kapitulację): 13176 4201
 	provinces = {
-		1181 4201 4941 7161 10766 12783 13176
+ 1181 4941 7161 10766 12783 
 	}
 	
 	buildings_max_level_factor = 1.000

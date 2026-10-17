@@ -1,0 +1,268 @@
+# DEJ remake: decyzje (generowane przez generatory/gen_dej.py)
+
+DEJ_r_parsec_category = {
+	DEJ_parsec_fix = {
+		icon = GFX_decision_generic_research
+		cost = 50
+		days_re_enable = 120
+		complete_effect = {
+			random_list = {
+				45 = { add_tech_bonus = { 	name = DEJ_parsec_fix 	bonus = 0.5 	uses = 1 	category = industry 	category = electronics } }
+				35 = { add_stability = 0.03 add_political_power = 40 }
+				20 = { add_political_power = -20 custom_effect_tooltip = DEJ_parsec_virus_tt }
+			}
+		}
+		ai_will_do = { base = 5 }
+	}
+
+	DEJ_parsec_vietnam = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 30
+		fire_only_once = yes
+		days_remove = 30
+		remove_effect = {
+			add_political_power = 120
+			add_stability = 0.02
+		}
+		ai_will_do = { base = 5 }
+	}
+}
+
+DEJ_r_evil_category = {
+	DEJ_evil_clue1 = {
+		icon = GFX_decision_generic_research
+		cost = 25
+		fire_only_once = yes
+		complete_effect = { set_country_flag = DEJ_evil_clue1 }
+		ai_will_do = { base = 10 }
+	}
+
+	DEJ_evil_clue2 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 25
+		fire_only_once = yes
+		available = { has_country_flag = DEJ_evil_clue1 }
+		complete_effect = { set_country_flag = DEJ_evil_clue2 }
+		ai_will_do = { base = 10 }
+	}
+
+	DEJ_evil_trap = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		available = { has_country_flag = DEJ_evil_clue2 }
+		complete_effect = { country_event = { id = DEJ_evil.3 days = 3 } }
+		ai_will_do = { base = 10 }
+	}
+}
+
+DEJ_r_steam_category = {
+	DEJ_force_minecraft = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 30
+		days_re_enable = 30
+		available = { NOT = { has_idea = DEJ_game_minecraft } }
+		complete_effect = { country_event = { id = DEJ_nostalgia.10 } }
+		ai_will_do = { base = 0 }
+	}
+
+	DEJ_force_tf2 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 30
+		days_re_enable = 30
+		available = { NOT = { has_idea = DEJ_game_tf2 } }
+		complete_effect = { country_event = { id = DEJ_nostalgia.11 } }
+		ai_will_do = { base = 0 }
+	}
+
+	DEJ_force_chess = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 30
+		days_re_enable = 30
+		available = { NOT = { has_idea = DEJ_game_chess } }
+		complete_effect = { country_event = { id = DEJ_nostalgia.12 } }
+		ai_will_do = { base = 0 }
+	}
+
+	DEJ_force_amongus = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 30
+		days_re_enable = 30
+		available = { NOT = { has_idea = DEJ_game_amongus } }
+		complete_effect = { country_event = { id = DEJ_nostalgia.13 } }
+		ai_will_do = { base = 0 }
+	}
+
+	DEJ_force_gta = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 30
+		days_re_enable = 30
+		available = {
+			has_country_flag = DEJ_game_gta_ok
+			NOT = { has_idea = DEJ_game_gta }
+		}
+		complete_effect = { country_event = { id = DEJ_nostalgia.14 } }
+		ai_will_do = { base = 0 }
+	}
+
+	DEJ_force_itch = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 30
+		days_re_enable = 30
+		available = {
+			has_country_flag = DEJ_game_itch_ok
+			NOT = { has_idea = DEJ_game_itch }
+		}
+		complete_effect = { country_event = { id = DEJ_nostalgia.15 } }
+		ai_will_do = { base = 0 }
+	}
+
+	DEJ_force_brawl = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 30
+		days_re_enable = 30
+		available = {
+			has_country_flag = DEJ_game_brawl_ok
+			NOT = { has_idea = DEJ_game_brawl }
+		}
+		complete_effect = { country_event = { id = DEJ_nostalgia.16 } }
+		ai_will_do = { base = 0 }
+	}
+
+	DEJ_force_rock = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 30
+		days_re_enable = 30
+		available = {
+			has_country_flag = DEJ_game_rock_ok
+			NOT = { has_idea = DEJ_game_rock }
+		}
+		complete_effect = { country_event = { id = DEJ_nostalgia.17 } }
+		ai_will_do = { base = 0 }
+	}
+
+	DEJ_force_cs = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 30
+		days_re_enable = 30
+		available = {
+			has_country_flag = DEJ_game_cs_ok
+			NOT = { has_idea = DEJ_game_cs }
+		}
+		complete_effect = { country_event = { id = DEJ_nostalgia.18 } }
+		ai_will_do = { base = 0 }
+	}
+
+	DEJ_force_roblox = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 30
+		days_re_enable = 30
+		available = {
+			has_country_flag = DEJ_game_roblox_ok
+			NOT = { has_idea = DEJ_game_roblox }
+		}
+		complete_effect = { country_event = { id = DEJ_nostalgia.19 } }
+		ai_will_do = { base = 0 }
+	}
+
+	DEJ_force_mk = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 30
+		days_re_enable = 30
+		available = {
+			has_country_flag = DEJ_game_mk_ok
+			NOT = { has_idea = DEJ_game_mk }
+		}
+		complete_effect = { country_event = { id = DEJ_nostalgia.20 } }
+		ai_will_do = { base = 0 }
+	}
+
+	DEJ_force_mario = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 30
+		days_re_enable = 30
+		available = {
+			has_country_flag = DEJ_game_mario_ok
+			NOT = { has_idea = DEJ_game_mario }
+		}
+		complete_effect = { country_event = { id = DEJ_nostalgia.21 } }
+		ai_will_do = { base = 0 }
+	}
+
+	DEJ_force_skyrim = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 30
+		days_re_enable = 30
+		available = {
+			has_country_flag = DEJ_game_skyrim_ok
+			NOT = { has_idea = DEJ_game_skyrim }
+		}
+		complete_effect = { country_event = { id = DEJ_nostalgia.22 } }
+		ai_will_do = { base = 0 }
+	}
+
+	DEJ_force_ultrakill = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 30
+		days_re_enable = 30
+		available = {
+			has_country_flag = DEJ_game_ultrakill_ok
+			NOT = { has_idea = DEJ_game_ultrakill }
+		}
+		complete_effect = { country_event = { id = DEJ_nostalgia.23 } }
+		ai_will_do = { base = 0 }
+	}
+}
+
+DEJ_r_prawda_category = {
+	DEJ_prawda_contract = {
+		icon = GFX_decision_generic_construction
+		cost = 40
+		days_re_enable = 90
+		visible = { NOT = { has_country_flag = DEJ_prawda_rules } }
+		complete_effect = {
+			every_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				random_select_amount = 1
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_stability = -0.02
+			custom_effect_tooltip = DEJ_prawda_plus_10_tt
+			hidden_effect = {
+				set_temp_variable = { dej_pi_add = 10 }
+				DEJ_prawda_influence_add = yes
+			}
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	DEJ_prawda_buyback = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 75
+		days_re_enable = 60
+		visible = { NOT = { has_country_flag = DEJ_prawda_rules } }
+		available = { check_variable = { DEJ_prawda_influence > 9 } }
+		complete_effect = {
+			add_stability = 0.03
+			custom_effect_tooltip = DEJ_prawda_minus_15_tt
+			hidden_effect = {
+				set_temp_variable = { dej_pi_add = -15 }
+				DEJ_prawda_influence_add = yes
+			}
+		}
+		ai_will_do = { base = 2 }
+	}
+}

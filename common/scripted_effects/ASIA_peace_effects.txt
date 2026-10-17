@@ -1,0 +1,92 @@
+# CHI wygrywa: przyjazne rządy w JAP i RAJ, Korea i Mongolia do Chin (scope CHI)
+ASIA_peace_chi_wins = {
+	set_global_flag = ASIA_pacific_war_over
+	set_global_flag = ASIA_chi_won_pacific_war
+	if = { limit = { country_exists = JAP has_war_with = JAP } white_peace = { tag = JAP } }
+if = { limit = { country_exists = MON has_war_with = MON } white_peace = { tag = MON } }
+if = { limit = { country_exists = RAJ has_war_with = RAJ } white_peace = { tag = RAJ } }
+	if = { limit = { 525 = { is_owned_by = JAP } } CHI = { transfer_state = 525 } }
+	if = { limit = { 527 = { is_owned_by = JAP } } CHI = { transfer_state = 527 } }
+	if = { limit = { 1028 = { is_owned_by = JAP } } CHI = { transfer_state = 1028 } }
+	if = { limit = { 1029 = { is_owned_by = JAP } } CHI = { transfer_state = 1029 } }
+	if = { limit = { 1030 = { is_owned_by = JAP } } CHI = { transfer_state = 1030 } }
+	if = { limit = { 1031 = { is_owned_by = JAP } } CHI = { transfer_state = 1031 } }
+	if = {
+		limit = { country_exists = MON }
+		annex_country = { target = MON transfer_troops = no }
+	}
+	if = {
+		limit = { country_exists = JAP }
+		JAP = {
+			if = { limit = { is_faction_leader = yes } dismantle_faction = yes }
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			add_ideas = ASIA_friendly_government
+			add_opinion_modifier = { target = CHI modifier = large_increase }
+		}
+	}
+	if = {
+		limit = { country_exists = RAJ }
+		RAJ = {
+			if = { limit = { is_in_faction = yes } leave_faction = yes }
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			add_ideas = ASIA_friendly_government
+			add_opinion_modifier = { target = CHI modifier = large_increase }
+		}
+	}
+	clr_global_flag = ASIA_schizo_JAP
+	clr_global_flag = ASIA_schizo_MON
+	clr_global_flag = ASIA_schizo_RAJ
+	add_stability = 0.1
+	add_war_support = 0.05
+	every_country = { news_event = { id = ASIA_peace.1 days = 1 } }
+}
+
+# pakt wygrywa: strefy wpływów (scope CHI)
+ASIA_peace_pact_wins = {
+	set_global_flag = ASIA_pacific_war_over
+	set_global_flag = ASIA_pact_won_pacific_war
+	if = { limit = { country_exists = JAP has_war_with = JAP } JAP = { white_peace = { tag = CHI } } }
+if = { limit = { country_exists = MON has_war_with = MON } MON = { white_peace = { tag = CHI } } }
+if = { limit = { country_exists = RAJ has_war_with = RAJ } RAJ = { white_peace = { tag = CHI } } }
+	if = {
+		limit = { country_exists = JAP }
+		if = { limit = { 714 = { is_owned_by = CHI } } JAP = { transfer_state = 714 } }
+		if = { limit = { 715 = { is_owned_by = CHI } } JAP = { transfer_state = 715 } }
+		if = { limit = { 716 = { is_owned_by = CHI } } JAP = { transfer_state = 716 } }
+		if = { limit = { 717 = { is_owned_by = CHI } } JAP = { transfer_state = 717 } }
+		if = { limit = { 328 = { is_owned_by = CHI } } JAP = { transfer_state = 328 } }
+		if = { limit = { 745 = { is_owned_by = CHI } } JAP = { transfer_state = 745 } }
+		if = { limit = { 524 = { is_owned_by = CHI } } JAP = { transfer_state = 524 } }
+		if = { limit = { 613 = { is_owned_by = CHI } } JAP = { transfer_state = 613 } }
+		if = { limit = { 743 = { is_owned_by = CHI } } JAP = { transfer_state = 743 } }
+		if = { limit = { 592 = { is_owned_by = CHI } } JAP = { transfer_state = 592 } }
+		if = { limit = { 326 = { is_owned_by = CHI } } JAP = { transfer_state = 326 } }
+		if = { limit = { 729 = { is_owned_by = CHI } } JAP = { transfer_state = 729 } }
+		if = { limit = { 728 = { is_owned_by = CHI } } JAP = { transfer_state = 728 } }
+		if = { limit = { 595 = { is_owned_by = CHI } } JAP = { transfer_state = 595 } }
+		if = { limit = { 596 = { is_owned_by = CHI } } JAP = { transfer_state = 596 } }
+		if = { limit = { 591 = { is_owned_by = CHI } } JAP = { transfer_state = 591 } }
+		if = { limit = { 609 = { is_owned_by = CHI } } JAP = { transfer_state = 609 } }
+	}
+	if = {
+		limit = { country_exists = MON }
+		if = { limit = { 612 = { is_owned_by = CHI } } MON = { transfer_state = 612 } }
+		if = { limit = { 611 = { is_owned_by = CHI } } MON = { transfer_state = 611 } }
+		if = { limit = { 621 = { is_owned_by = CHI } } MON = { transfer_state = 621 } }
+		if = { limit = { 1043 = { is_owned_by = CHI } } MON = { transfer_state = 1043 } }
+		if = { limit = { 1040 = { is_owned_by = CHI } } MON = { transfer_state = 1040 } }
+		if = { limit = { 746 = { is_owned_by = CHI } } MON = { transfer_state = 746 } }
+		if = { limit = { 761 = { is_owned_by = CHI } } MON = { transfer_state = 761 } }
+	}
+	if = {
+		limit = { country_exists = RAJ }
+		if = { limit = { 322 = { is_owned_by = CHI } } 322 = { add_core_of = TIB } RAJ = { transfer_state = 322 } }
+		if = { limit = { 601 = { is_owned_by = CHI } } 601 = { add_core_of = TIB } RAJ = { transfer_state = 601 } }
+		if = { limit = { 757 = { is_owned_by = CHI } } 757 = { add_core_of = TIB } RAJ = { transfer_state = 757 } }
+		if = { limit = { 758 = { is_owned_by = CHI } } 758 = { add_core_of = TIB } RAJ = { transfer_state = 758 } }
+		RAJ = { release_puppet = TIB }
+	}
+	add_ideas = ASIA_century_of_humiliation
+	add_stability = -0.1
+	every_country = { news_event = { id = ASIA_peace.2 days = 1 } }
+}

@@ -1,0 +1,336 @@
+# DEJ remake: postacie z uniwersum Dejva (portrety ogólne, do podmiany) i liderzy ścieżek
+characters = {
+	DEJ_maksymilian_baku = {
+		name = DEJ_maksymilian_baku
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_europe_male_03
+				small = GFX_idea_generic_political_advisor_europe_1
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = DEJ_maksymilian_baku_token
+			allowed = { original_tag = DEJ }
+			traits = { DEJ_walking_wikipedia }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	DEJ_soldier_tf2 = {
+		name = DEJ_soldier_tf2
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_europe_male_07
+				small = GFX_idea_europe_generic_land_1
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = DEJ_soldier_tf2_token
+			ledger = army
+			allowed = { original_tag = DEJ }
+			traits = { DEJ_maggots }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	DEJ_crewmate = {
+		name = DEJ_crewmate
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_europe_male_09
+				small = GFX_idea_generic_political_advisor_europe_2
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = DEJ_crewmate_token
+			allowed = { original_tag = DEJ }
+			traits = { DEJ_sus }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	DEJ_magnus_carlsen = {
+		name = DEJ_magnus_carlsen
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_europe_male_05
+				small = GFX_idea_europe_generic_land_2
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = DEJ_magnus_carlsen_token
+			ledger = army
+			allowed = { original_tag = DEJ }
+			traits = { DEJ_grandmaster }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	DEJ_neco_arc = {
+		name = DEJ_neco_arc
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_europe_female_03
+				small = GFX_idea_generic_political_advisor_europe_3
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = DEJ_neco_arc_token
+			allowed = { original_tag = DEJ }
+			traits = { DEJ_burunyuu }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	DEJ_nerd_emoji = {
+		name = DEJ_nerd_emoji
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_europe_male_11
+				small = GFX_idea_generic_political_advisor_europe_1
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = DEJ_nerd_emoji_token
+			ledger = army
+			allowed = { original_tag = DEJ }
+			traits = { DEJ_erm_actually }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	DEJ_the_thinker = {
+		name = DEJ_the_thinker
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_europe_male_12
+				small = GFX_idea_generic_political_advisor_europe_2
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = DEJ_the_thinker_token
+			allowed = { original_tag = DEJ }
+			traits = { DEJ_deep_thought }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	DEJ_pato_coach = {
+		name = DEJ_pato_coach
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_europe_male_04
+				small = GFX_idea_generic_political_advisor_europe_3
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = DEJ_pato_coach_token
+			allowed = { original_tag = DEJ }
+			traits = { DEJ_pep_talk }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	DEJ_niko = {
+		name = DEJ_niko
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_europe_female_05
+				small = GFX_idea_generic_political_advisor_europe_1
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = DEJ_niko_token
+			allowed = { original_tag = DEJ }
+			traits = { DEJ_carries_the_sun }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	DEJ_juniorky = {
+		name = DEJ_juniorky
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_europe_male_06
+				small = GFX_idea_generic_political_advisor_europe_2
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = DEJ_juniorky_token
+			allowed = { original_tag = DEJ }
+			traits = { DEJ_collab_video }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	DEJ_nikodem_ozzy = {
+		name = DEJ_nikodem_ozzy
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_europe_male_08
+				small = GFX_idea_generic_political_advisor_europe_3
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = DEJ_nikodem_ozzy_token
+			allowed = { original_tag = DEJ }
+			traits = { DEJ_fanta_economics }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	DEJ_joe_biden = {
+		name = DEJ_joe_biden
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_europe_male_10
+				small = GFX_idea_generic_political_advisor_europe_1
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = DEJ_joe_biden_token
+			allowed = { original_tag = DEJ }
+			traits = { DEJ_ice_cream_diplomacy }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	DEJ_herobrine = {
+		name = DEJ_herobrine
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_europe_male_02
+				small = GFX_idea_europe_generic_land_3
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = DEJ_herobrine_token
+			ledger = army
+			allowed = { original_tag = DEJ }
+			traits = { DEJ_removed_in_patch }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	DEJ_razem_liaison = {
+		name = DEJ_razem_liaison
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_europe_female_07
+				small = GFX_idea_generic_political_advisor_europe_2
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = DEJ_razem_liaison_token
+			allowed = { original_tag = DEJ }
+			traits = { DEJ_razem_trait }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	DEJ_prawda_board_leader = {
+		name = DEJ_prawda_board_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_europe_male_13
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+			traits = { DEJ_shareholder_value }
+			expire = "2150.1.1"
+		}
+	}
+	DEJ_alt_liberal = {
+		name = DEJ_alt_liberal
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_europe_male_14
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = { DEJ_pls_brussels }
+			expire = "2150.1.1"
+		}
+	}
+	DEJ_alt_mussolini = {
+		name = DEJ_alt_mussolini
+		portraits = {
+			civilian = {
+				large = GFX_portrait_ITA_benito_mussolini
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			traits = { DEJ_back_from_the_grave }
+			expire = "2150.1.1"
+		}
+	}
+	DEJ_alt_pirate = {
+		name = DEJ_alt_pirate
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_europe_male_15
+			}
+		}
+		country_leader = {
+			ideology = anarchism
+			traits = { DEJ_no_logs }
+			expire = "2150.1.1"
+		}
+	}
+	GZY_mayor = {
+		name = GZY_mayor
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_europe_male_16
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { DEJ_lake_lord }
+			expire = "2150.1.1"
+		}
+	}
+	ELK_council = {
+		name = ELK_council
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_europe_female_09
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = { DEJ_city_council }
+			expire = "2150.1.1"
+		}
+	}
+	BKR_manager = {
+		name = BKR_manager
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_europe_male_01
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+			traits = { DEJ_yellow_wallpaper }
+			expire = "2150.1.1"
+		}
+	}
+}

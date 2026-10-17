@@ -1,0 +1,308 @@
+# Unia: wspólne drzewko członków (generowane przez generatory/gen_union.py)
+shared_focus = {
+	id = UNI_root
+	icon = GFX_focus_generic_the_council_of_europe
+	x = 4
+	y = 0
+	cost = 3
+	offset = {
+		x = 26
+		y = 0
+		trigger = { original_tag = EUR }
+	}
+	offset = {
+		x = 14
+		y = 0
+		trigger = { original_tag = SIL }
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		custom_effect_tooltip = UNION_cohesion_plus_2_tt
+		hidden_effect = {
+			add_to_variable = { global.union_cohesion = 2 }
+			clamp_variable = { var = global.union_cohesion min = 0 max = 100 }
+		}
+		custom_effect_tooltip = UNION_stab_plus_10_tt
+		hidden_effect = {
+			add_to_variable = { union_stability = 10 }
+			clamp_variable = { var = union_stability min = 0 max = 100 }
+		}
+		add_political_power = 25
+	}
+	ai_will_do = {
+		base = 50
+	}
+}
+
+shared_focus = {
+	id = UNI_liaison
+	icon = GFX_focus_generic_diplomatic_treaty
+	relative_position_id = UNI_root
+	x = -2
+	y = 1
+	cost = 5
+	prerequisite = { focus = UNI_root }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		custom_effect_tooltip = UNION_cohesion_plus_2_tt
+		hidden_effect = {
+			add_to_variable = { global.union_cohesion = 2 }
+			clamp_variable = { var = global.union_cohesion min = 0 max = 100 }
+		}
+		custom_effect_tooltip = UNION_stab_plus_5_tt
+		hidden_effect = {
+			add_to_variable = { union_stability = 5 }
+			clamp_variable = { var = union_stability min = 0 max = 100 }
+		}
+		add_political_power = 40
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
+shared_focus = {
+	id = UNI_eurobonds
+	icon = GFX_focus_generic_stockpile_currency
+	relative_position_id = UNI_root
+	x = 0
+	y = 1
+	cost = 5
+	prerequisite = { focus = UNI_root }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		add_offsite_building = { type = industrial_complex level = 1 }
+		custom_effect_tooltip = UNION_cohesion_plus_1_tt
+		hidden_effect = {
+			add_to_variable = { global.union_cohesion = 1 }
+			clamp_variable = { var = global.union_cohesion min = 0 max = 100 }
+		}
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
+shared_focus = {
+	id = UNI_defence
+	icon = GFX_focus_generic_combined_arms
+	relative_position_id = UNI_root
+	x = 2
+	y = 1
+	cost = 5
+	prerequisite = { focus = UNI_root }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		army_experience = 15
+		add_tech_bonus = { name = UNI_defence bonus = 0.5 uses = 1 category = infantry_weapons }
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
+shared_focus = {
+	id = UNI_open_borders
+	icon = GFX_focus_generic_democratic_europe
+	relative_position_id = UNI_root
+	x = -3
+	y = 2
+	cost = 5
+	prerequisite = { focus = UNI_liaison }
+	mutually_exclusive = { focus = UNI_close_borders }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		custom_effect_tooltip = UNION_cohesion_plus_4_tt
+		hidden_effect = {
+			add_to_variable = { global.union_cohesion = 4 }
+			clamp_variable = { var = global.union_cohesion min = 0 max = 100 }
+		}
+		add_stability = -0.03
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
+shared_focus = {
+	id = UNI_close_borders
+	icon = GFX_goal_fortify_the_westwall
+	relative_position_id = UNI_root
+	x = -1
+	y = 2
+	cost = 5
+	prerequisite = { focus = UNI_liaison }
+	mutually_exclusive = { focus = UNI_open_borders }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		custom_effect_tooltip = UNION_cohesion_minus_5_tt
+		hidden_effect = {
+			add_to_variable = { global.union_cohesion = -5 }
+			clamp_variable = { var = global.union_cohesion min = 0 max = 100 }
+		}
+		add_stability = 0.05
+	}
+	ai_will_do = {
+		base = 8
+	}
+}
+
+shared_focus = {
+	id = UNI_trust_bartek
+	icon = GFX_focus_generic_conference
+	relative_position_id = UNI_root
+	x = 1
+	y = 2
+	cost = 5
+	prerequisite = { focus = UNI_eurobonds focus = UNI_defence }
+	mutually_exclusive = { focus = UNI_sovereignty }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		custom_effect_tooltip = UNION_cohesion_plus_5_tt
+		hidden_effect = {
+			add_to_variable = { global.union_cohesion = 5 }
+			clamp_variable = { var = global.union_cohesion min = 0 max = 100 }
+		}
+		set_country_flag = UNION_federalist
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
+shared_focus = {
+	id = UNI_sovereignty
+	icon = GFX_focus_generic_crush_capitalism
+	relative_position_id = UNI_root
+	x = 3
+	y = 2
+	cost = 5
+	prerequisite = { focus = UNI_eurobonds focus = UNI_defence }
+	mutually_exclusive = { focus = UNI_trust_bartek }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		custom_effect_tooltip = UNION_cohesion_minus_5_tt
+		hidden_effect = {
+			add_to_variable = { global.union_cohesion = -5 }
+			clamp_variable = { var = global.union_cohesion min = 0 max = 100 }
+		}
+		set_country_flag = UNION_sovereigntist
+		add_war_support = 0.05
+	}
+	ai_will_do = {
+		base = 8
+	}
+}
+
+shared_focus = {
+	id = UNI_federalists
+	icon = GFX_focus_BEL_the_european_crusade
+	relative_position_id = UNI_root
+	x = 0
+	y = 3
+	cost = 5
+	prerequisite = { focus = UNI_trust_bartek }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		custom_effect_tooltip = UNION_stab_plus_15_tt
+		hidden_effect = {
+			add_to_variable = { union_stability = 15 }
+			clamp_variable = { var = union_stability min = 0 max = 100 }
+		}
+		custom_effect_tooltip = UNION_cohesion_plus_3_tt
+		hidden_effect = {
+			add_to_variable = { global.union_cohesion = 3 }
+			clamp_variable = { var = global.union_cohesion min = 0 max = 100 }
+		}
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
+shared_focus = {
+	id = UNI_missions
+	icon = GFX_focus_ETH_peacekeeping_forces
+	relative_position_id = UNI_root
+	x = 2
+	y = 3
+	cost = 5
+	prerequisite = { focus = UNI_trust_bartek focus = UNI_sovereignty }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		set_rule = { can_send_volunteers = yes }
+		add_ideas = UNI_missions_abroad
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
+shared_focus = {
+	id = UNI_exit_drafts
+	icon = GFX_focus_generic_conspiracy
+	relative_position_id = UNI_root
+	x = 4
+	y = 3
+	cost = 5
+	prerequisite = { focus = UNI_sovereignty }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		set_country_flag = UNION_exit_drafted
+		custom_effect_tooltip = UNION_stab_minus_15_tt
+		hidden_effect = {
+			add_to_variable = { union_stability = -15 }
+			clamp_variable = { var = union_stability min = 0 max = 100 }
+		}
+	}
+	ai_will_do = {
+		base = 8
+	}
+}
+
+shared_focus = {
+	id = UNI_army_pledge
+	icon = GFX_focus_generic_army_doctrines_2
+	relative_position_id = UNI_root
+	x = 1
+	y = 4
+	cost = 5
+	prerequisite = { focus = UNI_federalists }
+	prerequisite = { focus = UNI_missions }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		custom_effect_tooltip = UNION_cohesion_plus_5_tt
+		hidden_effect = {
+			add_to_variable = { global.union_cohesion = 5 }
+			clamp_variable = { var = global.union_cohesion min = 0 max = 100 }
+		}
+		army_experience = 25
+		add_ideas = UNI_european_army_pledge
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
+shared_focus = {
+	id = UNI_own_way
+	icon = GFX_focus_generic_self_management
+	relative_position_id = UNI_root
+	x = 4
+	y = 4
+	cost = 5
+	prerequisite = { focus = UNI_exit_drafts }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		add_political_power = 100
+		add_stability = 0.05
+		custom_effect_tooltip = UNION_cohesion_minus_3_tt
+		hidden_effect = {
+			add_to_variable = { global.union_cohesion = -3 }
+			clamp_variable = { var = global.union_cohesion min = 0 max = 100 }
+		}
+	}
+	ai_will_do = {
+		base = 8
+	}
+}

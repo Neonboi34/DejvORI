@@ -1,0 +1,4 @@
+# kraje po przegranej DEJ z NSP
+GZY = "countries/Gizycko.txt"
+ELK = "countries/Elk.txt"
+BKR = "countries/Backrooms Area.txt"

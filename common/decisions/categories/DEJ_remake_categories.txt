@@ -1,0 +1,24 @@
+# DEJ remake: kategorie decyzji
+DEJ_r_parsec_category = {
+	icon = GFX_decision_category_generic_industry
+	allowed = { original_tag = DEJ }
+	visible = { has_country_flag = DEJ_parsec_unlocked }
+}
+
+DEJ_r_evil_category = {
+	icon = GFX_decision_category_generic_fascism
+	allowed = { original_tag = DEJ }
+	visible = { has_country_flag = DEJ_evil_dejv_active }
+}
+
+DEJ_r_steam_category = {
+	icon = GFX_decision_category_generic_propaganda
+	allowed = { original_tag = DEJ }
+	visible = { has_country_flag = DEJ_steam_library }
+}
+
+DEJ_r_prawda_category = {
+	icon = GFX_decision_category_generic_industry
+	allowed = { original_tag = DEJ }
+	visible = { OR = { has_country_flag = choosed_urban check_variable = { DEJ_prawda_influence > 0 } } }
+}

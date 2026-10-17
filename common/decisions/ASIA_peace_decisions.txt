@@ -1,0 +1,43 @@
+# pokój na Pacyfiku (generowane przez generatory/gen_asia_peace.py)
+
+ASIA_peace_category = {
+	ASIA_peace_chi_dictates = {
+		icon = GFX_decision_generic_political_discourse
+		visible = { tag = CHI }
+		available = {
+			has_war_with = JAP
+			custom_trigger_tooltip = {
+				tooltip = ASIA_tt_pact_broken
+				JAP = { surrender_progress > 0.4 }
+			}
+			surrender_progress < 0.3
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = ASIA_peace_chi_wins_tt
+			hidden_effect = { ASIA_peace_chi_wins = yes }
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	ASIA_peace_pact_dictates = {
+		icon = GFX_decision_generic_political_discourse
+		visible = { tag = JAP }
+		available = {
+			has_war_with = CHI
+			custom_trigger_tooltip = {
+				tooltip = ASIA_tt_china_broken
+				CHI = { surrender_progress > 0.4 }
+			}
+			surrender_progress < 0.3
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = ASIA_peace_pact_wins_tt
+			hidden_effect = { CHI = { ASIA_peace_pact_wins = yes } }
+		}
+		ai_will_do = { base = 100 }
+	}
+}

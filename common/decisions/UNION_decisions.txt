@@ -1,0 +1,616 @@
+# Unia Bartka Lina (generowane przez generatory/gen_union.py)
+
+UNION_category = {
+	UNION_support = {
+		icon = GFX_decision_generic_political_discourse
+		visible = { NOT = { original_tag = BEL } }
+		cost = 30
+		days_re_enable = 60
+		complete_effect = {
+			custom_effect_tooltip = UNION_cohesion_plus_4_tt
+			hidden_effect = {
+				add_to_variable = { global.union_cohesion = 4 }
+				clamp_variable = { var = global.union_cohesion min = 0 max = 100 }
+			}
+			custom_effect_tooltip = UNION_help_random_tt
+			hidden_effect = {
+				random_other_country = {
+					limit = { has_idea = Europa_union }
+					add_to_variable = { union_stability = 10 }
+					clamp_variable = { var = union_stability min = 0 max = 100 }
+				}
+			}
+			set_country_flag = { flag = UNION_supporter days = 180 }
+		}
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 0 has_country_flag = UNION_sovereigntist }
+		}
+	}
+
+	UNION_sabotage = {
+		icon = GFX_decision_generic_wreckers
+		visible = { NOT = { original_tag = BEL } }
+		cost = 30
+		days_re_enable = 60
+		complete_effect = {
+			custom_effect_tooltip = UNION_cohesion_minus_6_tt
+			hidden_effect = {
+				add_to_variable = { global.union_cohesion = -6 }
+				clamp_variable = { var = global.union_cohesion min = 0 max = 100 }
+			}
+			custom_effect_tooltip = UNION_hurt_random_tt
+			hidden_effect = {
+				random_other_country = {
+					limit = { has_idea = Europa_union }
+					add_to_variable = { union_stability = -15 }
+					clamp_variable = { var = union_stability min = 0 max = 100 }
+				}
+			}
+			add_political_power = 50
+			set_country_flag = { flag = UNION_saboteur days = 180 }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 4 has_country_flag = UNION_sovereigntist }
+		}
+	}
+
+	UNION_leave = {
+		icon = GFX_decision_generic_independence
+		visible = {
+			NOT = { original_tag = BEL }
+			has_country_flag = UNION_exit_drafted
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = UNION_tt_low_cohesion
+				check_variable = { global.union_cohesion < 40 }
+			}
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = union.2 }
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	UNION_summit = {
+		icon = GFX_decision_generic_political_address
+		visible = { original_tag = BEL }
+		cost = 60
+		days_re_enable = 90
+		complete_effect = {
+			custom_effect_tooltip = UNION_cohesion_plus_8_tt
+			hidden_effect = {
+				add_to_variable = { global.union_cohesion = 8 }
+				clamp_variable = { var = global.union_cohesion min = 0 max = 100 }
+			}
+		}
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 3 check_variable = { global.union_cohesion < 50 } }
+		}
+	}
+
+	UNION_fund_EUR = {
+		icon = GFX_decision_generic_fundraising
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = EUR }
+		}
+		visible = {
+			original_tag = BEL
+			country_exists = EUR
+			EUR = {
+				has_idea = Europa_union
+				check_variable = { union_stability < 50 }
+			}
+		}
+		cost = 40
+		days_re_enable = 120
+		complete_effect = {
+			custom_effect_tooltip = UNION_fund_tt
+			EUR = {
+				add_to_variable = { union_stability = 20 }
+				clamp_variable = { var = union_stability min = 0 max = 100 }
+				add_stability = 0.03
+			}
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	UNION_fund_SIL = {
+		icon = GFX_decision_generic_fundraising
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = SIL }
+		}
+		visible = {
+			original_tag = BEL
+			country_exists = SIL
+			SIL = {
+				has_idea = Europa_union
+				check_variable = { union_stability < 50 }
+			}
+		}
+		cost = 40
+		days_re_enable = 120
+		complete_effect = {
+			custom_effect_tooltip = UNION_fund_tt
+			SIL = {
+				add_to_variable = { union_stability = 20 }
+				clamp_variable = { var = union_stability min = 0 max = 100 }
+				add_stability = 0.03
+			}
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	UNION_fund_DNZ = {
+		icon = GFX_decision_generic_fundraising
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = DNZ }
+		}
+		visible = {
+			original_tag = BEL
+			country_exists = DNZ
+			DNZ = {
+				has_idea = Europa_union
+				check_variable = { union_stability < 50 }
+			}
+		}
+		cost = 40
+		days_re_enable = 120
+		complete_effect = {
+			custom_effect_tooltip = UNION_fund_tt
+			DNZ = {
+				add_to_variable = { union_stability = 20 }
+				clamp_variable = { var = union_stability min = 0 max = 100 }
+				add_stability = 0.03
+			}
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	UNION_fund_SLO = {
+		icon = GFX_decision_generic_fundraising
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = SLO }
+		}
+		visible = {
+			original_tag = BEL
+			country_exists = SLO
+			SLO = {
+				has_idea = Europa_union
+				check_variable = { union_stability < 50 }
+			}
+		}
+		cost = 40
+		days_re_enable = 120
+		complete_effect = {
+			custom_effect_tooltip = UNION_fund_tt
+			SLO = {
+				add_to_variable = { union_stability = 20 }
+				clamp_variable = { var = union_stability min = 0 max = 100 }
+				add_stability = 0.03
+			}
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	UNION_fund_ENG = {
+		icon = GFX_decision_generic_fundraising
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = ENG }
+		}
+		visible = {
+			original_tag = BEL
+			country_exists = ENG
+			ENG = {
+				has_idea = Europa_union
+				check_variable = { union_stability < 50 }
+			}
+		}
+		cost = 40
+		days_re_enable = 120
+		complete_effect = {
+			custom_effect_tooltip = UNION_fund_tt
+			ENG = {
+				add_to_variable = { union_stability = 20 }
+				clamp_variable = { var = union_stability min = 0 max = 100 }
+				add_stability = 0.03
+			}
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	UNION_fund_FRA = {
+		icon = GFX_decision_generic_fundraising
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = FRA }
+		}
+		visible = {
+			original_tag = BEL
+			country_exists = FRA
+			FRA = {
+				has_idea = Europa_union
+				check_variable = { union_stability < 50 }
+			}
+		}
+		cost = 40
+		days_re_enable = 120
+		complete_effect = {
+			custom_effect_tooltip = UNION_fund_tt
+			FRA = {
+				add_to_variable = { union_stability = 20 }
+				clamp_variable = { var = union_stability min = 0 max = 100 }
+				add_stability = 0.03
+			}
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	UNION_fund_SPR = {
+		icon = GFX_decision_generic_fundraising
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = SPR }
+		}
+		visible = {
+			original_tag = BEL
+			country_exists = SPR
+			SPR = {
+				has_idea = Europa_union
+				check_variable = { union_stability < 50 }
+			}
+		}
+		cost = 40
+		days_re_enable = 120
+		complete_effect = {
+			custom_effect_tooltip = UNION_fund_tt
+			SPR = {
+				add_to_variable = { union_stability = 20 }
+				clamp_variable = { var = union_stability min = 0 max = 100 }
+				add_stability = 0.03
+			}
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	UNION_fund_DEN = {
+		icon = GFX_decision_generic_fundraising
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = DEN }
+		}
+		visible = {
+			original_tag = BEL
+			country_exists = DEN
+			DEN = {
+				has_idea = Europa_union
+				check_variable = { union_stability < 50 }
+			}
+		}
+		cost = 40
+		days_re_enable = 120
+		complete_effect = {
+			custom_effect_tooltip = UNION_fund_tt
+			DEN = {
+				add_to_variable = { union_stability = 20 }
+				clamp_variable = { var = union_stability min = 0 max = 100 }
+				add_stability = 0.03
+			}
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	UNION_fund_NOR = {
+		icon = GFX_decision_generic_fundraising
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = NOR }
+		}
+		visible = {
+			original_tag = BEL
+			country_exists = NOR
+			NOR = {
+				has_idea = Europa_union
+				check_variable = { union_stability < 50 }
+			}
+		}
+		cost = 40
+		days_re_enable = 120
+		complete_effect = {
+			custom_effect_tooltip = UNION_fund_tt
+			NOR = {
+				add_to_variable = { union_stability = 20 }
+				clamp_variable = { var = union_stability min = 0 max = 100 }
+				add_stability = 0.03
+			}
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	UNION_fund_FIN = {
+		icon = GFX_decision_generic_fundraising
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = FIN }
+		}
+		visible = {
+			original_tag = BEL
+			country_exists = FIN
+			FIN = {
+				has_idea = Europa_union
+				check_variable = { union_stability < 50 }
+			}
+		}
+		cost = 40
+		days_re_enable = 120
+		complete_effect = {
+			custom_effect_tooltip = UNION_fund_tt
+			FIN = {
+				add_to_variable = { union_stability = 20 }
+				clamp_variable = { var = union_stability min = 0 max = 100 }
+				add_stability = 0.03
+			}
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	UNION_fund_HOL = {
+		icon = GFX_decision_generic_fundraising
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = HOL }
+		}
+		visible = {
+			original_tag = BEL
+			country_exists = HOL
+			HOL = {
+				has_idea = Europa_union
+				check_variable = { union_stability < 50 }
+			}
+		}
+		cost = 40
+		days_re_enable = 120
+		complete_effect = {
+			custom_effect_tooltip = UNION_fund_tt
+			HOL = {
+				add_to_variable = { union_stability = 20 }
+				clamp_variable = { var = union_stability min = 0 max = 100 }
+				add_stability = 0.03
+			}
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	UNION_fund_SWI = {
+		icon = GFX_decision_generic_fundraising
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = SWI }
+		}
+		visible = {
+			original_tag = BEL
+			country_exists = SWI
+			SWI = {
+				has_idea = Europa_union
+				check_variable = { union_stability < 50 }
+			}
+		}
+		cost = 40
+		days_re_enable = 120
+		complete_effect = {
+			custom_effect_tooltip = UNION_fund_tt
+			SWI = {
+				add_to_variable = { union_stability = 20 }
+				clamp_variable = { var = union_stability min = 0 max = 100 }
+				add_stability = 0.03
+			}
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	UNION_fund_SWE = {
+		icon = GFX_decision_generic_fundraising
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = SWE }
+		}
+		visible = {
+			original_tag = BEL
+			country_exists = SWE
+			SWE = {
+				has_idea = Europa_union
+				check_variable = { union_stability < 50 }
+			}
+		}
+		cost = 40
+		days_re_enable = 120
+		complete_effect = {
+			custom_effect_tooltip = UNION_fund_tt
+			SWE = {
+				add_to_variable = { union_stability = 20 }
+				clamp_variable = { var = union_stability min = 0 max = 100 }
+				add_stability = 0.03
+			}
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	UNION_fund_ITA = {
+		icon = GFX_decision_generic_fundraising
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = ITA }
+		}
+		visible = {
+			original_tag = BEL
+			country_exists = ITA
+			ITA = {
+				has_idea = Europa_union
+				check_variable = { union_stability < 50 }
+			}
+		}
+		cost = 40
+		days_re_enable = 120
+		complete_effect = {
+			custom_effect_tooltip = UNION_fund_tt
+			ITA = {
+				add_to_variable = { union_stability = 20 }
+				clamp_variable = { var = union_stability min = 0 max = 100 }
+				add_stability = 0.03
+			}
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	UNION_fund_AUS = {
+		icon = GFX_decision_generic_fundraising
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = AUS }
+		}
+		visible = {
+			original_tag = BEL
+			country_exists = AUS
+			AUS = {
+				has_idea = Europa_union
+				check_variable = { union_stability < 50 }
+			}
+		}
+		cost = 40
+		days_re_enable = 120
+		complete_effect = {
+			custom_effect_tooltip = UNION_fund_tt
+			AUS = {
+				add_to_variable = { union_stability = 20 }
+				clamp_variable = { var = union_stability min = 0 max = 100 }
+				add_stability = 0.03
+			}
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	UNION_fund_CZE = {
+		icon = GFX_decision_generic_fundraising
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = CZE }
+		}
+		visible = {
+			original_tag = BEL
+			country_exists = CZE
+			CZE = {
+				has_idea = Europa_union
+				check_variable = { union_stability < 50 }
+			}
+		}
+		cost = 40
+		days_re_enable = 120
+		complete_effect = {
+			custom_effect_tooltip = UNION_fund_tt
+			CZE = {
+				add_to_variable = { union_stability = 20 }
+				clamp_variable = { var = union_stability min = 0 max = 100 }
+				add_stability = 0.03
+			}
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	UNION_fund_YUG = {
+		icon = GFX_decision_generic_fundraising
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = YUG }
+		}
+		visible = {
+			original_tag = BEL
+			country_exists = YUG
+			YUG = {
+				has_idea = Europa_union
+				check_variable = { union_stability < 50 }
+			}
+		}
+		cost = 40
+		days_re_enable = 120
+		complete_effect = {
+			custom_effect_tooltip = UNION_fund_tt
+			YUG = {
+				add_to_variable = { union_stability = 20 }
+				clamp_variable = { var = union_stability min = 0 max = 100 }
+				add_stability = 0.03
+			}
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	UNION_fund_ROM = {
+		icon = GFX_decision_generic_fundraising
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = ROM }
+		}
+		visible = {
+			original_tag = BEL
+			country_exists = ROM
+			ROM = {
+				has_idea = Europa_union
+				check_variable = { union_stability < 50 }
+			}
+		}
+		cost = 40
+		days_re_enable = 120
+		complete_effect = {
+			custom_effect_tooltip = UNION_fund_tt
+			ROM = {
+				add_to_variable = { union_stability = 20 }
+				clamp_variable = { var = union_stability min = 0 max = 100 }
+				add_stability = 0.03
+			}
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	UNION_fund_HUN = {
+		icon = GFX_decision_generic_fundraising
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = HUN }
+		}
+		visible = {
+			original_tag = BEL
+			country_exists = HUN
+			HUN = {
+				has_idea = Europa_union
+				check_variable = { union_stability < 50 }
+			}
+		}
+		cost = 40
+		days_re_enable = 120
+		complete_effect = {
+			custom_effect_tooltip = UNION_fund_tt
+			HUN = {
+				add_to_variable = { union_stability = 20 }
+				clamp_variable = { var = union_stability min = 0 max = 100 }
+				add_stability = 0.03
+			}
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	UNION_fund_GRE = {
+		icon = GFX_decision_generic_fundraising
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = GRE }
+		}
+		visible = {
+			original_tag = BEL
+			country_exists = GRE
+			GRE = {
+				has_idea = Europa_union
+				check_variable = { union_stability < 50 }
+			}
+		}
+		cost = 40
+		days_re_enable = 120
+		complete_effect = {
+			custom_effect_tooltip = UNION_fund_tt
+			GRE = {
+				add_to_variable = { union_stability = 20 }
+				clamp_variable = { var = union_stability min = 0 max = 100 }
+				add_stability = 0.03
+			}
+		}
+		ai_will_do = { base = 8 }
+	}
+}

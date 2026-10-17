@@ -11,8 +11,8 @@ state={
 			12857 1
 		}
 
-		owner = SAF
-		add_core_of = SAF
+		owner = MOR
+		add_core_of = MOR
 		buildings = {
 			infrastructure = 1
 			12857 = {

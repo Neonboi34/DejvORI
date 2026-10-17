@@ -4,8 +4,8 @@ state = {
 	manpower = 661102
 	state_category = pastoral
 	history = {
-		owner = SAF
-		add_core_of = SAF
+		owner = SUD
+		add_core_of = SUD
 		buildings = {
 			infrastructure = 1
 		}

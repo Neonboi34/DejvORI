@@ -5,8 +5,8 @@ state={
 	manpower = 821003
 
 	history={
-		owner = SAF
-		add_core_of = SAF
+		owner = SUD
+		add_core_of = SUD
 		buildings = {
 			infrastructure = 1
 			industrial_complex = 1

@@ -1,0 +1,158 @@
+# Zachód USA (gen_usa.py): regiony i watażkowie, generowane
+
+is_USW_warlord = {
+	OR = {
+		original_tag = CAL
+		original_tag = SAN
+		original_tag = CAS
+		original_tag = ADT
+		original_tag = LEG
+		original_tag = TFC
+		original_tag = MID
+		original_tag = TEX
+		original_tag = KET
+	}
+}
+
+is_USW_coast_state = {
+	OR = {
+		state = 378
+		state = 1137
+		state = 1119
+		state = 386
+		state = 385
+		state = 1125
+	}
+}
+
+is_USW_coast_warlord = {
+	OR = {
+		original_tag = CAL
+		original_tag = SAN
+		original_tag = CAS
+	}
+}
+
+# scope kraj: ma cały region
+USW_owns_coast = {
+	NOT = {
+		any_state = {
+			is_USW_coast_state = yes
+			NOT = { is_owned_by = PREV }
+		}
+	}
+}
+
+is_USW_mountain_state = {
+	OR = {
+		state = 387
+		state = 1126
+		state = 379
+		state = 1130
+		state = 377
+		state = 380
+		state = 1127
+		state = 1131
+	}
+}
+
+is_USW_mountain_warlord = {
+	OR = {
+		original_tag = ADT
+		original_tag = LEG
+		original_tag = TFC
+	}
+}
+
+# scope kraj: ma cały region
+USW_owns_mountain = {
+	NOT = {
+		any_state = {
+			is_USW_mountain_state = yes
+			NOT = { is_owned_by = PREV }
+		}
+	}
+}
+
+is_USW_plains_state = {
+	OR = {
+		state = 373
+		state = 392
+		state = 391
+		state = 374
+		state = 383
+		state = 384
+		state = 390
+		state = 389
+		state = 382
+		state = 381
+		state = 388
+	}
+}
+
+is_USW_plains_warlord = {
+	OR = {
+		original_tag = MID
+	}
+}
+
+# scope kraj: ma cały region
+USW_owns_plains = {
+	NOT = {
+		any_state = {
+			is_USW_plains_state = yes
+			NOT = { is_owned_by = PREV }
+		}
+	}
+}
+
+is_USW_texas_state = {
+	OR = {
+		state = 375
+		state = 376
+		state = 1128
+		state = 1129
+		state = 1132
+	}
+}
+
+is_USW_texas_warlord = {
+	OR = {
+		original_tag = TEX
+		original_tag = KET
+	}
+}
+
+# scope kraj: ma cały region
+USW_owns_texas = {
+	NOT = {
+		any_state = {
+			is_USW_texas_state = yes
+			NOT = { is_owned_by = PREV }
+		}
+	}
+}
+
+is_USW_state = {
+	OR = {
+		is_USW_coast_state = yes
+		is_USW_mountain_state = yes
+		is_USW_plains_state = yes
+		is_USW_texas_state = yes
+	}
+}
+
+USW_owns_my_region = {
+	OR = {
+		AND = { is_USW_coast_warlord = yes USW_owns_coast = yes }
+		AND = { is_USW_mountain_warlord = yes USW_owns_mountain = yes }
+		AND = { is_USW_plains_warlord = yes USW_owns_plains = yes }
+		AND = { is_USW_texas_warlord = yes USW_owns_texas = yes }
+	}
+}
+
+USW_owns_west = {
+	USW_owns_coast = yes
+	USW_owns_mountain = yes
+	USW_owns_plains = yes
+}

@@ -6,8 +6,8 @@ state={
 	
 	state_category = pastoral
 	history={
-		owner = SAF
-		add_core_of = SAF
+		owner = DAH
+		add_core_of = DAH
 		victory_points = {
 			10919 1
 		}

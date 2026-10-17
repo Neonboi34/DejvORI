@@ -10,9 +10,9 @@ state = {
 
 	history = {
 
-		owner = SAF
+		owner = NGA
 
-		add_core_of = SAF
+		add_core_of = NGA
 
 		victory_points = {
 			8034 2 # Enugu

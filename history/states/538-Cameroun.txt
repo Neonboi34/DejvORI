@@ -10,8 +10,8 @@ state = {
 
 	history = {
 
-		owner = SAF
-		add_core_of = SAF
+		owner = COG
+		add_core_of = COG
 
 		victory_points = {
 			988 2 # Coquilhatville

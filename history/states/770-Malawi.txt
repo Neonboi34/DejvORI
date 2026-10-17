@@ -3,8 +3,8 @@ state={
 	name="STATE_770"
 
 	history={
-		owner = SAF
-		add_core_of = SAF
+		owner = MLW
+		add_core_of = MLW
 		victory_points = {
 			12986 1 
 		}
@@ -15,8 +15,9 @@ state={
 
 	}
 
+	# jeziora usunięte z listy (psuły kapitulację): 2255
 	provinces={
-		2255 12908 12986 13209 
+ 12908 12986 13209 
 	}
 	manpower=1603975
 	buildings_max_level_factor=1.000

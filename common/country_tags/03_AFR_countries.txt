@@ -1,0 +1,2 @@
+# Afryka 2026
+SSD = "countries/South Sudan.txt"

@@ -11,8 +11,8 @@ state={
 	state_category = rural
 
 	history={
-		add_core_of = SAF
-		owner = SAF
+		add_core_of = SUR
+		owner = SUR
 		victory_points = {
 			10906 1
 		}

@@ -1,0 +1,28 @@
+# Afryka 2026: puste drzewko uśpionych państw (mniej pracy dla AI), generowane przez gen_africa.py
+focus_tree = {
+	id = AFR_dormant_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 50
+			is_AFR_dormant = yes
+		}
+	}
+	default = no
+	continuous_focus_position = { x = 50 y = 400 }
+
+	focus = {
+		id = AFR_history_waits
+		icon = GFX_focus_generic_africa_liberation
+		x = 0
+		y = 0
+		cost = 70
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.01
+		}
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

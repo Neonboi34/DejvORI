@@ -1,0 +1,544 @@
+# DEJ remake: idee (generowane przez generatory/gen_dej.py)
+ideas = {
+	country = {
+		DEJ_r_dako_nose = {
+			picture = generic_spy_intel
+			allowed_civil_war = { always = yes }
+			modifier = {
+				recon_factor = 0.25
+				army_intel_factor = 0.2
+			}
+		}
+
+		DEJ_r_blitz = {
+			picture = generic_logistics
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_speed_factor = 0.1
+				army_attack_factor = 0.1
+				army_org_factor = -0.05
+			}
+		}
+
+		DEJ_r_gambit = {
+			picture = generic_army_war_college
+			allowed_civil_war = { always = yes }
+			modifier = {
+				planning_speed = 0.25
+				max_planning = 0.1
+				army_defence_factor = 0.1
+			}
+		}
+
+		DEJ_r_phonk = {
+			picture = generic_radio_concern
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_attack_factor = 0.08
+				army_morale_factor = 0.05
+			}
+		}
+
+		DEJ_r_siege = {
+			picture = generic_fortify_the_borders
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_attack_factor = 0.15
+			}
+		}
+
+		DEJ_r_spaghetti_logistics = {
+			picture = generic_supply_lines
+			allowed_civil_war = { always = yes }
+			modifier = {
+				supply_consumption_factor = -0.15
+				land_reinforce_rate = 0.02
+			}
+		}
+
+		DEJ_r_second_wind = {
+			picture = generic_infantry_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_defence_factor = 0.2
+				army_attack_factor = 0.1
+				army_org_factor = 0.1
+			}
+		}
+
+		DEJ_r_panic = {
+			picture = generic_disjointed_gov
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_attack_factor = -0.25
+				army_defence_factor = -0.2
+				stability_factor = -0.1
+				surrender_limit = -0.2
+			}
+		}
+
+		NSP_r_rats_in_supply = {
+			picture = generic_supply_lines
+			allowed_civil_war = { always = yes }
+			modifier = {
+				supply_consumption_factor = 0.15
+				attrition = 0.05
+			}
+		}
+
+		NSE_r_doubts = {
+			picture = generic_disjointed_gov
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_morale_factor = -0.1
+				war_support_factor = -0.1
+			}
+		}
+
+		NSP_r_paranoia = {
+			picture = generic_disjointed_gov
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_org_factor = -0.1
+				political_power_gain = -0.3
+			}
+		}
+
+		NSP_r_zugzwang = {
+			picture = generic_army_war_college
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_defence_factor = -0.15
+			}
+		}
+
+		NSP_r_elgorolgo_overdrive = {
+			picture = generic_infantry_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_attack_factor = 0.35
+				army_defence_factor = 0.35
+				army_org_factor = 0.2
+				weekly_manpower = 1500
+				supply_consumption_factor = -0.2
+			}
+		}
+
+		NSE_r_warmian_fury = {
+			picture = generic_infantry_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_attack_factor = 0.2
+				army_defence_factor = 0.2
+			}
+		}
+
+		DEJ_r_rump = {
+			picture = generic_disjointed_gov
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = -0.1
+				war_support_factor = 0.15
+				industrial_capacity_factory = -0.1
+				political_power_gain = 0.25
+			}
+		}
+
+		DEJ_r_revanche = {
+			picture = generic_army_war_college
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_attack_factor = 0.1
+				war_support_factor = 0.1
+				conscription_factor = 0.15
+			}
+		}
+
+		DEJ_r_revenge = {
+			picture = generic_infantry_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_attack_factor = 0.15
+				army_core_attack_factor = 0.1
+			}
+		}
+
+		DEJ_r_brussels_grants = {
+			picture = generic_foreign_capital
+			allowed_civil_war = { always = yes }
+			modifier = {
+				consumer_goods_factor = -0.03
+				production_speed_buildings_factor = 0.1
+				stability_factor = 0.05
+			}
+		}
+
+		DEJ_r_spaghetti_fascism = {
+			picture = generic_fascism_rising
+			allowed_civil_war = { always = yes }
+			modifier = {
+				war_support_factor = 0.15
+				army_attack_factor = 0.1
+				conscription_factor = 0.1
+			}
+		}
+
+		DEJ_r_seedbox = {
+			picture = generic_research_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				research_speed_factor = 0.1
+				stability_factor = -0.05
+				encryption_factor = 0.2
+			}
+		}
+
+		DEJ_r_stock_exchange = {
+			picture = generic_foreign_capital
+			allowed_civil_war = { always = yes }
+			modifier = {
+				consumer_goods_factor = -0.03
+				production_factory_max_efficiency_factor = 0.05
+			}
+		}
+
+		DEJ_r_dog_hat = {
+			picture = generic_infantry_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_morale_factor = 0.05
+				recon_factor = 0.15
+			}
+		}
+
+		DEJ_r_assembled = {
+			picture = generic_morale_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				political_power_gain = 0.15
+				stability_factor = 0.05
+				army_attack_factor = 0.05
+				research_speed_factor = 0.03
+			}
+		}
+
+		DEJ_r_exorcised = {
+			picture = generic_morale_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.05
+				drift_defence_factor = 0.15
+			}
+		}
+
+		DEJ_r_caps = {
+			picture = generic_flexible_foreign_policy
+			allowed_civil_war = { always = yes }
+			modifier = {
+				improve_relations_maintain_cost_factor = -0.25
+				trade_opinion_factor = 0.2
+			}
+		}
+
+		DEJ_r_sappers = {
+			picture = generic_build_infrastructure
+			allowed_civil_war = { always = yes }
+			modifier = {
+				dig_in_speed_factor = 0.2
+				production_speed_bunker_factor = 0.15
+			}
+		}
+
+		DEJ_r_prawda_state = {
+			picture = generic_foreign_capital
+			allowed_civil_war = { always = yes }
+			modifier = {
+				industrial_capacity_factory = 0.15
+				production_speed_buildings_factor = 0.15
+				stability_factor = -0.1
+				consumer_goods_factor = -0.04
+				war_support_factor = -0.05
+			}
+		}
+
+		DEJ_r_humble = {
+			picture = generic_morale_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.1
+				war_support_factor = -0.03
+				political_power_gain = 0.1
+			}
+		}
+
+		DEJ_r_pierogi = {
+			picture = generic_agrarian_society
+			allowed_civil_war = { always = yes }
+			modifier = {
+				supply_consumption_factor = -0.1
+				monthly_population = 0.1
+			}
+		}
+
+		DEJ_r_chess_club = {
+			picture = generic_army_war_college
+			allowed_civil_war = { always = yes }
+			modifier = {
+				planning_speed = 0.1
+				max_planning = 0.05
+			}
+		}
+
+		DEJ_r_nostalgia_overdrive = {
+			picture = generic_morale_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.03
+				political_power_factor = 0.1
+			}
+		}
+
+		DEJ_r_mouse_pilots = {
+			picture = generic_air_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				air_training_xp_gain_factor = 0.25
+				experience_gain_air_factor = 0.15
+			}
+		}
+
+		DEJ_r_skies = {
+			picture = generic_air_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				air_attack_factor = 0.1
+				air_defence_factor = 0.1
+				air_ace_generation_chance_factor = 0.5
+				experience_gain_air_factor = 0.2
+			}
+		}
+
+		DEJ_r_malik = {
+			picture = generic_radio_concern
+			allowed_civil_war = { always = yes }
+			modifier = {
+				war_support_factor = 0.05
+				political_power_gain = 0.05
+			}
+		}
+
+		DEJ_r_gym = {
+			picture = generic_infantry_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_org_factor = 0.05
+				experience_gain_army_factor = 0.1
+			}
+		}
+
+		DEJ_r_wood_expert = {
+			picture = generic_build_infrastructure
+			allowed_civil_war = { always = yes }
+			modifier = {
+				production_speed_buildings_factor = 0.1
+			}
+		}
+
+		DEJ_r_phonk_conscription = {
+			picture = generic_manpower_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				conscription_factor = 0.15
+				training_time_factor = -0.1
+			}
+		}
+
+		DEJ_r_dobra_mordeczka = {
+			picture = generic_morale_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.1
+				political_power_gain = 0.1
+				war_support_factor = 0.05
+			}
+		}
+
+		DEJ_r_legio_momentum = {
+			picture = generic_infantry_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_attack_factor = 0.12
+				army_speed_factor = 0.05
+			}
+		}
+
+		DEJ_r_legio_rallies = {
+			picture = generic_infantry_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_defence_factor = 0.2
+				army_attack_factor = 0.1
+				weekly_manpower = 1000
+			}
+		}
+
+		ORI_r_rospuda_miracle = {
+			picture = generic_morale_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_defence_factor = 0.15
+				army_core_defence_factor = 0.1
+				weekly_manpower = 1000
+			}
+		}
+
+		ORI_r_last_stand = {
+			picture = generic_morale_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_defence_factor = 0.25
+				army_core_defence_factor = 0.15
+				weekly_manpower = 2000
+				war_support_factor = 0.1
+			}
+		}
+
+		DEJ_r_successor = {
+			picture = generic_disjointed_gov
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = -0.05
+				surrender_limit = 0.1
+			}
+		}
+
+		DEJ_r_evil_sabotage = {
+			picture = generic_disjointed_gov
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = -0.03
+				political_power_gain = -0.1
+			}
+		}
+
+		DEJ_game_minecraft = {
+			picture = generic_build_infrastructure
+			allowed_civil_war = { always = yes }
+			modifier = {
+				production_speed_buildings_factor = 0.1
+				production_speed_infrastructure_factor = 0.15
+			}
+		}
+
+		DEJ_game_tf2 = {
+			picture = generic_infantry_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_attack_factor = 0.05
+				army_morale_factor = 0.03
+			}
+		}
+
+		DEJ_game_chess = {
+			picture = generic_army_war_college
+			allowed_civil_war = { always = yes }
+			modifier = {
+				planning_speed = 0.15
+				max_planning = 0.05
+			}
+		}
+
+		DEJ_game_amongus = {
+			picture = generic_disjointed_gov
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = -0.05
+				political_power_gain = 0.15
+			}
+		}
+
+		DEJ_game_gta = {
+			picture = generic_logistics
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_speed_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.05
+			}
+		}
+
+		DEJ_game_itch = {
+			picture = generic_morale_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				war_support_factor = 0.08
+			}
+		}
+
+		DEJ_game_brawl = {
+			picture = generic_infantry_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_morale_factor = 0.08
+			}
+		}
+
+		DEJ_game_rock = {
+			picture = generic_artillery_regiments
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_artillery_attack_factor = 0.1
+			}
+		}
+
+		DEJ_game_cs = {
+			picture = generic_infantry_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_defence_factor = 0.06
+			}
+		}
+
+		DEJ_game_roblox = {
+			picture = generic_morale_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				political_power_factor = 0.1
+				research_speed_factor = -0.03
+			}
+		}
+
+		DEJ_game_mk = {
+			picture = generic_infantry_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_core_attack_factor = 0.08
+			}
+		}
+
+		DEJ_game_mario = {
+			picture = generic_morale_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.06
+				political_power_gain = 0.1
+			}
+		}
+
+		DEJ_game_skyrim = {
+			picture = generic_army_war_college
+			allowed_civil_war = { always = yes }
+			modifier = {
+				experience_gain_army_factor = 0.15
+			}
+		}
+
+		DEJ_game_ultrakill = {
+			picture = generic_air_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				air_attack_factor = 0.08
+				army_speed_factor = 0.03
+			}
+		}
+	}
+}

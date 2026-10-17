@@ -1,0 +1,53 @@
+# Zachód USA (gen_usa.py)
+add_namespace = USW
+
+country_event = {
+	id = USW.1
+	title = USW.1.t
+	desc = USW.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = USW.1.a
+		FROM = { annex_country = { target = ROOT transfer_troops = yes } }
+		ai_chance = {
+			base = 90
+		}
+	}
+	option = {
+		name = USW.1.b
+		add_war_support = 0.1
+		set_country_flag = { flag = USW_refused_terms days = 60 }
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = USW.2
+	title = USW.2.t
+	desc = USW.2.d
+	picture = GFX_news_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = USW.2.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = USW.3
+	title = USW.3.t
+	desc = USW.3.d
+	picture = GFX_news_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = USW.3.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}

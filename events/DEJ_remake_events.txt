@@ -1,0 +1,781 @@
+# DEJ remake: eventy (generowane przez generatory/gen_dej.py)
+add_namespace = DEJ_nsp
+add_namespace = DEJ_collapse
+add_namespace = DEJ_verse
+add_namespace = DEJ_evil
+add_namespace = DEJ_nostalgia
+add_namespace = DEJ_air
+add_namespace = DEJ_rap
+add_namespace = DEJ_prawda
+add_namespace = DEJ_alt
+add_namespace = DEJ_rospuda
+add_namespace = DEJ_crisis2
+
+country_event = {
+	id = DEJ_nsp.2
+	title = DEJ_nsp.2.t
+	desc = DEJ_nsp.2.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_nsp.2.a
+		add_political_power = 25
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_nsp.3
+	title = DEJ_nsp.3.t
+	desc = DEJ_nsp.3.d
+	picture = GFX_report_event_dead_soldiers
+	is_triggered_only = yes
+	option = {
+		name = DEJ_nsp.3.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_nsp.4
+	title = DEJ_nsp.4.t
+	desc = DEJ_nsp.4.d
+	picture = GFX_report_event_soldiers_marching
+	is_triggered_only = yes
+	option = {
+		name = DEJ_nsp.4.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_nsp.5
+	title = DEJ_nsp.5.t
+	desc = DEJ_nsp.5.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_nsp.5.a
+		add_stability = -0.02
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = DEJ_nsp.5.b
+		add_political_power = -25
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_collapse.1
+	title = DEJ_collapse.1.t
+	desc = DEJ_collapse.1.d
+	picture = GFX_report_event_dead_soldiers
+	is_triggered_only = yes
+	immediate = {
+		DEJ_nsp_collapse = yes
+	}
+	option = {
+		name = DEJ_collapse.1.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DEJ_collapse.2
+	title = DEJ_collapse.2.t
+	desc = DEJ_collapse.2.d
+	picture = GFX_news_event_generic_riot
+	is_triggered_only = yes
+	option = {
+		name = DEJ_collapse.2.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_verse.1
+	title = DEJ_verse.1.t
+	desc = DEJ_verse.1.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_verse.1.a
+		recruit_character = DEJ_herobrine
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = DEJ_verse.1.b
+		add_stability = 0.05
+		add_war_support = 0.03
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_verse.2
+	title = DEJ_verse.2.t
+	desc = DEJ_verse.2.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_verse.2.a
+		add_political_power = -20
+		add_stability = 0.02
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_verse.3
+	title = DEJ_verse.3.t
+	desc = DEJ_verse.3.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_verse.3.a
+		add_political_power = 30
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_evil.1
+	title = DEJ_evil.1.t
+	desc = DEJ_evil.1.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_evil.1.a
+		set_country_flag = DEJ_evil_dejv_active
+		add_ideas = DEJ_r_evil_sabotage
+		custom_effect_tooltip = DEJ_evil_hunt_tt
+		country_event = { id = DEJ_evil.2 days = 45 random_days = 15 }
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_evil.2
+	title = DEJ_evil.2.t
+	desc = DEJ_evil.2.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = DEJ_evil_dejv_active
+	}
+	option = {
+		name = DEJ_evil.2.a
+		random_list = {
+			30 = { add_political_power = -40 }
+			30 = { add_stability = -0.03 }
+			20 = { add_equipment_to_stockpile = { type = infantry_equipment amount = -300 } }
+			20 = { add_war_support = -0.03 }
+		}
+		if = {
+			limit = { has_country_flag = DEJ_evil_dejv_active }
+			country_event = { id = DEJ_evil.2 days = 45 random_days = 20 }
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_evil.3
+	title = DEJ_evil.3.t
+	desc = DEJ_evil.3.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_evil.3.a
+		clr_country_flag = DEJ_evil_dejv_active
+		set_country_flag = DEJ_evil_dejv_defeated
+		remove_ideas = DEJ_r_evil_sabotage
+		add_ideas = DEJ_r_exorcised
+		add_political_power = 50
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_nostalgia.1
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_country_flag = DEJ_nostalgia_on }
+			DEJ_nostalgia_roll = yes
+			if = {
+				limit = { has_country_flag = DEJ_nostalgia_overdrive }
+				country_event = { id = DEJ_nostalgia.1 days = 30 random_days = 10 }
+			}
+			else = {
+				country_event = { id = DEJ_nostalgia.1 days = 45 random_days = 15 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_nostalgia.10
+	title = DEJ_nostalgia.10.t
+	desc = DEJ_nostalgia.10.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_nostalgia.10.a
+		DEJ_nostalgia_clear = yes
+		add_ideas = DEJ_game_minecraft
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_nostalgia.11
+	title = DEJ_nostalgia.11.t
+	desc = DEJ_nostalgia.11.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_nostalgia.11.a
+		DEJ_nostalgia_clear = yes
+		add_ideas = DEJ_game_tf2
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_nostalgia.12
+	title = DEJ_nostalgia.12.t
+	desc = DEJ_nostalgia.12.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_nostalgia.12.a
+		DEJ_nostalgia_clear = yes
+		add_ideas = DEJ_game_chess
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_nostalgia.13
+	title = DEJ_nostalgia.13.t
+	desc = DEJ_nostalgia.13.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_nostalgia.13.a
+		DEJ_nostalgia_clear = yes
+		add_ideas = DEJ_game_amongus
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_nostalgia.14
+	title = DEJ_nostalgia.14.t
+	desc = DEJ_nostalgia.14.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_nostalgia.14.a
+		DEJ_nostalgia_clear = yes
+		add_ideas = DEJ_game_gta
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_nostalgia.15
+	title = DEJ_nostalgia.15.t
+	desc = DEJ_nostalgia.15.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_nostalgia.15.a
+		DEJ_nostalgia_clear = yes
+		add_ideas = DEJ_game_itch
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_nostalgia.16
+	title = DEJ_nostalgia.16.t
+	desc = DEJ_nostalgia.16.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_nostalgia.16.a
+		DEJ_nostalgia_clear = yes
+		add_ideas = DEJ_game_brawl
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_nostalgia.17
+	title = DEJ_nostalgia.17.t
+	desc = DEJ_nostalgia.17.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_nostalgia.17.a
+		DEJ_nostalgia_clear = yes
+		add_ideas = DEJ_game_rock
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_nostalgia.18
+	title = DEJ_nostalgia.18.t
+	desc = DEJ_nostalgia.18.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_nostalgia.18.a
+		DEJ_nostalgia_clear = yes
+		add_ideas = DEJ_game_cs
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_nostalgia.19
+	title = DEJ_nostalgia.19.t
+	desc = DEJ_nostalgia.19.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_nostalgia.19.a
+		DEJ_nostalgia_clear = yes
+		add_ideas = DEJ_game_roblox
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_nostalgia.20
+	title = DEJ_nostalgia.20.t
+	desc = DEJ_nostalgia.20.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_nostalgia.20.a
+		DEJ_nostalgia_clear = yes
+		add_ideas = DEJ_game_mk
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_nostalgia.21
+	title = DEJ_nostalgia.21.t
+	desc = DEJ_nostalgia.21.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_nostalgia.21.a
+		DEJ_nostalgia_clear = yes
+		add_ideas = DEJ_game_mario
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_nostalgia.22
+	title = DEJ_nostalgia.22.t
+	desc = DEJ_nostalgia.22.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_nostalgia.22.a
+		DEJ_nostalgia_clear = yes
+		add_ideas = DEJ_game_skyrim
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_nostalgia.23
+	title = DEJ_nostalgia.23.t
+	desc = DEJ_nostalgia.23.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_nostalgia.23.a
+		DEJ_nostalgia_clear = yes
+		add_ideas = DEJ_game_ultrakill
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_air.1
+	title = DEJ_air.1.t
+	desc = DEJ_air.1.d
+	picture = GFX_report_event_airplane_factory
+	is_triggered_only = yes
+	option = {
+		name = DEJ_air.1.a
+		add_tech_bonus = {
+			name = DEJ_air_ws_f
+			bonus = 0.75
+			uses = 2
+			category = light_fighter
+		}
+		add_ai_strategy = { type = equipment_production_factor id = fighter value = 40 }
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = DEJ_air.1.b
+		add_tech_bonus = {
+			name = DEJ_air_ws_c
+			bonus = 0.75
+			uses = 2
+			category = cas_bomber
+		}
+		add_ai_strategy = { type = equipment_production_factor id = cas value = 30 }
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_air.2
+	title = DEJ_air.2.t
+	desc = DEJ_air.2.d
+	picture = GFX_report_event_airplane_factory
+	is_triggered_only = yes
+	option = {
+		name = DEJ_air.2.a
+		add_tech_bonus = {
+			name = DEJ_air_pc
+			bonus = 0.5
+			uses = 2
+			category = tactical_bomber
+		}
+		add_ai_strategy = { type = equipment_production_factor id = tactical_bomber value = 25 }
+		air_experience = 25
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_air.3
+	title = DEJ_air.3.t
+	desc = DEJ_air.3.d
+	picture = GFX_report_event_airplane_factory
+	is_triggered_only = yes
+	option = {
+		name = DEJ_air.3.a
+		add_ideas = DEJ_r_skies
+		air_experience = 50
+		add_ai_strategy = { type = equipment_production_factor id = fighter value = 50 }
+		add_ai_strategy = { type = air_factory_balance value = 40 }
+		add_tech_bonus = {
+			name = DEJ_air_plan
+			bonus = 0.5
+			uses = 1
+			category = air_doctrine
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_rap.1
+	title = DEJ_rap.1.t
+	desc = DEJ_rap.1.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_rap.1.a
+		random_list = {
+			60 = { add_stability = 0.05 add_war_support = 0.05 }
+			40 = { add_political_power = -30 add_stability = 0.02 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_prawda.1
+	title = DEJ_prawda.1.t
+	desc = DEJ_prawda.1.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_prawda.1.a
+		custom_effect_tooltip = DEJ_prawda_secret_tt
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_prawda.2
+	title = DEJ_prawda.2.t
+	desc = DEJ_prawda.2.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_prawda.2.a
+		add_political_power = 50
+		custom_effect_tooltip = DEJ_prawda_offer_tt
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = DEJ_prawda.2.b
+		set_temp_variable = { dej_pi_add = -40 }
+		DEJ_prawda_influence_add = yes
+		add_stability = 0.05
+		add_political_power = -50
+		ai_chance = {
+			base = 70
+		}
+	}
+}
+
+news_event = {
+	id = DEJ_prawda.3
+	title = DEJ_prawda.3.t
+	desc = DEJ_prawda.3.d
+	picture = GFX_news_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = DEJ_prawda.3.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_alt.1
+	title = DEJ_alt.1.t
+	desc = DEJ_alt.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = DEJ_alt.1.a
+		set_country_flag = DEJ_alt_joined
+		DEJ = { annex_country = { target = ROOT transfer_troops = yes } }
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = DEJ_alt.1.b
+		add_stability = -0.05
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_alt.2
+	title = DEJ_alt.2.t
+	desc = DEJ_alt.2.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_alt.2.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_alt.3
+	title = DEJ_alt.3.t
+	desc = DEJ_alt.3.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = DEJ_alt.3.a
+		give_guarantee = DEJ
+		DEJ = { add_political_power = 50 }
+		ai_chance = {
+			base = 70
+		}
+	}
+	option = {
+		name = DEJ_alt.3.b
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_rospuda.1
+	title = DEJ_rospuda.1.t
+	desc = DEJ_rospuda.1.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_rospuda.1.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_rospuda.2
+	title = DEJ_rospuda.2.t
+	desc = DEJ_rospuda.2.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_rospuda.2.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_rospuda.3
+	title = DEJ_rospuda.3.t
+	desc = DEJ_rospuda.3.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_rospuda.3.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_rospuda.4
+	title = DEJ_rospuda.4.t
+	desc = DEJ_rospuda.4.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_rospuda.4.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_crisis2.1
+	title = DEJ_crisis2.1.t
+	desc = DEJ_crisis2.1.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_crisis2.1.a
+		add_political_power = 60
+		add_stability = 0.02
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_crisis2.2
+	title = DEJ_crisis2.2.t
+	desc = DEJ_crisis2.2.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_crisis2.2.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DEJ_crisis2.3
+	title = DEJ_crisis2.3.t
+	desc = DEJ_crisis2.3.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = DEJ_crisis2.3.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}

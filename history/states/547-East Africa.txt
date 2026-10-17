@@ -6,7 +6,7 @@ state={
 	state_category=rural
 
 	history={
-		owner = SAF
+		owner = KEN
 		buildings = {
 			infrastructure = 2
 			industrial_complex = 1
@@ -16,12 +16,13 @@ state={
 			1939 2 
 		}
 		
-		add_core_of = SAF
+		add_core_of = KEN
 
 	}
 
+	# jeziora usunięte z listy (psuły kapitulację): 13135
 	provinces={
-		1939 2066 5079 10962 13135 
+ 1939 2066 5079 10962 
 	}
 	buildings_max_level_factor=1.000
 	

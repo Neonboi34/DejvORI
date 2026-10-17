@@ -1,0 +1,2489 @@
+# USA civil war: pobór z regionów i zachód USA (generowane przez generatory/gen_usa.py)
+
+USA_recruitment_category = {
+	USA_levy_261 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 261 }
+		}
+		visible = {
+			controls_state = 261
+		}
+		available = {
+			controls_state = 261
+			NOT = { has_country_flag = USA_levied_261 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_261
+			custom_effect_tooltip = USA_levy_4_tt
+			add_manpower = 26000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Metro Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+					owner = ROOT
+					prioritize_location = 6855
+					count = 5
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_357 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 357 }
+		}
+		visible = {
+			controls_state = 357
+		}
+		available = {
+			controls_state = 357
+			NOT = { has_country_flag = USA_levied_357 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_357
+			custom_effect_tooltip = USA_levy_4_tt
+			add_manpower = 20000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Metro Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+					owner = ROOT
+					prioritize_location = 12459
+					count = 4
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_358 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 358 }
+		}
+		visible = {
+			controls_state = 358
+		}
+		available = {
+			controls_state = 358
+			NOT = { has_country_flag = USA_levied_358 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_358
+			custom_effect_tooltip = USA_levy_5_tt
+			add_manpower = 60000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Megacity Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.35 start_equipment_factor = 1.0"
+					owner = ROOT
+					prioritize_location = 3878
+					count = 6
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_359 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 359 }
+		}
+		visible = {
+			controls_state = 359
+		}
+		available = {
+			controls_state = 359
+			NOT = { has_country_flag = USA_levied_359 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_359
+			custom_effect_tooltip = USA_levy_3_tt
+			add_manpower = 16000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+					owner = ROOT
+					prioritize_location = 6882
+					count = 3
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_360 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 360 }
+		}
+		visible = {
+			controls_state = 360
+		}
+		available = {
+			controls_state = 360
+			NOT = { has_country_flag = USA_levied_360 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_360
+			custom_effect_tooltip = USA_levy_5_tt
+			add_manpower = 38000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Megacity Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.35 start_equipment_factor = 1.0"
+					owner = ROOT
+					prioritize_location = 11800
+					count = 6
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_361 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 361 }
+		}
+		visible = {
+			controls_state = 361
+		}
+		available = {
+			controls_state = 361
+			NOT = { has_country_flag = USA_levied_361 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_361
+			custom_effect_tooltip = USA_levy_3_tt
+			add_manpower = 8000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+					owner = ROOT
+					prioritize_location = 3957
+					count = 3
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_362 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 362 }
+		}
+		visible = {
+			controls_state = 362
+		}
+		available = {
+			controls_state = 362
+			NOT = { has_country_flag = USA_levied_362 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_362
+			custom_effect_tooltip = USA_levy_3_tt
+			add_manpower = 8000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+					owner = ROOT
+					prioritize_location = 788
+					count = 3
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_363 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 363 }
+		}
+		visible = {
+			controls_state = 363
+		}
+		available = {
+			controls_state = 363
+			NOT = { has_country_flag = USA_levied_363 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_363
+			custom_effect_tooltip = USA_levy_3_tt
+			add_manpower = 12000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+					owner = ROOT
+					prioritize_location = 7138
+					count = 3
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_364 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 364 }
+		}
+		visible = {
+			controls_state = 364
+		}
+		available = {
+			controls_state = 364
+			NOT = { has_country_flag = USA_levied_364 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_364
+			custom_effect_tooltip = USA_levy_3_tt
+			add_manpower = 6000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+					owner = ROOT
+					prioritize_location = 7202
+					count = 3
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_365 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 365 }
+		}
+		visible = {
+			controls_state = 365
+		}
+		available = {
+			controls_state = 365
+			NOT = { has_country_flag = USA_levied_365 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_365
+			custom_effect_tooltip = USA_levy_3_tt
+			add_manpower = 11000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+					owner = ROOT
+					prioritize_location = 12384
+					count = 3
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_366 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 366 }
+		}
+		visible = {
+			controls_state = 366
+		}
+		available = {
+			controls_state = 366
+			NOT = { has_country_flag = USA_levied_366 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_366
+			custom_effect_tooltip = USA_levy_3_tt
+			add_manpower = 5000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+					owner = ROOT
+					prioritize_location = 1843
+					count = 3
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_367 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 367 }
+		}
+		visible = {
+			controls_state = 367
+		}
+		available = {
+			controls_state = 367
+			NOT = { has_country_flag = USA_levied_367 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_367
+			custom_effect_tooltip = USA_levy_3_tt
+			add_manpower = 10000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+					owner = ROOT
+					prioritize_location = 7480
+					count = 3
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_368 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 368 }
+		}
+		visible = {
+			controls_state = 368
+		}
+		available = {
+			controls_state = 368
+			NOT = { has_country_flag = USA_levied_368 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_368
+			custom_effect_tooltip = USA_levy_3_tt
+			add_manpower = 10000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+					owner = ROOT
+					prioritize_location = 12501
+					count = 3
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_369 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 369 }
+		}
+		visible = {
+			controls_state = 369
+		}
+		available = {
+			controls_state = 369
+			NOT = { has_country_flag = USA_levied_369 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_369
+			custom_effect_tooltip = USA_levy_3_tt
+			add_manpower = 10000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+					owner = ROOT
+					prioritize_location = 6696
+					count = 3
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_370 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 370 }
+		}
+		visible = {
+			controls_state = 370
+		}
+		available = {
+			controls_state = 370
+			NOT = { has_country_flag = USA_levied_370 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_370
+			custom_effect_tooltip = USA_levy_3_tt
+			add_manpower = 8000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+					owner = ROOT
+					prioritize_location = 4464
+					count = 3
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_371 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 371 }
+		}
+		visible = {
+			controls_state = 371
+		}
+		available = {
+			controls_state = 371
+			NOT = { has_country_flag = USA_levied_371 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_371
+			custom_effect_tooltip = USA_levy_3_tt
+			add_manpower = 8000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+					owner = ROOT
+					prioritize_location = 7552
+					count = 3
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_372 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 372 }
+		}
+		visible = {
+			controls_state = 372
+		}
+		available = {
+			controls_state = 372
+			NOT = { has_country_flag = USA_levied_372 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_372
+			custom_effect_tooltip = USA_levy_2_tt
+			add_manpower = 7000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
+					owner = ROOT
+					prioritize_location = 12489
+					count = 2
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_373 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 373 }
+		}
+		visible = {
+			controls_state = 373
+		}
+		available = {
+			controls_state = 373
+			NOT = { has_country_flag = USA_levied_373 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_373
+			custom_effect_tooltip = USA_levy_3_tt
+			add_manpower = 14000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+					owner = ROOT
+					prioritize_location = 4569
+					count = 3
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_374 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 374 }
+		}
+		visible = {
+			controls_state = 374
+		}
+		available = {
+			controls_state = 374
+			NOT = { has_country_flag = USA_levied_374 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_374
+			custom_effect_tooltip = USA_levy_3_tt
+			add_manpower = 9000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+					owner = ROOT
+					prioritize_location = 1806
+					count = 3
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_375 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 375 }
+		}
+		visible = {
+			controls_state = 375
+		}
+		available = {
+			controls_state = 375
+			NOT = { has_country_flag = USA_levied_375 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_375
+			custom_effect_tooltip = USA_levy_4_tt
+			add_manpower = 34000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Metro Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+					owner = ROOT
+					prioritize_location = 12782
+					count = 5
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_376 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 376 }
+		}
+		visible = {
+			controls_state = 376
+		}
+		available = {
+			controls_state = 376
+			NOT = { has_country_flag = USA_levied_376 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_376
+			custom_effect_tooltip = USA_levy_1_tt
+			add_manpower = 3000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+					owner = ROOT
+					prioritize_location = 4975
+					count = 1
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_377 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 377 }
+		}
+		visible = {
+			controls_state = 377
+		}
+		available = {
+			controls_state = 377
+			NOT = { has_country_flag = USA_levied_377 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_377
+			custom_effect_tooltip = USA_levy_1_tt
+			add_manpower = 3000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+					owner = ROOT
+					prioritize_location = 853
+					count = 1
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_378 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 378 }
+		}
+		visible = {
+			controls_state = 378
+		}
+		available = {
+			controls_state = 378
+			NOT = { has_country_flag = USA_levied_378 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_378
+			custom_effect_tooltip = USA_levy_4_tt
+			add_manpower = 22000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Metro Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+					owner = ROOT
+					prioritize_location = 1562
+					count = 4
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_380 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 380 }
+		}
+		visible = {
+			controls_state = 380
+		}
+		available = {
+			controls_state = 380
+			NOT = { has_country_flag = USA_levied_380 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_380
+			custom_effect_tooltip = USA_levy_1_tt
+			add_manpower = 3000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+					owner = ROOT
+					prioritize_location = 10662
+					count = 1
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_381 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 381 }
+		}
+		visible = {
+			controls_state = 381
+		}
+		available = {
+			controls_state = 381
+			NOT = { has_country_flag = USA_levied_381 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_381
+			custom_effect_tooltip = USA_levy_1_tt
+			add_manpower = 3000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+					owner = ROOT
+					prioritize_location = 4820
+					count = 1
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_382 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 382 }
+		}
+		visible = {
+			controls_state = 382
+		}
+		available = {
+			controls_state = 382
+			NOT = { has_country_flag = USA_levied_382 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_382
+			custom_effect_tooltip = USA_levy_2_tt
+			add_manpower = 4000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
+					owner = ROOT
+					prioritize_location = 1827
+					count = 2
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_383 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 383 }
+		}
+		visible = {
+			controls_state = 383
+		}
+		available = {
+			controls_state = 383
+			NOT = { has_country_flag = USA_levied_383 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_383
+			custom_effect_tooltip = USA_levy_3_tt
+			add_manpower = 7000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+					owner = ROOT
+					prioritize_location = 4740
+					count = 3
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_384 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 384 }
+		}
+		visible = {
+			controls_state = 384
+		}
+		available = {
+			controls_state = 384
+			NOT = { has_country_flag = USA_levied_384 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_384
+			custom_effect_tooltip = USA_levy_2_tt
+			add_manpower = 5000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
+					owner = ROOT
+					prioritize_location = 12586
+					count = 2
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_385 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 385 }
+		}
+		visible = {
+			controls_state = 385
+		}
+		available = {
+			controls_state = 385
+			NOT = { has_country_flag = USA_levied_385 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_385
+			custom_effect_tooltip = USA_levy_2_tt
+			add_manpower = 3000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
+					owner = ROOT
+					prioritize_location = 3513
+					count = 2
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_386 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 386 }
+		}
+		visible = {
+			controls_state = 386
+		}
+		available = {
+			controls_state = 386
+			NOT = { has_country_flag = USA_levied_386 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_386
+			custom_effect_tooltip = USA_levy_2_tt
+			add_manpower = 6000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
+					owner = ROOT
+					prioritize_location = 7315
+					count = 2
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_387 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 387 }
+		}
+		visible = {
+			controls_state = 387
+		}
+		available = {
+			controls_state = 387
+			NOT = { has_country_flag = USA_levied_387 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_387
+			custom_effect_tooltip = USA_levy_1_tt
+			add_manpower = 3000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+					owner = ROOT
+					prioritize_location = 9616
+					count = 1
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_388 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 388 }
+		}
+		visible = {
+			controls_state = 388
+		}
+		available = {
+			controls_state = 388
+			NOT = { has_country_flag = USA_levied_388 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_388
+			custom_effect_tooltip = USA_levy_1_tt
+			add_manpower = 3000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+					owner = ROOT
+					prioritize_location = 4860
+					count = 1
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_389 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 389 }
+		}
+		visible = {
+			controls_state = 389
+		}
+		available = {
+			controls_state = 389
+			NOT = { has_country_flag = USA_levied_389 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_389
+			custom_effect_tooltip = USA_levy_1_tt
+			add_manpower = 3000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+					owner = ROOT
+					prioritize_location = 1836
+					count = 1
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_390 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 390 }
+		}
+		visible = {
+			controls_state = 390
+		}
+		available = {
+			controls_state = 390
+			NOT = { has_country_flag = USA_levied_390 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_390
+			custom_effect_tooltip = USA_levy_1_tt
+			add_manpower = 3000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+					owner = ROOT
+					prioritize_location = 1747
+					count = 1
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_391 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 391 }
+		}
+		visible = {
+			controls_state = 391
+		}
+		available = {
+			controls_state = 391
+			NOT = { has_country_flag = USA_levied_391 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_391
+			custom_effect_tooltip = USA_levy_3_tt
+			add_manpower = 10000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+					owner = ROOT
+					prioritize_location = 1866
+					count = 3
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_392 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 392 }
+		}
+		visible = {
+			controls_state = 392
+		}
+		available = {
+			controls_state = 392
+			NOT = { has_country_flag = USA_levied_392 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_392
+			custom_effect_tooltip = USA_levy_3_tt
+			add_manpower = 9000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+					owner = ROOT
+					prioritize_location = 1770
+					count = 3
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_393 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 393 }
+		}
+		visible = {
+			controls_state = 393
+		}
+		available = {
+			controls_state = 393
+			NOT = { has_country_flag = USA_levied_393 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_393
+			custom_effect_tooltip = USA_levy_4_tt
+			add_manpower = 19000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Metro Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+					owner = ROOT
+					prioritize_location = 6710
+					count = 4
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_394 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 394 }
+		}
+		visible = {
+			controls_state = 394
+		}
+		available = {
+			controls_state = 394
+			NOT = { has_country_flag = USA_levied_394 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_394
+			custom_effect_tooltip = USA_levy_3_tt
+			add_manpower = 11000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+					owner = ROOT
+					prioritize_location = 12357
+					count = 3
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_395 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 395 }
+		}
+		visible = {
+			controls_state = 395
+		}
+		available = {
+			controls_state = 395
+			NOT = { has_country_flag = USA_levied_395 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_395
+			custom_effect_tooltip = USA_levy_3_tt
+			add_manpower = 30000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+					owner = ROOT
+					prioritize_location = 12497
+					count = 4
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_396 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 396 }
+		}
+		visible = {
+			controls_state = 396
+		}
+		available = {
+			controls_state = 396
+			NOT = { has_country_flag = USA_levied_396 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_396
+			custom_effect_tooltip = USA_levy_3_tt
+			add_manpower = 12000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+					owner = ROOT
+					prioritize_location = 1595
+					count = 3
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_816 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 816 }
+		}
+		visible = {
+			controls_state = 816
+		}
+		available = {
+			controls_state = 816
+			NOT = { has_country_flag = USA_levied_816 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_816
+			custom_effect_tooltip = USA_levy_2_tt
+			add_manpower = 7000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
+					owner = ROOT
+					prioritize_location = 7588
+					count = 2
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_1119 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 1119 }
+		}
+		visible = {
+			controls_state = 1119
+		}
+		available = {
+			controls_state = 1119
+			NOT = { has_country_flag = USA_levied_1119 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_1119
+			custom_effect_tooltip = USA_levy_1_tt
+			add_manpower = 19000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+					owner = ROOT
+					prioritize_location = 9713
+					count = 1
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_1125 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 1125 }
+		}
+		visible = {
+			controls_state = 1125
+		}
+		available = {
+			controls_state = 1125
+			NOT = { has_country_flag = USA_levied_1125 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_1125
+			custom_effect_tooltip = USA_levy_1_tt
+			add_manpower = 3000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+					owner = ROOT
+					prioritize_location = 1690
+					count = 1
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_1126 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 1126 }
+		}
+		visible = {
+			controls_state = 1126
+		}
+		available = {
+			controls_state = 1126
+			NOT = { has_country_flag = USA_levied_1126 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_1126
+			custom_effect_tooltip = USA_levy_1_tt
+			add_manpower = 3000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+					owner = ROOT
+					prioritize_location = 4865
+					count = 1
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_1127 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 1127 }
+		}
+		visible = {
+			controls_state = 1127
+		}
+		available = {
+			controls_state = 1127
+			NOT = { has_country_flag = USA_levied_1127 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_1127
+			custom_effect_tooltip = USA_levy_2_tt
+			add_manpower = 3000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
+					owner = ROOT
+					prioritize_location = 12627
+					count = 2
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_1129 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 1129 }
+		}
+		visible = {
+			controls_state = 1129
+		}
+		available = {
+			controls_state = 1129
+			NOT = { has_country_flag = USA_levied_1129 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_1129
+			custom_effect_tooltip = USA_levy_4_tt
+			add_manpower = 48000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Metro Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+					owner = ROOT
+					prioritize_location = 10337
+					count = 5
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_1130 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 1130 }
+		}
+		visible = {
+			controls_state = 1130
+		}
+		available = {
+			controls_state = 1130
+			NOT = { has_country_flag = USA_levied_1130 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_1130
+			custom_effect_tooltip = USA_levy_5_tt
+			add_manpower = 10000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Megacity Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.35 start_equipment_factor = 1.0"
+					owner = ROOT
+					prioritize_location = 4799
+					count = 5
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_1131 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 1131 }
+		}
+		visible = {
+			controls_state = 1131
+		}
+		available = {
+			controls_state = 1131
+			NOT = { has_country_flag = USA_levied_1131 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_1131
+			custom_effect_tooltip = USA_levy_1_tt
+			add_manpower = 3000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+					owner = ROOT
+					prioritize_location = 1972
+					count = 1
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_1132 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 1132 }
+		}
+		visible = {
+			controls_state = 1132
+		}
+		available = {
+			controls_state = 1132
+			NOT = { has_country_flag = USA_levied_1132 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_1132
+			custom_effect_tooltip = USA_levy_4_tt
+			add_manpower = 34000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Metro Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+					owner = ROOT
+					prioritize_location = 12410
+					count = 5
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_1133 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 1133 }
+		}
+		visible = {
+			controls_state = 1133
+		}
+		available = {
+			controls_state = 1133
+			NOT = { has_country_flag = USA_levied_1133 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_1133
+			custom_effect_tooltip = USA_levy_5_tt
+			add_manpower = 34000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Megacity Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.35 start_equipment_factor = 1.0"
+					owner = ROOT
+					prioritize_location = 9450
+					count = 6
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_1134 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 1134 }
+		}
+		visible = {
+			controls_state = 1134
+		}
+		available = {
+			controls_state = 1134
+			NOT = { has_country_flag = USA_levied_1134 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_1134
+			custom_effect_tooltip = USA_levy_5_tt
+			add_manpower = 13000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Megacity Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.35 start_equipment_factor = 1.0"
+					owner = ROOT
+					prioritize_location = 6845
+					count = 5
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_1135 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 1135 }
+		}
+		visible = {
+			controls_state = 1135
+		}
+		available = {
+			controls_state = 1135
+			NOT = { has_country_flag = USA_levied_1135 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_1135
+			custom_effect_tooltip = USA_levy_1_tt
+			add_manpower = 19000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+					owner = ROOT
+					prioritize_location = 751
+					count = 1
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_1136 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 1136 }
+		}
+		visible = {
+			controls_state = 1136
+		}
+		available = {
+			controls_state = 1136
+			NOT = { has_country_flag = USA_levied_1136 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_1136
+			custom_effect_tooltip = USA_levy_1_tt
+			add_manpower = 6000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+					owner = ROOT
+					prioritize_location = 4445
+					count = 1
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_1137 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 1137 }
+		}
+		visible = {
+			controls_state = 1137
+		}
+		available = {
+			controls_state = 1137
+			NOT = { has_country_flag = USA_levied_1137 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_1137
+			custom_effect_tooltip = USA_levy_4_tt
+			add_manpower = 22000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Metro Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+					owner = ROOT
+					prioritize_location = 9814
+					count = 4
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_1138 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 1138 }
+		}
+		visible = {
+			controls_state = 1138
+		}
+		available = {
+			controls_state = 1138
+			NOT = { has_country_flag = USA_levied_1138 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_1138
+			custom_effect_tooltip = USA_levy_2_tt
+			add_manpower = 17000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
+					owner = ROOT
+					prioritize_location = 11654
+					count = 2
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_1139 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 1139 }
+		}
+		visible = {
+			controls_state = 1139
+		}
+		available = {
+			controls_state = 1139
+			NOT = { has_country_flag = USA_levied_1139 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_1139
+			custom_effect_tooltip = USA_levy_1_tt
+			add_manpower = 15000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+					owner = ROOT
+					prioritize_location = 6795
+					count = 1
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_1140 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 1140 }
+		}
+		visible = {
+			controls_state = 1140
+		}
+		available = {
+			controls_state = 1140
+			NOT = { has_country_flag = USA_levied_1140 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_1140
+			custom_effect_tooltip = USA_levy_1_tt
+			add_manpower = 4000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+					owner = ROOT
+					prioritize_location = 11665
+					count = 1
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_1141 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 1141 }
+		}
+		visible = {
+			controls_state = 1141
+		}
+		available = {
+			controls_state = 1141
+			NOT = { has_country_flag = USA_levied_1141 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_1141
+			custom_effect_tooltip = USA_levy_2_tt
+			add_manpower = 11000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
+					owner = ROOT
+					prioritize_location = 9673
+					count = 2
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_1142 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 1142 }
+		}
+		visible = {
+			controls_state = 1142
+		}
+		available = {
+			controls_state = 1142
+			NOT = { has_country_flag = USA_levied_1142 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_1142
+			custom_effect_tooltip = USA_levy_5_tt
+			add_manpower = 13000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Megacity Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.35 start_equipment_factor = 1.0"
+					owner = ROOT
+					prioritize_location = 6732
+					count = 5
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_1143 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 1143 }
+		}
+		visible = {
+			controls_state = 1143
+		}
+		available = {
+			controls_state = 1143
+			NOT = { has_country_flag = USA_levied_1143 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_1143
+			custom_effect_tooltip = USA_levy_2_tt
+			add_manpower = 9000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
+					owner = ROOT
+					prioritize_location = 9832
+					count = 2
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+
+	USA_levy_1144 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 1144 }
+		}
+		visible = {
+			controls_state = 1144
+		}
+		available = {
+			controls_state = 1144
+			NOT = { has_country_flag = USA_levied_1144 }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_1144
+			custom_effect_tooltip = USA_levy_2_tt
+			add_manpower = 4000
+			USA_levy_template = yes
+			hidden_effect = {
+				create_unit = {
+					division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
+					owner = ROOT
+					prioritize_location = 908
+					count = 2
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
+}
+
+USW_category = {
+	USW_unite_coast = {
+		icon = GFX_decision_generic_form_nation
+		highlight_states = {
+			highlight_states_trigger = { is_USW_coast_state = yes }
+		}
+		visible = {
+			is_USW_coast_warlord = yes
+			NOT = { has_country_flag = USW_coast_united }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = USW_tt_owns_coast
+				USW_owns_coast = yes
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USW_coast_united
+			every_state = {
+				limit = { is_USW_coast_state = yes }
+				add_core_of = ROOT
+			}
+			if = {
+				limit = { NOT = { has_idea = USW_regional_power } NOT = { has_idea = USW_western_hegemon } }
+				add_ideas = USW_regional_power
+			}
+			add_political_power = 50
+			hidden_effect = {
+				every_country = {
+					limit = { is_USA_civil_war_warlord = yes }
+					news_event = { id = USW.3 }
+				}
+			}
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	USW_unite_mountain = {
+		icon = GFX_decision_generic_form_nation
+		highlight_states = {
+			highlight_states_trigger = { is_USW_mountain_state = yes }
+		}
+		visible = {
+			is_USW_mountain_warlord = yes
+			NOT = { has_country_flag = USW_mountain_united }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = USW_tt_owns_mountain
+				USW_owns_mountain = yes
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USW_mountain_united
+			every_state = {
+				limit = { is_USW_mountain_state = yes }
+				add_core_of = ROOT
+			}
+			if = {
+				limit = { NOT = { has_idea = USW_regional_power } NOT = { has_idea = USW_western_hegemon } }
+				add_ideas = USW_regional_power
+			}
+			add_political_power = 50
+			hidden_effect = {
+				every_country = {
+					limit = { is_USA_civil_war_warlord = yes }
+					news_event = { id = USW.3 }
+				}
+			}
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	USW_unite_plains = {
+		icon = GFX_decision_generic_form_nation
+		highlight_states = {
+			highlight_states_trigger = { is_USW_plains_state = yes }
+		}
+		visible = {
+			is_USW_plains_warlord = yes
+			NOT = { has_country_flag = USW_plains_united }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = USW_tt_owns_plains
+				USW_owns_plains = yes
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = USW_plains_united
+			every_state = {
+				limit = { is_USW_plains_state = yes }
+				add_core_of = ROOT
+			}
+			if = {
+				limit = { NOT = { has_idea = USW_regional_power } NOT = { has_idea = USW_western_hegemon } }
+				add_ideas = USW_regional_power
+			}
+			add_political_power = 50
+			hidden_effect = {
+				every_country = {
+					limit = { is_USA_civil_war_warlord = yes }
+					news_event = { id = USW.3 }
+				}
+			}
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	USW_flavor_CAL = {
+		icon = GFX_decision_generic_political_rally
+		visible = { original_tag = CAL }
+		available = { has_war = yes }
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_war_support = 0.1
+			add_political_power = 25
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	USW_flavor_CAS = {
+		icon = GFX_decision_generic_political_rally
+		visible = { original_tag = CAS }
+		available = { has_war = yes }
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_timed_idea = { idea = USW_convoys days = 365 }
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	USW_flavor_SAN = {
+		icon = GFX_decision_generic_political_rally
+		visible = { original_tag = SAN }
+		available = { has_war = yes }
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_manpower = 20000
+			army_experience = 10
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	USW_flavor_LEG = {
+		icon = GFX_decision_generic_political_rally
+		visible = { original_tag = LEG }
+		available = { has_war = yes }
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_timed_idea = { idea = USW_break_stalemate days = 120 }
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	USW_flavor_ADT = {
+		icon = GFX_decision_generic_political_rally
+		visible = { original_tag = ADT }
+		available = { has_war = yes }
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_tech_bonus = { name = USW_aliens bonus = 1 uses = 1 category = electronics category = industry }
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	USW_flavor_TFC = {
+		icon = GFX_decision_generic_political_rally
+		visible = { original_tag = TFC }
+		available = { has_war = yes }
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			army_experience = 30
+			add_timed_idea = { idea = USW_open_country days = 120 }
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	USW_flavor_MID = {
+		icon = GFX_decision_generic_political_rally
+		visible = { original_tag = MID }
+		available = { has_war = yes }
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_stability = 0.1
+			add_manpower = 10000
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	USW_flavor_TEX = {
+		icon = GFX_decision_generic_political_rally
+		visible = { original_tag = TEX }
+		available = { has_war = yes }
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_manpower = 25000
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	USW_flavor_KET = {
+		icon = GFX_decision_generic_political_rally
+		visible = { original_tag = KET }
+		available = { has_war = yes }
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_war_support = 0.1
+			add_manpower = 10000
+		}
+		ai_will_do = { base = 30 }
+	}
+}

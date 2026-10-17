@@ -1,0 +1,22 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_union_map"
+		texturefile = "gfx/interface/union/union_map.tga"
+	}
+	spriteType = {
+		name = "GFX_union_marker_green"
+		texturefile = "gfx/interface/union/union_marker_green.tga"
+	}
+	spriteType = {
+		name = "GFX_union_marker_yellow"
+		texturefile = "gfx/interface/union/union_marker_yellow.tga"
+	}
+	spriteType = {
+		name = "GFX_union_marker_red"
+		texturefile = "gfx/interface/union/union_marker_red.tga"
+	}
+	spriteType = {
+		name = "GFX_union_marker_gray"
+		texturefile = "gfx/interface/union/union_marker_gray.tga"
+	}
+}

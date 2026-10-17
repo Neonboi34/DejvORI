@@ -1,0 +1,19 @@
+# Afryka 2026 (gen_africa.py): uśpione państwo, bez armii i treści
+capital = 546
+set_research_slots = 1
+set_stability = 0.5
+set_war_support = 0.1
+set_politics = {
+	ruling_party = neutrality
+	last_election = "2025.1.1"
+	election_frequency = 60
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 15
+	fascism = 5
+	communism = 5
+	neutrality = 75
+}
+recruit_character = AFR_TZN_leader
+add_ideas = AFR_dormant

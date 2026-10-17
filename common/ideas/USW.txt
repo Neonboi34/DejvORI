@@ -1,0 +1,53 @@
+# Zachód USA (gen_usa.py)
+ideas = {
+	country = {
+		USW_open_country = {
+			picture = generic_logistics
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_speed_factor = 0.1
+				army_attack_factor = 0.05
+			}
+		}
+
+		USW_convoys = {
+			picture = generic_supply_lines
+			allowed_civil_war = { always = yes }
+			modifier = {
+				supply_consumption_factor = -0.1
+				attrition = -0.1
+			}
+		}
+
+		USW_break_stalemate = {
+			picture = generic_infantry_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_attack_factor = 0.15
+				army_speed_factor = 0.05
+				army_org_factor = 0.05
+			}
+		}
+
+		USW_regional_power = {
+			picture = generic_pp_unity_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.1
+				conscription_factor = 0.1
+				army_core_defence_factor = 0.1
+			}
+		}
+
+		USW_western_hegemon = {
+			picture = generic_pp_unity_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.15
+				conscription_factor = 0.15
+				army_attack_factor = 0.1
+				industrial_capacity_factory = 0.1
+			}
+		}
+	}
+}

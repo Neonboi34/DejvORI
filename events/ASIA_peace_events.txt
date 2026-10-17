@@ -1,0 +1,30 @@
+# pokój na Pacyfiku (gen_asia_peace.py)
+add_namespace = ASIA_peace
+
+news_event = {
+	id = ASIA_peace.1
+	title = ASIA_peace.1.t
+	desc = ASIA_peace.1.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = ASIA_peace.1.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = ASIA_peace.2
+	title = ASIA_peace.2.t
+	desc = ASIA_peace.2.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = ASIA_peace.2.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}

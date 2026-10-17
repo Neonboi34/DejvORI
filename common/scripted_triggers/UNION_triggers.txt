@@ -1,0 +1,4 @@
+# Unia (gen_union.py)
+is_union_member = {
+	has_idea = Europa_union
+}

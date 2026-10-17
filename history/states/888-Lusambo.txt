@@ -10,7 +10,7 @@ state = {
 
 	history = {
 
-		owner = SAF
+		owner = COG
 
 		victory_points = {
 			2024 1 # Bakwanga
@@ -20,7 +20,7 @@ state = {
 			infrastructure = 1
 		}
 
-		add_core_of = SAF
+		add_core_of = COG
 
 	}
 

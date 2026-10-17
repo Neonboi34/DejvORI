@@ -12,8 +12,8 @@ state = {
 
 	history = {
 
-		owner = SAF
-		add_core_of = SAF
+		owner = GHA
+		add_core_of = GHA
 
 		victory_points = {
 			10862 2 # Accra 
@@ -32,8 +32,9 @@ state = {
 
 	}
 
+	# jeziora usunięte z listy (psuły kapitulację): 13136
 	provinces = {
-		8039 8096 10862 12742 12785 12787 13136 
+ 8039 8096 10862 12742 12785 12787 
 	}
 	
 	buildings_max_level_factor = 1.000

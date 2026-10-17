@@ -9,8 +9,8 @@ state = {
 
 	history = {
 
-		owner = SAF
-		add_core_of = SAF
+		owner = NGR
+		add_core_of = NGR
 
 	}
 

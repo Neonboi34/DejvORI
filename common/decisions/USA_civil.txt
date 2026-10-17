@@ -919,6 +919,10 @@ USA_civil = {
 	# core na podbity sektor (własny sektor dostaje core automatycznie w on_capitulation)
 	NE_integrate_east = {
 		icon = GFX_decision_generic_nationalism
+		# podświetla wymagane stany na mapie
+		highlight_states = {
+			highlight_states_trigger = { is_NE_east_state = yes }
+		}
 		visible = {
 			has_global_flag = usa_civil_war_MOD
 			is_NE_warlord = yes
@@ -945,6 +949,10 @@ USA_civil = {
 
 	NE_integrate_north = {
 		icon = GFX_decision_generic_nationalism
+		# podświetla wymagane stany na mapie
+		highlight_states = {
+			highlight_states_trigger = { is_NE_north_state = yes }
+		}
 		visible = {
 			has_global_flag = usa_civil_war_MOD
 			is_NE_warlord = yes
@@ -971,6 +979,10 @@ USA_civil = {
 
 	NE_integrate_west = {
 		icon = GFX_decision_generic_nationalism
+		# podświetla wymagane stany na mapie
+		highlight_states = {
+			highlight_states_trigger = { is_NE_west_state = yes }
+		}
 		visible = {
 			has_global_flag = usa_civil_war_MOD
 			is_NE_warlord = yes
@@ -998,6 +1010,10 @@ USA_civil = {
 	# ostatni watażka zostaje: zjednoczenie całej Nowej Anglii
 	NE_unite_new_england = {
 		icon = GFX_decision_generic_form_nation
+		# podświetla wymagane stany na mapie
+		highlight_states = {
+			highlight_states_trigger = { OR = { is_NE_east_state = yes is_NE_north_state = yes is_NE_west_state = yes } }
+		}
 		visible = {
 			has_global_flag = usa_civil_war_MOD
 			is_NE_warlord = yes
@@ -1080,6 +1096,10 @@ USA_civil = {
 	# claimy na cały region po zdobyciu Waszyngtonu
 	EUS_claim_region = {
 		icon = GFX_decision_generic_nationalism
+		# podświetla wymagane stany na mapie
+		highlight_states = {
+			highlight_states_trigger = { is_EUS_state = yes }
+		}
 		visible = {
 			has_global_flag = usa_civil_war_MOD
 			is_EUS_major = yes
@@ -1175,6 +1195,10 @@ USA_civil = {
 	# cały region nasz: core na region i claimy na resztę USA
 	EUS_unite_region = {
 		icon = GFX_decision_generic_form_nation
+		# podświetla wymagane stany na mapie
+		highlight_states = {
+			highlight_states_trigger = { is_EUS_state = yes }
+		}
 		visible = {
 			has_global_flag = usa_civil_war_MOD
 			is_EUS_major = yes
@@ -1218,6 +1242,10 @@ USA_civil = {
 	# FLO i NFR: tylko zjednoczenie południa (stany startowe CSA)
 	EUS_unite_south = {
 		icon = GFX_decision_generic_form_nation
+		# podświetla wymagane stany na mapie
+		highlight_states = {
+			highlight_states_trigger = { is_EUS_south_state = yes }
+		}
 		visible = {
 			has_global_flag = usa_civil_war_MOD
 			OR = {
@@ -1480,6 +1508,10 @@ USA_civil = {
 	# ===== Wojna o Teksas: TEX i KET, na wzór Nowej Anglii =====
 	TX_integrate_west = {
 		icon = GFX_decision_generic_nationalism
+		# podświetla wymagane stany na mapie
+		highlight_states = {
+			highlight_states_trigger = { is_TX_west_state = yes }
+		}
 		visible = {
 			has_global_flag = usa_civil_war_MOD
 			is_TX_warlord = yes
@@ -1506,6 +1538,10 @@ USA_civil = {
 
 	TX_integrate_east = {
 		icon = GFX_decision_generic_nationalism
+		# podświetla wymagane stany na mapie
+		highlight_states = {
+			highlight_states_trigger = { is_TX_east_state = yes }
+		}
 		visible = {
 			has_global_flag = usa_civil_war_MOD
 			is_TX_warlord = yes
@@ -1533,6 +1569,10 @@ USA_civil = {
 	# zwycięzca ma cały Teksas: zjednoczenie
 	TX_unite_texas = {
 		icon = GFX_decision_generic_form_nation
+		# podświetla wymagane stany na mapie
+		highlight_states = {
+			highlight_states_trigger = { OR = { is_TX_west_state = yes is_TX_east_state = yes } }
+		}
 		visible = {
 			has_global_flag = usa_civil_war_MOD
 			is_TX_warlord = yes

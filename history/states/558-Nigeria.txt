@@ -10,8 +10,8 @@ state = {
 
 	history = {
 
-		owner = SAF
-		add_core_of = SAF
+		owner = NGA
+		add_core_of = NGA
 
 		buildings = {
 			infrastructure = 2

@@ -1,0 +1,555 @@
+# Afryka 2026: przywódcy (gen_africa.py)
+characters = {
+	AFR_ALG_leader = {
+		name = AFR_ALG_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_arabia_male_04
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_ANG_leader = {
+		name = AFR_ANG_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_07
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_BOT_leader = {
+		name = AFR_BOT_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_08
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_BRD_leader = {
+		name = AFR_BRD_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_08
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_CAR_leader = {
+		name = AFR_CAR_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_01
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_CHA_leader = {
+		name = AFR_CHA_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_08
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_CMR_leader = {
+		name = AFR_CMR_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_07
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_COG_leader = {
+		name = AFR_COG_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_06
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_DAH_leader = {
+		name = AFR_DAH_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_02
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_DJI_leader = {
+		name = AFR_DJI_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_arabia_male_02
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_EGY_leader = {
+		name = AFR_EGY_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_arabia_male_01
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_EQG_leader = {
+		name = AFR_EQG_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_03
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_ERI_leader = {
+		name = AFR_ERI_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_02
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_GAB_leader = {
+		name = AFR_GAB_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_04
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_GAM_leader = {
+		name = AFR_GAM_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_02
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_GHA_leader = {
+		name = AFR_GHA_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_08
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_GNA_leader = {
+		name = AFR_GNA_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_04
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_GNB_leader = {
+		name = AFR_GNB_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_03
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_IVO_leader = {
+		name = AFR_IVO_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_07
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_KEN_leader = {
+		name = AFR_KEN_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_02
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_LBA_leader = {
+		name = AFR_LBA_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_arabia_male_02
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_LIB_leader = {
+		name = AFR_LIB_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_06
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_MAD_leader = {
+		name = AFR_MAD_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_01
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_MLI_leader = {
+		name = AFR_MLI_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_04
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_MLW_leader = {
+		name = AFR_MLW_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_03
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_MOR_leader = {
+		name = AFR_MOR_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_arabia_male_05
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_MRT_leader = {
+		name = AFR_MRT_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_arabia_male_06
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_MZB_leader = {
+		name = AFR_MZB_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_06
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_NGA_leader = {
+		name = AFR_NGA_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_06
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_NGR_leader = {
+		name = AFR_NGR_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_05
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_NMB_leader = {
+		name = AFR_NMB_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_female_02
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_RCG_leader = {
+		name = AFR_RCG_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_05
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_RWA_leader = {
+		name = AFR_RWA_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_07
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_SEN_leader = {
+		name = AFR_SEN_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_01
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_SIE_leader = {
+		name = AFR_SIE_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_05
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_SOM_leader = {
+		name = AFR_SOM_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_03
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_SSD_leader = {
+		name = AFR_SSD_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_02
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_SUD_leader = {
+		name = AFR_SUD_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_arabia_male_01
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_SUR_leader = {
+		name = AFR_SUR_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_europe_female_01
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_TOG_leader = {
+		name = AFR_TOG_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_01
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_TUN_leader = {
+		name = AFR_TUN_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_arabia_male_03
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_TZN_leader = {
+		name = AFR_TZN_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_female_01
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_UGA_leader = {
+		name = AFR_UGA_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_01
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_VOL_leader = {
+		name = AFR_VOL_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_03
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_ZAM_leader = {
+		name = AFR_ZAM_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_04
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	AFR_ZIM_leader = {
+		name = AFR_ZIM_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_05
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+}

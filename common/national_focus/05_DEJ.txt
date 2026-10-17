@@ -14,8 +14,8 @@ focus_tree = {
 	focus = {
 		id = DEJ_focus_28
 		icon = GFX_goal_generic_demand_territory
-		x = 1
-		y = 1
+		x = 6
+		y = 0
 		cost = 2
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -34,8 +34,8 @@ focus_tree = {
 	focus = {
 		id = DEJ_focus_29
 		icon = GFX_focus_AUS_raid_military_storages
-		x = 0
-		y = 2
+		x = 5
+		y = 1
 		cost = 1
 		prerequisite = { focus = DEJ_focus_28 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -61,8 +61,8 @@ focus_tree = {
 	focus = {
 		id = DEJ_focus_30
 		icon = GFX_focus_generic_provoke_border_clashes
-		x = 2
-		y = 2
+		x = 7
+		y = 1
 		cost = 1
 		prerequisite = { focus = DEJ_focus_28 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -90,8 +90,8 @@ focus_tree = {
 	focus = {
 		id = DEJ_focus_31
 		icon = GFX_focus_generic_sympathetic_judges
-		x = 1
-		y = 3
+		x = 6
+		y = 2
 		cost = 2
 		prerequisite = { focus = DEJ_focus_29 }
 		prerequisite = { focus = DEJ_focus_30 }
@@ -122,8 +122,8 @@ focus_tree = {
 		}
 	}
 
-		x = 1
-		y = 4
+		x = 6
+		y = 3
 		cost = 2
 		prerequisite = { focus = DEJ_focus_31 }
 		bypass_if_unavailable = yes
@@ -153,10 +153,10 @@ completion_reward = {
 	focus = {
 		id = DEJ_focus_33
 		icon = GFX_focus_generic_support_the_left_right
-		x = 1
-		y = 5
+		x = 6
+		y = 7
 		cost = 1
-		prerequisite = { focus = DEJ_focus_32 }
+		prerequisite = { focus = DEJ_nsp_siege focus = DEJ_focus_32 } # DEJ remake
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		available = { always = no } # kończy go event NSP_invasion.4 po wygranej z NSP
@@ -254,7 +254,7 @@ completion_reward = {
 		x = 24
 		y = 0
 		cost = 700
-		mutually_exclusive = { focus = DEJ_alt1 }
+		#mutually_exclusive = { focus = DEJ_alt1 } # DEJ remake: wyłączone, alt kończy się ukończeniem tego fokusu
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
 			always = no
@@ -1676,7 +1676,8 @@ add_resource = {
 
 		completion_reward = {
 			add_threat = 10
-			set_global_flag = rospuda_war_declared # start wojny nad Rospudą, wynik sprawdza event rospuda_war.1
+			hidden_effect = { DEJ_rospuda_fortune_roll = yes } # DEJ remake: los wojny 50/50
+		set_global_flag = rospuda_war_declared # start wojny nad Rospudą, wynik sprawdza event rospuda_war.1
 			add_timed_idea = {
             idea = DEJ_war
             days = 30
@@ -3172,8 +3173,8 @@ add_resource = {
 		available = {
 		has_idea = DEJ_crash
 		}
-		x = 1
-		y = 8
+		x = 2
+		y = 9
 		cost = 67
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -3190,8 +3191,8 @@ add_resource = {
 		id = DEJ_focus_crisis2
 		icon = GFX_focus_RAJ_trickle_down_economics
 		prerequisite = { focus = DEJ_focus_crisis1 }
-		x = 0
-		y = 9
+		x = 1
+		y = 10
 		cost = 2
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -3237,8 +3238,8 @@ add_resource = {
 		id = DEJ_focus_crisis3
 		icon = GFX_focus_generic_industral_devlopment_bucket
 		prerequisite = { focus = DEJ_focus_crisis1 }
-		x = 2
-		y = 9
+		x = 3
+		y = 10
 		cost = 2
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -3285,8 +3286,8 @@ add_resource = {
 		id = DEJ_focus_crisis4
 		icon = GFX_focus_generic_economic_recovery
 		prerequisite = { focus = DEJ_focus_crisis3 }
-		x = 2
-		y = 10
+		x = 3
+		y = 11
 		cost = 2
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -3333,8 +3334,8 @@ add_resource = {
 		id = DEJ_focus_crisis5
 		icon = GFX_focus_generic_monetary_union
 		prerequisite = { focus = DEJ_focus_crisis2 }
-		x = 0
-		y = 10
+		x = 1
+		y = 11
 		cost = 2
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -3382,8 +3383,8 @@ add_resource = {
 		icon = GFX_focus_generic_treaty
 		prerequisite = { focus = DEJ_focus_crisis4 }
 		prerequisite = { focus = DEJ_focus_crisis5 }
-		x = 1
-		y = 11
+		x = 2
+		y = 12
 		cost = 7
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -3397,25 +3398,2207 @@ add_resource = {
 	}
 	###################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################	###################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################	###################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################
 
+	# DEJ remake: stara wersja, zastąpiona w bloku generatora
+#	focus = {
+#		id = DEJ_alt1
+#		icon = GFX_focus_generic_surrender
+#		x = 59
+#		y = 0
+#		cost = 700
+#		search_filters = { FOCUS_FILTER_POLITICAL }
+#		mutually_exclusive = { focus = NSP_is_no_more }
+#		available = {
+#			always = no
+#		}
+#
+#		completion_reward = {
+#			log = "[GetDateText]: [Root.GetName]: Focus NSP_is_no_more"
+#			remove_ideas = {
+#			DEJ_neg3
+#			}
+#		}
+#
+#		ai_will_do = {
+#			base = 1
+#		}
+#	}
+
+	# DEJ remake: stara wersja, zastąpiona w bloku generatora
+#	focus = {
+#		id = DEJ_alt2
+#		icon = GFX_focus_generic_support_the_left_right
+#		x = 54
+#		y = 1
+#		cost = 700
+#		search_filters = { FOCUS_FILTER_POLITICAL }
+#		prerequisite = { focus = DEJ_alt1 }
+#		available = {
+#			always = no
+#		}
+#
+#		completion_reward = {
+#			log = "[GetDateText]: [Root.GetName]: Focus NSP_is_no_more"
+#			remove_ideas = {
+#			DEJ_neg3
+#			}
+#		}
+#
+#		ai_will_do = {
+#			base = 1
+#		}
+#	}
+
+	# DEJ remake: stara wersja, zastąpiona w bloku generatora
+#	focus = {
+#		id = DEJ_alt3
+#		icon = GFX_focus_generic_the_council_of_europe
+#		x = 57
+#		y = 1
+#		cost = 700
+#		search_filters = { FOCUS_FILTER_POLITICAL }
+#		prerequisite = { focus = DEJ_alt1 }
+#		available = {
+#			always = no
+#		}
+#
+#		completion_reward = {
+#			log = "[GetDateText]: [Root.GetName]: Focus NSP_is_no_more"
+#			remove_ideas = {
+#			DEJ_neg3
+#			}
+#		}
+#
+#		ai_will_do = {
+#			base = 1
+#		}
+#	}
+
+	# DEJ remake: stara wersja, zastąpiona w bloku generatora
+#	focus = {
+#		id = DEJ_alt4
+#		icon = GFX_focus_generic_italy_first
+#		x = 61
+#		y = 1
+#		cost = 700
+#		search_filters = { FOCUS_FILTER_POLITICAL }
+#		prerequisite = { focus = DEJ_alt1 }
+#		available = {
+#			always = no
+#		}
+#
+#		completion_reward = {
+#			log = "[GetDateText]: [Root.GetName]: Focus NSP_is_no_more"
+#			remove_ideas = {
+#			DEJ_neg3
+#			}
+#		}
+#
+#		ai_will_do = {
+#			base = 1
+#		}
+#	}
+
+	# DEJ remake: stara wersja, zastąpiona w bloku generatora
+#	focus = {
+#		id = DEJ_alt5
+#		icon = GFX_focus_generic_piracy
+#		x = 64
+#		y = 1
+#		cost = 700
+#		search_filters = { FOCUS_FILTER_POLITICAL }
+#		prerequisite = { focus = DEJ_alt1 }
+#		available = {
+#			always = no
+#		}
+#
+#		completion_reward = {
+#			log = "[GetDateText]: [Root.GetName]: Focus NSP_is_no_more"
+#			remove_ideas = {
+#			DEJ_neg3
+#			}
+#		}
+#
+#		ai_will_do = {
+#			base = 1
+#		}
+#	}
+
+	# DEJ remake GEN START (generatory/gen_dej.py, nie edytuj ręcznie)
+	focus = {
+		id = DEJ_nsp_dako
+		icon = GFX_focus_generic_forest_brothers
+		x = 3
+		y = 1
+		cost = 2
+		prerequisite = { focus = DEJ_focus_28 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_timed_idea = { idea = DEJ_r_dako_nose days = 180 }
+			if = {
+				limit = { country_exists = NSP }
+				add_intel = {
+					target = NSP
+					army_intel = 15
+				}
+			}
+		}
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	focus = {
+		id = DEJ_nsp_intel
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 9
+		y = 1
+		cost = 2
+		prerequisite = { focus = DEJ_focus_28 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { country_exists = NSP }
+				add_intel = {
+					target = NSP
+					civilian_intel = 20
+					army_intel = 10
+				}
+			}
+			add_political_power = 25
+		}
+		ai_will_do = {
+			base = 25
+		}
+	}
+
+	focus = {
+		id = DEJ_nsp_rats
+		icon = GFX_focus_AST_rats_tobruk
+		x = 3
+		y = 2
+		cost = 3
+		prerequisite = { focus = DEJ_nsp_dako }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { country_exists = NSP }
+				NSP = { add_timed_idea = { idea = NSP_r_rats_in_supply days = 150 } }
+			}
+		}
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	focus = {
+		id = DEJ_nsp_letter
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 9
+		y = 2
+		cost = 3
+		prerequisite = { focus = DEJ_nsp_intel }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { country_exists = NSE }
+				NSE = {
+					add_timed_idea = { idea = NSE_r_doubts days = 150 }
+					country_event = { id = DEJ_nsp.5 days = 2 }
+				}
+			}
+		}
+		ai_will_do = {
+			base = 25
+		}
+	}
+
+	focus = {
+		id = DEJ_nsp_szczypiorek
+		icon = GFX_focus_generic_army_attack
+		x = 3
+		y = 3
+		cost = 3
+		prerequisite = { focus = DEJ_nsp_rats }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			1083 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					create_unit = {
+						division = "name = \"Szczypiorek Division\" division_template = \"Dejvoniec\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 2
+					}
+				}
+			}
+			army_experience = 15
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = DEJ_nsp_bribe
+		icon = GFX_focus_generic_money_for_equipment
+		x = 9
+		y = 3
+		cost = 3
+		prerequisite = { focus = DEJ_nsp_letter }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = -40
+			if = {
+				limit = { country_exists = NSE }
+				NSE = {
+					add_stability = -0.15
+					add_manpower = -15000
+				}
+			}
+		}
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	focus = {
+		id = DEJ_nsp_blitz
+		icon = GFX_focus_generic_combined_arms
+		x = 4
+		y = 4
+		cost = 2
+		prerequisite = { focus = DEJ_focus_32 }
+		mutually_exclusive = { focus = DEJ_nsp_gambit focus = DEJ_nsp_sus }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_timed_idea = { idea = DEJ_r_blitz days = 180 }
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = DEJ_nsp_gambit
+		icon = GFX_focus_generic_army_doctrines_2
+		x = 6
+		y = 4
+		cost = 2
+		prerequisite = { focus = DEJ_focus_32 }
+		mutually_exclusive = { focus = DEJ_nsp_blitz focus = DEJ_nsp_sus }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_timed_idea = { idea = DEJ_r_gambit days = 180 }
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = DEJ_nsp_sus
+		icon = GFX_focus_generic_conspiracy
+		x = 8
+		y = 4
+		cost = 2
+		prerequisite = { focus = DEJ_focus_32 }
+		mutually_exclusive = { focus = DEJ_nsp_blitz focus = DEJ_nsp_gambit }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { country_exists = NSP }
+				NSP = {
+					add_stability = -0.15
+					add_timed_idea = { idea = NSP_r_paranoia days = 180 }
+				}
+			}
+			country_event = { id = DEJ_nsp.2 days = 1 }
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = DEJ_nsp_phonk
+		icon = GFX_focus_generic_radio_communication
+		x = 4
+		y = 5
+		cost = 3
+		prerequisite = { focus = DEJ_nsp_blitz }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_timed_idea = { idea = DEJ_r_phonk days = 120 }
+			add_war_support = 0.05
+			army_experience = 20
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = DEJ_nsp_zugzwang
+		icon = GFX_focus_generic_defensive_reorganization
+		x = 6
+		y = 5
+		cost = 3
+		prerequisite = { focus = DEJ_nsp_gambit }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { country_exists = NSP }
+				NSP = { add_timed_idea = { idea = NSP_r_zugzwang days = 150 } }
+			}
+			add_command_power = 30
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = DEJ_nsp_voteout
+		icon = GFX_focus_generic_vote
+		x = 8
+		y = 5
+		cost = 3
+		prerequisite = { focus = DEJ_nsp_sus }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { country_exists = NSP }
+				NSP = {
+					add_political_power = -100
+					add_stability = -0.1
+				}
+			}
+			add_political_power = 50
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = DEJ_nsp_siege
+		icon = GFX_focus_POL_the_castle
+		x = 6
+		y = 6
+		cost = 3
+		prerequisite = { focus = DEJ_nsp_phonk focus = DEJ_nsp_zugzwang focus = DEJ_nsp_voteout }
+		available = {
+			has_war_with = NSP
+		}
+		bypass = {
+			NOT = { country_exists = NSP }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_timed_idea = { idea = DEJ_r_siege days = 90 }
+			add_command_power = 25
+		}
+		ai_will_do = {
+			base = 80
+		}
+	}
+
+	focus = {
+		id = DEJ_nsp_spaghetti
+		icon = GFX_focus_generic_supply_line
+		x = 10
+		y = 4
+		cost = 3
+		prerequisite = { focus = DEJ_nsp_bribe }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_timed_idea = { idea = DEJ_r_spaghetti_logistics days = 180 }
+		}
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	focus = {
+		id = DEJ_nsp_napoli
+		icon = GFX_focus_ITA_italian_irredentism
+		x = 10
+		y = 5
+		cost = 3
+		prerequisite = { focus = DEJ_nsp_spaghetti }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			army_experience = 30
+			add_war_support = 0.05
+			add_political_power = 30
+		}
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	focus = {
+		id = DEJ_crisis_insta
+		icon = GFX_focus_generic_phone
+		x = 5
+		y = 10
+		cost = 2
+		prerequisite = { focus = DEJ_focus_crisis1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = DEJ_crisis_insta_tt
+			hidden_effect = {
+				random_list = {
+					50 = { DEJ_crash_advance = yes country_event = { id = DEJ_crisis2.2 days = 1 } }
+					50 = { add_political_power = -60 add_stability = -0.03 country_event = { id = DEJ_crisis2.3 days = 1 } }
+				}
+			}
+		}
+		ai_will_do = {
+			base = 300
+		}
+	}
+
+	focus = {
+		id = DEJ_crisis_mafia
+		icon = GFX_focus_RAJ_institutional_money_laundering
+		x = 5
+		y = 11
+		cost = 2
+		prerequisite = { focus = DEJ_crisis_insta }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			DEJ_crash_advance = yes
+			add_stability = -0.05
+			set_country_flag = DEJ_spaghetti_mafia_debt
+		}
+		ai_will_do = {
+			base = 300
+		}
+	}
+
+	focus = {
+		id = DEJ_crisis_wood
+		icon = GFX_focus_INS_import_lumber
+		x = 1
+		y = 13
+		cost = 4
+		prerequisite = { focus = DEJ_focus_crisis6 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			every_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				random_select_amount = 2
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_political_power = 30
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = DEJ_crisis_hats
+		icon = GFX_focus_generic_stockpile_currency
+		x = 3
+		y = 13
+		cost = 2
+		prerequisite = { focus = DEJ_focus_crisis6 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			country_event = { id = DEJ_crisis2.1 days = 1 }
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = DEJ_crisis_exchange
+		icon = GFX_focus_RAJ_issue_bonds_on_the_stock_market
+		x = 2
+		y = 14
+		cost = 5
+		prerequisite = { focus = DEJ_crisis_wood }
+		prerequisite = { focus = DEJ_crisis_hats }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = DEJ_r_stock_exchange
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = DEJ_verse_root
+		icon = GFX_focus_GER_fund_the_film_department
+		x = 9
+		y = 8
+		cost = 3
+		available = {
+			OR = {
+				has_country_flag = DEJ_won_dejvonian_war
+				has_country_flag = DEJ_lost_nsp_war
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_verse_baku
+		icon = GFX_focus_generic_education
+		x = 7
+		y = 9
+		cost = 3
+		prerequisite = { focus = DEJ_verse_root }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			recruit_character = DEJ_maksymilian_baku
+		}
+		ai_will_do = {
+			base = 40
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_verse_soldier
+		icon = GFX_focus_generic_soldier_salute
+		x = 9
+		y = 9
+		cost = 3
+		prerequisite = { focus = DEJ_verse_root }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			recruit_character = DEJ_soldier_tf2
+			army_experience = 20
+		}
+		ai_will_do = {
+			base = 40
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_verse_crewmate
+		icon = GFX_focus_generic_turning_a_blind_eye
+		x = 11
+		y = 9
+		cost = 3
+		prerequisite = { focus = DEJ_verse_root }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			recruit_character = DEJ_crewmate
+			country_event = { id = DEJ_verse.2 days = 3 }
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_verse_parsec
+		icon = GFX_focus_generic_phone
+		x = 7
+		y = 10
+		cost = 2
+		prerequisite = { focus = DEJ_verse_baku }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_country_flag = DEJ_parsec_unlocked
+			custom_effect_tooltip = DEJ_unlock_parsec_tt
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_verse_magnus
+		icon = GFX_focus_generic_advanced_military_studies
+		x = 9
+		y = 10
+		cost = 3
+		prerequisite = { focus = DEJ_verse_soldier }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			recruit_character = DEJ_magnus_carlsen
+		}
+		ai_will_do = {
+			base = 40
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_verse_neco
+		icon = GFX_focus_generic_befriend_usa
+		x = 11
+		y = 10
+		cost = 3
+		prerequisite = { focus = DEJ_verse_crewmate }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			recruit_character = DEJ_neco_arc
+		}
+		ai_will_do = {
+			base = 25
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_verse_nerd
+		icon = GFX_goal_generic_scientific_exchange
+		x = 6
+		y = 11
+		cost = 3
+		prerequisite = { focus = DEJ_verse_baku }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			recruit_character = DEJ_nerd_emoji
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_verse_thinker
+		icon = GFX_focus_generic_self_management
+		x = 8
+		y = 11
+		cost = 3
+		prerequisite = { focus = DEJ_verse_baku focus = DEJ_verse_soldier }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			recruit_character = DEJ_the_thinker
+		}
+		ai_will_do = {
+			base = 25
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_verse_pato
+		icon = GFX_focus_generic_public_meetings
+		x = 10
+		y = 11
+		cost = 3
+		prerequisite = { focus = DEJ_verse_soldier focus = DEJ_verse_crewmate }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			recruit_character = DEJ_pato_coach
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_verse_niko
+		icon = GFX_focus_generic_electrification
+		x = 12
+		y = 11
+		cost = 3
+		prerequisite = { focus = DEJ_verse_neco }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			recruit_character = DEJ_niko
+		}
+		ai_will_do = {
+			base = 25
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_verse_herobrine
+		icon = GFX_focus_generic_conspiracy
+		x = 7
+		y = 12
+		cost = 3
+		prerequisite = { focus = DEJ_verse_nerd focus = DEJ_verse_thinker }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			country_event = { id = DEJ_verse.1 days = 1 }
+		}
+		ai_will_do = {
+			base = 20
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_verse_dog
+		icon = GFX_goal_generic_wolf_pack
+		x = 9
+		y = 12
+		cost = 3
+		prerequisite = { focus = DEJ_verse_thinker focus = DEJ_verse_pato }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = DEJ_r_dog_hat
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_verse_juniorky
+		icon = GFX_focus_JAP_fund_propaganda_films
+		x = 11
+		y = 12
+		cost = 3
+		prerequisite = { focus = DEJ_verse_pato focus = DEJ_verse_niko }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			recruit_character = DEJ_juniorky
+		}
+		ai_will_do = {
+			base = 25
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_verse_nikodem
+		icon = GFX_focus_generic_conference
+		x = 6
+		y = 13
+		cost = 3
+		prerequisite = { focus = DEJ_verse_herobrine }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			recruit_character = DEJ_nikodem_ozzy
+		}
+		ai_will_do = {
+			base = 20
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_verse_evil
+		icon = GFX_focus_generic_conspiracy
+		x = 9
+		y = 13
+		cost = 3
+		prerequisite = { focus = DEJ_verse_herobrine focus = DEJ_verse_dog }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			country_event = { id = DEJ_evil.1 days = 1 }
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_verse_biden
+		icon = GFX_focus_generic_befriend_usa
+		x = 12
+		y = 13
+		cost = 3
+		prerequisite = { focus = DEJ_verse_juniorky }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			recruit_character = DEJ_joe_biden
+			country_event = { id = DEJ_verse.3 days = 1 }
+		}
+		ai_will_do = {
+			base = 20
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_verse_avengers
+		icon = GFX_focus_generic_the_council_of_europe
+		x = 9
+		y = 14
+		cost = 5
+		prerequisite = { focus = DEJ_verse_evil }
+		prerequisite = { focus = DEJ_verse_nikodem focus = DEJ_verse_biden }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = DEJ_r_assembled
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_lb_pacify
+		icon = GFX_focus_generic_crush_the_military
+		x = 33
+		y = 2
+		cost = 4
+		prerequisite = { focus = DEJ_focus_76 }
+		available = {
+			has_country_flag = DEJ_won_dejvonian_war
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			every_owned_state = {
+				limit = { NOT = { is_core_of = ROOT } }
+				add_compliance = 10
+			}
+			add_political_power = 25
+		}
+		ai_will_do = {
+			base = 40
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_lb_integration
+		icon = GFX_focus_generic_annex_country
+		x = 33
+		y = 3
+		cost = 5
+		prerequisite = { focus = DEJ_lb_pacify }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			every_owned_state = {
+				limit = {
+					NOT = { is_core_of = ROOT }
+					compliance > 49
+				}
+				add_core_of = ROOT
+			}
+			custom_effect_tooltip = DEJ_lb_integration_tt
+		}
+		ai_will_do = {
+			base = 40
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_lb_sappers
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 34
+		y = 4
+		cost = 4
+		prerequisite = { focus = DEJ_lb_integration }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_ideas = DEJ_r_sappers
+			add_tech_bonus = {
+				name = DEJ_lb_sappers
+				bonus = 0.5
+				uses = 1
+				category = engineers_tech
+			}
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_lb_marines
+		icon = GFX_focus_generic_naval_invasion
+		x = 34
+		y = 5
+		cost = 4
+		prerequisite = { focus = DEJ_lb_sappers }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = {
+				name = DEJ_lb_marines
+				bonus = 0.5
+				uses = 2
+				category = marine_tech
+			}
+			navy_experience = 15
+		}
+		ai_will_do = {
+			base = 15
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_lb_caps
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 48
+		y = 2
+		cost = 3
+		prerequisite = { focus = DEJ_focus_114 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_timed_idea = { idea = DEJ_r_caps days = 365 }
+			add_political_power = 40
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_prawda_bunkers
+		icon = GFX_goal_fortify_the_westwall
+		x = 34
+		y = 10
+		cost = 4
+		prerequisite = { focus = DEJ_focus_89 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			1083 = {
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = 9327
+					instant_build = yes
+				}
+			}
+			1082 = {
+				if = {
+					limit = { is_owned_by = ROOT }
+					add_building_construction = {
+						type = bunker
+						level = 2
+						province = 11386
+						instant_build = yes
+					}
+				}
+			}
+			custom_effect_tooltip = DEJ_prawda_plus_15_tt
+			hidden_effect = {
+				set_temp_variable = { dej_pi_add = 15 }
+				DEJ_prawda_influence_add = yes
+			}
+		}
+		ai_will_do = {
+			base = 20
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_prawda_employee
+		icon = GFX_focus_generic_full_employment
+		x = 33
+		y = 11
+		cost = 4
+		prerequisite = { focus = DEJ_focus_85 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			every_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				random_select_amount = 1
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_stability = -0.03
+			custom_effect_tooltip = DEJ_prawda_plus_15_tt
+			hidden_effect = {
+				set_temp_variable = { dej_pi_add = 15 }
+				DEJ_prawda_influence_add = yes
+			}
+		}
+		ai_will_do = {
+			base = 20
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_prawda_security
+		icon = GFX_focus_RAJ_a_private_military
+		x = 35
+		y = 11
+		cost = 4
+		prerequisite = { focus = DEJ_prawda_bunkers }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			1083 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					create_unit = {
+						division = "name = \"Prawda Security\" division_template = \"Dejvoniec\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 2
+					}
+				}
+			}
+			add_war_support = -0.03
+			custom_effect_tooltip = DEJ_prawda_plus_15_tt
+			hidden_effect = {
+				set_temp_variable = { dej_pi_add = 15 }
+				DEJ_prawda_influence_add = yes
+			}
+		}
+		ai_will_do = {
+			base = 20
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_prawda_board
+		icon = GFX_focus_BEL_christian_corporatism
+		x = 33
+		y = 12
+		cost = 5
+		prerequisite = { focus = DEJ_prawda_employee }
+		prerequisite = { focus = DEJ_prawda_security }
+		allow_branch = {
+			has_country_flag = DEJ_prawda_secret
+		}
+		available = {
+			check_variable = { DEJ_prawda_influence > 59 }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			country_event = { id = DEJ_prawda.2 days = 1 }
+		}
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_prawda_takeover
+		icon = GFX_focus_RAJ_the_return_of_the_east_india_trading_company
+		x = 35
+		y = 12
+		cost = 7
+		prerequisite = { focus = DEJ_prawda_board }
+		available = {
+			check_variable = { DEJ_prawda_influence > 74 }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			recruit_character = DEJ_prawda_board_leader
+			set_politics = { ruling_party = neutrality }
+			promote_character = DEJ_prawda_board_leader
+			add_ideas = DEJ_r_prawda_state
+			set_country_flag = DEJ_prawda_rules
+			add_stability = -0.1
+			news_event = { id = DEJ_prawda.3 days = 1 }
+		}
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_farm_razem
+		icon = GFX_focus_generic_workers_and_farmers_rise
+		x = 37
+		y = 11
+		cost = 4
+		prerequisite = { focus = DEJ_focus_90 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			recruit_character = DEJ_razem_liaison
+			add_popularity = { ideology = democratic popularity = 0.05 }
+		}
+		ai_will_do = {
+			base = 20
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_farm_wifi
+		icon = GFX_focus_generic_radio_communication
+		x = 39
+		y = 11
+		cost = 4
+		prerequisite = { focus = DEJ_focus_96 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			every_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+					}
+				}
+				random_select_amount = 3
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name = DEJ_farm_wifi
+				bonus = 0.5
+				uses = 1
+				category = electronics
+			}
+		}
+		ai_will_do = {
+			base = 20
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_farm_pierogi
+		icon = GFX_focus_SOV_breadbasket_of_the_union
+		x = 41
+		y = 11
+		cost = 4
+		prerequisite = { focus = DEJ_focus_97 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = DEJ_r_pierogi
+		}
+		ai_will_do = {
+			base = 20
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_farm_coalition
+		icon = GFX_focus_CZE_coalition_building
+		x = 38
+		y = 12
+		cost = 5
+		prerequisite = { focus = DEJ_farm_razem }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = DEJ_r_humble
+			add_popularity = { ideology = democratic popularity = 0.05 }
+			set_party_name = { ideology = democratic long_name = DEJ_razem_party_long name = DEJ_razem_party }
+		}
+		ai_will_do = {
+			base = 20
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_farm_militia
+		icon = GFX_focus_AUS_properly_trained_militias
+		x = 40
+		y = 12
+		cost = 4
+		prerequisite = { focus = DEJ_farm_wifi }
+		prerequisite = { focus = DEJ_farm_pierogi }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_manpower = 20000
+			1083 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					create_unit = {
+						division = "name = \"Pitchfork Militia\" division_template = \"Dejvoniec\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 3
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			base = 25
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_nost_root
+		icon = GFX_focus_generic_phone_alp
+		x = 45
+		y = 7
+		cost = 3
+		available = {
+			OR = {
+				has_country_flag = DEJ_won_dejvonian_war
+				has_country_flag = DEJ_lost_nsp_war
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_country_flag = DEJ_nostalgia_on
+			custom_effect_tooltip = DEJ_nostalgia_on_tt
+			country_event = { id = DEJ_nostalgia.1 days = 3 }
+		}
+		ai_will_do = {
+			base = 40
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_nost_minecraft
+		icon = GFX_goal_generic_construction
+		x = 43
+		y = 8
+		cost = 3
+		prerequisite = { focus = DEJ_nost_root }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_country_flag = DEJ_game_gta_ok
+			custom_effect_tooltip = DEJ_unlock_game_gta_tt
+			set_country_flag = DEJ_minecraft_plus
+			custom_effect_tooltip = DEJ_minecraft_plus_tt
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_nost_steam
+		icon = GFX_focus_generic_central_planning
+		x = 45
+		y = 8
+		cost = 3
+		prerequisite = { focus = DEJ_nost_root }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_country_flag = DEJ_steam_library
+			custom_effect_tooltip = DEJ_unlock_steam_library_tt
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_nost_amongus
+		icon = GFX_focus_generic_turning_a_blind_eye
+		x = 47
+		y = 8
+		cost = 3
+		prerequisite = { focus = DEJ_nost_root }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_country_flag = DEJ_amongus_banned
+			custom_effect_tooltip = DEJ_amongus_banned_tt
+			add_stability = 0.03
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_nost_chess
+		icon = GFX_focus_generic_advanced_military_studies
+		x = 42
+		y = 9
+		cost = 3
+		prerequisite = { focus = DEJ_nost_minecraft }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = DEJ_r_chess_club
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_nost_itch
+		icon = GFX_focus_generic_conspiracy
+		x = 44
+		y = 9
+		cost = 3
+		prerequisite = { focus = DEJ_nost_minecraft focus = DEJ_nost_steam }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_country_flag = DEJ_game_itch_ok
+			custom_effect_tooltip = DEJ_unlock_game_itch_tt
+		}
+		ai_will_do = {
+			base = 25
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_nost_brawl
+		icon = GFX_focus_generic_army_attack
+		x = 46
+		y = 9
+		cost = 3
+		prerequisite = { focus = DEJ_nost_steam }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_country_flag = DEJ_game_brawl_ok
+			custom_effect_tooltip = DEJ_unlock_game_brawl_tt
+		}
+		ai_will_do = {
+			base = 25
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_nost_rock
+		icon = GFX_goal_generic_army_artillery2
+		x = 48
+		y = 9
+		cost = 3
+		prerequisite = { focus = DEJ_nost_amongus }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_country_flag = DEJ_game_rock_ok
+			custom_effect_tooltip = DEJ_unlock_game_rock_tt
+		}
+		ai_will_do = {
+			base = 25
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_nost_cs
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 43
+		y = 10
+		cost = 3
+		prerequisite = { focus = DEJ_nost_chess focus = DEJ_nost_itch }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_country_flag = DEJ_game_cs_ok
+			custom_effect_tooltip = DEJ_unlock_game_cs_tt
+		}
+		ai_will_do = {
+			base = 25
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_nost_roblox
+		icon = GFX_focus_generic_self_management
+		x = 45
+		y = 10
+		cost = 3
+		prerequisite = { focus = DEJ_nost_itch focus = DEJ_nost_brawl }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_country_flag = DEJ_game_roblox_ok
+			custom_effect_tooltip = DEJ_unlock_game_roblox_tt
+		}
+		ai_will_do = {
+			base = 25
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_nost_mk
+		icon = GFX_focus_generic_army_doctrines_2
+		x = 47
+		y = 10
+		cost = 3
+		prerequisite = { focus = DEJ_nost_brawl focus = DEJ_nost_rock }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_country_flag = DEJ_game_mk_ok
+			custom_effect_tooltip = DEJ_unlock_game_mk_tt
+		}
+		ai_will_do = {
+			base = 25
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_nost_overdrive
+		icon = GFX_focus_generic_industral_devlopment_bucket
+		x = 45
+		y = 11
+		cost = 5
+		prerequisite = { focus = DEJ_nost_cs }
+		prerequisite = { focus = DEJ_nost_roblox }
+		prerequisite = { focus = DEJ_nost_mk }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_country_flag = DEJ_nostalgia_overdrive
+			add_ideas = DEJ_r_nostalgia_overdrive
+			custom_effect_tooltip = DEJ_nostalgia_overdrive_tt
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_nost_mario
+		icon = GFX_focus_generic_world_peace
+		x = 45
+		y = 12
+		cost = 5
+		prerequisite = { focus = DEJ_nost_overdrive }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_country_flag = DEJ_game_mario_ok
+			custom_effect_tooltip = DEJ_unlock_game_mario_tt
+			set_country_flag = DEJ_game_skyrim_ok
+			set_country_flag = DEJ_game_ultrakill_ok
+			custom_effect_tooltip = DEJ_unlock_game_skyrim_tt
+			custom_effect_tooltip = DEJ_unlock_game_ultrakill_tt
+			add_stability = 0.05
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_air_root
+		icon = GFX_focus_generic_copy_plane_designs
+		x = 36
+		y = 13
+		cost = 4
+		available = {
+			has_country_flag = DEJ_won_dejvonian_war
+		}
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			air_experience = 25
+			add_ai_strategy = { type = air_factory_balance value = 25 }
+		}
+		ai_will_do = {
+			base = 45
+			modifier = {
+				factor = 0.7
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_air_workshop
+		icon = GFX_focus_generic_aircraft_production
+		x = 34
+		y = 14
+		cost = 4
+		prerequisite = { focus = DEJ_air_root }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			country_event = { id = DEJ_air.1 days = 1 }
+		}
+		ai_will_do = {
+			base = 45
+			modifier = {
+				factor = 0.7
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_air_kennel
+		icon = GFX_focus_generic_air_bases
+		x = 36
+		y = 14
+		cost = 4
+		prerequisite = { focus = DEJ_air_root }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			1083 = {
+				add_building_construction = {
+					type = air_base
+					level = 3
+					instant_build = yes
+				}
+			}
+			1082 = {
+				if = {
+					limit = { is_owned_by = ROOT }
+					add_building_construction = {
+						type = air_base
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			base = 40
+			modifier = {
+				factor = 0.7
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_air_drones
+		icon = GFX_focus_generic_air_research_boost
+		x = 38
+		y = 14
+		cost = 4
+		prerequisite = { focus = DEJ_air_root }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = {
+				name = DEJ_air_drones
+				bonus = 0.75
+				uses = 1
+				category = light_fighter
+			}
+			add_tech_bonus = {
+				name = DEJ_air_drones_e
+				bonus = 0.5
+				uses = 1
+				category = air_equipment
+			}
+		}
+		ai_will_do = {
+			base = 40
+			modifier = {
+				factor = 0.7
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_air_mirror
+		icon = GFX_focus_generic_paratrooper
+		x = 33
+		y = 15
+		cost = 4
+		prerequisite = { focus = DEJ_air_workshop }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = {
+				name = DEJ_air_mirror
+				bonus = 0.5
+				uses = 2
+				category = para_tech
+			}
+		}
+		ai_will_do = {
+			base = 20
+			modifier = {
+				factor = 0.7
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_air_ultrakill
+		icon = GFX_focus_generic_daytime_bombing
+		x = 35
+		y = 15
+		cost = 4
+		prerequisite = { focus = DEJ_air_workshop }
+		prerequisite = { focus = DEJ_air_kennel }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = DEJ_air_ultrakill
+				cost_reduction = 0.5
+				uses = 2
+				category = air_doctrine
+			}
+			air_experience = 25
+		}
+		ai_will_do = {
+			base = 45
+			modifier = {
+				factor = 0.7
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_air_flak
+		icon = GFX_focus_generic_air_defense
+		x = 37
+		y = 15
+		cost = 4
+		prerequisite = { focus = DEJ_air_kennel }
+		prerequisite = { focus = DEJ_air_drones }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = {
+				name = DEJ_air_flak
+				bonus = 0.5
+				uses = 2
+				category = cat_anti_air
+			}
+			1083 = {
+				add_building_construction = {
+					type = anti_air_building
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+		ai_will_do = {
+			base = 35
+			modifier = {
+				factor = 0.7
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_air_mice
+		icon = GFX_focus_generic_pilot_training
+		x = 39
+		y = 15
+		cost = 4
+		prerequisite = { focus = DEJ_air_drones }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			add_timed_idea = { idea = DEJ_r_mouse_pilots days = 365 }
+			air_experience = 20
+		}
+		ai_will_do = {
+			base = 35
+			modifier = {
+				factor = 0.7
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_air_pickcraft
+		icon = GFX_goal_generic_air_bomber
+		x = 35
+		y = 16
+		cost = 4
+		prerequisite = { focus = DEJ_air_ultrakill }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			country_event = { id = DEJ_air.2 days = 1 }
+		}
+		ai_will_do = {
+			base = 40
+			modifier = {
+				factor = 0.7
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_air_aces
+		icon = GFX_goal_generic_air_fighter
+		x = 38
+		y = 16
+		cost = 4
+		prerequisite = { focus = DEJ_air_flak }
+		prerequisite = { focus = DEJ_air_mice }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			add_tech_bonus = {
+				name = DEJ_air_aces
+				bonus = 0.5
+				uses = 1
+				category = light_fighter
+			}
+			air_experience = 25
+		}
+		ai_will_do = {
+			base = 40
+			modifier = {
+				factor = 0.7
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_air_supremacy
+		icon = GFX_focus_generic_air_partners
+		x = 36
+		y = 17
+		cost = 5
+		prerequisite = { focus = DEJ_air_pickcraft }
+		prerequisite = { focus = DEJ_air_aces }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			country_event = { id = DEJ_air.3 days = 1 }
+		}
+		ai_will_do = {
+			base = 50
+			modifier = {
+				factor = 0.7
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_st_root
+		icon = GFX_focus_generic_radio_communication
+		x = 45
+		y = 13
+		cost = 4
+		available = {
+			OR = {
+				has_country_flag = DEJ_won_dejvonian_war
+				has_country_flag = DEJ_lost_nsp_war
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = DEJ_r_malik
+		}
+		ai_will_do = {
+			base = 35
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_st_rap
+		icon = GFX_focus_generic_public_meetings
+		x = 42
+		y = 14
+		cost = 3
+		prerequisite = { focus = DEJ_st_root }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			country_event = { id = DEJ_rap.1 days = 1 }
+		}
+		ai_will_do = {
+			base = 25
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_st_gym
+		icon = GFX_focus_generic_army_attack
+		x = 44
+		y = 14
+		cost = 3
+		prerequisite = { focus = DEJ_st_root }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_timed_idea = { idea = DEJ_r_gym days = 365 }
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_st_mafia
+		icon = GFX_focus_ITA_italian_hegemony
+		x = 46
+		y = 14
+		cost = 3
+		prerequisite = { focus = DEJ_st_root }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_offsite_building = { type = industrial_complex level = 1 }
+			add_political_power = 30
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_st_insta
+		icon = GFX_focus_generic_phone
+		x = 48
+		y = 14
+		cost = 3
+		prerequisite = { focus = DEJ_st_root }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = -0.02
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_st_street
+		icon = GFX_focus_CHL_the_scouts_monarchist_youth_organization
+		x = 42
+		y = 15
+		cost = 3
+		prerequisite = { focus = DEJ_st_rap }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_war_support = 0.05
+			add_popularity = { ideology = neutrality popularity = 0.05 }
+		}
+		ai_will_do = {
+			base = 25
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_st_protein
+		icon = GFX_focus_generic_field_hostpital
+		x = 44
+		y = 15
+		cost = 3
+		prerequisite = { focus = DEJ_st_gym }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_manpower = 15000
+			army_experience = 20
+		}
+		ai_will_do = {
+			base = 25
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_st_napoli
+		icon = GFX_focus_befriend_italy
+		x = 46
+		y = 15
+		cost = 3
+		prerequisite = { focus = DEJ_st_mafia }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { country_exists = ITA }
+				add_opinion_modifier = { target = ITA modifier = medium_increase }
+				ITA = { add_opinion_modifier = { target = ROOT modifier = medium_increase } }
+			}
+			add_political_power = 40
+		}
+		ai_will_do = {
+			base = 20
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_st_wood
+		icon = GFX_focus_CHL_expand_the_forestry
+		x = 48
+		y = 15
+		cost = 3
+		prerequisite = { focus = DEJ_st_insta }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = DEJ_r_wood_expert
+		}
+		ai_will_do = {
+			base = 25
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_st_phonk
+		icon = GFX_focus_generic_full_social_mobilization
+		x = 43
+		y = 16
+		cost = 4
+		prerequisite = { focus = DEJ_st_street }
+		prerequisite = { focus = DEJ_st_protein }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = DEJ_r_phonk_conscription
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_st_dejvonia
+		icon = GFX_focus_DEJ_viva_dejvonia
+		x = 47
+		y = 16
+		cost = 4
+		prerequisite = { focus = DEJ_st_napoli }
+		prerequisite = { focus = DEJ_st_wood }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 100
+			add_war_support = 0.05
+			add_stability = 0.03
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
+	focus = {
+		id = DEJ_st_mordeczka
+		icon = GFX_focus_generic_world_peace
+		x = 45
+		y = 17
+		cost = 5
+		prerequisite = { focus = DEJ_st_phonk }
+		prerequisite = { focus = DEJ_st_dejvonia }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = DEJ_r_dobra_mordeczka
+		}
+		ai_will_do = {
+			base = 35
+			modifier = {
+				factor = 0.3
+				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+		}
+	}
+
 	focus = {
 		id = DEJ_alt1
 		icon = GFX_focus_generic_surrender
 		x = 59
 		y = 0
-		cost = 700
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		mutually_exclusive = { focus = NSP_is_no_more }
+		cost = 1
 		available = {
 			always = no
 		}
-
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus NSP_is_no_more"
-			remove_ideas = {
-			DEJ_neg3
-			}
+			custom_effect_tooltip = DEJ_alt1_tt
 		}
-
 		ai_will_do = {
 			base = 1
 		}
@@ -3423,73 +5606,548 @@ add_resource = {
 
 	focus = {
 		id = DEJ_alt2
-		icon = GFX_focus_generic_support_the_left_right
-		x = 54
+		icon = GFX_focus_POL_polish_revanchism
+		x = 53
 		y = 1
-		cost = 700
-		search_filters = { FOCUS_FILTER_POLITICAL }
+		cost = 3
 		prerequisite = { focus = DEJ_alt1 }
-		available = {
-			always = no
-		}
-
+		mutually_exclusive = { focus = DEJ_alt3 focus = DEJ_alt4 focus = DEJ_alt5 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus NSP_is_no_more"
-			remove_ideas = {
-			DEJ_neg3
+			add_ideas = DEJ_r_revanche
+			add_war_support = 0.1
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = DEJ_alt2_never
+		icon = GFX_focus_AST_never_gallipoli
+		x = 53
+		y = 2
+		cost = 4
+		prerequisite = { focus = DEJ_alt2 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_state_claim = 1084
+			add_state_claim = 1082
+			add_state_claim = 5
+			add_war_support = 0.05
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = DEJ_alt2_fortress
+		icon = GFX_focus_BEL_eben_emael_fortress
+		x = 52
+		y = 3
+		cost = 4
+		prerequisite = { focus = DEJ_alt2_never }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			1083 = {
+				add_building_construction = {
+					type = bunker
+					level = 3
+					province = 9327
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
 			}
 		}
-
 		ai_will_do = {
-			base = 1
+			base = 40
+		}
+	}
+
+	focus = {
+		id = DEJ_alt2_diaspora
+		icon = GFX_focus_generic_full_social_mobilization
+		x = 54
+		y = 3
+		cost = 4
+		prerequisite = { focus = DEJ_alt2_never }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_manpower = 15000
+			1083 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					create_unit = {
+						division = "name = \"Diaspora Legion\" division_template = \"Dejvoniec\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 3
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = DEJ_alt2_reconquista
+		icon = GFX_focus_generic_attack_baltics
+		x = 53
+		y = 4
+		cost = 5
+		prerequisite = { focus = DEJ_alt2_fortress }
+		prerequisite = { focus = DEJ_alt2_diaspora }
+		will_lead_to_war_with = GZY
+		will_lead_to_war_with = ELK
+		will_lead_to_war_with = BKR
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = GZY
+					NOT = { has_war_with = GZY }
+				}
+				declare_war_on = {
+					target = GZY
+					type = annex_everything
+				}
+			}
+			if = {
+				limit = {
+					country_exists = ELK
+					NOT = { has_war_with = ELK }
+				}
+				declare_war_on = {
+					target = ELK
+					type = annex_everything
+				}
+			}
+			if = {
+				limit = {
+					country_exists = BKR
+					NOT = { has_war_with = BKR }
+				}
+				declare_war_on = {
+					target = BKR
+					type = annex_everything
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = DEJ_alt2_revenge
+		icon = GFX_focus_PAR_revenge_for_the_chaco_war
+		x = 53
+		y = 5
+		cost = 5
+		prerequisite = { focus = DEJ_alt2_reconquista }
+		available = {
+			NOT = { country_exists = GZY }
+			NOT = { country_exists = ELK }
+			NOT = { country_exists = BKR }
+		}
+		will_lead_to_war_with = NSP
+		will_lead_to_war_with = NSE
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = NSP
+					NOT = { has_war_with = NSP }
+				}
+				declare_war_on = {
+					target = NSP
+					type = annex_everything
+				}
+			}
+			if = {
+				limit = {
+					country_exists = NSE
+					NOT = { has_war_with = NSE }
+				}
+				declare_war_on = {
+					target = NSE
+					type = annex_everything
+				}
+			}
+			add_timed_idea = { idea = DEJ_r_revenge days = 180 }
+		}
+		ai_will_do = {
+			base = 60
 		}
 	}
 
 	focus = {
 		id = DEJ_alt3
-		icon = GFX_focus_generic_the_council_of_europe
-		x = 57
+		icon = GFX_focus_generic_democratic_europe
+		x = 56
 		y = 1
-		cost = 700
-		search_filters = { FOCUS_FILTER_POLITICAL }
+		cost = 3
 		prerequisite = { focus = DEJ_alt1 }
-		available = {
-			always = no
-		}
-
+		mutually_exclusive = { focus = DEJ_alt2 focus = DEJ_alt4 focus = DEJ_alt5 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus NSP_is_no_more"
-			remove_ideas = {
-			DEJ_neg3
+			recruit_character = DEJ_alt_liberal
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			promote_character = DEJ_alt_liberal
+			add_popularity = { ideology = democratic popularity = 0.3 }
+		}
+		ai_will_do = {
+			base = 25
+		}
+	}
+
+	focus = {
+		id = DEJ_alt3_union
+		icon = GFX_focus_generic_the_council_of_europe
+		x = 56
+		y = 2
+		cost = 4
+		prerequisite = { focus = DEJ_alt3 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 50
+			if = {
+				limit = { country_exists = EUR }
+				EUR = { country_event = { id = DEJ_alt.3 days = 2 } }
 			}
 		}
-
 		ai_will_do = {
-			base = 1
+			base = 30
+		}
+	}
+
+	focus = {
+		id = DEJ_alt3_grants
+		icon = GFX_focus_generic_american_investments
+		x = 55
+		y = 3
+		cost = 4
+		prerequisite = { focus = DEJ_alt3_union }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			every_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				random_select_amount = 2
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_ideas = DEJ_r_brussels_grants
+		}
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	focus = {
+		id = DEJ_alt3_elections
+		icon = GFX_focus_generic_election
+		x = 57
+		y = 3
+		cost = 4
+		prerequisite = { focus = DEJ_alt3_union }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { country_exists = ELK }
+				ELK = { country_event = { id = DEJ_alt.1 days = 2 } }
+			}
+			if = {
+				limit = { country_exists = GZY }
+				GZY = { country_event = { id = DEJ_alt.1 days = 2 } }
+			}
+		}
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	focus = {
+		id = DEJ_alt3_reunify
+		icon = GFX_focus_generic_annex_country_2
+		x = 56
+		y = 4
+		cost = 5
+		prerequisite = { focus = DEJ_alt3_grants }
+		prerequisite = { focus = DEJ_alt3_elections }
+		will_lead_to_war_with = BKR
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_state_claim = 1084
+			add_state_claim = 1082
+			add_state_claim = 5
+			if = {
+				limit = {
+					country_exists = GZY
+					NOT = { has_war_with = GZY }
+				}
+				declare_war_on = {
+					target = GZY
+					type = annex_everything
+				}
+			}
+			if = {
+				limit = {
+					country_exists = ELK
+					NOT = { has_war_with = ELK }
+				}
+				declare_war_on = {
+					target = ELK
+					type = annex_everything
+				}
+			}
+			if = {
+				limit = {
+					country_exists = BKR
+					NOT = { has_war_with = BKR }
+				}
+				declare_war_on = {
+					target = BKR
+					type = annex_everything
+				}
+			}
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = DEJ_alt3_peacekeepers
+		icon = GFX_focus_ETH_peacekeeping_forces
+		x = 56
+		y = 5
+		cost = 5
+		prerequisite = { focus = DEJ_alt3_reunify }
+		available = {
+			NOT = { country_exists = GZY }
+			NOT = { country_exists = ELK }
+			NOT = { country_exists = BKR }
+		}
+		will_lead_to_war_with = NSP
+		will_lead_to_war_with = NSE
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = NSP
+					NOT = { has_war_with = NSP }
+				}
+				declare_war_on = {
+					target = NSP
+					type = annex_everything
+				}
+			}
+			if = {
+				limit = {
+					country_exists = NSE
+					NOT = { has_war_with = NSE }
+				}
+				declare_war_on = {
+					target = NSE
+					type = annex_everything
+				}
+			}
+			add_timed_idea = { idea = DEJ_r_revenge days = 180 }
+		}
+		ai_will_do = {
+			base = 50
 		}
 	}
 
 	focus = {
 		id = DEJ_alt4
-		icon = GFX_focus_generic_italy_first
+		icon = GFX_focus_ITA_culto_del_duce
 		x = 61
 		y = 1
-		cost = 700
-		search_filters = { FOCUS_FILTER_POLITICAL }
+		cost = 3
 		prerequisite = { focus = DEJ_alt1 }
-		available = {
-			always = no
-		}
-
+		mutually_exclusive = { focus = DEJ_alt2 focus = DEJ_alt3 focus = DEJ_alt5 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus NSP_is_no_more"
-			remove_ideas = {
-			DEJ_neg3
+			recruit_character = DEJ_alt_mussolini
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			promote_character = DEJ_alt_mussolini
+			add_popularity = { ideology = fascism popularity = 0.4 }
+			country_event = { id = DEJ_alt.2 days = 1 }
+		}
+		ai_will_do = {
+			base = 25
+		}
+	}
+
+	focus = {
+		id = DEJ_alt4_spaghetti
+		icon = GFX_focus_ITA_moschettieri_del_duce
+		x = 61
+		y = 2
+		cost = 4
+		prerequisite = { focus = DEJ_alt4 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = DEJ_r_spaghetti_fascism
+		}
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	focus = {
+		id = DEJ_alt4_march
+		icon = GFX_focus_generic_attack_romania
+		x = 60
+		y = 3
+		cost = 4
+		prerequisite = { focus = DEJ_alt4_spaghetti }
+		will_lead_to_war_with = GZY
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_state_claim = 1084
+			if = {
+				limit = {
+					country_exists = GZY
+					NOT = { has_war_with = GZY }
+				}
+				declare_war_on = {
+					target = GZY
+					type = annex_everything
+				}
 			}
 		}
-
 		ai_will_do = {
-			base = 1
+			base = 50
+		}
+	}
+
+	focus = {
+		id = DEJ_alt4_legio
+		icon = GFX_focus_ITA_albanian_fascist_militia
+		x = 62
+		y = 3
+		cost = 4
+		prerequisite = { focus = DEJ_alt4_spaghetti }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			1083 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					create_unit = {
+						division = "name = \"Legio Neapolitana\" division_template = \"Dejvoniec\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 3
+					}
+				}
+			}
+			army_experience = 30
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = DEJ_alt4_mare
+		icon = GFX_focus_ITA_italian_hegemony
+		x = 61
+		y = 4
+		cost = 5
+		prerequisite = { focus = DEJ_alt4_march }
+		prerequisite = { focus = DEJ_alt4_legio }
+		will_lead_to_war_with = ELK
+		will_lead_to_war_with = BKR
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_state_claim = 1082
+			add_state_claim = 5
+			if = {
+				limit = {
+					country_exists = ELK
+					NOT = { has_war_with = ELK }
+				}
+				declare_war_on = {
+					target = ELK
+					type = annex_everything
+				}
+			}
+			if = {
+				limit = {
+					country_exists = BKR
+					NOT = { has_war_with = BKR }
+				}
+				declare_war_on = {
+					target = BKR
+					type = annex_everything
+				}
+			}
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = DEJ_alt4_crackhouse
+		icon = GFX_focus_ITA_italian_irredentism
+		x = 61
+		y = 5
+		cost = 5
+		prerequisite = { focus = DEJ_alt4_mare }
+		available = {
+			NOT = { country_exists = GZY }
+			NOT = { country_exists = ELK }
+			NOT = { country_exists = BKR }
+		}
+		will_lead_to_war_with = NSP
+		will_lead_to_war_with = NSE
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = NSP
+					NOT = { has_war_with = NSP }
+				}
+				declare_war_on = {
+					target = NSP
+					type = annex_everything
+				}
+			}
+			if = {
+				limit = {
+					country_exists = NSE
+					NOT = { has_war_with = NSE }
+				}
+				declare_war_on = {
+					target = NSE
+					type = annex_everything
+				}
+			}
+			add_timed_idea = { idea = DEJ_r_revenge days = 180 }
+		}
+		ai_will_do = {
+			base = 50
 		}
 	}
 
@@ -3498,22 +6156,210 @@ add_resource = {
 		icon = GFX_focus_generic_piracy
 		x = 64
 		y = 1
-		cost = 700
-		search_filters = { FOCUS_FILTER_POLITICAL }
+		cost = 3
 		prerequisite = { focus = DEJ_alt1 }
-		available = {
-			always = no
-		}
-
+		mutually_exclusive = { focus = DEJ_alt2 focus = DEJ_alt3 focus = DEJ_alt4 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus NSP_is_no_more"
-			remove_ideas = {
-			DEJ_neg3
-			}
+			recruit_character = DEJ_alt_pirate
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			promote_character = DEJ_alt_pirate
+			add_ideas = DEJ_r_seedbox
 		}
-
 		ai_will_do = {
-			base = 1
+			base = 25
 		}
 	}
+
+	focus = {
+		id = DEJ_alt5_torrent
+		icon = GFX_goal_generic_scientific_exchange
+		x = 64
+		y = 2
+		cost = 4
+		prerequisite = { focus = DEJ_alt5 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = {
+				name = DEJ_alt5_torrent
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+			add_tech_bonus = {
+				name = DEJ_alt5_torrent_e
+				bonus = 0.5
+				uses = 1
+				category = electronics
+			}
+		}
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	focus = {
+		id = DEJ_alt5_wifi
+		icon = GFX_focus_generic_phone
+		x = 63
+		y = 3
+		cost = 4
+		prerequisite = { focus = DEJ_alt5_torrent }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { country_exists = ELK }
+				ELK = { country_event = { id = DEJ_alt.1 days = 2 } }
+			}
+		}
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	focus = {
+		id = DEJ_alt5_seed
+		icon = GFX_focus_generic_full_social_mobilization
+		x = 65
+		y = 3
+		cost = 4
+		prerequisite = { focus = DEJ_alt5_torrent }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_manpower = 12000
+			1083 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					create_unit = {
+						division = "name = \"Seeder Battalion\" division_template = \"Dejvoniec\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 2
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	focus = {
+		id = DEJ_alt5_backrooms
+		icon = GFX_focus_generic_attack_baltics
+		x = 64
+		y = 4
+		cost = 5
+		prerequisite = { focus = DEJ_alt5_wifi }
+		prerequisite = { focus = DEJ_alt5_seed }
+		will_lead_to_war_with = GZY
+		will_lead_to_war_with = BKR
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_state_claim = 1084
+			add_state_claim = 1082
+			add_state_claim = 5
+			if = {
+				limit = {
+					country_exists = GZY
+					NOT = { has_war_with = GZY }
+				}
+				declare_war_on = {
+					target = GZY
+					type = annex_everything
+				}
+			}
+			if = {
+				limit = {
+					country_exists = ELK
+					NOT = { has_war_with = ELK }
+				}
+				declare_war_on = {
+					target = ELK
+					type = annex_everything
+				}
+			}
+			if = {
+				limit = {
+					country_exists = BKR
+					NOT = { has_war_with = BKR }
+				}
+				declare_war_on = {
+					target = BKR
+					type = annex_everything
+				}
+			}
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = DEJ_alt5_ahoy
+		icon = GFX_focus_generic_naval_invasion
+		x = 64
+		y = 5
+		cost = 5
+		prerequisite = { focus = DEJ_alt5_backrooms }
+		available = {
+			NOT = { country_exists = GZY }
+			NOT = { country_exists = ELK }
+			NOT = { country_exists = BKR }
+		}
+		will_lead_to_war_with = NSP
+		will_lead_to_war_with = NSE
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = NSP
+					NOT = { has_war_with = NSP }
+				}
+				declare_war_on = {
+					target = NSP
+					type = annex_everything
+				}
+			}
+			if = {
+				limit = {
+					country_exists = NSE
+					NOT = { has_war_with = NSE }
+				}
+				declare_war_on = {
+					target = NSE
+					type = annex_everything
+				}
+			}
+			add_timed_idea = { idea = DEJ_r_revenge days = 180 }
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = DEJ_alt_reforged
+		icon = GFX_focus_DEJ_viva_dejvonia
+		x = 59
+		y = 7
+		cost = 5
+		prerequisite = { focus = DEJ_alt2_revenge focus = DEJ_alt3_peacekeepers focus = DEJ_alt4_crackhouse focus = DEJ_alt5_ahoy }
+		available = {
+			has_country_flag = DEJ_won_dejvonian_war
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			remove_ideas = DEJ_r_rump
+			add_stability = 0.1
+			add_political_power = 100
+			if = {
+				limit = { NOT = { has_completed_focus = NSP_is_no_more } }
+				complete_national_focus = NSP_is_no_more
+			}
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+	# DEJ remake GEN END
 }

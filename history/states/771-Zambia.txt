@@ -12,8 +12,8 @@ state = {
 
 	history = {
 
-		owner = SAF
-		add_core_of = SAF
+		owner = ZAM
+		add_core_of = ZAM
 
 		victory_points = {
 			5199 2 #Lusaka
@@ -28,8 +28,9 @@ state = {
 		}
 	}
 
+	# jeziora usunięte z listy (psuły kapitulację): 13173
 	provinces = {
-		1846 5199 5221 10594 10930 12504 13173
+ 1846 5199 5221 10594 10930 12504 
 	}
 	
 	buildings_max_level_factor = 1.000

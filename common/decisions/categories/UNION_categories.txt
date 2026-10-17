@@ -1,0 +1,7 @@
+# Unia (gen_union.py)
+UNION_category = {
+	icon = GFX_decision_category_generic_political_actions
+	scripted_gui = union_map_gui
+	visible_when_empty = yes
+	visible = { has_idea = Europa_union }
+}

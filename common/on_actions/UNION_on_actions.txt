@@ -1,0 +1,34 @@
+# Unia Bartka Lina (gen_union.py): start zmiennych i comiesięczny rozpad
+on_actions = {
+	on_startup = {
+		effect = {
+			set_variable = { global.union_cohesion = 70 }
+			BEL = { set_variable = { union_stability = 75 } }
+			EUR = { set_variable = { union_stability = 45 } }
+			SIL = { set_variable = { union_stability = 55 } }
+			DNZ = { set_variable = { union_stability = 55 } }
+			SLO = { set_variable = { union_stability = 60 } }
+			ENG = { set_variable = { union_stability = 50 } }
+			FRA = { set_variable = { union_stability = 55 } }
+			SPR = { set_variable = { union_stability = 60 } }
+			DEN = { set_variable = { union_stability = 60 } }
+			NOR = { set_variable = { union_stability = 60 } }
+			FIN = { set_variable = { union_stability = 60 } }
+			HOL = { set_variable = { union_stability = 60 } }
+			SWI = { set_variable = { union_stability = 60 } }
+			SWE = { set_variable = { union_stability = 60 } }
+			ITA = { set_variable = { union_stability = 50 } }
+			AUS = { set_variable = { union_stability = 60 } }
+			CZE = { set_variable = { union_stability = 60 } }
+			YUG = { set_variable = { union_stability = 40 } }
+			ROM = { set_variable = { union_stability = 50 } }
+			HUN = { set_variable = { union_stability = 40 } }
+			GRE = { set_variable = { union_stability = 50 } }
+		}
+	}
+	on_monthly_BEL = {
+		effect = {
+			UNION_monthly_tick = yes
+		}
+	}
+}

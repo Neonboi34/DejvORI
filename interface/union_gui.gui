@@ -1,0 +1,174 @@
+# GUI Unii Bartka Lina (gen_union.py): mapa statusu członków
+guiTypes = {
+	containerWindowType = {
+		name = "union_map_gui"
+		size = { width = 500 height = 522 }
+		orientation = upper_left
+
+		instantTextBoxType = {
+			name = "union_title"
+			position = { x = 10 y = 4 }
+			font = "hoi_18b"
+			borderSize = { x = 0 y = 0 }
+			text = "UNION_GUI_TITLE"
+			maxWidth = 480
+			maxHeight = 22
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "union_cohesion"
+			position = { x = 10 y = 26 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "UNION_GUI_COHESION"
+			maxWidth = 480
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "union_map"
+			spriteType = "GFX_union_map"
+			position = { x = 10 y = 50 }
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "union_m_BEL"
+			spriteType = "GFX_union_marker_green"
+			position = { x = 166 y = 251 }
+			pdx_tooltip = "UNION_TT_BEL"
+		}
+		buttonType = {
+			name = "union_m_EUR"
+			spriteType = "GFX_union_marker_green"
+			position = { x = 307 y = 231 }
+			pdx_tooltip = "UNION_TT_EUR"
+		}
+		buttonType = {
+			name = "union_m_SIL"
+			spriteType = "GFX_union_marker_green"
+			position = { x = 318 y = 254 }
+			pdx_tooltip = "UNION_TT_SIL"
+		}
+		buttonType = {
+			name = "union_m_DNZ"
+			spriteType = "GFX_union_marker_green"
+			position = { x = 327 y = 203 }
+			pdx_tooltip = "UNION_TT_DNZ"
+		}
+		buttonType = {
+			name = "union_m_SLO"
+			spriteType = "GFX_union_marker_green"
+			position = { x = 320 y = 281 }
+			pdx_tooltip = "UNION_TT_SLO"
+		}
+		buttonType = {
+			name = "union_m_ENG"
+			spriteType = "GFX_union_marker_green"
+			position = { x = 120 y = 233 }
+			pdx_tooltip = "UNION_TT_ENG"
+		}
+		buttonType = {
+			name = "union_m_FRA"
+			spriteType = "GFX_union_marker_green"
+			position = { x = 151 y = 282 }
+			pdx_tooltip = "UNION_TT_FRA"
+		}
+		buttonType = {
+			name = "union_m_SPR"
+			spriteType = "GFX_union_marker_green"
+			position = { x = 83 y = 391 }
+			pdx_tooltip = "UNION_TT_SPR"
+		}
+		buttonType = {
+			name = "union_m_DEN"
+			spriteType = "GFX_union_marker_green"
+			position = { x = 253 y = 187 }
+			pdx_tooltip = "UNION_TT_DEN"
+		}
+		buttonType = {
+			name = "union_m_NOR"
+			spriteType = "GFX_union_marker_green"
+			position = { x = 243 y = 121 }
+			pdx_tooltip = "UNION_TT_NOR"
+		}
+		buttonType = {
+			name = "union_m_FIN"
+			spriteType = "GFX_union_marker_green"
+			position = { x = 391 y = 110 }
+			pdx_tooltip = "UNION_TT_FIN"
+		}
+		buttonType = {
+			name = "union_m_HOL"
+			spriteType = "GFX_union_marker_green"
+			position = { x = 179 y = 233 }
+			pdx_tooltip = "UNION_TT_HOL"
+		}
+		buttonType = {
+			name = "union_m_SWI"
+			spriteType = "GFX_union_marker_green"
+			position = { x = 214 y = 304 }
+			pdx_tooltip = "UNION_TT_SWI"
+		}
+		buttonType = {
+			name = "union_m_SWE"
+			spriteType = "GFX_union_marker_green"
+			position = { x = 302 y = 124 }
+			pdx_tooltip = "UNION_TT_SWE"
+		}
+		buttonType = {
+			name = "union_m_ITA"
+			spriteType = "GFX_union_marker_green"
+			position = { x = 263 y = 368 }
+			pdx_tooltip = "UNION_TT_ITA"
+		}
+		buttonType = {
+			name = "union_m_AUS"
+			spriteType = "GFX_union_marker_green"
+			position = { x = 292 y = 287 }
+			pdx_tooltip = "UNION_TT_AUS"
+		}
+		buttonType = {
+			name = "union_m_CZE"
+			spriteType = "GFX_union_marker_green"
+			position = { x = 284 y = 264 }
+			pdx_tooltip = "UNION_TT_CZE"
+		}
+		buttonType = {
+			name = "union_m_YUG"
+			spriteType = "GFX_union_marker_green"
+			position = { x = 342 y = 339 }
+			pdx_tooltip = "UNION_TT_YUG"
+		}
+		buttonType = {
+			name = "union_m_ROM"
+			spriteType = "GFX_union_marker_green"
+			position = { x = 402 y = 337 }
+			pdx_tooltip = "UNION_TT_ROM"
+		}
+		buttonType = {
+			name = "union_m_HUN"
+			spriteType = "GFX_union_marker_green"
+			position = { x = 340 y = 294 }
+			pdx_tooltip = "UNION_TT_HUN"
+		}
+		buttonType = {
+			name = "union_m_GRE"
+			spriteType = "GFX_union_marker_green"
+			position = { x = 368 y = 408 }
+			pdx_tooltip = "UNION_TT_GRE"
+		}
+		instantTextBoxType = {
+			name = "union_legend"
+			position = { x = 10 y = 488 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "UNION_GUI_LEGEND"
+			maxWidth = 480
+			maxHeight = 30
+			format = center
+			alwaystransparent = yes
+		}
+	}
+}

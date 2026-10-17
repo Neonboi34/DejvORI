@@ -1,0 +1,285 @@
+# Zachód USA: wspólne drzewko watażków (generowane przez generatory/gen_usa.py)
+focus_tree = {
+	id = USW_west_warlord_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 20
+			is_USW_warlord = yes
+		}
+	}
+	default = no
+	continuous_focus_position = { x = 50 y = 1000 }
+
+	focus = {
+		id = USW_warlord
+		icon = GFX_focus_generic_attack_usa
+		x = 4
+		y = 0
+		cost = 3
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 50
+			army_experience = 10
+			every_state = {
+				limit = {
+					NOT = { is_owned_by = ROOT }
+					OR = {
+						AND = { is_USW_coast_state = yes ROOT = { is_USW_coast_warlord = yes } }
+						AND = { is_USW_mountain_state = yes ROOT = { is_USW_mountain_warlord = yes } }
+						AND = { is_USW_plains_state = yes ROOT = { is_USW_plains_warlord = yes } }
+						AND = { is_USW_texas_state = yes ROOT = { is_USW_texas_warlord = yes } }
+					}
+				}
+				add_claim_by = ROOT
+			}
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	focus = {
+		id = USW_militias
+		icon = GFX_focus_AUS_properly_trained_militias
+		x = 2
+		y = 1
+		cost = 3
+		prerequisite = { focus = USW_warlord }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_manpower = 15000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = ROOT }
+		}
+		ai_will_do = {
+			base = 80
+		}
+	}
+
+	focus = {
+		id = USW_factories
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 6
+		y = 1
+		cost = 4
+		prerequisite = { focus = USW_warlord }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			every_owned_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				random_select_amount = 2
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		ai_will_do = {
+			base = 80
+		}
+	}
+
+	focus = {
+		id = USW_plains
+		icon = GFX_focus_generic_combined_arms
+		x = 1
+		y = 2
+		cost = 4
+		prerequisite = { focus = USW_militias }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_timed_idea = { idea = USW_open_country days = 240 }
+		}
+		ai_will_do = {
+			base = 70
+		}
+	}
+
+	focus = {
+		id = USW_fortify
+		icon = GFX_goal_fortify_the_westwall
+		x = 3
+		y = 2
+		cost = 4
+		prerequisite = { focus = USW_militias }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			capital_scope = {
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_war_support = 0.05
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = USW_supply
+		icon = GFX_focus_generic_supply_line
+		x = 5
+		y = 2
+		cost = 4
+		prerequisite = { focus = USW_factories }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = USW_convoys
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = USW_radio
+		icon = GFX_focus_generic_radio_communication
+		x = 7
+		y = 2
+		cost = 3
+		prerequisite = { focus = USW_factories }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_war_support = 0.1
+			add_stability = 0.05
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = USW_stalemate
+		icon = GFX_focus_generic_army_attack
+		x = 2
+		y = 3
+		cost = 4
+		prerequisite = { focus = USW_plains focus = USW_fortify }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_timed_idea = { idea = USW_break_stalemate days = 150 }
+			army_experience = 25
+		}
+		ai_will_do = {
+			base = 90
+		}
+	}
+
+	focus = {
+		id = USW_legacy
+		icon = GFX_focus_usa_reestablish_the_gold_standard
+		x = 6
+		y = 3
+		cost = 4
+		prerequisite = { focus = USW_supply focus = USW_radio }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.1
+			add_political_power = 75
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = USW_region
+		icon = GFX_focus_generic_annex_country
+		x = 4
+		y = 4
+		cost = 5
+		prerequisite = { focus = USW_stalemate }
+		prerequisite = { focus = USW_legacy }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = USW_tt_owns_region
+				USW_owns_my_region = yes
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			every_state = {
+				limit = {
+					OR = {
+						AND = { is_USW_coast_state = yes ROOT = { is_USW_coast_warlord = yes } }
+						AND = { is_USW_mountain_state = yes ROOT = { is_USW_mountain_warlord = yes } }
+						AND = { is_USW_plains_state = yes ROOT = { is_USW_plains_warlord = yes } }
+						AND = { is_USW_texas_state = yes ROOT = { is_USW_texas_warlord = yes } }
+					}
+				}
+				add_core_of = ROOT
+			}
+			add_ideas = USW_regional_power
+			set_country_flag = USW_region_united
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	focus = {
+		id = USW_destiny
+		icon = GFX_focus_generic_attack_usa
+		x = 4
+		y = 5
+		cost = 5
+		prerequisite = { focus = USW_region }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			every_state = {
+				limit = {
+					is_USW_state = yes
+					NOT = { is_owned_by = ROOT }
+				}
+				add_claim_by = ROOT
+			}
+			add_war_support = 0.1
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	focus = {
+		id = USW_one
+		icon = GFX_focus_usa_focus_on_europe
+		x = 4
+		y = 6
+		cost = 7
+		prerequisite = { focus = USW_destiny }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = USW_tt_owns_west
+				USW_owns_west = yes
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			every_state = {
+				limit = { is_USW_state = yes }
+				add_core_of = ROOT
+			}
+			swap_ideas = { remove_idea = USW_regional_power add_idea = USW_western_hegemon }
+			set_global_flag = USW_west_united
+			every_country = {
+				limit = { is_USA_civil_war_warlord = yes }
+				news_event = { id = USW.2 }
+			}
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+}

@@ -1,0 +1,484 @@
+# Unia (gen_union.py): kolor kropki członka na mapie
+defined_text = {
+	name = UNION_MARKER_BEL
+	text = {
+		trigger = {
+			OR = {
+				NOT = { country_exists = BEL }
+				BEL = { NOT = { has_idea = Europa_union } }
+			}
+		}
+		localization_key = UNION_MARKER_GRAY
+	}
+	text = {
+		trigger = { BEL = { has_war = yes } }
+		localization_key = UNION_MARKER_RED
+	}
+	text = {
+		trigger = { check_variable = { BEL.union_stability < 50 } }
+		localization_key = UNION_MARKER_YELLOW
+	}
+	text = {
+		localization_key = UNION_MARKER_GREEN
+	}
+}
+defined_text = {
+	name = UNION_MARKER_EUR
+	text = {
+		trigger = {
+			OR = {
+				NOT = { country_exists = EUR }
+				EUR = { NOT = { has_idea = Europa_union } }
+			}
+		}
+		localization_key = UNION_MARKER_GRAY
+	}
+	text = {
+		trigger = { EUR = { has_war = yes } }
+		localization_key = UNION_MARKER_RED
+	}
+	text = {
+		trigger = { check_variable = { EUR.union_stability < 50 } }
+		localization_key = UNION_MARKER_YELLOW
+	}
+	text = {
+		localization_key = UNION_MARKER_GREEN
+	}
+}
+defined_text = {
+	name = UNION_MARKER_SIL
+	text = {
+		trigger = {
+			OR = {
+				NOT = { country_exists = SIL }
+				SIL = { NOT = { has_idea = Europa_union } }
+			}
+		}
+		localization_key = UNION_MARKER_GRAY
+	}
+	text = {
+		trigger = { SIL = { has_war = yes } }
+		localization_key = UNION_MARKER_RED
+	}
+	text = {
+		trigger = { check_variable = { SIL.union_stability < 50 } }
+		localization_key = UNION_MARKER_YELLOW
+	}
+	text = {
+		localization_key = UNION_MARKER_GREEN
+	}
+}
+defined_text = {
+	name = UNION_MARKER_DNZ
+	text = {
+		trigger = {
+			OR = {
+				NOT = { country_exists = DNZ }
+				DNZ = { NOT = { has_idea = Europa_union } }
+			}
+		}
+		localization_key = UNION_MARKER_GRAY
+	}
+	text = {
+		trigger = { DNZ = { has_war = yes } }
+		localization_key = UNION_MARKER_RED
+	}
+	text = {
+		trigger = { check_variable = { DNZ.union_stability < 50 } }
+		localization_key = UNION_MARKER_YELLOW
+	}
+	text = {
+		localization_key = UNION_MARKER_GREEN
+	}
+}
+defined_text = {
+	name = UNION_MARKER_SLO
+	text = {
+		trigger = {
+			OR = {
+				NOT = { country_exists = SLO }
+				SLO = { NOT = { has_idea = Europa_union } }
+			}
+		}
+		localization_key = UNION_MARKER_GRAY
+	}
+	text = {
+		trigger = { SLO = { has_war = yes } }
+		localization_key = UNION_MARKER_RED
+	}
+	text = {
+		trigger = { check_variable = { SLO.union_stability < 50 } }
+		localization_key = UNION_MARKER_YELLOW
+	}
+	text = {
+		localization_key = UNION_MARKER_GREEN
+	}
+}
+defined_text = {
+	name = UNION_MARKER_ENG
+	text = {
+		trigger = {
+			OR = {
+				NOT = { country_exists = ENG }
+				ENG = { NOT = { has_idea = Europa_union } }
+			}
+		}
+		localization_key = UNION_MARKER_GRAY
+	}
+	text = {
+		trigger = { ENG = { has_war = yes } }
+		localization_key = UNION_MARKER_RED
+	}
+	text = {
+		trigger = { check_variable = { ENG.union_stability < 50 } }
+		localization_key = UNION_MARKER_YELLOW
+	}
+	text = {
+		localization_key = UNION_MARKER_GREEN
+	}
+}
+defined_text = {
+	name = UNION_MARKER_FRA
+	text = {
+		trigger = {
+			OR = {
+				NOT = { country_exists = FRA }
+				FRA = { NOT = { has_idea = Europa_union } }
+			}
+		}
+		localization_key = UNION_MARKER_GRAY
+	}
+	text = {
+		trigger = { FRA = { has_war = yes } }
+		localization_key = UNION_MARKER_RED
+	}
+	text = {
+		trigger = { check_variable = { FRA.union_stability < 50 } }
+		localization_key = UNION_MARKER_YELLOW
+	}
+	text = {
+		localization_key = UNION_MARKER_GREEN
+	}
+}
+defined_text = {
+	name = UNION_MARKER_SPR
+	text = {
+		trigger = {
+			OR = {
+				NOT = { country_exists = SPR }
+				SPR = { NOT = { has_idea = Europa_union } }
+			}
+		}
+		localization_key = UNION_MARKER_GRAY
+	}
+	text = {
+		trigger = { SPR = { has_war = yes } }
+		localization_key = UNION_MARKER_RED
+	}
+	text = {
+		trigger = { check_variable = { SPR.union_stability < 50 } }
+		localization_key = UNION_MARKER_YELLOW
+	}
+	text = {
+		localization_key = UNION_MARKER_GREEN
+	}
+}
+defined_text = {
+	name = UNION_MARKER_DEN
+	text = {
+		trigger = {
+			OR = {
+				NOT = { country_exists = DEN }
+				DEN = { NOT = { has_idea = Europa_union } }
+			}
+		}
+		localization_key = UNION_MARKER_GRAY
+	}
+	text = {
+		trigger = { DEN = { has_war = yes } }
+		localization_key = UNION_MARKER_RED
+	}
+	text = {
+		trigger = { check_variable = { DEN.union_stability < 50 } }
+		localization_key = UNION_MARKER_YELLOW
+	}
+	text = {
+		localization_key = UNION_MARKER_GREEN
+	}
+}
+defined_text = {
+	name = UNION_MARKER_NOR
+	text = {
+		trigger = {
+			OR = {
+				NOT = { country_exists = NOR }
+				NOR = { NOT = { has_idea = Europa_union } }
+			}
+		}
+		localization_key = UNION_MARKER_GRAY
+	}
+	text = {
+		trigger = { NOR = { has_war = yes } }
+		localization_key = UNION_MARKER_RED
+	}
+	text = {
+		trigger = { check_variable = { NOR.union_stability < 50 } }
+		localization_key = UNION_MARKER_YELLOW
+	}
+	text = {
+		localization_key = UNION_MARKER_GREEN
+	}
+}
+defined_text = {
+	name = UNION_MARKER_FIN
+	text = {
+		trigger = {
+			OR = {
+				NOT = { country_exists = FIN }
+				FIN = { NOT = { has_idea = Europa_union } }
+			}
+		}
+		localization_key = UNION_MARKER_GRAY
+	}
+	text = {
+		trigger = { FIN = { has_war = yes } }
+		localization_key = UNION_MARKER_RED
+	}
+	text = {
+		trigger = { check_variable = { FIN.union_stability < 50 } }
+		localization_key = UNION_MARKER_YELLOW
+	}
+	text = {
+		localization_key = UNION_MARKER_GREEN
+	}
+}
+defined_text = {
+	name = UNION_MARKER_HOL
+	text = {
+		trigger = {
+			OR = {
+				NOT = { country_exists = HOL }
+				HOL = { NOT = { has_idea = Europa_union } }
+			}
+		}
+		localization_key = UNION_MARKER_GRAY
+	}
+	text = {
+		trigger = { HOL = { has_war = yes } }
+		localization_key = UNION_MARKER_RED
+	}
+	text = {
+		trigger = { check_variable = { HOL.union_stability < 50 } }
+		localization_key = UNION_MARKER_YELLOW
+	}
+	text = {
+		localization_key = UNION_MARKER_GREEN
+	}
+}
+defined_text = {
+	name = UNION_MARKER_SWI
+	text = {
+		trigger = {
+			OR = {
+				NOT = { country_exists = SWI }
+				SWI = { NOT = { has_idea = Europa_union } }
+			}
+		}
+		localization_key = UNION_MARKER_GRAY
+	}
+	text = {
+		trigger = { SWI = { has_war = yes } }
+		localization_key = UNION_MARKER_RED
+	}
+	text = {
+		trigger = { check_variable = { SWI.union_stability < 50 } }
+		localization_key = UNION_MARKER_YELLOW
+	}
+	text = {
+		localization_key = UNION_MARKER_GREEN
+	}
+}
+defined_text = {
+	name = UNION_MARKER_SWE
+	text = {
+		trigger = {
+			OR = {
+				NOT = { country_exists = SWE }
+				SWE = { NOT = { has_idea = Europa_union } }
+			}
+		}
+		localization_key = UNION_MARKER_GRAY
+	}
+	text = {
+		trigger = { SWE = { has_war = yes } }
+		localization_key = UNION_MARKER_RED
+	}
+	text = {
+		trigger = { check_variable = { SWE.union_stability < 50 } }
+		localization_key = UNION_MARKER_YELLOW
+	}
+	text = {
+		localization_key = UNION_MARKER_GREEN
+	}
+}
+defined_text = {
+	name = UNION_MARKER_ITA
+	text = {
+		trigger = {
+			OR = {
+				NOT = { country_exists = ITA }
+				ITA = { NOT = { has_idea = Europa_union } }
+			}
+		}
+		localization_key = UNION_MARKER_GRAY
+	}
+	text = {
+		trigger = { ITA = { has_war = yes } }
+		localization_key = UNION_MARKER_RED
+	}
+	text = {
+		trigger = { check_variable = { ITA.union_stability < 50 } }
+		localization_key = UNION_MARKER_YELLOW
+	}
+	text = {
+		localization_key = UNION_MARKER_GREEN
+	}
+}
+defined_text = {
+	name = UNION_MARKER_AUS
+	text = {
+		trigger = {
+			OR = {
+				NOT = { country_exists = AUS }
+				AUS = { NOT = { has_idea = Europa_union } }
+			}
+		}
+		localization_key = UNION_MARKER_GRAY
+	}
+	text = {
+		trigger = { AUS = { has_war = yes } }
+		localization_key = UNION_MARKER_RED
+	}
+	text = {
+		trigger = { check_variable = { AUS.union_stability < 50 } }
+		localization_key = UNION_MARKER_YELLOW
+	}
+	text = {
+		localization_key = UNION_MARKER_GREEN
+	}
+}
+defined_text = {
+	name = UNION_MARKER_CZE
+	text = {
+		trigger = {
+			OR = {
+				NOT = { country_exists = CZE }
+				CZE = { NOT = { has_idea = Europa_union } }
+			}
+		}
+		localization_key = UNION_MARKER_GRAY
+	}
+	text = {
+		trigger = { CZE = { has_war = yes } }
+		localization_key = UNION_MARKER_RED
+	}
+	text = {
+		trigger = { check_variable = { CZE.union_stability < 50 } }
+		localization_key = UNION_MARKER_YELLOW
+	}
+	text = {
+		localization_key = UNION_MARKER_GREEN
+	}
+}
+defined_text = {
+	name = UNION_MARKER_YUG
+	text = {
+		trigger = {
+			OR = {
+				NOT = { country_exists = YUG }
+				YUG = { NOT = { has_idea = Europa_union } }
+			}
+		}
+		localization_key = UNION_MARKER_GRAY
+	}
+	text = {
+		trigger = { YUG = { has_war = yes } }
+		localization_key = UNION_MARKER_RED
+	}
+	text = {
+		trigger = { check_variable = { YUG.union_stability < 50 } }
+		localization_key = UNION_MARKER_YELLOW
+	}
+	text = {
+		localization_key = UNION_MARKER_GREEN
+	}
+}
+defined_text = {
+	name = UNION_MARKER_ROM
+	text = {
+		trigger = {
+			OR = {
+				NOT = { country_exists = ROM }
+				ROM = { NOT = { has_idea = Europa_union } }
+			}
+		}
+		localization_key = UNION_MARKER_GRAY
+	}
+	text = {
+		trigger = { ROM = { has_war = yes } }
+		localization_key = UNION_MARKER_RED
+	}
+	text = {
+		trigger = { check_variable = { ROM.union_stability < 50 } }
+		localization_key = UNION_MARKER_YELLOW
+	}
+	text = {
+		localization_key = UNION_MARKER_GREEN
+	}
+}
+defined_text = {
+	name = UNION_MARKER_HUN
+	text = {
+		trigger = {
+			OR = {
+				NOT = { country_exists = HUN }
+				HUN = { NOT = { has_idea = Europa_union } }
+			}
+		}
+		localization_key = UNION_MARKER_GRAY
+	}
+	text = {
+		trigger = { HUN = { has_war = yes } }
+		localization_key = UNION_MARKER_RED
+	}
+	text = {
+		trigger = { check_variable = { HUN.union_stability < 50 } }
+		localization_key = UNION_MARKER_YELLOW
+	}
+	text = {
+		localization_key = UNION_MARKER_GREEN
+	}
+}
+defined_text = {
+	name = UNION_MARKER_GRE
+	text = {
+		trigger = {
+			OR = {
+				NOT = { country_exists = GRE }
+				GRE = { NOT = { has_idea = Europa_union } }
+			}
+		}
+		localization_key = UNION_MARKER_GRAY
+	}
+	text = {
+		trigger = { GRE = { has_war = yes } }
+		localization_key = UNION_MARKER_RED
+	}
+	text = {
+		trigger = { check_variable = { GRE.union_stability < 50 } }
+		localization_key = UNION_MARKER_YELLOW
+	}
+	text = {
+		localization_key = UNION_MARKER_GREEN
+	}
+}

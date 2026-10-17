@@ -1,0 +1,45 @@
+# Unia (gen_union.py)
+add_namespace = union
+
+news_event = {
+	id = union.1
+	title = union.1.t
+	desc = union.1.d
+	picture = GFX_news_event_generic_riot
+	is_triggered_only = yes
+	option = {
+		name = union.1.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = union.2
+	title = union.2.t
+	desc = union.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = union.2.a
+		UNION_leave_effect = yes
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = union.3
+	title = union.3.t
+	desc = union.3.d
+	picture = GFX_news_event_generic_riot
+	is_triggered_only = yes
+	option = {
+		name = union.3.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}

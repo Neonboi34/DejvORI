@@ -5,8 +5,8 @@ state={
 	state_category = wasteland
 
 	history={
-		owner = SAF
-		add_core_of = SAF
+		owner = MLI
+		add_core_of = MLI
 		
 		buildings = {
 			infrastructure = 2

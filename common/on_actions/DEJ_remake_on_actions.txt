@@ -1,0 +1,102 @@
+# DEJ remake: los wojny z NSP (10% na pecha), przegrana, wyrównywanie wojny nad Rospudą
+on_actions = {
+	on_startup = {
+		effect = {
+			DEJ = {
+				random = {
+					chance = 10
+					set_country_flag = DEJ_nsp_bad_fortune
+				}
+			}
+		}
+	}
+	on_capitulation_immediate = {
+		effect = {
+			if = {
+				limit = {
+					tag = DEJ
+					has_war_with = NSP
+					NOT = { has_country_flag = DEJ_won_dejvonian_war }
+					NOT = { has_country_flag = DEJ_lost_nsp_war }
+				}
+				country_event = { id = DEJ_collapse.1 }
+			}
+		}
+	}
+	on_weekly_DEJ = {
+		effect = {
+			if = {
+				limit = {
+					has_war_with = NSP
+					NOT = { has_country_flag = DEJ_nsp_fortune_applied }
+				}
+				set_country_flag = DEJ_nsp_fortune_applied
+				if = {
+					limit = { has_country_flag = DEJ_nsp_bad_fortune }
+					NSP = { add_timed_idea = { idea = NSP_r_elgorolgo_overdrive days = 300 } }
+					if = {
+						limit = { country_exists = NSE }
+						NSE = { add_timed_idea = { idea = NSE_r_warmian_fury days = 300 } }
+					}
+					add_timed_idea = { idea = DEJ_r_panic days = 240 }
+					country_event = { id = DEJ_nsp.3 days = 2 }
+				}
+			}
+			# bez pecha DEJ dostaje drugi oddech, gdy front się sypie
+			if = {
+				limit = {
+					has_war_with = NSP
+					NOT = { has_country_flag = DEJ_nsp_bad_fortune }
+					NOT = { has_country_flag = DEJ_nsp_second_wind }
+					surrender_progress > 0.15
+				}
+				set_country_flag = DEJ_nsp_second_wind
+				add_timed_idea = { idea = DEJ_r_second_wind days = 150 }
+				country_event = { id = DEJ_nsp.4 }
+			}
+			# Olecko w rękach wroga = rozpad
+			if = {
+				limit = {
+					has_war_with = NSP
+					NOT = { has_country_flag = DEJ_won_dejvonian_war }
+					NOT = { has_country_flag = DEJ_lost_nsp_war }
+					1083 = {
+						OR = {
+							is_controlled_by = NSP
+							is_controlled_by = NSE
+						}
+					}
+				}
+				country_event = { id = DEJ_collapse.1 }
+			}
+			# Rospuda: jednorazowy zryw strony, która przegrywa
+			if = {
+				limit = {
+					has_global_flag = rospuda_war_active
+					NOT = { has_global_flag = rospuda_war_over }
+				}
+				if = {
+					limit = {
+						NOT = { has_global_flag = rospuda_band_ori }
+						country_exists = ORI
+						ORI = { surrender_progress > 0.35 }
+					}
+					set_global_flag = rospuda_band_ori
+					ORI = {
+						add_timed_idea = { idea = ORI_r_last_stand days = 150 }
+						country_event = { id = DEJ_rospuda.3 }
+					}
+				}
+				if = {
+					limit = {
+						NOT = { has_global_flag = rospuda_band_dej }
+						surrender_progress > 0.35
+					}
+					set_global_flag = rospuda_band_dej
+					add_timed_idea = { idea = DEJ_r_legio_rallies days = 150 }
+					country_event = { id = DEJ_rospuda.4 }
+				}
+			}
+		}
+	}
+}
