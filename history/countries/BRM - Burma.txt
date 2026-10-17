@@ -39,3 +39,8 @@ add_ideas = {
 }
 
 recruit_character = BRM_min_aung_hlaing
+
+# wojna domowa od startu (stany i front w history/states, żeby było widać w lobby)
+declare_war_on = { target = NUG type = annex_everything }
+declare_war_on = { target = ARK type = annex_everything }
+declare_war_on = { target = NAL type = annex_everything }

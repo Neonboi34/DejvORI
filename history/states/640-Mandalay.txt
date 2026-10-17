@@ -22,6 +22,11 @@ state = {
 			1492 3 # Mandalay
 		}
 
+		2026.1.1 = { # front wojny domowej
+			NUG = {
+				set_province_controller = 7469 # Mandalaj, zaplecze
+			}
+		}
 	}
 
 	provinces = {

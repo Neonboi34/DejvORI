@@ -1,0 +1,22 @@
+peace_ai_desires = {
+
+	# CyberEntropia (SOV) anektuje pokonanych, zamiast ich wyzwalać i zmieniać rząd
+	# (jako demokracja AI SOV wolało liberate/force_government)
+	CBE_take_all_states = {
+		peace_action_type = take_states
+		enable = {
+			ROOT = { original_tag = SOV }
+			ROOT.FROM = { original_tag = SOV }
+		}
+		ai_desire = 3000
+	}
+
+	CBE_no_liberate_or_puppet = {
+		peace_action_type = { liberate force_government puppet }
+		enable = {
+			ROOT = { original_tag = SOV }
+		}
+		ai_desire = -100
+	}
+
+}

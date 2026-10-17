@@ -8,45 +8,60 @@ BRM_civil_war_setup = {
 		}
 		set_global_flag = BRM_civil_war_started
 
-		NUG = { transfer_state = 998 }
-		ARK = { transfer_state = 997 }
-		NAL = { transfer_state = 999 }
-		UWS = { transfer_state = 993 }
-
-		BRM = {
+		# stany, wojna, frakcja i front są teraz w history/states i history/countries (widać w lobby)
+		# zapas: gdyby historia nie wypowiedziała wojny
+		if = {
+			limit = { country_exists = NUG NOT = { has_war_with = NUG } }
 			declare_war_on = { target = NUG type = annex_everything }
+		}
+		if = {
+			limit = { country_exists = ARK NOT = { has_war_with = ARK } }
 			declare_war_on = { target = ARK type = annex_everything }
+		}
+		if = {
+			limit = { country_exists = NAL NOT = { has_war_with = NAL } }
 			declare_war_on = { target = NAL type = annex_everything }
 		}
-		# NUG i Północ trzymają się razem, Arakan robi swoje
-		NUG = {
-			create_faction = NUG_spring_revolution
-			add_to_faction = NAL
-		}
+		# stara wersja z on_startup (przeniesiona do historii):
+		#NUG = { transfer_state = 998 }
+		#ARK = { transfer_state = 997 }
+		#NAL = { transfer_state = 999 }
+		#UWS = { transfer_state = 993 }
 
-		# front na starcie: prowincje w cudzych stanach (dobrane z mapy sąsiedztwa, do poprawki na mapie)
-		BRM = {
-			set_province_controller = 12090 # Sittwe w Arakanie
-			set_province_controller = 1566 # zachodni Szan przy Mandalaju
-			set_province_controller = 1607
-			set_province_controller = 4654
-		}
-		NUG = {
-			set_province_controller = 4454 # Magwe, północ
-			set_province_controller = 13449 # nowa połówka 4454
-			set_province_controller = 7163
-			set_province_controller = 13454 # nowa połówka 7163
-			set_province_controller = 7534
-			set_province_controller = 4541
-			set_province_controller = 7469 # Mandalaj, zaplecze
-			set_province_controller = 1296 # Tenasserim przy Tajlandii (KNU)
-			set_province_controller = 1385
-			set_province_controller = 4275
-		}
-		ARK = {
-			set_province_controller = 7190 # Magwe przy Arakanie
-			set_province_controller = 10223 # Irawadi przy Arakanie
-		}
+		#BRM = {
+		#	declare_war_on = { target = NUG type = annex_everything }
+		#	declare_war_on = { target = ARK type = annex_everything }
+		#	declare_war_on = { target = NAL type = annex_everything }
+		#}
+		## NUG i Północ trzymają się razem, Arakan robi swoje
+		#NUG = {
+		#	create_faction = NUG_spring_revolution
+		#	add_to_faction = NAL
+		#}
+
+		## front na starcie: prowincje w cudzych stanach (dobrane z mapy sąsiedztwa, do poprawki na mapie)
+		#BRM = {
+		#	set_province_controller = 12090 # Sittwe w Arakanie
+		#	set_province_controller = 1566 # zachodni Szan przy Mandalaju
+		#	set_province_controller = 1607
+		#	set_province_controller = 4654
+		#}
+		#NUG = {
+		#	set_province_controller = 4454 # Magwe, północ
+		#	set_province_controller = 13449 # nowa połówka 4454
+		#	set_province_controller = 7163
+		#	set_province_controller = 13454 # nowa połówka 7163
+		#	set_province_controller = 7534
+		#	set_province_controller = 4541
+		#	set_province_controller = 7469 # Mandalaj, zaplecze
+		#	set_province_controller = 1296 # Tenasserim przy Tajlandii (KNU)
+		#	set_province_controller = 1385
+		#	set_province_controller = 4275
+		#}
+		#ARK = {
+		#	set_province_controller = 7190 # Magwe przy Arakanie
+		#	set_province_controller = 10223 # Irawadi przy Arakanie
+		#}
 
 		# dżungla: wolna walka w całym regionie
 		288 = { add_dynamic_modifier = { modifier = BRM_jungle_war_modifier } }
@@ -59,22 +74,23 @@ BRM_civil_war_setup = {
 		998 = { add_dynamic_modifier = { modifier = BRM_jungle_war_modifier } }
 		999 = { add_dynamic_modifier = { modifier = BRM_jungle_war_modifier } }
 
-		NUG = {
-			load_oob = "NUG_2026"
-			add_ideas = { BURMA_jungle_guerrilla NUG_crowdfunded_revolution }
-		}
-		ARK = {
-			load_oob = "ARK_2026"
-			add_ideas = { BURMA_jungle_guerrilla ARK_rakhine_momentum }
-		}
-		NAL = {
-			load_oob = "NAL_2026"
-			add_ideas = BURMA_jungle_guerrilla
-		}
-		UWS = {
-			load_oob = "UWS_2026"
-			add_ideas = UWS_mountain_neutrality
-		}
+		# OOB i idee przeniesione do history/countries:
+		#NUG = {
+		#	load_oob = "NUG_2026"
+		#	add_ideas = { BURMA_jungle_guerrilla NUG_crowdfunded_revolution }
+		#}
+		#ARK = {
+		#	load_oob = "ARK_2026"
+		#	add_ideas = { BURMA_jungle_guerrilla ARK_rakhine_momentum }
+		#}
+		#NAL = {
+		#	load_oob = "NAL_2026"
+		#	add_ideas = BURMA_jungle_guerrilla
+		#}
+		#UWS = {
+		#	load_oob = "UWS_2026"
+		#	add_ideas = UWS_mountain_neutrality
+		#}
 	}
 }
 

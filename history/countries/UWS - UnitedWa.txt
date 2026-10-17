@@ -1,6 +1,6 @@
 ﻿capital = 993
 
-# OOB ładowane w BRM_civil_war_setup (on_startup), bo na starcie tag nie ma stanów
+oob = "UWS_2026" # od startu ma stany z history/states
 
 set_technology = {
 	infantry_weapons = 1
@@ -25,3 +25,5 @@ set_popularities = {
 }
 
 recruit_character = UWS_bao_youxiang
+
+add_ideas = { UWS_mountain_neutrality }

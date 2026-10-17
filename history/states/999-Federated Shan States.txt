@@ -11,7 +11,7 @@ state = {
 	}
 	
 	history = {
-		owner = BRM
+		owner = NAL # wojna domowa od startu (widać w lobby)
 		add_core_of = BRM
 
 		buildings = {
@@ -26,6 +26,13 @@ state = {
 			4210 1 # Pan Lon 
 		}
 		
+		2026.1.1 = { # front wojny domowej
+			BRM = {
+				set_province_controller = 1566 # zachodni Szan przy Mandalaju
+				set_province_controller = 1607
+				set_province_controller = 4654
+			}
+		}
 	}
 
 	provinces = {

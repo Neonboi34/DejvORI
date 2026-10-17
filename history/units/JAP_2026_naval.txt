@@ -1,0 +1,65 @@
+# flota JAP na 2026: dwie eskadry nawodne i okręty podwodne
+units = {
+	fleet = {
+		name = "Escort Flotilla 1"
+		naval_base = 9998 # Yokosuka
+		task_force = {
+			name = "1st Escort Group"
+			location = 9998
+			ship = { name = "Atago" definition = heavy_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP version_name = "Atago Class" } } }
+			ship = { name = "Maya" definition = heavy_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP version_name = "Atago Class" } } }
+			ship = { name = "Haguro" definition = heavy_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP version_name = "Atago Class" } } }
+			ship = { name = "Ashigara" definition = heavy_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP version_name = "Atago Class" } } }
+			ship = { name = "Shirane" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "Shirane Class" } } }
+			ship = { name = "Kurama" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "Shirane Class" } } }
+			ship = { name = "Akizuki" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "Akizuki Class" } } }
+			ship = { name = "Teruzuki" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "Akizuki Class" } } }
+			ship = { name = "Suzutsuki" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "Akizuki Class" } } }
+			ship = { name = "Fuyuzuki" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "Akizuki Class" } } }
+			ship = { name = "Asahi" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "Akizuki Class" } } }
+			ship = { name = "Shiranui" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "Akizuki Class" } } }
+			ship = { name = "Murasame" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "Akizuki Class" } } }
+			ship = { name = "Harusame" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "Akizuki Class" } } }
+			ship = { name = "Yudachi" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "Akizuki Class" } } }
+			ship = { name = "Kirisame" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "Akizuki Class" } } }
+			ship = { name = "Inazuma" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "Akizuki Class" } } }
+			ship = { name = "Samidare" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "Akizuki Class" } } }
+		}
+	}
+	fleet = {
+		name = "Escort Flotilla 2"
+		naval_base = 9950 # Sasebo
+		task_force = {
+			name = "2nd Escort Group"
+			location = 9950
+			ship = { name = "Hyuga" definition = heavy_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP version_name = "Atago Class" } } }
+			ship = { name = "Ise" definition = heavy_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP version_name = "Atago Class" } } }
+			ship = { name = "Haruna" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "Shirane Class" } } }
+			ship = { name = "Hiei" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "Shirane Class" } } }
+			ship = { name = "Takanami" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "Akizuki Class" } } }
+			ship = { name = "Onami" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "Akizuki Class" } } }
+			ship = { name = "Makinami" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "Akizuki Class" } } }
+			ship = { name = "Sazanami" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "Akizuki Class" } } }
+			ship = { name = "Kongo" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "Akizuki Class" } } }
+			ship = { name = "Kirishima" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "Akizuki Class" } } }
+			ship = { name = "Myoko" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "Akizuki Class" } } }
+			ship = { name = "Chokai" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "Akizuki Class" } } }
+		}
+	}
+	fleet = {
+		name = "Submarine Flotilla 1"
+		naval_base = 1092 # Kure/Hiroshima
+		task_force = {
+			name = "1st Submarine Group"
+			location = 1092
+			ship = { name = "Taigei" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "Taigei Class" } } }
+			ship = { name = "Hakugei" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "Taigei Class" } } }
+			ship = { name = "Jingei" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "Taigei Class" } } }
+			ship = { name = "Raigei" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "Taigei Class" } } }
+			ship = { name = "Chogei" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "Taigei Class" } } }
+			ship = { name = "Soryu" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "Taigei Class" } } }
+			ship = { name = "Unryu" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "Taigei Class" } } }
+			ship = { name = "Hakuryu" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "Taigei Class" } } }
+		}
+	}
+}

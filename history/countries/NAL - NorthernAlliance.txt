@@ -1,6 +1,6 @@
 ﻿capital = 999
 
-# OOB ładowane w BRM_civil_war_setup (on_startup), bo na starcie tag nie ma stanów
+oob = "NAL_2026" # od startu ma stany z history/states
 
 set_technology = {
 	infantry_weapons = 1
@@ -26,3 +26,5 @@ set_popularities = {
 }
 
 recruit_character = NAL_n_ban_la
+
+add_ideas = { BURMA_jungle_guerrilla }

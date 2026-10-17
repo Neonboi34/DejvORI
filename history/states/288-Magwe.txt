@@ -23,6 +23,19 @@ state = {
 		buildings = {
 			infrastructure = 1
 		}
+		2026.1.1 = { # front wojny domowej
+			NUG = {
+				set_province_controller = 4454 # Magwe, północ
+				set_province_controller = 13449
+				set_province_controller = 7163
+				set_province_controller = 13454
+				set_province_controller = 7534
+				set_province_controller = 4541
+			}
+			ARK = {
+				set_province_controller = 7190 # Magwe przy Arakanie
+			}
+		}
 	}
 
 	provinces = {

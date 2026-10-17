@@ -6,7 +6,7 @@ state = {
 	manpower = 216959
 	
 	history = {
-		owner = BRM
+		owner = UWS # wojna domowa od startu (widać w lobby)
 		add_core_of = BRM
 
 		buildings = {
