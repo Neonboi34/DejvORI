@@ -303,9 +303,12 @@ country_event = {
 		target = MAC
 		type = annex_everything
 		}
-		declare_war_on = {
-		target = ALB
-		type = annex_everything
+		if = { # bez spamu w logu, gdy cel nie istnieje albo wojna już trwa
+			limit = { country_exists = ALB NOT = { has_war_with = ALB } }
+			declare_war_on = {
+			target = ALB
+			type = annex_everything
+			}
 		}
 		declare_war_on = {
 		target = TUK
@@ -313,17 +316,26 @@ country_event = {
 		}
     }
 		TUK = {
-		declare_war_on = {
-		target = MAC
-		type = annex_everything
+		if = { # bez spamu w logu, gdy cel nie istnieje albo wojna już trwa
+			limit = { country_exists = MAC NOT = { has_war_with = MAC } }
+			declare_war_on = {
+			target = MAC
+			type = annex_everything
+			}
 		}
-		declare_war_on = {
-		target = ALB
-		type = annex_everything
+		if = { # bez spamu w logu, gdy cel nie istnieje albo wojna już trwa
+			limit = { country_exists = ALB NOT = { has_war_with = ALB } }
+			declare_war_on = {
+			target = ALB
+			type = annex_everything
+			}
 		}
-		declare_war_on = {
-		target = ALB
-		type = annex_everything
+		if = { # bez spamu w logu, gdy cel nie istnieje albo wojna już trwa
+			limit = { country_exists = ALB NOT = { has_war_with = ALB } }
+			declare_war_on = {
+			target = ALB
+			type = annex_everything
+			}
 		}
     }
 
@@ -538,24 +550,33 @@ country_event = {
 		}
 	}
 	CIG = {
-	declare_war_on = {
-		target = ORL
-		type = annex_everything
-		}
+	if = { # bez spamu w logu, gdy cel nie istnieje albo wojna już trwa
+		limit = { country_exists = ORL NOT = { has_war_with = ORL } }
+		declare_war_on = {
+			target = ORL
+			type = annex_everything
+			}
+	}
 	declare_war_on = {
 		target = TRA
 		type = annex_everything
 		}
 	}
 	TRA = {
-	declare_war_on = {
-		target = CIG
-		type = annex_everything
-		}
-	declare_war_on = {
-		target = ORL
-		type = annex_everything
-		}
+	if = { # bez spamu w logu, gdy cel nie istnieje albo wojna już trwa
+		limit = { country_exists = CIG NOT = { has_war_with = CIG } }
+		declare_war_on = {
+			target = CIG
+			type = annex_everything
+			}
+	}
+	if = { # bez spamu w logu, gdy cel nie istnieje albo wojna już trwa
+		limit = { country_exists = ORL NOT = { has_war_with = ORL } }
+		declare_war_on = {
+			target = ORL
+			type = annex_everything
+			}
+	}
 	}
 	EHU = {
 	declare_war_on = {

@@ -169,9 +169,12 @@ USA_civil = {
 				limit = { is_owned_by = WEE }
 				add_claim_by = ROOT
 			}
-			declare_war_on = {
-				target = WEE
-				type = annex_everything
+			if = { # bez spamu w logu, gdy cel nie istnieje albo wojna już trwa
+				limit = { country_exists = WEE NOT = { has_war_with = WEE } }
+				declare_war_on = {
+					target = WEE
+					type = annex_everything
+				}
 			}
 			WEE = { country_event = { id = USA_civil_war.19 } }
 			add_timed_idea = {
@@ -209,9 +212,12 @@ USA_civil = {
 				limit = { is_owned_by = DET }
 				add_claim_by = ROOT
 			}
-			declare_war_on = {
-				target = DET
-				type = annex_everything
+			if = { # bez spamu w logu, gdy cel nie istnieje albo wojna już trwa
+				limit = { country_exists = DET NOT = { has_war_with = DET } }
+				declare_war_on = {
+					target = DET
+					type = annex_everything
+				}
 			}
 			DET = { country_event = { id = USA_civil_war.19 } }
 			add_timed_idea = {
@@ -1426,9 +1432,12 @@ USA_civil = {
 				limit = { is_core_of = CHG }
 				add_claim_by = DET
 			}
-			declare_war_on = {
-				target = CHG
-				type = annex_everything
+			if = { # bez spamu w logu, gdy cel nie istnieje albo wojna już trwa
+				limit = { country_exists = CHG NOT = { has_war_with = CHG } }
+				declare_war_on = {
+					target = CHG
+					type = annex_everything
+				}
 			}
 		}
 		ai_will_do = { base = 100 }
@@ -1457,9 +1466,12 @@ USA_civil = {
 				limit = { is_core_of = CHG }
 				add_claim_by = WEE
 			}
-			declare_war_on = {
-				target = CHG
-				type = annex_everything
+			if = { # bez spamu w logu, gdy cel nie istnieje albo wojna już trwa
+				limit = { country_exists = CHG NOT = { has_war_with = CHG } }
+				declare_war_on = {
+					target = CHG
+					type = annex_everything
+				}
 			}
 		}
 		ai_will_do = { base = 100 }

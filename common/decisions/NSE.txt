@@ -39,10 +39,13 @@ NSE_war = {
         }
     }
 
-    declare_war_on = {
-        target = DEJ
-        type = annex_everything
-			}
+    if = { # bez spamu w logu, gdy cel nie istnieje albo wojna już trwa
+    	limit = { country_exists = DEJ NOT = { has_war_with = DEJ } }
+	    declare_war_on = {
+	        target = DEJ
+	        type = annex_everything
+				}
+    }
 		}
 
 		ai_will_do = {

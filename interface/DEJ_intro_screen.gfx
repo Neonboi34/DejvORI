@@ -1,7 +1,7 @@
 spriteTypes = {
 	spriteType = {
 		name = "GFX_DEJ_intro_screen_icon"
-		texturefile = "gfx/interface/TIR_intro_screen_icon.png"
+		texturefile = "gfx/interface/DEJ_intro_screen_icon.png" # ikona TIR nie istniała
 		effectFile = "gfx/FX/buttonstate.lua"
 	}
 	spriteType = {

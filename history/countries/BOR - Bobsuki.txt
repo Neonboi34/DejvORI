@@ -47,5 +47,5 @@ add_ideas = {
 DEJ_neg3
 }
 
-recruit_character = PRE_eitel_friedrich
+#recruit_character = PRE_eitel_friedrich # postać Prus z gry, już zajęta przez PRE: nie działało, gra losuje przywódcę
 

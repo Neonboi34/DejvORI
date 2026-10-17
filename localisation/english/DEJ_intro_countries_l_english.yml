@@ -273,3 +273,5 @@
  DEJ_intro_RCF_tasks:0 "$DEJ_intro_RCF_situation_1$"
  DEJ_intro_NGN_tasks:0 "$DEJ_intro_NGN_situation_1$"
  DEJ_intro_SAI_tasks:0 "$DEJ_intro_SAI_situation_1$"
+ # brakowalo klucza, do ktorego odwoluje sie kazdy *_paths
+ DEJ_intro_alpha_paths_notice:0 "\n\n§GUltra alpha:§! these paths are not playable yet."
