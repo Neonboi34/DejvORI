@@ -1,0 +1,16 @@
+# news eventy 2026-2030: raz w miesiącu pierwszy kraj z on_monthly losuje news
+on_actions = {
+	on_monthly = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = DV_news_lock }
+					date > 2026.1.15
+					date < 2031.1.1
+				}
+				set_global_flag = { flag = DV_news_lock value = 1 days = 26 }
+				DV_news_tick = yes
+			}
+		}
+	}
+}

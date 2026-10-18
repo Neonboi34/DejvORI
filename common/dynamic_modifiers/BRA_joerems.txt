@@ -1,0 +1,6 @@
+BRA_jr_collapse_modifier = {
+	icon = GFX_idea_generic_economic_crisis
+	enable = { always = yes }
+	stability_factor = BRA_jr_stab
+	political_power_factor = BRA_jr_pp
+}

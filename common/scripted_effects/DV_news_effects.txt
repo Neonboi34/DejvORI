@@ -1,0 +1,238 @@
+# losuje news miesięcznie (wołane z on_monthly, scope dowolnego kraju)
+DV_news_tick = {
+	random_list = {
+		70 = { } # nic w tym miesiącu
+		6 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_1_done
+					NOT = { AND = { country_exists = SOV date > 2026.2.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_1_done
+			news_event = { id = DV_news.1 }
+		}
+		6 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_2_done
+					NOT = { AND = { country_exists = DEJ date > 2026.3.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_2_done
+			news_event = { id = DV_news.2 }
+		}
+		6 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_3_done
+					NOT = { AND = { date > 2026.4.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_3_done
+			news_event = { id = DV_news.3 }
+		}
+		6 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_4_done
+					NOT = { AND = { country_exists = ORI date > 2026.3.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_4_done
+			news_event = { id = DV_news.4 }
+		}
+		6 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_5_done
+					NOT = { AND = { country_exists = EUR date > 2026.5.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_5_done
+			news_event = { id = DV_news.5 }
+		}
+		6 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_6_done
+					NOT = { AND = { country_exists = BEL NOT = { has_global_flag = UNION_collapsed } date > 2026.6.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_6_done
+			news_event = { id = DV_news.6 }
+		}
+		6 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_7_done
+					NOT = { AND = { country_exists = SOV date > 2026.7.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_7_done
+			news_event = { id = DV_news.7 }
+		}
+		8 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_8_done
+					NOT = { AND = { country_exists = CHW country_exists = MJH MJH = { has_war_with = AFG } } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_8_done
+			news_event = { id = DV_news.8 }
+		}
+		6 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_9_done
+					NOT = { AND = { country_exists = MJH date > 2026.9.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_9_done
+			news_event = { id = DV_news.9 }
+		}
+		8 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_10_done
+					NOT = { AND = { country_exists = USA date > 2027.1.1 date < 2028.10.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_10_done
+			news_event = { id = DV_news.10 }
+		}
+		8 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_11_done
+					NOT = { AND = { country_exists = TEX date > 2028.12.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_11_done
+			news_event = { id = DV_news.11 }
+		}
+		6 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_12_done
+					NOT = { AND = { country_exists = CHI has_global_flag = BRM_civil_war_started date > 2026.5.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_12_done
+			news_event = { id = DV_news.12 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_13_done
+					NOT = { AND = { has_global_flag = ASIA_schizo_JAP } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_13_done
+			news_event = { id = DV_news.13 }
+		}
+		6 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_14_done
+					NOT = { AND = { country_exists = DEJ date > 2026.8.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_14_done
+			news_event = { id = DV_news.14 }
+		}
+		8 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_15_done
+					NOT = { AND = { country_exists = UKR country_exists = UKS UKR = { has_war_with = UKS } } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_15_done
+			news_event = { id = DV_news.15 }
+		}
+		6 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_16_done
+					NOT = { AND = { country_exists = BRA date > 2026.2.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_16_done
+			set_global_flag = BRA_saw_the_radiator
+			news_event = { id = DV_news.16 }
+		}
+		4 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_17_done
+					NOT = { AND = { date > 2026.6.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_17_done
+			news_event = { id = DV_news.17 }
+		}
+		6 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_18_done
+					NOT = { AND = { country_exists = TAR date > 2026.7.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_18_done
+			news_event = { id = DV_news.18 }
+		}
+		6 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_19_done
+					NOT = { AND = { country_exists = BLS date > 2026.4.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_19_done
+			news_event = { id = DV_news.19 }
+		}
+		6 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_20_done
+					NOT = { AND = { country_exists = YUG date > 2026.9.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_20_done
+			news_event = { id = DV_news.20 }
+		}
+	}
+}
+
+# Brazylia: licznik upadku 0-100 i dynamiczny modyfikator (scope BRA)
+BRA_jr_add_collapse = {
+	add_to_variable = { BRA_collapse = BRA_jr_amount }
+	clamp_variable = { var = BRA_collapse min = 0 max = 100 }
+	set_variable = { BRA_jr_stab = BRA_collapse }
+	divide_variable = { BRA_jr_stab = -250 }
+	set_variable = { BRA_jr_pp = BRA_collapse }
+	divide_variable = { BRA_jr_pp = -200 }
+	custom_effect_tooltip = BRA_jr_collapse_tt
+}

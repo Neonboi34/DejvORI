@@ -1,0 +1,16 @@
+characters = {
+	BRA_joerems = {
+		name = BRA_joerems
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/South America/Portrait_South_America_Generic_2.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = {
+			}
+			expire = "2150.1.1"
+		}
+	}
+}

@@ -1,0 +1,263 @@
+# Brazylia Joeremsa: mini drzewko (szkielet), prowadzi do upadku kraju
+focus_tree = {
+	id = BRA_joerems_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			original_tag = BRA
+		}
+	}
+
+	default = no
+	continuous_focus_position = { x = 50 y = 900 }
+
+	focus = {
+		id = BRA_jr_president_joerems
+		icon = GFX_focus_BRA_third_republic
+		x = 5
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_dynamic_modifier = { modifier = BRA_jr_collapse_modifier }
+			set_temp_variable = { BRA_jr_amount = 5 }
+			BRA_jr_add_collapse = yes
+			add_political_power = 50
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = BRA_jr_heat_the_nation
+		icon = GFX_focus_BRA_national_steel_company
+		x = 2
+		y = 1
+		cost = 5
+		prerequisite = { focus = BRA_jr_president_joerems }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_temp_variable = { BRA_jr_amount = 10 }
+			BRA_jr_add_collapse = yes
+			add_ideas = BRA_jr_cast_iron_economy
+			if = {
+				limit = { NOT = { has_global_flag = BRA_saw_the_radiator } }
+				set_global_flag = BRA_saw_the_radiator
+				set_global_flag = DV_news_16_done
+				news_event = { id = DV_news.16 days = 3 }
+			}
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = BRA_jr_radiator_diplomacy
+		icon = GFX_focus_BRA_jaguar_diplomacy
+		x = 2
+		y = 2
+		cost = 5
+		prerequisite = { focus = BRA_jr_heat_the_nation }
+		available = {
+			has_global_flag = BRA_saw_the_radiator
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_temp_variable = { BRA_jr_amount = 10 }
+			BRA_jr_add_collapse = yes
+			add_political_power = -50
+			country_event = { id = BRA_jr.1 days = 2 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = BRA_jr_national_radiator
+		icon = GFX_focus_BRA_new_capital
+		x = 2
+		y = 3
+		cost = 5
+		prerequisite = { focus = BRA_jr_radiator_diplomacy }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_temp_variable = { BRA_jr_amount = 15 }
+			BRA_jr_add_collapse = yes
+			random_owned_controlled_state = {
+				limit = { is_capital = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = BRA_jr_money_printer
+		icon = GFX_focus_BRA_banco_do_brasil
+		x = 5
+		y = 1
+		cost = 5
+		prerequisite = { focus = BRA_jr_president_joerems }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_temp_variable = { BRA_jr_amount = 10 }
+			BRA_jr_add_collapse = yes
+			add_political_power = 100
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = BRA_jr_carnival_every_day
+		icon = GFX_focus_BRA_cafe_com_leite_politics
+		x = 5
+		y = 2
+		cost = 5
+		prerequisite = { focus = BRA_jr_money_printer }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_temp_variable = { BRA_jr_amount = 10 }
+			BRA_jr_add_collapse = yes
+			add_stability = 0.1
+			add_ideas = BRA_jr_eternal_carnival
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = BRA_jr_inflation_speedrun
+		icon = GFX_focus_BRA_coffee_crisis
+		x = 5
+		y = 3
+		cost = 5
+		prerequisite = { focus = BRA_jr_carnival_every_day }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_temp_variable = { BRA_jr_amount = 15 }
+			BRA_jr_add_collapse = yes
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = BRA_jr_ignore_the_generals
+		icon = GFX_focus_BRA_army
+		x = 8
+		y = 1
+		cost = 5
+		prerequisite = { focus = BRA_jr_president_joerems }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_temp_variable = { BRA_jr_amount = 10 }
+			BRA_jr_add_collapse = yes
+			add_political_power = 30
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = BRA_jr_purge_the_purgers
+		icon = GFX_focus_BRA_tribunal
+		x = 8
+		y = 2
+		cost = 5
+		prerequisite = { focus = BRA_jr_ignore_the_generals }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_temp_variable = { BRA_jr_amount = 10 }
+			BRA_jr_add_collapse = yes
+			army_experience = -10
+			add_stability = 0.05
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = BRA_jr_states_stop_answering
+		icon = GFX_focus_BRA_greater_federalism
+		x = 8
+		y = 3
+		cost = 5
+		prerequisite = { focus = BRA_jr_purge_the_purgers }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_temp_variable = { BRA_jr_amount = 15 }
+			BRA_jr_add_collapse = yes
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = BRA_jr_amazon_offline
+		icon = GFX_focus_BRA_amazon_colonization
+		x = 3
+		y = 4
+		cost = 5
+		prerequisite = { focus = BRA_jr_national_radiator focus = BRA_jr_inflation_speedrun }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_temp_variable = { BRA_jr_amount = 10 }
+			BRA_jr_add_collapse = yes
+			add_stability = -0.05
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = BRA_jr_the_generals_meet
+		icon = GFX_focus_BRA_reach_out_to_military_dem
+		x = 7
+		y = 4
+		cost = 5
+		prerequisite = { focus = BRA_jr_states_stop_answering focus = BRA_jr_inflation_speedrun }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_temp_variable = { BRA_jr_amount = 10 }
+			BRA_jr_add_collapse = yes
+			add_war_support = 0.1
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = BRA_jr_the_fall
+		icon = GFX_focus_BRA_international_crisis
+		x = 5
+		y = 5
+		cost = 3
+		prerequisite = { focus = BRA_jr_amazon_offline focus = BRA_jr_the_generals_meet }
+		available = {
+			check_variable = { BRA_collapse > 59 }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			country_event = { id = BRA_jr.10 days = 1 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+}

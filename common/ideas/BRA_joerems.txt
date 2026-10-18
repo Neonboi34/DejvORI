@@ -1,0 +1,29 @@
+# Brazylia Joeremsa
+ideas = {
+	country = {
+		BRA_jr_cast_iron_economy = {
+			picture = generic_economic_increase
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = BRA
+			}
+			modifier = {
+				industrial_capacity_factory = 0.05
+				consumer_goods_factor = 0.03
+			}
+		}
+
+		BRA_jr_eternal_carnival = {
+			picture = generic_economic_crisis
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = BRA
+			}
+			modifier = {
+				stability_factor = 0.1
+				production_speed_buildings_factor = -0.15
+				war_support_factor = -0.1
+			}
+		}
+	}
+}
