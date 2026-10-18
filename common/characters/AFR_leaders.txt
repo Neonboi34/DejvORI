@@ -4,7 +4,7 @@ characters = {
 		name = AFR_ALG_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_arabia_male_04
+				large = "gfx/leaders/SAU/Portrait_Arabia_Generic_land_1.dds"
 			}
 		}
 		country_leader = {
@@ -16,7 +16,7 @@ characters = {
 		name = AFR_ANG_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_07
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_1.dds"
 			}
 		}
 		country_leader = {
@@ -28,7 +28,7 @@ characters = {
 		name = AFR_BOT_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_08
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_2.dds"
 			}
 		}
 		country_leader = {
@@ -40,7 +40,7 @@ characters = {
 		name = AFR_BRD_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_08
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_2.dds"
 			}
 		}
 		country_leader = {
@@ -52,7 +52,7 @@ characters = {
 		name = AFR_CAR_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_01
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_1.dds"
 			}
 		}
 		country_leader = {
@@ -64,7 +64,7 @@ characters = {
 		name = AFR_CHA_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_08
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_2.dds"
 			}
 		}
 		country_leader = {
@@ -76,7 +76,7 @@ characters = {
 		name = AFR_CMR_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_07
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_1.dds"
 			}
 		}
 		country_leader = {
@@ -88,7 +88,7 @@ characters = {
 		name = AFR_COG_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_06
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_land_3.dds"
 			}
 		}
 		country_leader = {
@@ -100,7 +100,7 @@ characters = {
 		name = AFR_DAH_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_02
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_2.dds"
 			}
 		}
 		country_leader = {
@@ -112,7 +112,7 @@ characters = {
 		name = AFR_DJI_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_arabia_male_02
+				large = "gfx/leaders/SAU/Portrait_Arabia_Generic_2.dds"
 			}
 		}
 		country_leader = {
@@ -124,7 +124,7 @@ characters = {
 		name = AFR_EGY_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_arabia_male_01
+				large = "gfx/leaders/SAU/Portrait_Arabia_Generic_1.dds"
 			}
 		}
 		country_leader = {
@@ -136,7 +136,7 @@ characters = {
 		name = AFR_EQG_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_03
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_3.dds"
 			}
 		}
 		country_leader = {
@@ -148,7 +148,7 @@ characters = {
 		name = AFR_ERI_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_02
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_2.dds"
 			}
 		}
 		country_leader = {
@@ -160,7 +160,7 @@ characters = {
 		name = AFR_GAB_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_04
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_land_1.dds"
 			}
 		}
 		country_leader = {
@@ -172,7 +172,7 @@ characters = {
 		name = AFR_GAM_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_02
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_2.dds"
 			}
 		}
 		country_leader = {
@@ -184,7 +184,7 @@ characters = {
 		name = AFR_GHA_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_08
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_2.dds"
 			}
 		}
 		country_leader = {
@@ -196,7 +196,7 @@ characters = {
 		name = AFR_GNA_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_04
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_land_1.dds"
 			}
 		}
 		country_leader = {
@@ -208,7 +208,7 @@ characters = {
 		name = AFR_GNB_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_03
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_3.dds"
 			}
 		}
 		country_leader = {
@@ -220,7 +220,7 @@ characters = {
 		name = AFR_IVO_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_07
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_1.dds"
 			}
 		}
 		country_leader = {
@@ -232,7 +232,7 @@ characters = {
 		name = AFR_KEN_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_02
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_2.dds"
 			}
 		}
 		country_leader = {
@@ -244,7 +244,7 @@ characters = {
 		name = AFR_LBA_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_arabia_male_02
+				large = "gfx/leaders/SAU/Portrait_Arabia_Generic_2.dds"
 			}
 		}
 		country_leader = {
@@ -256,7 +256,7 @@ characters = {
 		name = AFR_LIB_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_06
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_land_3.dds"
 			}
 		}
 		country_leader = {
@@ -268,7 +268,7 @@ characters = {
 		name = AFR_MAD_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_01
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_1.dds"
 			}
 		}
 		country_leader = {
@@ -280,7 +280,7 @@ characters = {
 		name = AFR_MLI_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_04
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_land_1.dds"
 			}
 		}
 		country_leader = {
@@ -292,7 +292,7 @@ characters = {
 		name = AFR_MLW_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_03
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_3.dds"
 			}
 		}
 		country_leader = {
@@ -304,7 +304,7 @@ characters = {
 		name = AFR_MOR_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_arabia_male_05
+				large = "gfx/leaders/SAU/Portrait_Arabia_Generic_land_2.dds"
 			}
 		}
 		country_leader = {
@@ -316,7 +316,7 @@ characters = {
 		name = AFR_MRT_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_arabia_male_06
+				large = "gfx/leaders/SAU/Portrait_Arabia_Generic_land_3.dds"
 			}
 		}
 		country_leader = {
@@ -328,7 +328,7 @@ characters = {
 		name = AFR_MZB_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_06
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_land_3.dds"
 			}
 		}
 		country_leader = {
@@ -340,7 +340,7 @@ characters = {
 		name = AFR_NGA_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_06
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_land_3.dds"
 			}
 		}
 		country_leader = {
@@ -352,7 +352,7 @@ characters = {
 		name = AFR_NGR_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_05
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_land_2.dds"
 			}
 		}
 		country_leader = {
@@ -364,7 +364,7 @@ characters = {
 		name = AFR_NMB_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_female_02
+				large = "gfx/leaders/Asia/Portrait_Asia_Generic_female_1.dds"
 			}
 		}
 		country_leader = {
@@ -376,7 +376,7 @@ characters = {
 		name = AFR_RCG_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_05
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_land_2.dds"
 			}
 		}
 		country_leader = {
@@ -388,7 +388,7 @@ characters = {
 		name = AFR_RWA_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_07
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_1.dds"
 			}
 		}
 		country_leader = {
@@ -400,7 +400,7 @@ characters = {
 		name = AFR_SEN_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_01
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_1.dds"
 			}
 		}
 		country_leader = {
@@ -412,7 +412,7 @@ characters = {
 		name = AFR_SIE_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_05
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_land_2.dds"
 			}
 		}
 		country_leader = {
@@ -424,7 +424,7 @@ characters = {
 		name = AFR_SOM_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_03
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_3.dds"
 			}
 		}
 		country_leader = {
@@ -436,7 +436,7 @@ characters = {
 		name = AFR_SSD_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_02
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_2.dds"
 			}
 		}
 		country_leader = {
@@ -448,7 +448,7 @@ characters = {
 		name = AFR_SUD_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_arabia_male_01
+				large = "gfx/leaders/SAU/Portrait_Arabia_Generic_1.dds"
 			}
 		}
 		country_leader = {
@@ -460,7 +460,7 @@ characters = {
 		name = AFR_SUR_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_europe_female_01
+				large = "gfx/leaders/Asia/Portrait_Asia_Generic_female_1.dds"
 			}
 		}
 		country_leader = {
@@ -472,7 +472,7 @@ characters = {
 		name = AFR_TOG_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_01
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_1.dds"
 			}
 		}
 		country_leader = {
@@ -484,7 +484,7 @@ characters = {
 		name = AFR_TUN_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_arabia_male_03
+				large = "gfx/leaders/SAU/Portrait_Arabia_Generic_3.dds"
 			}
 		}
 		country_leader = {
@@ -496,7 +496,7 @@ characters = {
 		name = AFR_TZN_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_female_01
+				large = "gfx/leaders/Asia/Portrait_Asia_Generic_female_1.dds"
 			}
 		}
 		country_leader = {
@@ -508,7 +508,7 @@ characters = {
 		name = AFR_UGA_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_01
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_1.dds"
 			}
 		}
 		country_leader = {
@@ -520,7 +520,7 @@ characters = {
 		name = AFR_VOL_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_03
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_3.dds"
 			}
 		}
 		country_leader = {
@@ -532,7 +532,7 @@ characters = {
 		name = AFR_ZAM_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_04
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_land_1.dds"
 			}
 		}
 		country_leader = {
@@ -544,7 +544,7 @@ characters = {
 		name = AFR_ZIM_leader
 		portraits = {
 			civilian = {
-				large = GFX_portrait_generic_africa_male_05
+				large = "gfx/leaders/Africa/Portrait_Africa_Generic_land_2.dds"
 			}
 		}
 		country_leader = {
