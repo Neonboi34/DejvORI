@@ -285,9 +285,12 @@ country_event = {
 		}
     }
 		MAC = {
-		declare_war_on = {
-		target = ALB
-		type = annex_everything
+		if = { # ALB wypowiada wojnę wcześniej, więc bez duplikatu (MAC already at war with ALB)
+			limit = { country_exists = ALB NOT = { has_war_with = ALB } }
+			declare_war_on = {
+			target = ALB
+			type = annex_everything
+			}
 		}
 		declare_war_on = {
 		target = BUL

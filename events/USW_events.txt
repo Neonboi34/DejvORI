@@ -9,7 +9,7 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = USW.1.a
-		FROM = { annex_country = { target = ROOT transfer_troops = yes } }
+		event_target:USW_victor = { annex_country = { target = ROOT transfer_troops = yes } }
 		ai_chance = {
 			base = 90
 		}

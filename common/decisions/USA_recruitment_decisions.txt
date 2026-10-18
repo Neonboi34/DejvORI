@@ -21,11 +21,14 @@ USA_recruitment_category = {
 			add_manpower = 26000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Metro Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
-					owner = ROOT
-					prioritize_location = 6855
-					count = 5
+				# create_unit wymaga zakresu stanu
+				261 = {
+					create_unit = {
+						division = "name = \"Metro Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+						owner = ROOT
+						prioritize_location = 6855
+						count = 5
+					}
 				}
 			}
 		}
@@ -58,11 +61,14 @@ USA_recruitment_category = {
 			add_manpower = 20000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Metro Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
-					owner = ROOT
-					prioritize_location = 12459
-					count = 4
+				# create_unit wymaga zakresu stanu
+				357 = {
+					create_unit = {
+						division = "name = \"Metro Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+						owner = ROOT
+						prioritize_location = 12459
+						count = 4
+					}
 				}
 			}
 		}
@@ -95,11 +101,14 @@ USA_recruitment_category = {
 			add_manpower = 60000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Megacity Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.35 start_equipment_factor = 1.0"
-					owner = ROOT
-					prioritize_location = 3878
-					count = 6
+				# create_unit wymaga zakresu stanu
+				358 = {
+					create_unit = {
+						division = "name = \"Megacity Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.35 start_equipment_factor = 1.0"
+						owner = ROOT
+						prioritize_location = 3878
+						count = 6
+					}
 				}
 			}
 		}
@@ -132,11 +141,14 @@ USA_recruitment_category = {
 			add_manpower = 16000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
-					owner = ROOT
-					prioritize_location = 6882
-					count = 3
+				# create_unit wymaga zakresu stanu
+				359 = {
+					create_unit = {
+						division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+						owner = ROOT
+						prioritize_location = 6882
+						count = 3
+					}
 				}
 			}
 		}
@@ -169,11 +181,14 @@ USA_recruitment_category = {
 			add_manpower = 38000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Megacity Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.35 start_equipment_factor = 1.0"
-					owner = ROOT
-					prioritize_location = 11800
-					count = 6
+				# create_unit wymaga zakresu stanu
+				360 = {
+					create_unit = {
+						division = "name = \"Megacity Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.35 start_equipment_factor = 1.0"
+						owner = ROOT
+						prioritize_location = 11800
+						count = 6
+					}
 				}
 			}
 		}
@@ -206,11 +221,14 @@ USA_recruitment_category = {
 			add_manpower = 8000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
-					owner = ROOT
-					prioritize_location = 3957
-					count = 3
+				# create_unit wymaga zakresu stanu
+				361 = {
+					create_unit = {
+						division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+						owner = ROOT
+						prioritize_location = 3957
+						count = 3
+					}
 				}
 			}
 		}
@@ -243,11 +261,14 @@ USA_recruitment_category = {
 			add_manpower = 8000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
-					owner = ROOT
-					prioritize_location = 788
-					count = 3
+				# create_unit wymaga zakresu stanu
+				362 = {
+					create_unit = {
+						division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+						owner = ROOT
+						prioritize_location = 788
+						count = 3
+					}
 				}
 			}
 		}
@@ -280,11 +301,14 @@ USA_recruitment_category = {
 			add_manpower = 12000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
-					owner = ROOT
-					prioritize_location = 7138
-					count = 3
+				# create_unit wymaga zakresu stanu
+				363 = {
+					create_unit = {
+						division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+						owner = ROOT
+						prioritize_location = 7138
+						count = 3
+					}
 				}
 			}
 		}
@@ -317,11 +341,14 @@ USA_recruitment_category = {
 			add_manpower = 6000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
-					owner = ROOT
-					prioritize_location = 7202
-					count = 3
+				# create_unit wymaga zakresu stanu
+				364 = {
+					create_unit = {
+						division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+						owner = ROOT
+						prioritize_location = 7202
+						count = 3
+					}
 				}
 			}
 		}
@@ -354,11 +381,14 @@ USA_recruitment_category = {
 			add_manpower = 11000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
-					owner = ROOT
-					prioritize_location = 12384
-					count = 3
+				# create_unit wymaga zakresu stanu
+				365 = {
+					create_unit = {
+						division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+						owner = ROOT
+						prioritize_location = 12384
+						count = 3
+					}
 				}
 			}
 		}
@@ -391,11 +421,14 @@ USA_recruitment_category = {
 			add_manpower = 5000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
-					owner = ROOT
-					prioritize_location = 1843
-					count = 3
+				# create_unit wymaga zakresu stanu
+				366 = {
+					create_unit = {
+						division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+						owner = ROOT
+						prioritize_location = 1843
+						count = 3
+					}
 				}
 			}
 		}
@@ -428,11 +461,14 @@ USA_recruitment_category = {
 			add_manpower = 10000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
-					owner = ROOT
-					prioritize_location = 7480
-					count = 3
+				# create_unit wymaga zakresu stanu
+				367 = {
+					create_unit = {
+						division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+						owner = ROOT
+						prioritize_location = 7480
+						count = 3
+					}
 				}
 			}
 		}
@@ -465,11 +501,14 @@ USA_recruitment_category = {
 			add_manpower = 10000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
-					owner = ROOT
-					prioritize_location = 12501
-					count = 3
+				# create_unit wymaga zakresu stanu
+				368 = {
+					create_unit = {
+						division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+						owner = ROOT
+						prioritize_location = 12501
+						count = 3
+					}
 				}
 			}
 		}
@@ -502,11 +541,14 @@ USA_recruitment_category = {
 			add_manpower = 10000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
-					owner = ROOT
-					prioritize_location = 6696
-					count = 3
+				# create_unit wymaga zakresu stanu
+				369 = {
+					create_unit = {
+						division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+						owner = ROOT
+						prioritize_location = 6696
+						count = 3
+					}
 				}
 			}
 		}
@@ -539,11 +581,14 @@ USA_recruitment_category = {
 			add_manpower = 8000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
-					owner = ROOT
-					prioritize_location = 4464
-					count = 3
+				# create_unit wymaga zakresu stanu
+				370 = {
+					create_unit = {
+						division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+						owner = ROOT
+						prioritize_location = 4464
+						count = 3
+					}
 				}
 			}
 		}
@@ -576,11 +621,14 @@ USA_recruitment_category = {
 			add_manpower = 8000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
-					owner = ROOT
-					prioritize_location = 7552
-					count = 3
+				# create_unit wymaga zakresu stanu
+				371 = {
+					create_unit = {
+						division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+						owner = ROOT
+						prioritize_location = 7552
+						count = 3
+					}
 				}
 			}
 		}
@@ -613,11 +661,14 @@ USA_recruitment_category = {
 			add_manpower = 7000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
-					owner = ROOT
-					prioritize_location = 12489
-					count = 2
+				# create_unit wymaga zakresu stanu
+				372 = {
+					create_unit = {
+						division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
+						owner = ROOT
+						prioritize_location = 12489
+						count = 2
+					}
 				}
 			}
 		}
@@ -650,11 +701,14 @@ USA_recruitment_category = {
 			add_manpower = 14000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
-					owner = ROOT
-					prioritize_location = 4569
-					count = 3
+				# create_unit wymaga zakresu stanu
+				373 = {
+					create_unit = {
+						division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+						owner = ROOT
+						prioritize_location = 4569
+						count = 3
+					}
 				}
 			}
 		}
@@ -687,11 +741,14 @@ USA_recruitment_category = {
 			add_manpower = 9000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
-					owner = ROOT
-					prioritize_location = 1806
-					count = 3
+				# create_unit wymaga zakresu stanu
+				374 = {
+					create_unit = {
+						division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+						owner = ROOT
+						prioritize_location = 1806
+						count = 3
+					}
 				}
 			}
 		}
@@ -724,11 +781,14 @@ USA_recruitment_category = {
 			add_manpower = 34000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Metro Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
-					owner = ROOT
-					prioritize_location = 12782
-					count = 5
+				# create_unit wymaga zakresu stanu
+				375 = {
+					create_unit = {
+						division = "name = \"Metro Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+						owner = ROOT
+						prioritize_location = 12782
+						count = 5
+					}
 				}
 			}
 		}
@@ -761,11 +821,14 @@ USA_recruitment_category = {
 			add_manpower = 3000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
-					owner = ROOT
-					prioritize_location = 4975
-					count = 1
+				# create_unit wymaga zakresu stanu
+				376 = {
+					create_unit = {
+						division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+						owner = ROOT
+						prioritize_location = 4975
+						count = 1
+					}
 				}
 			}
 		}
@@ -798,11 +861,14 @@ USA_recruitment_category = {
 			add_manpower = 3000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
-					owner = ROOT
-					prioritize_location = 853
-					count = 1
+				# create_unit wymaga zakresu stanu
+				377 = {
+					create_unit = {
+						division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+						owner = ROOT
+						prioritize_location = 853
+						count = 1
+					}
 				}
 			}
 		}
@@ -835,11 +901,14 @@ USA_recruitment_category = {
 			add_manpower = 22000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Metro Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
-					owner = ROOT
-					prioritize_location = 1562
-					count = 4
+				# create_unit wymaga zakresu stanu
+				378 = {
+					create_unit = {
+						division = "name = \"Metro Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+						owner = ROOT
+						prioritize_location = 1562
+						count = 4
+					}
 				}
 			}
 		}
@@ -872,11 +941,14 @@ USA_recruitment_category = {
 			add_manpower = 3000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
-					owner = ROOT
-					prioritize_location = 10662
-					count = 1
+				# create_unit wymaga zakresu stanu
+				380 = {
+					create_unit = {
+						division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+						owner = ROOT
+						prioritize_location = 10662
+						count = 1
+					}
 				}
 			}
 		}
@@ -909,11 +981,14 @@ USA_recruitment_category = {
 			add_manpower = 3000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
-					owner = ROOT
-					prioritize_location = 4820
-					count = 1
+				# create_unit wymaga zakresu stanu
+				381 = {
+					create_unit = {
+						division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+						owner = ROOT
+						prioritize_location = 4820
+						count = 1
+					}
 				}
 			}
 		}
@@ -946,11 +1021,14 @@ USA_recruitment_category = {
 			add_manpower = 4000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
-					owner = ROOT
-					prioritize_location = 1827
-					count = 2
+				# create_unit wymaga zakresu stanu
+				382 = {
+					create_unit = {
+						division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
+						owner = ROOT
+						prioritize_location = 1827
+						count = 2
+					}
 				}
 			}
 		}
@@ -983,11 +1061,14 @@ USA_recruitment_category = {
 			add_manpower = 7000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
-					owner = ROOT
-					prioritize_location = 4740
-					count = 3
+				# create_unit wymaga zakresu stanu
+				383 = {
+					create_unit = {
+						division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+						owner = ROOT
+						prioritize_location = 4740
+						count = 3
+					}
 				}
 			}
 		}
@@ -1020,11 +1101,14 @@ USA_recruitment_category = {
 			add_manpower = 5000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
-					owner = ROOT
-					prioritize_location = 12586
-					count = 2
+				# create_unit wymaga zakresu stanu
+				384 = {
+					create_unit = {
+						division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
+						owner = ROOT
+						prioritize_location = 12586
+						count = 2
+					}
 				}
 			}
 		}
@@ -1057,11 +1141,14 @@ USA_recruitment_category = {
 			add_manpower = 3000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
-					owner = ROOT
-					prioritize_location = 3513
-					count = 2
+				# create_unit wymaga zakresu stanu
+				385 = {
+					create_unit = {
+						division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
+						owner = ROOT
+						prioritize_location = 3513
+						count = 2
+					}
 				}
 			}
 		}
@@ -1094,11 +1181,14 @@ USA_recruitment_category = {
 			add_manpower = 6000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
-					owner = ROOT
-					prioritize_location = 7315
-					count = 2
+				# create_unit wymaga zakresu stanu
+				386 = {
+					create_unit = {
+						division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
+						owner = ROOT
+						prioritize_location = 7315
+						count = 2
+					}
 				}
 			}
 		}
@@ -1131,11 +1221,14 @@ USA_recruitment_category = {
 			add_manpower = 3000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
-					owner = ROOT
-					prioritize_location = 9616
-					count = 1
+				# create_unit wymaga zakresu stanu
+				387 = {
+					create_unit = {
+						division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+						owner = ROOT
+						prioritize_location = 9616
+						count = 1
+					}
 				}
 			}
 		}
@@ -1168,11 +1261,14 @@ USA_recruitment_category = {
 			add_manpower = 3000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
-					owner = ROOT
-					prioritize_location = 4860
-					count = 1
+				# create_unit wymaga zakresu stanu
+				388 = {
+					create_unit = {
+						division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+						owner = ROOT
+						prioritize_location = 4860
+						count = 1
+					}
 				}
 			}
 		}
@@ -1205,11 +1301,14 @@ USA_recruitment_category = {
 			add_manpower = 3000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
-					owner = ROOT
-					prioritize_location = 1836
-					count = 1
+				# create_unit wymaga zakresu stanu
+				389 = {
+					create_unit = {
+						division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+						owner = ROOT
+						prioritize_location = 1836
+						count = 1
+					}
 				}
 			}
 		}
@@ -1242,11 +1341,14 @@ USA_recruitment_category = {
 			add_manpower = 3000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
-					owner = ROOT
-					prioritize_location = 1747
-					count = 1
+				# create_unit wymaga zakresu stanu
+				390 = {
+					create_unit = {
+						division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+						owner = ROOT
+						prioritize_location = 1747
+						count = 1
+					}
 				}
 			}
 		}
@@ -1279,11 +1381,14 @@ USA_recruitment_category = {
 			add_manpower = 10000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
-					owner = ROOT
-					prioritize_location = 1866
-					count = 3
+				# create_unit wymaga zakresu stanu
+				391 = {
+					create_unit = {
+						division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+						owner = ROOT
+						prioritize_location = 1866
+						count = 3
+					}
 				}
 			}
 		}
@@ -1316,11 +1421,14 @@ USA_recruitment_category = {
 			add_manpower = 9000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
-					owner = ROOT
-					prioritize_location = 1770
-					count = 3
+				# create_unit wymaga zakresu stanu
+				392 = {
+					create_unit = {
+						division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+						owner = ROOT
+						prioritize_location = 1770
+						count = 3
+					}
 				}
 			}
 		}
@@ -1353,11 +1461,14 @@ USA_recruitment_category = {
 			add_manpower = 19000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Metro Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
-					owner = ROOT
-					prioritize_location = 6710
-					count = 4
+				# create_unit wymaga zakresu stanu
+				393 = {
+					create_unit = {
+						division = "name = \"Metro Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+						owner = ROOT
+						prioritize_location = 6710
+						count = 4
+					}
 				}
 			}
 		}
@@ -1390,11 +1501,14 @@ USA_recruitment_category = {
 			add_manpower = 11000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
-					owner = ROOT
-					prioritize_location = 12357
-					count = 3
+				# create_unit wymaga zakresu stanu
+				394 = {
+					create_unit = {
+						division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+						owner = ROOT
+						prioritize_location = 12357
+						count = 3
+					}
 				}
 			}
 		}
@@ -1427,11 +1541,14 @@ USA_recruitment_category = {
 			add_manpower = 30000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
-					owner = ROOT
-					prioritize_location = 12497
-					count = 4
+				# create_unit wymaga zakresu stanu
+				395 = {
+					create_unit = {
+						division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+						owner = ROOT
+						prioritize_location = 12497
+						count = 4
+					}
 				}
 			}
 		}
@@ -1464,11 +1581,14 @@ USA_recruitment_category = {
 			add_manpower = 12000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
-					owner = ROOT
-					prioritize_location = 1595
-					count = 3
+				# create_unit wymaga zakresu stanu
+				396 = {
+					create_unit = {
+						division = "name = \"City Volunteers\" division_template = \"Regional Levy\" start_experience_factor = 0.25 start_equipment_factor = 0.9"
+						owner = ROOT
+						prioritize_location = 1595
+						count = 3
+					}
 				}
 			}
 		}
@@ -1501,11 +1621,14 @@ USA_recruitment_category = {
 			add_manpower = 7000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
-					owner = ROOT
-					prioritize_location = 7588
-					count = 2
+				# create_unit wymaga zakresu stanu
+				816 = {
+					create_unit = {
+						division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
+						owner = ROOT
+						prioritize_location = 7588
+						count = 2
+					}
 				}
 			}
 		}
@@ -1538,11 +1661,14 @@ USA_recruitment_category = {
 			add_manpower = 19000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
-					owner = ROOT
-					prioritize_location = 9713
-					count = 1
+				# create_unit wymaga zakresu stanu
+				1119 = {
+					create_unit = {
+						division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+						owner = ROOT
+						prioritize_location = 9713
+						count = 1
+					}
 				}
 			}
 		}
@@ -1575,11 +1701,14 @@ USA_recruitment_category = {
 			add_manpower = 3000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
-					owner = ROOT
-					prioritize_location = 1690
-					count = 1
+				# create_unit wymaga zakresu stanu
+				1125 = {
+					create_unit = {
+						division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+						owner = ROOT
+						prioritize_location = 1690
+						count = 1
+					}
 				}
 			}
 		}
@@ -1612,11 +1741,14 @@ USA_recruitment_category = {
 			add_manpower = 3000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
-					owner = ROOT
-					prioritize_location = 4865
-					count = 1
+				# create_unit wymaga zakresu stanu
+				1126 = {
+					create_unit = {
+						division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+						owner = ROOT
+						prioritize_location = 4865
+						count = 1
+					}
 				}
 			}
 		}
@@ -1649,11 +1781,14 @@ USA_recruitment_category = {
 			add_manpower = 3000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
-					owner = ROOT
-					prioritize_location = 12627
-					count = 2
+				# create_unit wymaga zakresu stanu
+				1127 = {
+					create_unit = {
+						division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
+						owner = ROOT
+						prioritize_location = 12627
+						count = 2
+					}
 				}
 			}
 		}
@@ -1686,11 +1821,14 @@ USA_recruitment_category = {
 			add_manpower = 48000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Metro Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
-					owner = ROOT
-					prioritize_location = 10337
-					count = 5
+				# create_unit wymaga zakresu stanu
+				1129 = {
+					create_unit = {
+						division = "name = \"Metro Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+						owner = ROOT
+						prioritize_location = 10337
+						count = 5
+					}
 				}
 			}
 		}
@@ -1723,11 +1861,14 @@ USA_recruitment_category = {
 			add_manpower = 10000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Megacity Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.35 start_equipment_factor = 1.0"
-					owner = ROOT
-					prioritize_location = 4799
-					count = 5
+				# create_unit wymaga zakresu stanu
+				1130 = {
+					create_unit = {
+						division = "name = \"Megacity Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.35 start_equipment_factor = 1.0"
+						owner = ROOT
+						prioritize_location = 4799
+						count = 5
+					}
 				}
 			}
 		}
@@ -1760,11 +1901,14 @@ USA_recruitment_category = {
 			add_manpower = 3000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
-					owner = ROOT
-					prioritize_location = 1972
-					count = 1
+				# create_unit wymaga zakresu stanu
+				1131 = {
+					create_unit = {
+						division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+						owner = ROOT
+						prioritize_location = 1972
+						count = 1
+					}
 				}
 			}
 		}
@@ -1797,11 +1941,14 @@ USA_recruitment_category = {
 			add_manpower = 34000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Metro Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
-					owner = ROOT
-					prioritize_location = 12410
-					count = 5
+				# create_unit wymaga zakresu stanu
+				1132 = {
+					create_unit = {
+						division = "name = \"Metro Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+						owner = ROOT
+						prioritize_location = 12410
+						count = 5
+					}
 				}
 			}
 		}
@@ -1834,11 +1981,14 @@ USA_recruitment_category = {
 			add_manpower = 34000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Megacity Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.35 start_equipment_factor = 1.0"
-					owner = ROOT
-					prioritize_location = 9450
-					count = 6
+				# create_unit wymaga zakresu stanu
+				1133 = {
+					create_unit = {
+						division = "name = \"Megacity Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.35 start_equipment_factor = 1.0"
+						owner = ROOT
+						prioritize_location = 9450
+						count = 6
+					}
 				}
 			}
 		}
@@ -1871,11 +2021,14 @@ USA_recruitment_category = {
 			add_manpower = 13000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Megacity Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.35 start_equipment_factor = 1.0"
-					owner = ROOT
-					prioritize_location = 6845
-					count = 5
+				# create_unit wymaga zakresu stanu
+				1134 = {
+					create_unit = {
+						division = "name = \"Megacity Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.35 start_equipment_factor = 1.0"
+						owner = ROOT
+						prioritize_location = 6845
+						count = 5
+					}
 				}
 			}
 		}
@@ -1908,11 +2061,14 @@ USA_recruitment_category = {
 			add_manpower = 19000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
-					owner = ROOT
-					prioritize_location = 751
-					count = 1
+				# create_unit wymaga zakresu stanu
+				1135 = {
+					create_unit = {
+						division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+						owner = ROOT
+						prioritize_location = 751
+						count = 1
+					}
 				}
 			}
 		}
@@ -1945,11 +2101,14 @@ USA_recruitment_category = {
 			add_manpower = 6000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
-					owner = ROOT
-					prioritize_location = 4445
-					count = 1
+				# create_unit wymaga zakresu stanu
+				1136 = {
+					create_unit = {
+						division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+						owner = ROOT
+						prioritize_location = 4445
+						count = 1
+					}
 				}
 			}
 		}
@@ -1982,11 +2141,14 @@ USA_recruitment_category = {
 			add_manpower = 22000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Metro Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
-					owner = ROOT
-					prioritize_location = 9814
-					count = 4
+				# create_unit wymaga zakresu stanu
+				1137 = {
+					create_unit = {
+						division = "name = \"Metro Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+						owner = ROOT
+						prioritize_location = 9814
+						count = 4
+					}
 				}
 			}
 		}
@@ -2019,11 +2181,14 @@ USA_recruitment_category = {
 			add_manpower = 17000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
-					owner = ROOT
-					prioritize_location = 11654
-					count = 2
+				# create_unit wymaga zakresu stanu
+				1138 = {
+					create_unit = {
+						division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
+						owner = ROOT
+						prioritize_location = 11654
+						count = 2
+					}
 				}
 			}
 		}
@@ -2056,11 +2221,14 @@ USA_recruitment_category = {
 			add_manpower = 15000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
-					owner = ROOT
-					prioritize_location = 6795
-					count = 1
+				# create_unit wymaga zakresu stanu
+				1139 = {
+					create_unit = {
+						division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+						owner = ROOT
+						prioritize_location = 6795
+						count = 1
+					}
 				}
 			}
 		}
@@ -2093,11 +2261,14 @@ USA_recruitment_category = {
 			add_manpower = 4000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
-					owner = ROOT
-					prioritize_location = 11665
-					count = 1
+				# create_unit wymaga zakresu stanu
+				1140 = {
+					create_unit = {
+						division = "name = \"Frontier Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+						owner = ROOT
+						prioritize_location = 11665
+						count = 1
+					}
 				}
 			}
 		}
@@ -2130,11 +2301,14 @@ USA_recruitment_category = {
 			add_manpower = 11000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
-					owner = ROOT
-					prioritize_location = 9673
-					count = 2
+				# create_unit wymaga zakresu stanu
+				1141 = {
+					create_unit = {
+						division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
+						owner = ROOT
+						prioritize_location = 9673
+						count = 2
+					}
 				}
 			}
 		}
@@ -2167,11 +2341,14 @@ USA_recruitment_category = {
 			add_manpower = 13000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Megacity Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.35 start_equipment_factor = 1.0"
-					owner = ROOT
-					prioritize_location = 6732
-					count = 5
+				# create_unit wymaga zakresu stanu
+				1142 = {
+					create_unit = {
+						division = "name = \"Megacity Guard\" division_template = \"Regional Levy\" start_experience_factor = 0.35 start_equipment_factor = 1.0"
+						owner = ROOT
+						prioritize_location = 6732
+						count = 5
+					}
 				}
 			}
 		}
@@ -2204,11 +2381,14 @@ USA_recruitment_category = {
 			add_manpower = 9000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
-					owner = ROOT
-					prioritize_location = 9832
-					count = 2
+				# create_unit wymaga zakresu stanu
+				1143 = {
+					create_unit = {
+						division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
+						owner = ROOT
+						prioritize_location = 9832
+						count = 2
+					}
 				}
 			}
 		}
@@ -2241,11 +2421,14 @@ USA_recruitment_category = {
 			add_manpower = 4000
 			USA_levy_template = yes
 			hidden_effect = {
-				create_unit = {
-					division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
-					owner = ROOT
-					prioritize_location = 908
-					count = 2
+				# create_unit wymaga zakresu stanu
+				1144 = {
+					create_unit = {
+						division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
+						owner = ROOT
+						prioritize_location = 908
+						count = 2
+					}
 				}
 			}
 		}

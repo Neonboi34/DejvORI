@@ -22,6 +22,8 @@ on_actions = {
 						is_USA_civil_war_warlord = yes
 						num_of_controlled_states > 2
 					}
+					# FROM w evencie byłby ROOT (sam siebie anektował), więc zwycięzca przez event target
+					save_event_target_as = USW_victor
 					ROOT = { country_event = { id = USW.1 } }
 				}
 			}
