@@ -151,6 +151,13 @@
  UKR.10.b: "the operation achieved all its goals"
  UKR.10.c: "the village did not fall after all"
 
+ # News: Ukraina rusza na wschod
+ UKR.11.t: "Ukraine Marches on Kyiv"
+ UKR.11.d: "This morning Ukrainian troops crossed the line into the Ukrainian Cyber Republic. The official reason is 'liberation of the East'. The unofficial reason is that Kyiv has not answered a single phone call since Cyberentropia installed its update, and somebody has to go and check.\n\nThe puppet government in Kyiv called the attack an unprovoked act of aggression, then asked Moscow for help, then asked it again because the first request got stuck in the steam pipes. Cyberentropia says it is 'monitoring the situation'. Its boilers are already warming up."
+ UKR.11.a: "Kyiv, we are coming home"
+ UKR.11.b: "restart the servers, they are coming"
+ UKR.11.c: "here we go again"
+
  # Decyzje: odbudowa wschodu
  UKR_unlock_rebuild_decisions_tt: "Unlocks §YRebuild the East§! decisions for the liberated regions."
  UKR_rebuild_category: "Rebuild the East"

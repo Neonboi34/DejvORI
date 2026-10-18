@@ -12,4 +12,18 @@ on_actions = {
 			}
 		}
 	}
+	# Ukraina wypowiada wojnę UKS: news o ofensywie na Kijów (raz)
+	on_declare_war = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = UKR
+					FROM = { original_tag = UKS }
+					NOT = { has_global_flag = UKR_invaded_UKS }
+				}
+				set_global_flag = UKR_invaded_UKS
+				news_event = { id = UKR.11 hours = 6 } # major: raz, gra sama pokazuje wszystkim
+			}
+		}
+	}
 }

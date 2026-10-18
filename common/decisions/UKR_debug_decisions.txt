@@ -16,7 +16,7 @@ UKR_debug_category = {
 				hidden_effect = {
 					set_country_flag = UKR_beat_UKS
 					mark_focus_tree_layout_dirty = yes
-					every_country = { news_event = { id = UKR.10 hours = 6 } }
+					news_event = { id = UKR.10 hours = 6 }
 				}
 			}
 		}

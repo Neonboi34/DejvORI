@@ -1446,12 +1446,12 @@ news_event = {
 
 	option = {
 		name = USA_civil_war.18.a
-		trigger = { tag = FROM }
+		trigger = { tag = event_target:NE_unifier }
 		ai_chance = { base = 100 }
 	}
 	option = {
 		name = USA_civil_war.18.b
-		trigger = { NOT = { tag = FROM } }
+		trigger = { NOT = { tag = event_target:NE_unifier } }
 		ai_chance = { base = 100 }
 	}
 }
@@ -1497,12 +1497,12 @@ news_event = {
 
 	option = {
 		name = USA_civil_war.21.a
-		trigger = { tag = FROM }
+		trigger = { tag = event_target:EAST_unifier }
 		ai_chance = { base = 100 }
 	}
 	option = {
 		name = USA_civil_war.21.b
-		trigger = { NOT = { tag = FROM } }
+		trigger = { NOT = { tag = event_target:EAST_unifier } }
 		ai_chance = { base = 100 }
 	}
 }
@@ -1518,12 +1518,12 @@ news_event = {
 
 	option = {
 		name = USA_civil_war.22.a
-		trigger = { tag = FROM }
+		trigger = { tag = event_target:TX_unifier }
 		ai_chance = { base = 100 }
 	}
 	option = {
 		name = USA_civil_war.22.b
-		trigger = { NOT = { tag = FROM } }
+		trigger = { NOT = { tag = event_target:TX_unifier } }
 		ai_chance = { base = 100 }
 	}
 }

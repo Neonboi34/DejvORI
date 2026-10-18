@@ -1050,10 +1050,7 @@ USA_civil = {
 			remove_ideas = USA_civil_war_NE_chaos
 			hidden_effect = {
 				save_global_event_target_as = NE_unifier # dla loc USA_civil_war.18 (major: widzowie mają inny FROM)
-				every_country = {
-					limit = { is_USA_civil_war_warlord = yes }
-					news_event = { id = USA_civil_war.18 }
-				}
+				news_event = { id = USA_civil_war.18 } # major: raz, gra sama pokazuje wszystkim
 			}
 		}
 		ai_will_do = { base = 100 }
@@ -1232,10 +1229,7 @@ USA_civil = {
 					add_claim_by = ROOT
 				}
 				save_global_event_target_as = EAST_unifier # dla loc USA_civil_war.21 (major: widzowie mają inny FROM)
-				every_country = {
-					limit = { is_USA_civil_war_warlord = yes }
-					news_event = { id = USA_civil_war.21 }
-				}
+				news_event = { id = USA_civil_war.21 } # major: raz, gra sama pokazuje wszystkim
 			}
 		}
 		ai_will_do = { base = 100 }
@@ -1608,10 +1602,7 @@ USA_civil = {
 			add_war_support = 0.05
 			add_political_power = 50
 			hidden_effect = {
-				every_country = {
-					limit = { is_USA_civil_war_warlord = yes }
-					news_event = { id = USA_civil_war.22 }
-				}
+				news_event = { id = USA_civil_war.22 } # major: raz, gra sama pokazuje wszystkim
 			}
 		}
 		ai_will_do = { base = 100 }

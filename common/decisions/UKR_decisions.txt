@@ -38,9 +38,7 @@ UKR_liberation_category = {
 			add_war_support = 0.05
 			add_stability = 0.05
 			hidden_effect = {
-				every_country = {
-					news_event = { id = UKR.10 hours = 6 }
-				}
+				news_event = { id = UKR.10 hours = 6 } # major: raz, gra sama pokazuje wszystkim
 			}
 		}
 
