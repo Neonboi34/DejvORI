@@ -1,15 +1,15 @@
 state={
 	id=632
 	name="STATE_632"
-	manpower = 150
+	manpower = 35518
 	state_category = tiny_island
 
 	history={
+		victory_points = {
+			13047 1 
+		}
 		owner = MUU
 		add_core_of = MUU
-		victory_points = {
-			13047 1
-		}
 		buildings = {
 			infrastructure = 2
 		}

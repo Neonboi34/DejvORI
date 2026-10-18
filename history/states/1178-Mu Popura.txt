@@ -1,15 +1,15 @@
 state={
 	id=1178
 	name="STATE_1178" # Mu: Popura
-	manpower = 4910651
+	manpower = 4742488
 	state_category = rural
 
 	history={
+		victory_points = {
+			13680 1 
+		}
 		owner = MUU
 		add_core_of = MUU
-		victory_points = {
-			13680 1
-		}
 		buildings = {
 			infrastructure = 3
 			industrial_complex = 1
@@ -17,7 +17,7 @@ state={
 	}
 
 	provinces={
-		6655 7505 7962 13544 13545 13614 13616 13618 13623 13655 13680 
+		7505 7730 8277 13614 13616 13620 13623 13664 13680 
 	}
 
 	local_supplies=0.0

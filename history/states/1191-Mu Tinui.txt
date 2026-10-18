@@ -1,15 +1,15 @@
 state={
 	id=1191
 	name="STATE_1191" # Mu: Tinui
-	manpower = 13716822
+	manpower = 7937659
 	state_category = large_town
 
 	history={
+		victory_points = {
+			6031 3 
+		}
 		owner = MUU
 		add_core_of = MUU
-		victory_points = {
-			6031 3
-		}
 		buildings = {
 			infrastructure = 2
 			industrial_complex = 1
@@ -17,7 +17,7 @@ state={
 	}
 
 	provinces={
-		5820 5847 5897 5920 5944 5968 5991 6019 6031 6228 6239 7740 8524 13603 
+		5820 5847 5897 5920 5944 5991 6031 6228 6239 7740 13603 13607 13659 
 	}
 
 	local_supplies=0.0

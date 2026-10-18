@@ -1,15 +1,18 @@
 state={
 	id=1170
 	name="STATE_1170" # Mu: Old Oaoauru
-	manpower = 3285392
+	manpower = 3691884
 	state_category = large_town
 
 	history={
+		victory_points = {
+			13561 3 
+		}
+		victory_points = {
+			2339 1 
+		}
 		owner = MUU
 		add_core_of = MUU
-		victory_points = {
-			13561 3
-		}
 		buildings = {
 			infrastructure = 3
 			industrial_complex = 1
@@ -17,7 +20,7 @@ state={
 	}
 
 	provinces={
-		2121 2237 2339 8872 13561 
+		2237 2339 13034 13035 13036 13561 
 	}
 
 	local_supplies=0.0

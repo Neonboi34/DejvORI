@@ -1,15 +1,15 @@
 state={
 	id=1185
 	name="STATE_1185" # Mu: Upper Zeari
-	manpower = 5998244
+	manpower = 8606629
 	state_category = town
 
 	history={
+		victory_points = {
+			5628 2 
+		}
 		owner = MUU
 		add_core_of = MUU
-		victory_points = {
-			5628 2
-		}
 		buildings = {
 			infrastructure = 2
 			industrial_complex = 1
@@ -17,7 +17,7 @@ state={
 	}
 
 	provinces={
-		4267 5404 5457 5628 13588 13591 13594 13654 
+		4267 5404 5428 5457 5502 5628 13588 13590 13591 13594 13654 
 	}
 
 	local_supplies=0.0

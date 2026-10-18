@@ -1,15 +1,18 @@
 state={
 	id=1159
 	name="STATE_1159" # Mu: Loka
-	manpower = 6833436
+	manpower = 5112192
 	state_category = town
 
 	history={
+		victory_points = {
+			8466 3 
+		}
+		victory_points = {
+			13080 1 
+		}
 		owner = MUU
 		add_core_of = MUU
-		victory_points = {
-			8466 3
-		}
 		buildings = {
 			infrastructure = 3
 			industrial_complex = 1
@@ -17,7 +20,7 @@ state={
 	}
 
 	provinces={
-		1260 1487 1711 1936 2549 2573 8364 8466 13627 13668 
+		1711 1936 8466 8737 8761 13080 13627 13635 13668 
 	}
 
 	local_supplies=0.0

@@ -1,15 +1,15 @@
 state={
 	id=1192
 	name="STATE_1192" # Mu: Old Rolatea
-	manpower = 5645704
+	manpower = 2358769
 	state_category = town
 
 	history={
+		victory_points = {
+			8872 1 
+		}
 		owner = MUU
 		add_core_of = MUU
-		victory_points = {
-			8990 2
-		}
 		buildings = {
 			infrastructure = 2
 			industrial_complex = 1
@@ -17,7 +17,7 @@ state={
 	}
 
 	provinces={
-		8368 8966 8990 13558 13637 13639 13641 13671 13673 13683 13687 
+		8872 13637 13671 13683 13687 
 	}
 
 	local_supplies=0.0

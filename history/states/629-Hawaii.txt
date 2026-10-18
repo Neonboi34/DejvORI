@@ -1,18 +1,18 @@
 state={
 	id=629
 	name="STATE_629"
-	manpower = 368336
+	manpower = 1323107
 	state_category = town
 
 	history={
+		victory_points = {
+			4180 15 
+		}
+		victory_points = {
+			12021 3 
+		}
 		owner = MUU
 		add_core_of = MUU
-		victory_points = {
-			4180 15
-		}
-		victory_points = {
-			12021 3
-		}
 		buildings = {
 			infrastructure = 2
 			air_base = 5
@@ -20,7 +20,7 @@ state={
 	}
 
 	provinces={
-		4180 7112 7195 10048 12021 
+		4180 7112 7195 10048 12021 13550 
 	}
 
 	local_supplies=0.0

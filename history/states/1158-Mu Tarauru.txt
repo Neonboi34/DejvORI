@@ -1,15 +1,15 @@
 state={
 	id=1158
 	name="STATE_1158" # Mu: Tarauru
-	manpower = 11277607
+	manpower = 3645216
 	state_category = town
 
 	history={
+		victory_points = {
+			7955 1 
+		}
 		owner = MUU
 		add_core_of = MUU
-		victory_points = {
-			8455 2
-		}
 		buildings = {
 			infrastructure = 3
 			industrial_complex = 1
@@ -17,7 +17,7 @@ state={
 	}
 
 	provinces={
-		218 7728 7955 8405 8429 8455 9010 13563 13564 13617 13644 13675 13686 13688 
+		7728 7955 8405 8429 13617 
 	}
 
 	local_supplies=0.0

@@ -1,22 +1,22 @@
 state={
 	id=1174
 	name="STATE_1174" # Mu: Kuiamar
-	manpower = 5351395
+	manpower = 4108439
 	state_category = pastoral
 
 	history={
+		victory_points = {
+			5508 1 
+		}
 		owner = MUU
 		add_core_of = MUU
-		victory_points = {
-			8420 3
-		}
 		buildings = {
 			infrastructure = 2
 		}
 	}
 
 	provinces={
-		2414 5988 8420 8498 13549 13562 
+		2602 5508 8609 8637 13570 
 	}
 
 	local_supplies=0.0

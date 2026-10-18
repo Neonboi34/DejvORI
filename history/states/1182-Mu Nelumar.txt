@@ -1,22 +1,22 @@
 state={
 	id=1182
 	name="STATE_1182" # Mu: Nelumar
-	manpower = 8870218
+	manpower = 5271236
 	state_category = rural
 
 	history={
+		victory_points = {
+			3637 5 
+		}
 		owner = MUU
 		add_core_of = MUU
-		victory_points = {
-			3637 5
-		}
 		buildings = {
 			infrastructure = 2
 		}
 	}
 
 	provinces={
-		2866 3243 3637 6616 7966 8959 13578 13585 13608 
+		3637 5862 6616 7286 7966 8959 13585 
 	}
 
 	local_supplies=0.0

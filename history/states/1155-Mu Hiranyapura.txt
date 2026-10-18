@@ -5,11 +5,11 @@ state={
 	state_category = megalopolis
 
 	history={
+		victory_points = {
+			8910 25 
+		}
 		owner = MUU
 		add_core_of = MUU
-		victory_points = {
-			8910 25
-		}
 		buildings = {
 			infrastructure = 4
 			industrial_complex = 6
@@ -19,7 +19,7 @@ state={
 	}
 
 	provinces={
-		264 2306 2504 2552 8609 8637 8663 8910 8958 8983 9006 9030 13595 13633 13638 13672 
+		8663 8689 8910 8935 8958 9030 13552 13633 13638 13672 
 	}
 
 	local_supplies=0.0

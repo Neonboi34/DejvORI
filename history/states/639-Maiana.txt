@@ -1,22 +1,22 @@
 state={
 	id=639
 	name="STATE_639"
-	manpower = 1035
+	manpower = 5218906
 	state_category = rural
 
 	history={
+		victory_points = {
+			13021 1 
+		}
 		owner = MUU
 		add_core_of = MUU
-		victory_points = {
-			13021 1
-		}
 		buildings = {
 			infrastructure = 2
 		}
 	}
 
 	provinces={
-		4387 7393 13020 13021 13022 
+		4387 5941 7393 8547 8673 8699 13020 13021 13022 13040 13562 13629 
 	}
 
 	local_supplies=0.0

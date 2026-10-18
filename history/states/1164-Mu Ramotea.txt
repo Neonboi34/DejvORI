@@ -1,15 +1,15 @@
 state={
 	id=1164
 	name="STATE_1164" # Mu: Ramotea
-	manpower = 11214568
+	manpower = 6257526
 	state_category = large_town
 
 	history={
+		victory_points = {
+			8837 5 
+		}
 		owner = MUU
 		add_core_of = MUU
-		victory_points = {
-			8837 5
-		}
 		buildings = {
 			infrastructure = 3
 			industrial_complex = 1
@@ -17,7 +17,7 @@ state={
 	}
 
 	provinces={
-		2330 2355 2797 2822 2940 5737 6227 8811 8837 8863 8888 13576 13577 13649 
+		2797 2822 2940 2964 6227 8837 8863 8888 8936 13576 13577 
 	}
 
 	local_supplies=0.0

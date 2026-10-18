@@ -1,22 +1,22 @@
 state={
 	id=1171
 	name="STATE_1171" # Mu: Old Kauru
-	manpower = 7025474
+	manpower = 3599785
 	state_category = town
 
 	history={
+		victory_points = {
+			5783 1 
+		}
 		owner = MUU
 		add_core_of = MUU
-		victory_points = {
-			8593 2
-		}
 		buildings = {
 			infrastructure = 2
 		}
 	}
 
 	provinces={
-		5894 7698 8547 8570 8593 8619 8647 8673 8699 13629 13631 13684 
+		5783 5809 8168 13599 13655 
 	}
 
 	local_supplies=0.0

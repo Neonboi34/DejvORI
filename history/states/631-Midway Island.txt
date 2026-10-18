@@ -1,22 +1,28 @@
 state={
 	id=631
 	name="STATE_631"
-	manpower = 2159
+	manpower = 5353486
 	state_category = tiny_island
 
 	history={
+		victory_points = {
+			13685 3 
+		}
+		victory_points = {
+			5501 1 
+		}
+		victory_points = {
+			13052 1 
+		}
 		owner = MUU
 		add_core_of = MUU
-		victory_points = {
-			13052 1
-		}
 		buildings = {
 			infrastructure = 2
 		}
 	}
 
 	provinces={
-		13052 
+		5426 5450 5475 5501 8908 8933 8956 13052 13547 13643 13674 13685 
 	}
 
 	local_supplies=0.0

@@ -1,22 +1,25 @@
 state={
 	id=1175
 	name="STATE_1175" # Mu: Nahana
-	manpower = 6894680
+	manpower = 3182456
 	state_category = town
 
 	history={
+		victory_points = {
+			13041 3 
+		}
+		victory_points = {
+			13046 1 
+		}
 		owner = MUU
 		add_core_of = MUU
-		victory_points = {
-			2867 5
-		}
 		buildings = {
 			infrastructure = 2
 		}
 	}
 
 	provinces={
-		2625 2867 2891 2914 3244 8285 8311 8337 13619 13624 13665 
+		1002 2414 2438 7287 13041 13042 13043 13044 13045 13046 
 	}
 
 	local_supplies=0.0

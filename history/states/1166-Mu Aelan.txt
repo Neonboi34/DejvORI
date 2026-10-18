@@ -1,15 +1,18 @@
 state={
 	id=1166
 	name="STATE_1166" # Mu: Aelan
-	manpower = 4638466
+	manpower = 7043755
 	state_category = town
 
 	history={
+		victory_points = {
+			13567 5 
+		}
+		victory_points = {
+			13646 2 
+		}
 		owner = MUU
 		add_core_of = MUU
-		victory_points = {
-			13646 2
-		}
 		buildings = {
 			infrastructure = 3
 			industrial_complex = 1
@@ -17,7 +20,7 @@ state={
 	}
 
 	provinces={
-		2279 5710 8586 8765 13646 
+		1717 2279 5710 8586 13555 13565 13567 13595 13630 13646 
 	}
 
 	local_supplies=0.0
