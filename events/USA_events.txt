@@ -1512,7 +1512,7 @@ news_event = {
 	id = USA_civil_war.22
 	title = USA_civil_war.22.t
 	desc = USA_civil_war.22.d
-	picture = GFX_news_event_generic_rally
+	picture = GFX_news_event_dv_usa_civil_war_22
 	major = yes
 	is_triggered_only = yes
 

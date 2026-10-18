@@ -144,4 +144,28 @@ spriteTypes = {
 		name = "GFX_news_event_dv_union_3" # union.3
 		texturefile = "gfx/event_pictures/news_event_dv_union_3.dds"
 	}
+	spriteType = {
+		name = "GFX_news_event_dv_asia_peace_2" # ASIA_peace.2
+		texturefile = "gfx/event_pictures/news_event_dv_asia_peace_2.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_ukr_respawn_3" # UKR_respawn.3
+		texturefile = "gfx/event_pictures/news_event_dv_ukr_respawn_3.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_dej_collapse_2" # DEJ_collapse.2
+		texturefile = "gfx/event_pictures/news_event_dv_dej_collapse_2.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_dej_events_1" # DEJ_events.1
+		texturefile = "gfx/event_pictures/news_event_dv_dej_events_1.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_usa_civil_war_22" # USA_civil_war.22
+		texturefile = "gfx/event_pictures/news_event_dv_usa_civil_war_22.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_union_1" # union.1
+		texturefile = "gfx/event_pictures/news_event_dv_union_1.dds"
+	}
 }

@@ -311,7 +311,7 @@ news_event = {
 	id = DEJ_events.1
 	title = DEJ_events.1.t
 	desc = DEJ_events.1.d
-	picture = GFX_news_event_generic_parliament
+	picture = GFX_news_event_dv_dej_events_1
 	major = yes
 	is_triggered_only = yes
 

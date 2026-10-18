@@ -54,7 +54,7 @@ news_event = {
 	id = UKR_respawn.3
 	title = UKR_respawn.3.t
 	desc = UKR_respawn.3.d
-	picture = GFX_news_event_generic_handshake
+	picture = GFX_news_event_dv_ukr_respawn_3
 	is_triggered_only = yes
 
 	option = {
