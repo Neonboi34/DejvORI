@@ -152,3 +152,4 @@ set_autonomy = {
 	target = AFG
 	autonomy_state = autonomy_puppet
 }
+give_military_access = AFG # DRA musi przejezdzac przez sowieckie drogi

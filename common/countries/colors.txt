@@ -1509,4 +1509,7 @@ KRO = {
 	color = rgb { 0 80 230 }
 	color_ui = rgb { 0 80 230 }
 }
-
+MJH = {
+	color = rgb { 96 140 70 }
+	color_ui = rgb { 96 140 70 }
+}

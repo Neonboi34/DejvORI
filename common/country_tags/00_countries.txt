@@ -441,3 +441,5 @@ UWS = "countries/UnitedWa.txt"
 BGR = "countries/BelgorodRepublic.txt"
 RMD = "countries/RostovMandate.txt"
 KRO = "countries/CrimeanDistrict.txt"
+# Afganistan: mudzahedini w gorach (wojna z AFG od startu)
+MJH = "countries/Mujahideen.txt"

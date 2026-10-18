@@ -1,0 +1,16 @@
+characters = {
+	MJH_shura_group_chat = {
+		name = MJH_shura_group_chat
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Asia/Portrait_Asia_Generic_warlord1.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = {
+			}
+			expire = "2150.1.1"
+		}
+	}
+}

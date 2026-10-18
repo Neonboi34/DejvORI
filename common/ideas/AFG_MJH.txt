@@ -1,0 +1,30 @@
+ideas = {
+	country = {
+		# mudzahedini: gory, jaskinie i zero zaopatrzenia
+		MJH_graveyard_of_empires = {
+			picture = generic_guerilla_warfare
+			allowed = {
+				original_tag = MJH
+			}
+			modifier = {
+				army_defence_factor = 0.25
+				attrition = -0.25
+				no_supply_grace = 120
+				out_of_supply_factor = -0.4
+				conscription = 0.03
+			}
+		}
+		# DRA: radzieccy doradcy, ale drogi nie sa jej
+		AFG_soviet_advisors = {
+			picture = AFG_turkish_military_mission
+			allowed = {
+				original_tag = AFG
+			}
+			modifier = {
+				army_org_factor = 0.1
+				army_attack_factor = 0.1
+				stability_factor = -0.15
+			}
+		}
+	}
+}

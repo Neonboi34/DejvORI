@@ -1,0 +1,30 @@
+﻿capital = 1005
+
+oob = "MJH_2026"
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+}
+
+set_stability = 0.6
+set_war_support = 0.9
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "2021.8.15"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 80
+	fascism = 15
+	democratic = 5
+}
+
+recruit_character = MJH_shura_group_chat
+
+add_ideas = { MJH_graveyard_of_empires }
