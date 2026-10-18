@@ -1,0 +1,30 @@
+# Mu: panstwo testowe na kontynencie Mu, pozniej podzial na kraje
+capital = 1159
+oob = "MUU_2026"
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.2
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	gw_artillery = 1
+	tech_trucks = 1
+	fuel_silos = 1
+	early_fighter = 1
+}
+set_politics = {
+	ruling_party = neutrality
+	last_election = "2025.1.1"
+	election_frequency = 60
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 10
+	fascism = 5
+	communism = 5
+	neutrality = 80
+}
+recruit_character = MUU_ra_mu

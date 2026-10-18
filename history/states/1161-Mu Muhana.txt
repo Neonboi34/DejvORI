@@ -1,0 +1,28 @@
+state={
+	id=1161
+	name="STATE_1161" # Mu: Muhana
+	manpower = 5094391
+	resources={
+		tungsten=22
+		chromium=26
+	}
+	state_category = rural
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			8910 5
+		}
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 1
+		}
+	}
+
+	provinces={
+		8637 8910 8935 13638 13639 13689 14140 14304 
+	}
+
+	local_supplies=0.0
+}

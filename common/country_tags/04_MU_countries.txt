@@ -1,0 +1,2 @@
+# Mu (kontynent mityczny, panstwo testowe)
+MUU = "countries/Mu.txt"

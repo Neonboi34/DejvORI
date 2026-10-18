@@ -1,0 +1,23 @@
+state={
+	id=948
+	name="STATE_948"
+	manpower = 6600
+	state_category = rural
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			13294 1
+		}
+		buildings = {
+			infrastructure = 1
+		}
+	}
+
+	provinces={
+		13294 
+	}
+
+	local_supplies=0.0
+}

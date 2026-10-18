@@ -1,0 +1,24 @@
+state={
+	id=1175
+	name="STATE_1175" # Mu: Nahana
+	manpower = 6558339
+	state_category = wasteland
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			13943 1
+		}
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 2
+		}
+	}
+
+	provinces={
+		2121 2237 2365 2390 2415 2463 2806 2831 2855 2879 2901 2925 3212 3419 3610 4683 8286 8312 13611 13612 13629 13630 13644 13645 13646 13660 13661 13886 13940 13943 13946 13963 14062 14169 14206 14241 14360 
+	}
+
+	local_supplies=0.0
+}

@@ -1,0 +1,27 @@
+state={
+	id=633
+	name="STATE_633"
+	manpower = 52517
+	state_category = rural
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			13041 3
+		}
+		victory_points = {
+			13046 1
+		}
+		buildings = {
+			infrastructure = 2
+			air_base = 2
+		}
+	}
+
+	provinces={
+		1002 13039 13040 13041 13042 13043 13044 13045 13046 
+	}
+
+	local_supplies=0.0
+}

@@ -1,0 +1,28 @@
+state={
+	id=1186
+	name="STATE_1186" # Mu: Lower Patapura
+	manpower = 6658638
+	resources={
+		aluminium=17
+		oil=15
+	}
+	state_category = pastoral
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			4267 2
+		}
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 2
+		}
+	}
+
+	provinces={
+		4267 4447 5280 5307 5379 5404 5428 5502 5576 5730 5861 13546 13549 13550 13576 13577 13596 13609 13627 13961 13968 13970 13977 13985 13997 14005 
+	}
+
+	local_supplies=0.0
+}

@@ -1,0 +1,26 @@
+state={
+	id=1184
+	name="STATE_1184" # Mu: Tihauru
+	manpower = 6603443
+	state_category = rural
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			14054 5
+		}
+		buildings = {
+			infrastructure = 3
+			8329 = {
+				naval_base = 1
+			}
+		}
+	}
+
+	provinces={
+		5756 5783 5809 5887 5910 5934 7735 8168 8277 8329 13557 13565 13566 13567 13573 13574 14015 14016 14048 14054 14069 14236 14255 14344 
+	}
+
+	local_supplies=0.0
+}

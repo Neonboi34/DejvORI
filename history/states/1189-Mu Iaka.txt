@@ -1,0 +1,28 @@
+state={
+	id=1189
+	name="STATE_1189" # Mu: Iaka
+	manpower = 9801934
+	resources={
+		tungsten=12
+		rubber=11
+	}
+	state_category = town
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			9040 1
+		}
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 1
+		}
+	}
+
+	provinces={
+		6858 7728 7955 8301 8327 8405 9040 13834 13845 13846 13847 13855 13856 14046 14049 14063 14068 14156 14203 14243 14259 14263 14313 14357 
+	}
+
+	local_supplies=0.0
+}

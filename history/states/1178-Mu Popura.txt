@@ -1,0 +1,27 @@
+state={
+	id=1178
+	name="STATE_1178" # Mu: Popura
+	manpower = 8921781
+	resources={
+		aluminium=4
+		steel=5
+	}
+	state_category = rural
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			13757 2
+		}
+		buildings = {
+			infrastructure = 3
+		}
+	}
+
+	provinces={
+		2355 5710 5737 7009 8690 8715 8765 8787 13724 13743 13756 13757 13758 13772 13773 14007 14115 14122 14176 14201 14231 14295 14318 14338 
+	}
+
+	local_supplies=0.0
+}

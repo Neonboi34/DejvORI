@@ -1,0 +1,23 @@
+state={
+	id=1187
+	name="STATE_1187" # Mu: Kurika
+	manpower = 10740334
+	state_category = town
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			13802 1
+		}
+		buildings = {
+			infrastructure = 3
+		}
+	}
+
+	provinces={
+		2866 3243 3445 3637 6018 6616 7739 7966 13789 13790 13802 13803 13804 13819 13820 13832 13833 13953 13955 14029 14051 14252 14330 14355 
+	}
+
+	local_supplies=0.0
+}

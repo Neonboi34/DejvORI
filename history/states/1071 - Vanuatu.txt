@@ -1,0 +1,28 @@
+state={
+	id=1071
+	name="STATE_1071"
+	manpower = 21876
+	resources = {
+	}
+	state_category = rural
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			12120 1
+		}
+		buildings = {
+			infrastructure = 2
+			12120 = {
+				naval_base = 1
+			}
+		}
+	}
+
+	provinces={
+		1237 4247 12120 
+	}
+
+	local_supplies=0.0
+}

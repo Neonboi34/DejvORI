@@ -1,0 +1,30 @@
+state={
+	id=1205
+	name="STATE_1205" # Mu: Old Teka
+	manpower = 5564922
+	resources={
+		rubber=5
+		tungsten=28
+	}
+	state_category = rural
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			14253 2
+		}
+		buildings = {
+			infrastructure = 2
+			13817 = {
+				naval_base = 1
+			}
+		}
+	}
+
+	provinces={
+		6809 8173 8280 9007 13774 13775 13817 13818 14032 14056 14119 14143 14151 14214 14253 
+	}
+
+	local_supplies=0.0
+}

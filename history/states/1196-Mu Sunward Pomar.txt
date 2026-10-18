@@ -1,0 +1,23 @@
+state={
+	id=1196
+	name="STATE_1196" # Mu: Sunward Pomar
+	manpower = 6161884
+	state_category = wasteland
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			6005 1
+		}
+		buildings = {
+			infrastructure = 3
+		}
+	}
+
+	provinces={
+		5402 5527 5551 5575 5601 5677 5755 6005 6065 6660 13560 13570 13586 13593 13975 13976 13987 13991 13993 13996 14000 14022 14024 14031 
+	}
+
+	local_supplies=0.0
+}

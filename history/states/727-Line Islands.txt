@@ -1,0 +1,20 @@
+state={
+	id=727
+	name="STATE_727"
+	manpower = 5367
+	state_category = rural
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		buildings = {
+			infrastructure = 1
+		}
+	}
+
+	provinces={
+		13048 13049 13053 
+	}
+
+	local_supplies=0.0
+}

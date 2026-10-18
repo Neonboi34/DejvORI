@@ -1,0 +1,27 @@
+state={
+	id=1200
+	name="STATE_1200" # Mu: Lamar
+	manpower = 16634665
+	resources={
+		rubber=9
+		aluminium=20
+	}
+	state_category = rural
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			14085 5
+		}
+		buildings = {
+			infrastructure = 3
+		}
+	}
+
+	provinces={
+		7510 8357 8384 8410 8433 8459 8487 8514 8539 8562 8585 8609 8836 13572 13582 13587 13588 13605 13986 14082 14085 14090 14093 14096 14101 14267 14270 14277 14279 14340 14362 
+	}
+
+	local_supplies=0.0
+}

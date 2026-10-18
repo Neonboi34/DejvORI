@@ -1,0 +1,27 @@
+state={
+	id=1198
+	name="STATE_1198" # Mu: Upper Satea
+	manpower = 9644143
+	resources={
+		chromium=17
+	}
+	state_category = town
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			13603 2
+		}
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 2
+		}
+	}
+
+	provinces={
+		5558 5582 6272 6472 8331 8786 8862 8887 13594 13601 13602 13603 13604 13618 13620 13621 13992 14028 14107 14124 14135 14228 14260 14302 14354 
+	}
+
+	local_supplies=0.0
+}

@@ -1,0 +1,24 @@
+state={
+	id=1202
+	name="STATE_1202" # Mu: Vohihana
+	manpower = 2507535
+	state_category = rural
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			8885 1
+		}
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 2
+		}
+	}
+
+	provinces={
+		5426 5475 5501 8885 8908 8956 13553 13554 13978 13984 14225 
+	}
+
+	local_supplies=0.0
+}

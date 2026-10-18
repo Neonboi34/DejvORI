@@ -1,0 +1,23 @@
+state={
+	id=1176
+	name="STATE_1176" # Mu: Aeuru
+	manpower = 12187278
+	state_category = rural
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			13723 2
+		}
+		buildings = {
+			infrastructure = 3
+		}
+	}
+
+	provinces={
+		2306 2330 2405 2429 2453 2478 2552 13704 13723 13742 13896 13905 13907 13908 13911 13919 14173 14180 14181 14182 14185 14191 14320 14321 
+	}
+
+	local_supplies=0.0
+}

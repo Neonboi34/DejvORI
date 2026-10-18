@@ -1,0 +1,23 @@
+state={
+	id=1156
+	name="STATE_1156" # Mu: Paianui
+	manpower = 7693263
+	state_category = rural
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			13669 2
+		}
+		buildings = {
+			infrastructure = 3
+		}
+	}
+
+	provinces={
+		2747 2819 2842 3638 5534 5659 8764 13649 13650 13668 13669 13670 13688 13931 13933 13936 13954 13956 14057 14202 14226 14292 14294 14335 
+	}
+
+	local_supplies=0.0
+}

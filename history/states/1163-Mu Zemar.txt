@@ -1,0 +1,23 @@
+state={
+	id=1163
+	name="STATE_1163" # Mu: Zemar
+	manpower = 11102765
+	state_category = rural
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			14128 5
+		}
+		buildings = {
+			infrastructure = 2
+		}
+	}
+
+	provinces={
+		5894 5917 8619 8647 8724 8794 8820 8846 13711 13712 13732 13760 14019 14099 14105 14110 14116 14128 14131 14233 14237 14281 14297 14300 
+	}
+
+	local_supplies=0.0
+}

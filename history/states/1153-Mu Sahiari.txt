@@ -1,0 +1,28 @@
+state={
+	id=1153
+	name="STATE_1153" # Mu: Sahiari
+	manpower = 9705355
+	resources={
+		chromium=28
+		tungsten=24
+	}
+	state_category = pastoral
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			8416 3
+		}
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+		}
+	}
+
+	provinces={
+		1040 1711 8416 8737 8980 9027 9081 13812 13813 13825 13826 13827 13838 13839 13840 13851 13852 13858 13871 14080 14117 14154 14161 14265 14288 14311 14349 
+	}
+
+	local_supplies=0.0
+}

@@ -1,0 +1,27 @@
+state={
+	id=1181
+	name="STATE_1181" # Mu: Nekemea
+	manpower = 12537972
+	resources={
+		steel=28
+		aluminium=12
+	}
+	state_category = pastoral
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			8911 1
+		}
+		buildings = {
+			infrastructure = 3
+		}
+	}
+
+	provinces={
+		6227 6425 8741 8811 8888 8911 8936 8959 8984 13706 13725 13726 14014 14026 14136 14139 14141 14147 14211 14238 14239 14244 14290 14296 14303 14307 14310 14333 
+	}
+
+	local_supplies=0.0
+}

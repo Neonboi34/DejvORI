@@ -1,0 +1,31 @@
+state={
+	id=1204
+	name="STATE_1204" # Mu: Pahana
+	manpower = 13419087
+	resources={
+		aluminium=25
+		rubber=20
+	}
+	state_category = rural
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			13800 2
+		}
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 2
+			8540 = {
+				naval_base = 1
+			}
+		}
+	}
+
+	provinces={
+		7234 8515 8540 8563 8586 8638 8664 13788 13799 13800 13801 13815 13816 13831 14037 14060 14091 14094 14097 14108 14113 14275 14284 14351 
+	}
+
+	local_supplies=0.0
+}

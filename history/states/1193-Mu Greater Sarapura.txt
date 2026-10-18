@@ -1,0 +1,26 @@
+state={
+	id=1193
+	name="STATE_1193" # Mu: Greater Sarapura
+	manpower = 6088916
+	resources={
+		oil=5
+	}
+	state_category = pastoral
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			8471 1
+		}
+		buildings = {
+			infrastructure = 2
+		}
+	}
+
+	provinces={
+		5332 5355 5965 6019 7928 8395 8420 8444 8471 8498 8524 13597 13598 13633 13634 13647 13664 13962 14020 14078 14087 14221 14222 14262 14269 14272 14334 
+	}
+
+	local_supplies=0.0
+}

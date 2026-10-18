@@ -1,0 +1,102 @@
+division_template = {
+	name = "Sun Guard"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = {
+		name = "1. Sun Guard"
+		location = 13703
+		division_template = "Sun Guard"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "2. Sun Guard"
+		location = 14085
+		division_template = "Sun Guard"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "3. Sun Guard"
+		location = 2869
+		division_template = "Sun Guard"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "4. Sun Guard"
+		location = 13982
+		division_template = "Sun Guard"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "5. Sun Guard"
+		location = 13735
+		division_template = "Sun Guard"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "6. Sun Guard"
+		location = 2289
+		division_template = "Sun Guard"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "7. Sun Guard"
+		location = 2941
+		division_template = "Sun Guard"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "8. Sun Guard"
+		location = 13895
+		division_template = "Sun Guard"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "9. Sun Guard"
+		location = 13800
+		division_template = "Sun Guard"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "10. Sun Guard"
+		location = 5678
+		division_template = "Sun Guard"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "11. Sun Guard"
+		location = 8470
+		division_template = "Sun Guard"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1
+	}
+	division = {
+		name = "12. Sun Guard"
+		location = 8911
+		division_template = "Sun Guard"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1
+	}
+}

@@ -1,0 +1,15 @@
+# Mu: panstwo testowe, przywodca tymczasowy
+characters = {
+	MUU_ra_mu = {
+		name = MUU_ra_mu
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_asia_male_03
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+}

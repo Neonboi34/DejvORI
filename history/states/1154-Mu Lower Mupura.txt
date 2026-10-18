@@ -1,0 +1,27 @@
+state={
+	id=1154
+	name="STATE_1154" # Mu: Lower Mupura
+	manpower = 4088277
+	resources={
+		oil=28
+	}
+	state_category = rural
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			14074 2
+		}
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+		}
+	}
+
+	provinces={
+		835 1260 1487 8364 13766 13767 13876 13877 13878 13879 14074 14165 
+	}
+
+	local_supplies=0.0
+}

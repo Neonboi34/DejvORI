@@ -1,0 +1,26 @@
+state={
+	id=1201
+	name="STATE_1201" # Mu: Tasapura
+	manpower = 6097827
+	resources={
+		oil=4
+	}
+	state_category = wasteland
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			5897 5
+		}
+		buildings = {
+			infrastructure = 2
+		}
+	}
+
+	provinces={
+		5820 5847 5897 5920 5944 5968 5991 6031 6228 6239 6427 6438 6628 7740 8933 13551 13552 13558 13559 13568 13569 13578 13579 13585 13591 
+	}
+
+	local_supplies=0.0
+}

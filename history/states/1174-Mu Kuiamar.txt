@@ -1,0 +1,26 @@
+state={
+	id=1174
+	name="STATE_1174" # Mu: Kuiamar
+	manpower = 4489975
+	resources={
+		tungsten=12
+	}
+	state_category = rural
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			13891 1
+		}
+		buildings = {
+			infrastructure = 2
+		}
+	}
+
+	provinces={
+		2145 2279 13771 13787 13797 13798 13888 13891 14098 14102 14179 14280 
+	}
+
+	local_supplies=0.0
+}

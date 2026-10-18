@@ -1,0 +1,23 @@
+state={
+	id=1164
+	name="STATE_1164" # Mu: Ramotea
+	manpower = 10124777
+	state_category = town
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			2414 5
+		}
+		buildings = {
+			infrastructure = 2
+		}
+	}
+
+	provinces={
+		2414 2438 2462 5941 7287 8342 8369 8673 8699 8750 8773 13680 13681 13682 13683 13697 13713 14067 14158 14183 14258 14287 14293 14322 14361 
+	}
+
+	local_supplies=0.0
+}

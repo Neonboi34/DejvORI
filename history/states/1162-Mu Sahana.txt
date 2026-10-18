@@ -1,0 +1,31 @@
+state={
+	id=1162
+	name="STATE_1162" # Mu: Sahana
+	manpower = 4614602
+	resources={
+		steel=6
+		tungsten=26
+	}
+	state_category = pastoral
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			13918 3
+		}
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 1
+			13615 = {
+				naval_base = 1
+			}
+		}
+	}
+
+	provinces={
+		2364 2389 2535 2949 2974 3014 6617 7062 7515 13613 13614 13615 13631 13632 13662 13663 13900 13903 13918 13952 14030 14043 14209 14213 14248 14317 14332 
+	}
+
+	local_supplies=0.0
+}
