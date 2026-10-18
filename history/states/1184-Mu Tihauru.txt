@@ -1,22 +1,23 @@
 state={
 	id=1184
 	name="STATE_1184" # Mu: Tihauru
-	manpower = 7678927
-	state_category = pastoral
+	manpower = 7122663
+	state_category = rural
 
 	history={
 		owner = MUU
 		add_core_of = MUU
 		victory_points = {
-			5627 5
+			5385 3
 		}
 		buildings = {
 			infrastructure = 3
+			industrial_complex = 1
 		}
 	}
 
 	provinces={
-		5339 5551 5575 5582 5601 5627 5677 5703 5729 5755 5781 5807 5982 6660 13621 
+		2941 5385 5678 5704 5730 5835 5861 8981 13599 13640 
 	}
 
 	local_supplies=0.0

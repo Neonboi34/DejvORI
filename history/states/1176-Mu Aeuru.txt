@@ -1,23 +1,23 @@
 state={
 	id=1176
 	name="STATE_1176" # Mu: Aeuru
-	manpower = 6334595
-	state_category = wasteland
+	manpower = 6418095
+	state_category = town
 
 	history={
 		owner = MUU
 		add_core_of = MUU
 		victory_points = {
-			8277 2
+			6660 2
 		}
 		buildings = {
-			infrastructure = 2
+			infrastructure = 3
 			industrial_complex = 1
 		}
 	}
 
 	provinces={
-		4447 5783 5809 5887 5910 5934 6849 7730 8168 8277 8329 13587 13623 13637 13645 13696 13706 
+		5558 5601 5755 5781 6065 6272 6472 6660 13609 13660 
 	}
 
 	local_supplies=0.0

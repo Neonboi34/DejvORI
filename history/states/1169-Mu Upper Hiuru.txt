@@ -1,22 +1,23 @@
 state={
 	id=1169
 	name="STATE_1169" # Mu: Upper Hiuru
-	manpower = 3410356
-	state_category = pastoral
+	manpower = 8725450
+	state_category = town
 
 	history={
 		owner = MUU
 		add_core_of = MUU
 		victory_points = {
-			2512 2
+			13650 3
 		}
 		buildings = {
-			infrastructure = 3
+			infrastructure = 2
+			industrial_complex = 1
 		}
 	}
 
 	provinces={
-		2438 2462 2487 2512 5988 6427 6628 7287 7473 7928 8146 13555 
+		2438 2487 2974 3014 6617 7287 7515 7928 13548 13579 13581 13606 13607 13615 13650 13658 13659 13663 13679 
 	}
 
 	local_supplies=0.0

@@ -1,23 +1,22 @@
 state={
 	id=1181
 	name="STATE_1181" # Mu: Nekemea
-	manpower = 3991342
+	manpower = 5507073
 	state_category = pastoral
 
 	history={
 		owner = MUU
 		add_core_of = MUU
 		victory_points = {
-			13574 2
+			7234 5
 		}
 		buildings = {
-			infrastructure = 2
-			industrial_complex = 1
+			infrastructure = 3
 		}
 	}
 
 	provinces={
-		2893 3252 3647 5357 5379 5434 5757 5784 5815 13574 13580 13608 13609 13615 13699 
+		7234 8515 8741 9007 13556 13642 
 	}
 
 	local_supplies=0.0

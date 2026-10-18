@@ -1,14 +1,14 @@
 state={
 	id=1156
 	name="STATE_1156" # Mu: Lavonui
-	manpower = 8292608
-	state_category = town
+	manpower = 5049840
+	state_category = large_town
 
 	history={
 		owner = MUU
 		add_core_of = MUU
 		victory_points = {
-			8637 1
+			3445 1
 		}
 		buildings = {
 			infrastructure = 2
@@ -16,7 +16,7 @@ state={
 	}
 
 	provinces={
-		2504 2651 8562 8637 8689 8910 8935 8958 13658 13663 13666 13669 13688 
+		3445 6018 6809 7286 7514 8327 13557 13583 
 	}
 
 	local_supplies=0.0

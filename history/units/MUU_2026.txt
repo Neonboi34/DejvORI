@@ -17,84 +17,84 @@ division_template = {
 units = {
 	division = {
 		name = "1. Sun Guard"
-		location = 2819
+		location = 8910
 		division_template = "Sun Guard"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
 	}
 	division = {
 		name = "2. Sun Guard"
-		location = 2916
+		location = 8910
 		division_template = "Sun Guard"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
 	}
 	division = {
 		name = "3. Sun Guard"
-		location = 13604
+		location = 8910
 		division_template = "Sun Guard"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
 	}
 	division = {
 		name = "4. Sun Guard"
-		location = 13588
+		location = 8910
 		division_template = "Sun Guard"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
 	}
 	division = {
 		name = "5. Sun Guard"
-		location = 8606
+		location = 8910
 		division_template = "Sun Guard"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
 	}
 	division = {
 		name = "6. Sun Guard"
-		location = 5608
+		location = 8910
 		division_template = "Sun Guard"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
 	}
 	division = {
 		name = "7. Sun Guard"
-		location = 7686
+		location = 6031
 		division_template = "Sun Guard"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
 	}
 	division = {
 		name = "8. Sun Guard"
-		location = 3445
+		location = 4713
 		division_template = "Sun Guard"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
 	}
 	division = {
 		name = "9. Sun Guard"
-		location = 13675
+		location = 8455
 		division_template = "Sun Guard"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
 	}
 	division = {
 		name = "10. Sun Guard"
-		location = 8836
+		location = 13681
 		division_template = "Sun Guard"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
 	}
 	division = {
 		name = "11. Sun Guard"
-		location = 2330
+		location = 8837
 		division_template = "Sun Guard"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1
 	}
 	division = {
 		name = "12. Sun Guard"
-		location = 8359
+		location = 5476
 		division_template = "Sun Guard"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1

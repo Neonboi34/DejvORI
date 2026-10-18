@@ -1,14 +1,14 @@
 state={
-	id=1154
-	name="STATE_1154" # Mu: Hiranyapura
-	manpower = 20060721
+	id=1155
+	name="STATE_1155" # Mu: Hiranyapura
+	manpower = 10533086
 	state_category = megalopolis
 
 	history={
 		owner = MUU
 		add_core_of = MUU
 		victory_points = {
-			2819 25
+			8910 25
 		}
 		buildings = {
 			infrastructure = 4
@@ -19,7 +19,7 @@ state={
 	}
 
 	provinces={
-		2747 2770 2794 2819 2842 5254 5534 5659 8714 8740 8810 8862 9087 13569 13682 13684 
+		264 2306 2504 2552 8609 8637 8663 8910 8958 8983 9006 9030 13595 13633 13638 13672 
 	}
 
 	local_supplies=0.0

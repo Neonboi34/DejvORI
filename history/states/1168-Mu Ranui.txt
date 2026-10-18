@@ -1,22 +1,23 @@
 state={
 	id=1168
 	name="STATE_1168" # Mu: Ranui
-	manpower = 7395188
+	manpower = 6380584
 	state_category = pastoral
 
 	history={
 		owner = MUU
 		add_core_of = MUU
 		victory_points = {
-			13685 1
+			2990 1
 		}
 		buildings = {
-			infrastructure = 2
+			infrastructure = 3
+			industrial_complex = 1
 		}
 	}
 
 	provinces={
-		5763 8470 8497 8593 8966 8990 13653 13685 
+		2916 2990 3647 5789 5810 5893 13553 13602 13651 
 	}
 
 	local_supplies=0.0

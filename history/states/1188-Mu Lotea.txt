@@ -1,23 +1,22 @@
 state={
 	id=1188
 	name="STATE_1188" # Mu: Lotea
-	manpower = 2108362
-	state_category = wasteland
+	manpower = 5554802
+	state_category = town
 
 	history={
 		owner = MUU
 		add_core_of = MUU
 		victory_points = {
-			8885 2
+			13678 5
 		}
 		buildings = {
-			infrastructure = 2
-			industrial_complex = 1
+			infrastructure = 3
 		}
 	}
 
 	provinces={
-		5475 5501 5527 8885 8908 8956 13605 13681 
+		5731 5862 5911 5916 5983 7739 13604 13610 13657 13678 
 	}
 
 	local_supplies=0.0

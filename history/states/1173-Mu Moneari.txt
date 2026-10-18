@@ -1,22 +1,23 @@
 state={
 	id=1173
 	name="STATE_1173" # Mu: Moneari
-	manpower = 16433756
+	manpower = 4845888
 	state_category = town
 
 	history={
 		owner = MUU
 		add_core_of = MUU
 		victory_points = {
-			13675 1
+			13625 2
 		}
 		buildings = {
-			infrastructure = 2
+			infrastructure = 3
+			industrial_complex = 1
 		}
 	}
 
 	provinces={
-		6227 6425 7009 8563 8690 8715 8741 8811 8837 8863 8911 13570 13618 13672 13675 
+		2365 2415 2901 8312 13566 13569 13625 13645 13667 
 	}
 
 	local_supplies=0.0

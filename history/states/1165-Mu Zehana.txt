@@ -1,22 +1,23 @@
 state={
 	id=1165
 	name="STATE_1165" # Mu: Zehana
-	manpower = 7580916
-	state_category = rural
+	manpower = 6978413
+	state_category = large_town
 
 	history={
 		owner = MUU
 		add_core_of = MUU
 		victory_points = {
-			2879 2
+			13662 1
 		}
 		buildings = {
 			infrastructure = 3
+			industrial_complex = 1
 		}
 	}
 
 	provinces={
-		2121 2237 2365 2390 2415 2463 2806 2831 2855 2879 2901 2925 3419 4683 8312 13544 13550 13576 13640 
+		6425 7009 8715 8911 13612 13634 13662 
 	}
 
 	local_supplies=0.0

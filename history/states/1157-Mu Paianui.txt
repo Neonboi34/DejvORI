@@ -1,23 +1,22 @@
 state={
 	id=1157
 	name="STATE_1157" # Mu: Paianui
-	manpower = 16830916
+	manpower = 6268143
 	state_category = town
 
 	history={
 		owner = MUU
 		add_core_of = MUU
 		victory_points = {
-			3445 2
+			7061 2
 		}
 		buildings = {
-			infrastructure = 3
-			industrial_complex = 1
+			infrastructure = 2
 		}
 	}
 
 	provinces={
-		2866 3445 6018 6616 6809 7514 7739 7966 8173 8842 13572 13582 13584 13622 13633 13676 
+		6276 6475 6858 7061 8275 8301 8842 13611 13613 13622 13661 
 	}
 
 	local_supplies=0.0

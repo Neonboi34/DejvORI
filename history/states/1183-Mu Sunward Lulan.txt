@@ -1,23 +1,23 @@
 state={
 	id=1183
 	name="STATE_1183" # Mu: Sunward Lulan
-	manpower = 14103834
+	manpower = 11275024
 	state_category = town
 
 	history={
 		owner = MUU
 		add_core_of = MUU
 		victory_points = {
-			13625 1
+			13681 2
 		}
 		buildings = {
-			infrastructure = 3
+			infrastructure = 2
 			industrial_complex = 1
 		}
 	}
 
 	provinces={
-		3243 3637 7234 8280 8515 8540 8959 9007 13625 13636 13638 13655 13660 13664 13701 13705 13707 13715 
+		4447 4894 5783 5809 5887 5910 5934 6849 7730 8168 8277 8279 8329 13589 13620 13626 13664 13666 13681 
 	}
 
 	local_supplies=0.0
