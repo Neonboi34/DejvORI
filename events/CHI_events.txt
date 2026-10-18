@@ -111,7 +111,7 @@ news_event = {
 	id = BRM_cw.1
 	title = BRM_cw.1.t
 	desc = BRM_cw.1.d
-	picture = GFX_report_event_burma_road
+	picture = GFX_news_event_dv_brm_cw_1
 	major = yes
 	is_triggered_only = yes
 
@@ -125,7 +125,7 @@ news_event = {
 	id = BRM_cw.2
 	title = BRM_cw.2.t
 	desc = BRM_cw.2.d
-	picture = GFX_news_event_generic_sign_treaty1
+	picture = GFX_news_event_dv_brm_cw_2
 	major = yes
 	is_triggered_only = yes
 
@@ -139,7 +139,7 @@ news_event = {
 	id = BRM_cw.3
 	title = BRM_cw.3.t
 	desc = BRM_cw.3.d
-	picture = GFX_news_event_generic_riot
+	picture = GFX_news_event_dv_brm_cw_3
 	major = yes
 	is_triggered_only = yes
 
@@ -153,7 +153,7 @@ news_event = {
 	id = BRM_cw.4
 	title = BRM_cw.4.t
 	desc = BRM_cw.4.d
-	picture = GFX_report_event_chinese_soldiers_running
+	picture = GFX_news_event_dv_brm_cw_4
 	major = yes
 	is_triggered_only = yes
 
@@ -336,7 +336,7 @@ news_event = {
 	id = ASIA_schizo.11
 	title = ASIA_schizo.11.t
 	desc = ASIA_schizo.11.d
-	picture = GFX_news_event_japanese_parade
+	picture = GFX_news_event_dv_asia_schizo_11
 	major = yes
 	is_triggered_only = yes
 
@@ -349,7 +349,7 @@ news_event = {
 	id = ASIA_schizo.12
 	title = ASIA_schizo.12.t
 	desc = ASIA_schizo.12.d
-	picture = GFX_news_event_chinese_soldiers_mountain
+	picture = GFX_news_event_dv_asia_schizo_12
 	major = yes
 	is_triggered_only = yes
 
@@ -362,7 +362,7 @@ news_event = {
 	id = ASIA_schizo.13
 	title = ASIA_schizo.13.t
 	desc = ASIA_schizo.13.d
-	picture = GFX_news_event_india_protests
+	picture = GFX_news_event_dv_asia_schizo_13
 	major = yes
 	is_triggered_only = yes
 
@@ -375,7 +375,7 @@ news_event = {
 	id = ASIA_schizo.14
 	title = ASIA_schizo.14.t
 	desc = ASIA_schizo.14.d
-	picture = GFX_news_event_generic_sign_treaty2
+	picture = GFX_news_event_dv_asia_schizo_14
 	major = yes
 	is_triggered_only = yes
 
@@ -388,7 +388,7 @@ news_event = {
 	id = ASIA_schizo.15
 	title = ASIA_schizo.15.t
 	desc = ASIA_schizo.15.d
-	picture = GFX_news_event_japanese_army_parade
+	picture = GFX_news_event_dv_asia_schizo_15
 	major = yes
 	is_triggered_only = yes
 

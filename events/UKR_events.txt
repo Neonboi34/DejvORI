@@ -74,7 +74,7 @@ news_event = {
 	id = UKR.10
 	title = UKR.10.t
 	desc = UKR.10.d
-	picture = GFX_news_event_spr_francoist_civil_war_victory
+	picture = GFX_news_event_dv_ukr_10
 	major = yes
 	is_triggered_only = yes
 

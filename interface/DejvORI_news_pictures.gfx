@@ -1,0 +1,147 @@
+spriteTypes = {
+	# obrazki news eventów DejvORI (zdjęcia z Wikimedia Commons, źródła w ibuki modding\obrazy od Ibuki)
+	spriteType = {
+		name = "GFX_news_event_dv_asia_peace_1" # ASIA_peace.1
+		texturefile = "gfx/event_pictures/news_event_dv_asia_peace_1.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_asia_schizo_11" # ASIA_schizo.11
+		texturefile = "gfx/event_pictures/news_event_dv_asia_schizo_11.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_asia_schizo_12" # ASIA_schizo.12
+		texturefile = "gfx/event_pictures/news_event_dv_asia_schizo_12.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_asia_schizo_13" # ASIA_schizo.13
+		texturefile = "gfx/event_pictures/news_event_dv_asia_schizo_13.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_asia_schizo_14" # ASIA_schizo.14
+		texturefile = "gfx/event_pictures/news_event_dv_asia_schizo_14.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_asia_schizo_15" # ASIA_schizo.15
+		texturefile = "gfx/event_pictures/news_event_dv_asia_schizo_15.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_brm_cw_1" # BRM_cw.1
+		texturefile = "gfx/event_pictures/news_event_dv_brm_cw_1.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_brm_cw_2" # BRM_cw.2
+		texturefile = "gfx/event_pictures/news_event_dv_brm_cw_2.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_brm_cw_3" # BRM_cw.3
+		texturefile = "gfx/event_pictures/news_event_dv_brm_cw_3.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_brm_cw_4" # BRM_cw.4
+		texturefile = "gfx/event_pictures/news_event_dv_brm_cw_4.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_bls_indep_1" # BLS_indep.1
+		texturefile = "gfx/event_pictures/news_event_dv_bls_indep_1.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_bls_occ_4" # BLS_occ.4
+		texturefile = "gfx/event_pictures/news_event_dv_bls_occ_4.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_cbe_news_1" # CBE_news.1
+		texturefile = "gfx/event_pictures/news_event_dv_cbe_news_1.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_cbe_news_2" # CBE_news.2
+		texturefile = "gfx/event_pictures/news_event_dv_cbe_news_2.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_cbe_news_3" # CBE_news.3
+		texturefile = "gfx/event_pictures/news_event_dv_cbe_news_3.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_cbe_news_4" # CBE_news.4
+		texturefile = "gfx/event_pictures/news_event_dv_cbe_news_4.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_cbe_news_5" # CBE_news.5
+		texturefile = "gfx/event_pictures/news_event_dv_cbe_news_5.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_cbe_news_6" # CBE_news.6
+		texturefile = "gfx/event_pictures/news_event_dv_cbe_news_6.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_cbe_news_7" # CBE_news.7
+		texturefile = "gfx/event_pictures/news_event_dv_cbe_news_7.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_ukr_10" # UKR.10
+		texturefile = "gfx/event_pictures/news_event_dv_ukr_10.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_ukr_respawn_4" # UKR_respawn.4
+		texturefile = "gfx/event_pictures/news_event_dv_ukr_respawn_4.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_ukr_sov_10" # UKR_sov.10
+		texturefile = "gfx/event_pictures/news_event_dv_ukr_sov_10.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_dej_events_2" # DEJ_events.2
+		texturefile = "gfx/event_pictures/news_event_dv_dej_events_2.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_dej_miasto_1" # DEJ_miasto.1
+		texturefile = "gfx/event_pictures/news_event_dv_dej_miasto_1.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_dej_miasto_2" # DEJ_miasto.2
+		texturefile = "gfx/event_pictures/news_event_dv_dej_miasto_2.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_dej_prawda_3" # DEJ_prawda.3
+		texturefile = "gfx/event_pictures/news_event_dv_dej_prawda_3.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_ori_elections_6" # ORI_elections.6
+		texturefile = "gfx/event_pictures/news_event_dv_ori_elections_6.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_ori_miasto_1" # ORI_miasto.1
+		texturefile = "gfx/event_pictures/news_event_dv_ori_miasto_1.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_ori_miasto_2" # ORI_miasto.2
+		texturefile = "gfx/event_pictures/news_event_dv_ori_miasto_2.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_ori_miasto_3" # ORI_miasto.3
+		texturefile = "gfx/event_pictures/news_event_dv_ori_miasto_3.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_usa_civil_war_16" # USA_civil_war.16
+		texturefile = "gfx/event_pictures/news_event_dv_usa_civil_war_16.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_usa_civil_war_18" # USA_civil_war.18
+		texturefile = "gfx/event_pictures/news_event_dv_usa_civil_war_18.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_usa_civil_war_21" # USA_civil_war.21
+		texturefile = "gfx/event_pictures/news_event_dv_usa_civil_war_21.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_usw_2" # USW.2
+		texturefile = "gfx/event_pictures/news_event_dv_usw_2.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_usw_3" # USW.3
+		texturefile = "gfx/event_pictures/news_event_dv_usw_3.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_union_3" # union.3
+		texturefile = "gfx/event_pictures/news_event_dv_union_3.dds"
+	}
+}

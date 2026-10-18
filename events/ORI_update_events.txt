@@ -946,7 +946,7 @@ news_event = {
 	id = BLS_indep.1
 	title = BLS_indep.1.t
 	desc = BLS_indep.1.d
-	picture = GFX_news_event_generic_parliament
+	picture = GFX_news_event_dv_bls_indep_1
 	is_triggered_only = yes
 	major = yes
 

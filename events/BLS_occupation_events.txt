@@ -70,7 +70,7 @@ news_event = {
 	id = BLS_occ.4
 	title = BLS_occ.4.t
 	desc = BLS_occ.4.d
-	picture = GFX_news_event_generic_rally
+	picture = GFX_news_event_dv_bls_occ_4
 	is_triggered_only = yes
 	major = yes
 

@@ -11,7 +11,7 @@ news_event = {
 	id = ORI_miasto.1
 	title = ORI_miasto.1.t
 	desc = ORI_miasto.1.d
-	picture = GFX_news_event_battle_for_the_bosporus
+	picture = GFX_news_event_dv_ori_miasto_1
 	major = yes
 	is_triggered_only = yes
 
@@ -25,7 +25,7 @@ news_event = {
 	id = ORI_miasto.2
 	title = ORI_miasto.2.t
 	desc = ORI_miasto.2.d
-	picture = GFX_news_event_generic_shanghai_clash
+	picture = GFX_news_event_dv_ori_miasto_2
 	major = yes
 	is_triggered_only = yes
 
@@ -39,7 +39,7 @@ news_event = {
 	id = ORI_miasto.3
 	title = ORI_miasto.3.t
 	desc = ORI_miasto.3.d
-	picture = GFX_news_event_the_megali_idea_fails
+	picture = GFX_news_event_dv_ori_miasto_3
 	major = yes
 	is_triggered_only = yes
 
@@ -260,7 +260,7 @@ news_event = {
 	id = ORI_elections.6
 	title = ORI_elections.6.t
 	desc = ORI_elections.6.d
-	picture = GFX_news_event_generic_parliament
+	picture = GFX_news_event_dv_ori_elections_6
 	is_triggered_only = yes
 
 	option = {

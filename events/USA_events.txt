@@ -1401,7 +1401,7 @@ news_event = {
 		text = USA_civil_war.16.d_west
 		trigger = { FROM = { is_NE_west_warlord = yes } }
 	}
-	picture = GFX_news_event_generic_army
+	picture = GFX_news_event_dv_usa_civil_war_16
 	is_triggered_only = yes
 
 	option = {
@@ -1440,7 +1440,7 @@ news_event = {
 	id = USA_civil_war.18
 	title = USA_civil_war.18.t
 	desc = USA_civil_war.18.d
-	picture = GFX_news_event_generic_rally
+	picture = GFX_news_event_dv_usa_civil_war_18
 	major = yes
 	is_triggered_only = yes
 
@@ -1491,7 +1491,7 @@ news_event = {
 	id = USA_civil_war.21
 	title = USA_civil_war.21.t
 	desc = USA_civil_war.21.d
-	picture = GFX_news_event_generic_army
+	picture = GFX_news_event_dv_usa_civil_war_21
 	major = yes
 	is_triggered_only = yes
 

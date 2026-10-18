@@ -255,7 +255,7 @@ news_event = {
 	id = DEJ_miasto.1
 	title = DEJ_miasto.1.t
 	desc = DEJ_miasto.1.d
-	picture = GFX_news_event_ast_army
+	picture = GFX_news_event_dv_dej_miasto_1
 	major = yes
 	is_triggered_only = yes
 
@@ -269,7 +269,7 @@ news_event = {
 	id = DEJ_miasto.2
 	title = DEJ_miasto.2.t
 	desc = DEJ_miasto.2.d
-	picture = GFX_news_event_ITA_civil_war
+	picture = GFX_news_event_dv_dej_miasto_2
 	major = yes
 	is_triggered_only = yes
 
@@ -336,7 +336,7 @@ news_event = {
 	id = DEJ_events.2
 	title = DEJ_events.2.t
 	desc = DEJ_events.2.d
-	picture = GFX_report_event_generic_handshake
+	picture = GFX_news_event_dv_dej_events_2
 	major = yes
 	is_triggered_only = yes
 	fire_only_once = yes
