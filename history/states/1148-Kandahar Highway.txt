@@ -5,7 +5,7 @@ state={
 	state_category = pastoral
 
 	history={
-		owner = SOV
+		owner = CHW
 		add_core_of = AFG
 		buildings = {
 			infrastructure = 3

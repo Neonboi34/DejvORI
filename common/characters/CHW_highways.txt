@@ -1,0 +1,16 @@
+characters = {
+	CHW_deputy_commissar = {
+		name = CHW_deputy_commissar
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Europe/Portrait_Europe_Generic_2.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = {
+			}
+			expire = "2150.1.1"
+		}
+	}
+}

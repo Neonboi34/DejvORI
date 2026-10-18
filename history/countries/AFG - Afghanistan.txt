@@ -432,7 +432,7 @@ IF = {
 	}
 }
 
-# DejvORI: DRA jako marionetka SOV (set_autonomy w historii SOV), wojna z mudzahedinami od startu.
+# DejvORI: DRA (niezalezna, drogi trzyma CHW), wojna z mudzahedinami od startu.
 # AFG atakuje, nie MJH, zeby SOV (i jego marionetki, np. UKS) nie zostaly wciagniete do wojny.
 add_ideas = { AFG_soviet_advisors }
 declare_war_on = { target = MJH type = annex_everything }

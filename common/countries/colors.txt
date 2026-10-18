@@ -1513,3 +1513,7 @@ MJH = {
 	color = rgb { 96 140 70 }
 	color_ui = rgb { 96 140 70 }
 }
+CHW = {
+	color = rgb { 249 255 138 }
+	color_ui = rgb { 163 17 31 }
+}

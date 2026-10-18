@@ -1,22 +1,23 @@
-# Afganistan: mudzahedini kontroluja gory (stany zostaja AFG, tylko kontrola)
-on_actions = {
-	on_startup = {
-		effect = {
-			if = {
-				limit = {
-					country_exists = MJH
-					MJH = { has_war_with = AFG }
-				}
-				MJH = {
-					set_province_controller = 13471 # Panjshir
-					set_province_controller = 7984 # Bamyan
-					set_province_controller = 1995 # Hazarajat
-					set_province_controller = 12788 # Ghor
-					set_province_controller = 10789 # Uruzgan
-					set_province_controller = 13484 # Kunar
-					set_province_controller = 8090 # Zabul
-				}
-			}
-		}
-	}
-}
+# wylaczone: kontrola MJH jest teraz w history/states (widac ja w lobby)
+## Afganistan: mudzahedini kontroluja gory (stany zostaja AFG, tylko kontrola)
+#on_actions = {
+#	on_startup = {
+#		effect = {
+#			if = {
+#				limit = {
+#					country_exists = MJH
+#					MJH = { has_war_with = AFG }
+#				}
+#				MJH = {
+#					set_province_controller = 13471 # Panjshir
+#					set_province_controller = 7984 # Bamyan
+#					set_province_controller = 1995 # Hazarajat
+#					set_province_controller = 12788 # Ghor
+#					set_province_controller = 10789 # Uruzgan
+#					set_province_controller = 13484 # Kunar
+#					set_province_controller = 8090 # Zabul
+#				}
+#			}
+#		}
+#	}
+#}

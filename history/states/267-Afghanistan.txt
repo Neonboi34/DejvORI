@@ -14,6 +14,10 @@ state={
 	}
 	history={
 		owner = AFG
+		MJH = { # mudzahedini w gorach
+			set_province_controller = 13471
+			set_province_controller = 7984
+		}
 		buildings = {
 			infrastructure = 1
 			arms_factory = 1

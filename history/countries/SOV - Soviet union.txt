@@ -147,9 +147,14 @@ add_ideas = {
 	CBE_unpatched_kernel_1
 }
 
-# Afganistan: marionetka, SOV trzyma autostrady (stany 1145-1151)
+# Afganistan: autostrady (stany 1145-1151) trzyma marionetka CHW
+# wylaczone na prosbe autora: AFG nie jest juz marionetka SOV
+#set_autonomy = {
+#	target = AFG
+#	autonomy_state = autonomy_puppet
+#}
+#give_military_access = AFG # DRA musi przejezdzac przez sowieckie drogi
 set_autonomy = {
-	target = AFG
+	target = CHW
 	autonomy_state = autonomy_puppet
 }
-give_military_access = AFG # DRA musi przejezdzac przez sowieckie drogi
