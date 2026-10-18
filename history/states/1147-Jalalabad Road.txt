@@ -1,0 +1,19 @@
+state={
+	id=1147
+	name="STATE_1147" # Jalalabad Road
+	manpower = 330907
+	state_category = pastoral
+
+	history={
+		owner = SOV
+		add_core_of = AFG
+		buildings = {
+			infrastructure = 3
+		}
+	}
+
+	provinces={
+		13464 13482 13483 
+	}
+	local_supplies=0.0
+}

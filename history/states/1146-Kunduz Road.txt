@@ -1,0 +1,19 @@
+state={
+	id=1146
+	name="STATE_1146" # Kunduz Road
+	manpower = 159976
+	state_category = pastoral
+
+	history={
+		owner = SOV
+		add_core_of = AFG
+		buildings = {
+			infrastructure = 3
+		}
+	}
+
+	provinces={
+		13476 13477 13478 
+	}
+	local_supplies=0.0
+}

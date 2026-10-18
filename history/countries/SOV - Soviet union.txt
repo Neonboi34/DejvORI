@@ -146,3 +146,9 @@ add_ideas = {
 	CBE_steam_and_fibre
 	CBE_unpatched_kernel_1
 }
+
+# Afganistan: marionetka, SOV trzyma autostrady (stany 1145-1151)
+set_autonomy = {
+	target = AFG
+	autonomy_state = autonomy_puppet
+}

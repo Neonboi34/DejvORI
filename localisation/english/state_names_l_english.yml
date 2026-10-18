@@ -1375,5 +1375,12 @@
  STATE_1142: "Boston"
  STATE_1143: "Connecticut"
  STATE_1144: "Springfield"
+ STATE_1145: "Salang Highway"
+ STATE_1146: "Kunduz Road"
+ STATE_1147: "Jalalabad Road"
+ STATE_1148: "Kandahar Highway"
+ STATE_1149: "Ring Road West"
+ STATE_1150: "Kushka Road"
+ STATE_1151: "Central Route"
 
  STATE_736_DEJ: "Novus Dejvonica"

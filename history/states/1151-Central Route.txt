@@ -1,0 +1,19 @@
+state={
+	id=1151
+	name="STATE_1151" # Central Route
+	manpower = 420232
+	state_category = pastoral
+
+	history={
+		owner = SOV
+		add_core_of = AFG
+		buildings = {
+			infrastructure = 3
+		}
+	}
+
+	provinces={
+		13456 13466 13468 13469 13474 13480 13481 
+	}
+	local_supplies=0.0
+}

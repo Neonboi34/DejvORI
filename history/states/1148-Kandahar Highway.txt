@@ -1,0 +1,19 @@
+state={
+	id=1148
+	name="STATE_1148" # Kandahar Highway
+	manpower = 231092
+	state_category = pastoral
+
+	history={
+		owner = SOV
+		add_core_of = AFG
+		buildings = {
+			infrastructure = 3
+		}
+	}
+
+	provinces={
+		13462 13472 13479 
+	}
+	local_supplies=0.0
+}

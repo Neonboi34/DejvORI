@@ -1,0 +1,19 @@
+state={
+	id=1149
+	name="STATE_1149" # Ring Road West
+	manpower = 151285
+	state_category = pastoral
+
+	history={
+		owner = SOV
+		add_core_of = AFG
+		buildings = {
+			infrastructure = 3
+		}
+	}
+
+	provinces={
+		13455 13457 13458 13459 13461 13467 13485 
+	}
+	local_supplies=0.0
+}

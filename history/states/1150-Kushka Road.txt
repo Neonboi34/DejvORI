@@ -1,0 +1,19 @@
+state={
+	id=1150
+	name="STATE_1150" # Kushka Road
+	manpower = 88996
+	state_category = pastoral
+
+	history={
+		owner = SOV
+		add_core_of = AFG
+		buildings = {
+			infrastructure = 3
+		}
+	}
+
+	provinces={
+		13460 13486 
+	}
+	local_supplies=0.0
+}

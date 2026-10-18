@@ -1,0 +1,19 @@
+state={
+	id=1145
+	name="STATE_1145" # Salang Highway
+	manpower = 491929
+	state_category = pastoral
+
+	history={
+		owner = SOV
+		add_core_of = AFG
+		buildings = {
+			infrastructure = 3
+		}
+	}
+
+	provinces={
+		13465 13470 13473 13475 13487 
+	}
+	local_supplies=0.0
+}
