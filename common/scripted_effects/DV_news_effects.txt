@@ -7,7 +7,7 @@ DV_news_tick = {
 				factor = 0
 				OR = {
 					has_global_flag = DV_news_1_done
-					NOT = { AND = { country_exists = SOV date > 2026.2.1 } } # NOT z kilkoma warunkami = zaden z nich
+					NOT = { AND = { date > 2026.2.1 } } # NOT z kilkoma warunkami = zaden z nich
 				}
 			}
 			set_global_flag = DV_news_1_done
@@ -46,12 +46,12 @@ DV_news_tick = {
 			set_global_flag = DV_news_4_done
 			news_event = { id = DV_news.4 }
 		}
-		6 = {
+		8 = {
 			modifier = {
 				factor = 0
 				OR = {
 					has_global_flag = DV_news_5_done
-					NOT = { AND = { country_exists = EUR date > 2026.5.1 } } # NOT z kilkoma warunkami = zaden z nich
+					NOT = { AND = { country_exists = EUR date > 2026.4.1 } } # NOT z kilkoma warunkami = zaden z nich
 				}
 			}
 			set_global_flag = DV_news_5_done
@@ -112,7 +112,7 @@ DV_news_tick = {
 			set_global_flag = DV_news_10_done
 			news_event = { id = DV_news.10 }
 		}
-		8 = {
+		10 = {
 			modifier = {
 				factor = 0
 				OR = {
@@ -222,6 +222,83 @@ DV_news_tick = {
 			}
 			set_global_flag = DV_news_20_done
 			news_event = { id = DV_news.20 }
+		}
+		7 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_21_done
+					NOT = { AND = { country_exists = DEJ date > 2026.2.15 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_21_done
+			news_event = { id = DV_news.21 }
+		}
+		7 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_22_done
+					NOT = { AND = { country_exists = DEJ date > 2026.6.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_22_done
+			news_event = { id = DV_news.22 }
+		}
+		7 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_23_done
+					NOT = { AND = { country_exists = DEJ date > 2027.1.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_23_done
+			news_event = { id = DV_news.23 }
+		}
+		7 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_24_done
+					NOT = { AND = { country_exists = ORI date > 2026.5.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_24_done
+			news_event = { id = DV_news.24 }
+		}
+		7 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_25_done
+					NOT = { AND = { country_exists = ORI date > 2026.8.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_25_done
+			news_event = { id = DV_news.25 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_26_done
+					NOT = { AND = { has_global_flag = rospuda_war_active } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_26_done
+			news_event = { id = DV_news.26 }
+		}
+		6 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_27_done
+					NOT = { AND = { country_exists = ORI date > 2027.3.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_27_done
+			news_event = { id = DV_news.27 }
 		}
 	}
 }
