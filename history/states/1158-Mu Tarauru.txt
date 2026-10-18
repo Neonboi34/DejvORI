@@ -1,0 +1,23 @@
+state={
+	id=1158
+	name="STATE_1158" # Mu: Tarauru
+	manpower = 10752780
+	state_category = town
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			9040 2
+		}
+		buildings = {
+			infrastructure = 2
+		}
+	}
+
+	provinces={
+		6276 6858 7061 7728 7955 8275 8301 8327 8405 9040 13624 13635 13689 13704 13721 13729 
+	}
+
+	local_supplies=0.0
+}

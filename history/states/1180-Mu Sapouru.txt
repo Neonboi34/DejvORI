@@ -1,23 +1,23 @@
 state={
 	id=1180
 	name="STATE_1180" # Mu: Sapouru
-	manpower = 10249427
-	state_category = large_town
+	manpower = 7257246
+	state_category = pastoral
 
 	history={
 		owner = MUU
 		add_core_of = MUU
 		victory_points = {
-			14329 1
+			13589 1
 		}
 		buildings = {
-			infrastructure = 3
+			infrastructure = 2
 			industrial_complex = 1
 		}
 	}
 
 	provinces={
-		2379 2773 2797 2822 8837 8863 13690 13691 13692 13705 13899 13902 13935 14125 14127 14129 14133 14178 14199 14208 14232 14298 14329 14341 
+		2724 4936 5145 6005 6065 13589 13617 
 	}
 
 	local_supplies=0.0

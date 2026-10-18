@@ -1,14 +1,14 @@
 state={
 	id=1167
 	name="STATE_1167" # Mu: Mutimar
-	manpower = 10474593
-	state_category = town
+	manpower = 13813361
+	state_category = pastoral
 
 	history={
 		owner = MUU
 		add_core_of = MUU
 		victory_points = {
-			13941 2
+			8724 1
 		}
 		buildings = {
 			infrastructure = 3
@@ -16,7 +16,7 @@ state={
 	}
 
 	provinces={
-		2914 2938 2962 8285 13699 13749 13941 14061 14065 14205 14207 14256 14331 14346 14368 14369 14376 
+		2389 5894 5917 5941 6810 8570 8619 8647 8673 8699 8724 8750 8773 8794 8820 13614 
 	}
 
 	local_supplies=0.0

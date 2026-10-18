@@ -1,23 +1,22 @@
 state={
 	id=1175
 	name="STATE_1175" # Mu: Nahana
-	manpower = 6558339
-	state_category = wasteland
+	manpower = 21622503
+	state_category = town
 
 	history={
 		owner = MUU
 		add_core_of = MUU
 		victory_points = {
-			13943 1
+			2916 2
 		}
 		buildings = {
 			infrastructure = 2
-			industrial_complex = 2
 		}
 	}
 
 	provinces={
-		2121 2237 2365 2390 2415 2463 2806 2831 2855 2879 2901 2925 3212 3419 3610 4683 8286 8312 13611 13612 13629 13630 13644 13645 13646 13660 13661 13886 13940 13943 13946 13963 14062 14169 14206 14241 14360 
+		2822 2869 2916 2940 2964 2990 3051 5528 5789 5810 8888 13575 13578 13607 
 	}
 
 	local_supplies=0.0

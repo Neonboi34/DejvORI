@@ -1,22 +1,22 @@
 state={
 	id=1171
 	name="STATE_1171" # Mu: Old Kauru
-	manpower = 9290267
+	manpower = 11611629
 	state_category = pastoral
 
 	history={
 		owner = MUU
 		add_core_of = MUU
 		victory_points = {
-			14095 2
+			2576 3
 		}
 		buildings = {
-			infrastructure = 2
+			infrastructure = 3
 		}
 	}
 
 	provinces={
-		8493 8559 8606 8686 8711 8761 13841 13842 13853 13854 13859 13860 13866 14089 14095 14111 14114 14170 14273 14276 14285 14286 14291 14353 
+		2528 2576 2602 2628 2677 2702 2750 13556 13560 13564 13565 13567 13601 13650 13714 
 	}
 
 	local_supplies=0.0

@@ -1,26 +1,22 @@
 state={
 	id=1182
 	name="STATE_1182" # Mu: Nelumar
-	manpower = 15421238
-	resources={
-		aluminium=8
-	}
-	state_category = town
+	manpower = 7435670
+	state_category = wasteland
 
 	history={
 		owner = MUU
 		add_core_of = MUU
 		victory_points = {
-			2869 1
+			13610 2
 		}
 		buildings = {
 			infrastructure = 3
-			industrial_complex = 1
 		}
 	}
 
 	provinces={
-		2845 2869 2893 2916 2940 2964 2990 5434 5451 5476 13656 13657 13658 13674 13675 13676 13693 13694 13707 13937 13939 13942 13945 13948 13950 13980 13981 14223 14224 
+		5731 5836 5862 5888 5893 5911 5916 5935 5983 6475 7286 8936 8984 13610 13612 13613 
 	}
 
 	local_supplies=0.0

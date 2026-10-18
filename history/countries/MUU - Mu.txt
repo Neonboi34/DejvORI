@@ -1,5 +1,5 @@
 # Mu: panstwo testowe na kontynencie Mu, pozniej podzial na kraje
-capital = 1159
+capital = 1154
 oob = "MUU_2026"
 set_research_slots = 3
 set_stability = 0.6

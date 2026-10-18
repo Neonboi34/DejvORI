@@ -1,25 +1,23 @@
 state={
 	id=1174
 	name="STATE_1174" # Mu: Kuiamar
-	manpower = 4489975
-	resources={
-		tungsten=12
-	}
-	state_category = rural
+	manpower = 19679725
+	state_category = large_town
 
 	history={
 		owner = MUU
 		add_core_of = MUU
 		victory_points = {
-			13891 1
+			13588 5
 		}
 		buildings = {
 			infrastructure = 2
+			industrial_complex = 1
 		}
 	}
 
 	provinces={
-		2145 2279 13771 13787 13797 13798 13888 13891 14098 14102 14179 14280 
+		2727 2845 4672 5428 5451 5476 5482 5502 5576 5762 8661 13552 13562 13566 13571 13588 13598 13599 13600 
 	}
 
 	local_supplies=0.0

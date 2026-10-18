@@ -1,30 +1,23 @@
 state={
 	id=1162
 	name="STATE_1162" # Mu: Sahana
-	manpower = 4614602
-	resources={
-		steel=6
-		tungsten=26
-	}
-	state_category = pastoral
+	manpower = 18480540
+	state_category = town
 
 	history={
 		owner = MUU
 		add_core_of = MUU
 		victory_points = {
-			13918 3
+			8606 3
 		}
 		buildings = {
 			infrastructure = 3
 			industrial_complex = 1
-			13615 = {
-				naval_base = 1
-			}
 		}
 	}
 
 	provinces={
-		2364 2389 2535 2949 2974 3014 6617 7062 7515 13613 13614 13615 13631 13632 13662 13663 13900 13903 13918 13952 14030 14043 14209 14213 14248 14317 14332 
+		2302 5500 5526 5626 8559 8582 8606 8634 8643 8660 8686 8711 13654 13657 13712 13727 
 	}
 
 	local_supplies=0.0

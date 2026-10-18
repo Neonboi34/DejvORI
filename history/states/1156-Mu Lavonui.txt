@@ -1,0 +1,23 @@
+state={
+	id=1156
+	name="STATE_1156" # Mu: Lavonui
+	manpower = 8292608
+	state_category = town
+
+	history={
+		owner = MUU
+		add_core_of = MUU
+		victory_points = {
+			8637 1
+		}
+		buildings = {
+			infrastructure = 2
+		}
+	}
+
+	provinces={
+		2504 2651 8562 8637 8689 8910 8935 8958 13658 13663 13666 13669 13688 
+	}
+
+	local_supplies=0.0
+}
