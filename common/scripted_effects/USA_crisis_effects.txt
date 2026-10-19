@@ -227,6 +227,34 @@ USA_cr_tick = {
 	}
 }
 
+# scope USA, w USA_civil_war.1 przed aneksją resztek: gracz przechodzi na watażkę z USA_cr.70
+USA_cr_switch_player = {
+	if = {
+		limit = {
+			is_ai = no
+			has_country_flag = USA_cw_pick_FED
+			country_exists = FED
+		}
+		FED = { change_tag_from = ROOT }
+	}
+	if = {
+		limit = {
+			is_ai = no
+			has_country_flag = USA_cw_pick_CSA
+			country_exists = CSA
+		}
+		CSA = { change_tag_from = ROOT }
+	}
+	if = {
+		limit = {
+			is_ai = no
+			has_country_flag = USA_cw_pick_CAL
+			country_exists = CAL
+		}
+		CAL = { change_tag_from = ROOT }
+	}
+}
+
 # scope watażka, raz po wybuchu wojny domowej: skutki wyborów z drzewka USA
 USA_cr_legacy = {
 	if = {

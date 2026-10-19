@@ -843,6 +843,46 @@ country_event = {
 }
 
 country_event = {
+	id = USA_cr.70
+	title = USA_cr.70.t
+	desc = USA_cr.70.d
+	picture = GFX_report_event_usa_election_generic
+	is_triggered_only = yes
+	option = {
+		name = USA_cr.70.a
+		set_country_flag = USA_cw_pick_FED
+		custom_effect_tooltip = USA_cr_pick_FED_tt
+		ai_chance = {
+			base = 0
+		}
+	}
+	option = {
+		name = USA_cr.70.b
+		set_country_flag = USA_cw_pick_CSA
+		custom_effect_tooltip = USA_cr_pick_CSA_tt
+		ai_chance = {
+			base = 0
+		}
+	}
+	option = {
+		name = USA_cr.70.c
+		set_country_flag = USA_cw_pick_CAL
+		custom_effect_tooltip = USA_cr_pick_CAL_tt
+		ai_chance = {
+			base = 0
+		}
+	}
+	option = {
+		name = USA_cr.70.e
+		set_country_flag = USA_cw_pick_none
+		custom_effect_tooltip = USA_cr_pick_none_tt
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
 	id = USA_cr.51
 	title = USA_cr.51.t
 	desc = USA_cr.51.d

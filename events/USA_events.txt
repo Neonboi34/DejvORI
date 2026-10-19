@@ -489,6 +489,8 @@ country_event = {
 		FED = { load_oob = "FED_civil_war" }
 		TFC = { load_oob = "TFC_civil_war" }
 
+		# gracz przechodzi na watażkę wybranego w USA_cr.70 (przed aneksją resztek USA)
+		USA_cr_switch_player = yes
 		CAN = {
 			news_event = {
 			id = USA_civil_war.2

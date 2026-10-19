@@ -4,7 +4,11 @@ on_actions = {
 		effect = {
 			if = {
 				limit = { country_exists = USA }
-				USA = { USA_cr_init = yes }
+				USA = {
+					USA_cr_init = yes
+					# wojna domowa: 1034 dni + do 29 (USA_on_actions.txt), wybór 60 dni wcześniej
+					country_event = { id = USA_cr.70 days = 974 }
+				}
 			}
 		}
 	}
