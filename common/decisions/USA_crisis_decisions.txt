@@ -1,0 +1,87 @@
+# USA 2026-2028 (gen_usa_crisis.py)
+
+USA_cr_category = {
+	USA_cr_spending = {
+		icon = GFX_decision_generic_fundraising
+		available = {
+			has_country_flag = USA_cr_started
+		}
+		cost = 50
+		days_re_enable = 90
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = USA_cr_up4
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 4 }
+				USA_cr_unity = yes
+			}
+			custom_effect_tooltip = USA_cr_dp15
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 1.5 }
+				USA_cr_debt = yes
+			}
+		}
+		ai_will_do = {
+			base = 5
+			modifier = {
+				factor = 0.2
+				check_variable = { USA_debt > 44 }
+			}
+		}
+	}
+
+	USA_cr_address = {
+		icon = GFX_decision_generic_political_address
+		available = {
+			has_country_flag = USA_cr_started
+		}
+		cost = 30
+		days_re_enable = 60
+		fire_only_once = no
+		complete_effect = {
+			random_list = {
+				65 = {
+					custom_effect_tooltip = USA_cr_up3
+					hidden_effect = {
+						set_temp_variable = { USA_cr_amt = 3 }
+						USA_cr_unity = yes
+					}
+				}
+				35 = {
+					custom_effect_tooltip = USA_cr_glitch_tt
+					custom_effect_tooltip = USA_cr_um2
+					hidden_effect = {
+						set_temp_variable = { USA_cr_amt = -2 }
+						USA_cr_unity = yes
+					}
+				}
+			}
+		}
+		ai_will_do = { base = 5 }
+	}
+
+	USA_cr_austerity = {
+		icon = GFX_decision_generic_consumer_goods
+		available = {
+			has_country_flag = USA_cr_started
+			check_variable = { USA_debt > 37 }
+		}
+		cost = 25
+		days_re_enable = 120
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = USA_cr_dm10
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = -1 }
+				USA_cr_debt = yes
+			}
+			custom_effect_tooltip = USA_cr_um3
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = -3 }
+				USA_cr_unity = yes
+			}
+			add_stability = -0.03
+		}
+		ai_will_do = { base = 2 }
+	}
+}

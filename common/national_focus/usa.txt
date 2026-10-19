@@ -1,32 +1,304 @@
-### search_filters = {FOCUS_FILTER_POLITICAL}
-### search_filters = {FOCUS_FILTER_RESEARCH}
-### search_filters = {FOCUS_FILTER_INDUSTRY}
-### search_filters = {FOCUS_FILTER_STABILITY}
-### search_filters = {FOCUS_FILTER_WAR_SUPPORT}
-### search_filters = {FOCUS_FILTER_MANPOWER}
-### search_filters = {FOCUS_FILTER_ANNEXATION}
-### search_filters = {FOCUS_FILTER_USA_CONGRESS}
-
+# USA 2026-2028: linearne drzewko upadku (generowane przez generatory/gen_usa_crisis.py)
 focus_tree = {
 	id = usa_focus
-	
 	country = {
 		factor = 0
-		
 		modifier = {
 			add = 10
 			tag = USA
 		}
-		
 		modifier = {
 			add = 10
 			original_tag = USA
 		}
 	}
+	default = no
 	continuous_focus_position = { x = 50 y = 1600 }
 
-	
+	focus = {
+		id = USA_cr_sotu
+		icon = GFX_focus_usa_guarantee_the_american_dream
+		x = 0
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.1 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
 
+	focus = {
+		id = USA_cr_shutdown
+		icon = GFX_focus_ARG_economic_reactivation_act
+		x = 0
+		y = 1
+		cost = 8
+		prerequisite = { focus = USA_cr_sotu }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.2 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
 
-	
+	focus = {
+		id = USA_cr_tariffs
+		icon = GFX_goal_generic_trade
+		x = 0
+		y = 2
+		cost = 8
+		prerequisite = { focus = USA_cr_shutdown }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.3 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_border
+		icon = GFX_focus_AFG_border_guards
+		x = 0
+		y = 3
+		cost = 10
+		prerequisite = { focus = USA_cr_tariffs }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.4 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_guard
+		icon = GFX_focus_BRA_national_guard
+		x = 0
+		y = 4
+		cost = 10
+		prerequisite = { focus = USA_cr_border }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.5 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_midterms
+		icon = GFX_focus_generic_election
+		x = 0
+		y = 5
+		cost = 10
+		prerequisite = { focus = USA_cr_guard }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.6 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_debt
+		icon = GFX_focus_usa_reestablish_the_gold_standard
+		x = 0
+		y = 6
+		cost = 10
+		prerequisite = { focus = USA_cr_midterms }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.7 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_court
+		icon = GFX_focus_generic_court
+		x = 0
+		y = 7
+		cost = 10
+		prerequisite = { focus = USA_cr_debt }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.8 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_patch
+		icon = GFX_goal_tfv_generic_tech_sharing
+		x = 0
+		y = 8
+		cost = 10
+		prerequisite = { focus = USA_cr_court }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.9 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_summer
+		icon = GFX_focus_PER_stage_mass_protests
+		x = 0
+		y = 9
+		cost = 10
+		prerequisite = { focus = USA_cr_patch }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.10 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_texas
+		icon = GFX_focus_CONGO_kasai_secessionist_state
+		x = 0
+		y = 10
+		cost = 10
+		prerequisite = { focus = USA_cr_summer }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.11 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_grid
+		icon = GFX_focus_generic_electrification
+		x = 0
+		y = 11
+		cost = 10
+		prerequisite = { focus = USA_cr_texas }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.12 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_primaries
+		icon = GFX_focus_usa_voter_registration_act
+		x = 0
+		y = 12
+		cost = 10
+		prerequisite = { focus = USA_cr_grid }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.13 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_militias
+		icon = GFX_focus_SWI_patriotic_shooting_clubs
+		x = 0
+		y = 13
+		cost = 10
+		prerequisite = { focus = USA_cr_primaries }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.14 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_governors
+		icon = GFX_goal_generic_national_unity
+		x = 0
+		y = 14
+		cost = 10
+		prerequisite = { focus = USA_cr_militias }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.15 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_continuity
+		icon = GFX_focus_usa_build_the_pentagon
+		x = 0
+		y = 15
+		cost = 10
+		prerequisite = { focus = USA_cr_governors }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.16 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_election
+		icon = GFX_focus_NOR_vote_of_no_confidence
+		x = 0
+		y = 16
+		cost = 10
+		prerequisite = { focus = USA_cr_continuity }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.17 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_last
+		icon = GFX_focus_generic_government_in_exile
+		x = 0
+		y = 17
+		cost = 10
+		prerequisite = { focus = USA_cr_election }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.18 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
 }

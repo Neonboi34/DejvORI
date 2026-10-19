@@ -1,0 +1,50 @@
+# USA 2026-2028 (gen_usa_crisis.py)
+ideas = {
+	country = {
+		USA_cr_closed_gov = {
+			picture = generic_economic_crisis
+			allowed_civil_war = { always = yes }
+			modifier = {
+				political_power_gain = -0.3
+				stability_factor = -0.05
+			}
+		}
+
+		USA_cr_default = {
+			picture = usa_great_depression
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = -0.1
+				political_power_gain = -0.2
+				consumer_goods_factor = 0.05
+			}
+		}
+
+		USA_cr_gridlock = {
+			picture = generic_usa_conflict
+			allowed_civil_war = { always = yes }
+			modifier = {
+				political_power_gain = -0.25
+			}
+		}
+
+		USA_cr_blackout = {
+			picture = generic_economic_crisis
+			allowed_civil_war = { always = yes }
+			modifier = {
+				research_speed_factor = -0.1
+				production_speed_buildings_factor = -0.1
+			}
+		}
+
+		USA_cr_security_state = {
+			picture = generic_usa_conflict
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.03
+				war_support_factor = 0.05
+				political_power_gain = -0.2
+			}
+		}
+	}
+}

@@ -1,0 +1,36 @@
+# USA 2026-2028 (gen_usa_crisis.py): licznik jedności i spadek po drzewku dla watażków
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { country_exists = USA }
+				USA = { USA_cr_init = yes }
+			}
+		}
+	}
+	on_monthly = {
+		effect = {
+			if = {
+				limit = {
+					tag = USA
+					has_country_flag = USA_cr_started
+					NOT = { has_global_flag = usa_civil_war_MOD }
+				}
+				USA_cr_tick = yes
+			}
+		}
+	}
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = usa_civil_war_MOD
+					is_USA_civil_war_warlord = yes
+					NOT = { has_country_flag = USA_cr_legacy_done }
+				}
+				set_country_flag = USA_cr_legacy_done
+				USA_cr_legacy = yes
+			}
+		}
+	}
+}

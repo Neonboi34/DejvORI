@@ -1,0 +1,381 @@
+# USA 2026-2028 (gen_usa_crisis.py): licznik jedności, dług, sufit nadziei
+
+# scope USA, on_startup
+USA_cr_init = {
+	set_country_flag = USA_cr_started
+	set_variable = { USA_unity = 72 }
+	set_variable = { USA_unity_cap = 95 }
+	set_variable = { USA_debt = 38 }
+	set_variable = { USA_months = 0 }
+	add_dynamic_modifier = { modifier = USA_crisis_modifier }
+	USA_cr_refresh = yes
+}
+
+# temp USA_cr_amt: zmiana jedności
+USA_cr_unity = {
+	add_to_variable = { USA_unity = USA_cr_amt }
+	clamp_variable = {
+		var = USA_unity
+		min = 0
+		max = USA_unity_cap
+	}
+	USA_cr_refresh = yes
+}
+
+# temp USA_cr_amt: zmiana długu (biliony)
+USA_cr_debt = {
+	add_to_variable = { USA_debt = USA_cr_amt }
+	USA_cr_refresh = yes
+}
+
+USA_cr_refresh = {
+	# spadek miesięczny = 0.8 + 0.3 za każdy bilion ponad 38
+	set_variable = { USA_decay = USA_debt }
+	subtract_from_variable = { USA_decay = 38 }
+	multiply_variable = { USA_decay = 0.3 }
+	add_to_variable = { USA_decay = 0.8 }
+	clamp_variable = {
+		var = USA_decay
+		min = 0.5
+		max = 4
+	}
+	# kary rosną wraz z upadkiem
+	set_variable = { USA_cr_stab = USA_unity }
+	subtract_from_variable = { USA_cr_stab = 100 }
+	divide_variable = { USA_cr_stab = 300 }
+	set_variable = { USA_cr_pp = USA_unity }
+	subtract_from_variable = { USA_cr_pp = 100 }
+	divide_variable = { USA_cr_pp = 250 }
+	set_variable = { USA_cr_ws = 100 }
+	subtract_from_variable = { USA_cr_ws = USA_unity }
+	divide_variable = { USA_cr_ws = 400 }
+}
+
+# scope USA, co miesiąc do wojny domowej
+USA_cr_tick = {
+	add_to_variable = { USA_months = 1 }
+	# sufit nadziei: 95 - 2.5 na miesiąc, w listopadzie 2028 około 10
+	set_variable = { USA_unity_cap = USA_months }
+	multiply_variable = { USA_unity_cap = -2.5 }
+	add_to_variable = { USA_unity_cap = 95 }
+	clamp_variable = {
+		var = USA_unity_cap
+		min = 5
+	}
+	add_to_variable = { USA_debt = 0.15 }
+	USA_cr_refresh = yes
+	subtract_from_variable = { USA_unity = USA_decay }
+	clamp_variable = {
+		var = USA_unity
+		min = 0
+		max = USA_unity_cap
+	}
+	USA_cr_refresh = yes
+	if = {
+		limit = {
+			check_variable = { USA_unity < 60 }
+			NOT = { has_country_flag = USA_cr_t1 }
+		}
+		set_country_flag = USA_cr_t1
+		country_event = { id = USA_cr.51 days = 3 }
+	}
+	if = {
+		limit = {
+			check_variable = { USA_unity < 45 }
+			NOT = { has_country_flag = USA_cr_t2 }
+		}
+		set_country_flag = USA_cr_t2
+		country_event = { id = USA_cr.52 days = 3 }
+	}
+	if = {
+		limit = {
+			check_variable = { USA_unity < 30 }
+			NOT = { has_country_flag = USA_cr_t3 }
+		}
+		set_country_flag = USA_cr_t3
+		country_event = { id = USA_cr.53 days = 3 }
+	}
+	if = {
+		limit = {
+			check_variable = { USA_unity < 15 }
+			NOT = { has_country_flag = USA_cr_t4 }
+		}
+		set_country_flag = USA_cr_t4
+		country_event = { id = USA_cr.54 days = 3 }
+	}
+	if = {
+		limit = {
+			date > 2026.2.1
+			NOT = { has_country_flag = USA_cr_pool_cd }
+		}
+		random_list = {
+			55 = { }
+			5 = {
+				modifier = {
+					factor = 0
+					has_country_flag = USA_cr_p31
+				}
+				set_country_flag = USA_cr_p31
+				country_event = { id = USA_cr.31 days = 2 }
+			}
+			5 = {
+				modifier = {
+					factor = 0
+					has_country_flag = USA_cr_p32
+				}
+				set_country_flag = USA_cr_p32
+				country_event = { id = USA_cr.32 days = 2 }
+			}
+			5 = {
+				modifier = {
+					factor = 0
+					has_country_flag = USA_cr_p33
+				}
+				set_country_flag = USA_cr_p33
+				country_event = { id = USA_cr.33 days = 2 }
+			}
+			5 = {
+				modifier = {
+					factor = 0
+					has_country_flag = USA_cr_p34
+				}
+				set_country_flag = USA_cr_p34
+				country_event = { id = USA_cr.34 days = 2 }
+			}
+			5 = {
+				modifier = {
+					factor = 0
+					has_country_flag = USA_cr_p35
+				}
+				set_country_flag = USA_cr_p35
+				country_event = { id = USA_cr.35 days = 2 }
+			}
+			5 = {
+				modifier = {
+					factor = 0
+					has_country_flag = USA_cr_p36
+				}
+				set_country_flag = USA_cr_p36
+				country_event = { id = USA_cr.36 days = 2 }
+			}
+			5 = {
+				modifier = {
+					factor = 0
+					has_country_flag = USA_cr_p37
+				}
+				set_country_flag = USA_cr_p37
+				country_event = { id = USA_cr.37 days = 2 }
+			}
+			5 = {
+				modifier = {
+					factor = 0
+					has_country_flag = USA_cr_p38
+				}
+				set_country_flag = USA_cr_p38
+				country_event = { id = USA_cr.38 days = 2 }
+			}
+			5 = {
+				modifier = {
+					factor = 0
+					has_country_flag = USA_cr_p39
+				}
+				set_country_flag = USA_cr_p39
+				country_event = { id = USA_cr.39 days = 2 }
+			}
+			5 = {
+				modifier = {
+					factor = 0
+					has_country_flag = USA_cr_p40
+				}
+				set_country_flag = USA_cr_p40
+				country_event = { id = USA_cr.40 days = 2 }
+			}
+			5 = {
+				modifier = {
+					factor = 0
+					has_country_flag = USA_cr_p41
+				}
+				set_country_flag = USA_cr_p41
+				country_event = { id = USA_cr.41 days = 2 }
+			}
+			5 = {
+				modifier = {
+					factor = 0
+					has_country_flag = USA_cr_p42
+				}
+				set_country_flag = USA_cr_p42
+				country_event = { id = USA_cr.42 days = 2 }
+			}
+			5 = {
+				modifier = {
+					factor = 0
+					has_country_flag = USA_cr_p43
+				}
+				set_country_flag = USA_cr_p43
+				country_event = { id = USA_cr.43 days = 2 }
+			}
+			5 = {
+				modifier = {
+					factor = 0
+					has_country_flag = USA_cr_p44
+				}
+				set_country_flag = USA_cr_p44
+				country_event = { id = USA_cr.44 days = 2 }
+			}
+		}
+		set_country_flag = { flag = USA_cr_pool_cd days = 45 }
+	}
+}
+
+# scope watażka, raz po wybuchu wojny domowej: skutki wyborów z drzewka USA
+USA_cr_legacy = {
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_guard_fed
+			OR = { original_tag = FED }
+		}
+		add_manpower = 25000
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 2500 producer = USA }
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_guard_fed
+			OR = { original_tag = TEX original_tag = CSA }
+		}
+		add_war_support = 0.1
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_guard_state
+			NOT = { original_tag = FED }
+		}
+		add_manpower = 8000
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_raids
+			OR = { original_tag = CAL original_tag = SAN }
+		}
+		add_war_support = 0.15
+		add_manpower = 10000
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_texas_army
+			OR = { original_tag = TEX }
+		}
+		add_manpower = 20000
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = USA }
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_tariffs
+			OR = { original_tag = MID original_tag = DET }
+		}
+		add_war_support = 0.1
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_default
+			always = yes
+		}
+		add_stability = -0.05
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_court_packed
+			OR = { original_tag = CSA original_tag = FLO }
+		}
+		add_war_support = 0.15
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_court_defied
+			OR = { original_tag = FED }
+		}
+		add_stability = -0.1
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_court_defied
+			NOT = { original_tag = FED }
+		}
+		add_political_power = 50
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_ai_open
+			OR = { original_tag = DET }
+		}
+		add_political_power = 100
+		army_experience = 15
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_ai_closed
+			OR = { original_tag = FED }
+		}
+		add_political_power = 100
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_blame
+			always = yes
+		}
+		add_war_support = 0.05
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_terror_law
+			OR = { original_tag = FED }
+		}
+		add_manpower = 10000
+		add_war_support = 0.05
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_ballot_ban
+			OR = { original_tag = CSA }
+		}
+		add_war_support = 0.15
+		add_manpower = 15000
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_militia_dep
+			NOT = { original_tag = FED }
+		}
+		add_manpower = 10000
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = USA }
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_militia_dis
+			OR = { original_tag = FED }
+		}
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 4000 producer = USA }
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_pact
+			always = yes
+		}
+		add_stability = 0.05
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_cog_bunker
+			OR = { original_tag = FED }
+		}
+		add_stability = 0.1
+		add_war_support = 0.1
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_cog_ny
+			OR = { original_tag = NEY }
+		}
+		add_political_power = 100
+		add_stability = 0.1
+	}
+}

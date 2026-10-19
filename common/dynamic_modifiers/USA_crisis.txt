@@ -1,0 +1,8 @@
+# USA 2026-2028 (gen_usa_crisis.py)
+USA_crisis_modifier = {
+	icon = GFX_idea_generic_usa_conflict
+	enable = { always = yes }
+	stability_factor = USA_cr_stab
+	political_power_factor = USA_cr_pp
+	war_support_factor = USA_cr_ws
+}
