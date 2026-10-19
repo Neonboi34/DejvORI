@@ -549,6 +549,106 @@ country_event = {
 }
 
 country_event = {
+	id = DEJ_air.10
+	title = DEJ_air.10.t
+	desc = DEJ_air.10.d
+	picture = GFX_report_event_airplane_factory
+	is_triggered_only = yes
+	option = {
+		name = DEJ_air.10.a
+		if = {
+			limit = {
+				NOT = { has_completed_focus = DEJ_air_root }
+			}
+			complete_national_focus = DEJ_air_root
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = DEJ_air_workshop }
+				OR = { has_completed_focus = DEJ_air_root }
+			}
+			complete_national_focus = DEJ_air_workshop
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = DEJ_air_kennel }
+				OR = { has_completed_focus = DEJ_air_root }
+			}
+			complete_national_focus = DEJ_air_kennel
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = DEJ_air_drones }
+				OR = { has_completed_focus = DEJ_air_root }
+			}
+			complete_national_focus = DEJ_air_drones
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = DEJ_air_mirror }
+				OR = { has_completed_focus = DEJ_air_workshop }
+			}
+			complete_national_focus = DEJ_air_mirror
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = DEJ_air_ultrakill }
+				OR = { has_completed_focus = DEJ_air_workshop }
+				OR = { has_completed_focus = DEJ_air_kennel }
+			}
+			complete_national_focus = DEJ_air_ultrakill
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = DEJ_air_flak }
+				OR = { has_completed_focus = DEJ_air_kennel }
+				OR = { has_completed_focus = DEJ_air_drones }
+			}
+			complete_national_focus = DEJ_air_flak
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = DEJ_air_mice }
+				OR = { has_completed_focus = DEJ_air_drones }
+			}
+			complete_national_focus = DEJ_air_mice
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = DEJ_air_pickcraft }
+				OR = { has_completed_focus = DEJ_air_ultrakill }
+			}
+			complete_national_focus = DEJ_air_pickcraft
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = DEJ_air_aces }
+				OR = { has_completed_focus = DEJ_air_flak }
+				OR = { has_completed_focus = DEJ_air_mice }
+			}
+			complete_national_focus = DEJ_air_aces
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = DEJ_air_supremacy }
+				OR = { has_completed_focus = DEJ_air_pickcraft }
+				OR = { has_completed_focus = DEJ_air_aces }
+			}
+			complete_national_focus = DEJ_air_supremacy
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+	option = {
+		name = DEJ_air.10.b
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+country_event = {
 	id = DEJ_rap.1
 	title = DEJ_rap.1.t
 	desc = DEJ_rap.1.d

@@ -25,6 +25,50 @@ on_actions = {
 	}
 	on_weekly_DEJ = {
 		effect = {
+			# koniec wojny z NSP: premie z sub-drzewka znikają
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = DEJ_won_dejvonian_war
+						has_country_flag = DEJ_lost_nsp_war
+					}
+					NOT = { has_country_flag = DEJ_nsp_war_ideas_cleared }
+				}
+				set_country_flag = DEJ_nsp_war_ideas_cleared
+				if = { limit = { has_idea = DEJ_r_dako_nose } remove_ideas = DEJ_r_dako_nose }
+				if = { limit = { has_idea = DEJ_r_blitz } remove_ideas = DEJ_r_blitz }
+				if = { limit = { has_idea = DEJ_r_gambit } remove_ideas = DEJ_r_gambit }
+				if = { limit = { has_idea = DEJ_r_phonk } remove_ideas = DEJ_r_phonk }
+				if = { limit = { has_idea = DEJ_r_siege } remove_ideas = DEJ_r_siege }
+				if = { limit = { has_idea = DEJ_r_spaghetti_logistics } remove_ideas = DEJ_r_spaghetti_logistics }
+				if = { limit = { has_idea = DEJ_r_second_wind } remove_ideas = DEJ_r_second_wind }
+				if = { limit = { has_idea = DEJ_r_panic } remove_ideas = DEJ_r_panic }
+			}
+			# niebo: co kilka tygodni raport z hangaru kończy kolejny fokus lotniczy
+			if = {
+				limit = {
+					has_country_flag = DEJ_won_dejvonian_war
+					OR = {
+						NOT = { has_completed_focus = DEJ_air_root }
+						NOT = { has_completed_focus = DEJ_air_workshop }
+						NOT = { has_completed_focus = DEJ_air_kennel }
+						NOT = { has_completed_focus = DEJ_air_drones }
+						NOT = { has_completed_focus = DEJ_air_mirror }
+						NOT = { has_completed_focus = DEJ_air_ultrakill }
+						NOT = { has_completed_focus = DEJ_air_flak }
+						NOT = { has_completed_focus = DEJ_air_mice }
+						NOT = { has_completed_focus = DEJ_air_pickcraft }
+						NOT = { has_completed_focus = DEJ_air_aces }
+						NOT = { has_completed_focus = DEJ_air_supremacy }
+					}
+					NOT = { has_country_flag = DEJ_air_report_cd }
+				}
+				random = {
+					chance = 15
+					set_country_flag = { flag = DEJ_air_report_cd days = 21 value = 1 }
+					country_event = { id = DEJ_air.10 days = 1 }
+				}
+			}
 			if = {
 				limit = {
 					has_war_with = NSP

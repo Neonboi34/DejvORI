@@ -3531,6 +3531,10 @@ add_resource = {
 		y = 1
 		cost = 2
 		prerequisite = { focus = DEJ_focus_28 }
+		available = {
+			NOT = { has_country_flag = DEJ_won_dejvonian_war }
+			NOT = { has_country_flag = DEJ_lost_nsp_war }
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_timed_idea = { idea = DEJ_r_dako_nose days = 180 }
@@ -3554,6 +3558,10 @@ add_resource = {
 		y = 1
 		cost = 2
 		prerequisite = { focus = DEJ_focus_28 }
+		available = {
+			NOT = { has_country_flag = DEJ_won_dejvonian_war }
+			NOT = { has_country_flag = DEJ_lost_nsp_war }
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			if = {
@@ -3578,6 +3586,10 @@ add_resource = {
 		y = 2
 		cost = 3
 		prerequisite = { focus = DEJ_nsp_dako }
+		available = {
+			NOT = { has_country_flag = DEJ_won_dejvonian_war }
+			NOT = { has_country_flag = DEJ_lost_nsp_war }
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			if = {
@@ -3597,6 +3609,10 @@ add_resource = {
 		y = 2
 		cost = 3
 		prerequisite = { focus = DEJ_nsp_intel }
+		available = {
+			NOT = { has_country_flag = DEJ_won_dejvonian_war }
+			NOT = { has_country_flag = DEJ_lost_nsp_war }
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			if = {
@@ -3619,6 +3635,10 @@ add_resource = {
 		y = 3
 		cost = 3
 		prerequisite = { focus = DEJ_nsp_rats }
+		available = {
+			NOT = { has_country_flag = DEJ_won_dejvonian_war }
+			NOT = { has_country_flag = DEJ_lost_nsp_war }
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			1083 = {
@@ -3645,6 +3665,10 @@ add_resource = {
 		y = 3
 		cost = 3
 		prerequisite = { focus = DEJ_nsp_letter }
+		available = {
+			NOT = { has_country_flag = DEJ_won_dejvonian_war }
+			NOT = { has_country_flag = DEJ_lost_nsp_war }
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_political_power = -40
@@ -3669,6 +3693,10 @@ add_resource = {
 		cost = 2
 		prerequisite = { focus = DEJ_focus_32 }
 		mutually_exclusive = { focus = DEJ_nsp_gambit focus = DEJ_nsp_sus }
+		available = {
+			NOT = { has_country_flag = DEJ_won_dejvonian_war }
+			NOT = { has_country_flag = DEJ_lost_nsp_war }
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_timed_idea = { idea = DEJ_r_blitz days = 180 }
@@ -3686,6 +3714,10 @@ add_resource = {
 		cost = 2
 		prerequisite = { focus = DEJ_focus_32 }
 		mutually_exclusive = { focus = DEJ_nsp_blitz focus = DEJ_nsp_sus }
+		available = {
+			NOT = { has_country_flag = DEJ_won_dejvonian_war }
+			NOT = { has_country_flag = DEJ_lost_nsp_war }
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_timed_idea = { idea = DEJ_r_gambit days = 180 }
@@ -3703,6 +3735,10 @@ add_resource = {
 		cost = 2
 		prerequisite = { focus = DEJ_focus_32 }
 		mutually_exclusive = { focus = DEJ_nsp_blitz focus = DEJ_nsp_gambit }
+		available = {
+			NOT = { has_country_flag = DEJ_won_dejvonian_war }
+			NOT = { has_country_flag = DEJ_lost_nsp_war }
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			if = {
@@ -3726,6 +3762,10 @@ add_resource = {
 		y = 5
 		cost = 3
 		prerequisite = { focus = DEJ_nsp_blitz }
+		available = {
+			NOT = { has_country_flag = DEJ_won_dejvonian_war }
+			NOT = { has_country_flag = DEJ_lost_nsp_war }
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_timed_idea = { idea = DEJ_r_phonk days = 120 }
@@ -3744,6 +3784,10 @@ add_resource = {
 		y = 5
 		cost = 3
 		prerequisite = { focus = DEJ_nsp_gambit }
+		available = {
+			NOT = { has_country_flag = DEJ_won_dejvonian_war }
+			NOT = { has_country_flag = DEJ_lost_nsp_war }
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			if = {
@@ -3764,6 +3808,10 @@ add_resource = {
 		y = 5
 		cost = 3
 		prerequisite = { focus = DEJ_nsp_sus }
+		available = {
+			NOT = { has_country_flag = DEJ_won_dejvonian_war }
+			NOT = { has_country_flag = DEJ_lost_nsp_war }
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			if = {
@@ -3789,6 +3837,8 @@ add_resource = {
 		prerequisite = { focus = DEJ_nsp_phonk focus = DEJ_nsp_zugzwang focus = DEJ_nsp_voteout }
 		available = {
 			has_war_with = NSP
+			NOT = { has_country_flag = DEJ_won_dejvonian_war }
+			NOT = { has_country_flag = DEJ_lost_nsp_war }
 		}
 		bypass = {
 			NOT = { country_exists = NSP }
@@ -3810,6 +3860,10 @@ add_resource = {
 		y = 4
 		cost = 3
 		prerequisite = { focus = DEJ_nsp_bribe }
+		available = {
+			NOT = { has_country_flag = DEJ_won_dejvonian_war }
+			NOT = { has_country_flag = DEJ_lost_nsp_war }
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_timed_idea = { idea = DEJ_r_spaghetti_logistics days = 180 }
@@ -3826,6 +3880,10 @@ add_resource = {
 		y = 5
 		cost = 3
 		prerequisite = { focus = DEJ_nsp_spaghetti }
+		available = {
+			NOT = { has_country_flag = DEJ_won_dejvonian_war }
+			NOT = { has_country_flag = DEJ_lost_nsp_war }
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			army_experience = 30
@@ -5048,7 +5106,7 @@ add_resource = {
 		icon = GFX_focus_generic_copy_plane_designs
 		x = 36
 		y = 13
-		cost = 4
+		cost = 1
 		available = {
 			has_country_flag = DEJ_won_dejvonian_war
 		}
@@ -5060,7 +5118,7 @@ add_resource = {
 		ai_will_do = {
 			base = 45
 			modifier = {
-				factor = 0.7
+				factor = 0.1
 				NOT = { has_completed_focus = DEJ_focus_75 }
 			}
 		}
@@ -5071,7 +5129,7 @@ add_resource = {
 		icon = GFX_focus_generic_aircraft_production
 		x = 34
 		y = 14
-		cost = 4
+		cost = 1
 		prerequisite = { focus = DEJ_air_root }
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		completion_reward = {
@@ -5080,7 +5138,7 @@ add_resource = {
 		ai_will_do = {
 			base = 45
 			modifier = {
-				factor = 0.7
+				factor = 0.1
 				NOT = { has_completed_focus = DEJ_focus_75 }
 			}
 		}
@@ -5091,7 +5149,7 @@ add_resource = {
 		icon = GFX_focus_generic_air_bases
 		x = 36
 		y = 14
-		cost = 4
+		cost = 1
 		prerequisite = { focus = DEJ_air_root }
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		completion_reward = {
@@ -5116,7 +5174,7 @@ add_resource = {
 		ai_will_do = {
 			base = 40
 			modifier = {
-				factor = 0.7
+				factor = 0.1
 				NOT = { has_completed_focus = DEJ_focus_75 }
 			}
 		}
@@ -5127,7 +5185,7 @@ add_resource = {
 		icon = GFX_focus_generic_air_research_boost
 		x = 38
 		y = 14
-		cost = 4
+		cost = 1
 		prerequisite = { focus = DEJ_air_root }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
@@ -5147,7 +5205,7 @@ add_resource = {
 		ai_will_do = {
 			base = 40
 			modifier = {
-				factor = 0.7
+				factor = 0.1
 				NOT = { has_completed_focus = DEJ_focus_75 }
 			}
 		}
@@ -5158,7 +5216,7 @@ add_resource = {
 		icon = GFX_focus_generic_paratrooper
 		x = 33
 		y = 15
-		cost = 4
+		cost = 1
 		prerequisite = { focus = DEJ_air_workshop }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
@@ -5172,7 +5230,7 @@ add_resource = {
 		ai_will_do = {
 			base = 20
 			modifier = {
-				factor = 0.7
+				factor = 0.1
 				NOT = { has_completed_focus = DEJ_focus_75 }
 			}
 		}
@@ -5183,7 +5241,7 @@ add_resource = {
 		icon = GFX_focus_generic_daytime_bombing
 		x = 35
 		y = 15
-		cost = 4
+		cost = 1
 		prerequisite = { focus = DEJ_air_workshop }
 		prerequisite = { focus = DEJ_air_kennel }
 		search_filters = { FOCUS_FILTER_AIR_XP }
@@ -5199,7 +5257,7 @@ add_resource = {
 		ai_will_do = {
 			base = 45
 			modifier = {
-				factor = 0.7
+				factor = 0.1
 				NOT = { has_completed_focus = DEJ_focus_75 }
 			}
 		}
@@ -5210,7 +5268,7 @@ add_resource = {
 		icon = GFX_focus_generic_air_defense
 		x = 37
 		y = 15
-		cost = 4
+		cost = 1
 		prerequisite = { focus = DEJ_air_kennel }
 		prerequisite = { focus = DEJ_air_drones }
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -5232,7 +5290,7 @@ add_resource = {
 		ai_will_do = {
 			base = 35
 			modifier = {
-				factor = 0.7
+				factor = 0.1
 				NOT = { has_completed_focus = DEJ_focus_75 }
 			}
 		}
@@ -5243,7 +5301,7 @@ add_resource = {
 		icon = GFX_focus_generic_pilot_training
 		x = 39
 		y = 15
-		cost = 4
+		cost = 1
 		prerequisite = { focus = DEJ_air_drones }
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		completion_reward = {
@@ -5253,7 +5311,7 @@ add_resource = {
 		ai_will_do = {
 			base = 35
 			modifier = {
-				factor = 0.7
+				factor = 0.1
 				NOT = { has_completed_focus = DEJ_focus_75 }
 			}
 		}
@@ -5264,7 +5322,7 @@ add_resource = {
 		icon = GFX_goal_generic_air_bomber
 		x = 35
 		y = 16
-		cost = 4
+		cost = 1
 		prerequisite = { focus = DEJ_air_ultrakill }
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		completion_reward = {
@@ -5273,7 +5331,7 @@ add_resource = {
 		ai_will_do = {
 			base = 40
 			modifier = {
-				factor = 0.7
+				factor = 0.1
 				NOT = { has_completed_focus = DEJ_focus_75 }
 			}
 		}
@@ -5284,7 +5342,7 @@ add_resource = {
 		icon = GFX_goal_generic_air_fighter
 		x = 38
 		y = 16
-		cost = 4
+		cost = 1
 		prerequisite = { focus = DEJ_air_flak }
 		prerequisite = { focus = DEJ_air_mice }
 		search_filters = { FOCUS_FILTER_AIR_XP }
@@ -5300,7 +5358,7 @@ add_resource = {
 		ai_will_do = {
 			base = 40
 			modifier = {
-				factor = 0.7
+				factor = 0.1
 				NOT = { has_completed_focus = DEJ_focus_75 }
 			}
 		}
@@ -5311,7 +5369,7 @@ add_resource = {
 		icon = GFX_focus_generic_air_partners
 		x = 36
 		y = 17
-		cost = 5
+		cost = 1
 		prerequisite = { focus = DEJ_air_pickcraft }
 		prerequisite = { focus = DEJ_air_aces }
 		search_filters = { FOCUS_FILTER_AIR_XP }
@@ -5321,7 +5379,7 @@ add_resource = {
 		ai_will_do = {
 			base = 50
 			modifier = {
-				factor = 0.7
+				factor = 0.1
 				NOT = { has_completed_focus = DEJ_focus_75 }
 			}
 		}
