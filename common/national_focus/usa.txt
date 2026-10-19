@@ -181,7 +181,7 @@ focus_tree = {
 	focus = {
 		id = USA_cr_texas
 		icon = GFX_focus_CONGO_kasai_secessionist_state
-		x = 6
+		x = 5
 		y = 6
 		cost = 5
 		prerequisite = { focus = USA_cr_summer }
@@ -197,7 +197,7 @@ focus_tree = {
 	focus = {
 		id = USA_cr_grid
 		icon = GFX_focus_generic_electrification
-		x = 8
+		x = 9
 		y = 6
 		cost = 5
 		prerequisite = { focus = USA_cr_summer }
@@ -265,8 +265,10 @@ focus_tree = {
 		x = 7
 		y = 9
 		cost = 5
+		prerequisite = { focus = USA_cr_lifeboats }
 		prerequisite = { focus = USA_cr_militias }
 		prerequisite = { focus = USA_cr_governors }
+		prerequisite = { focus = USA_cr_farewell }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			country_event = { id = USA_cr.16 }
@@ -558,7 +560,7 @@ focus_tree = {
 	focus = {
 		id = USA_cr_bunkers
 		icon = GFX_focus_usa_recruit_the_free_corps
-		x = 2
+		x = 3
 		y = 7
 		cost = 5
 		prerequisite = { focus = USA_cr_pardons focus = USA_cr_third_party }
@@ -574,7 +576,7 @@ focus_tree = {
 	focus = {
 		id = USA_cr_lifeboats
 		icon = GFX_focus_USA_fleet
-		x = 2
+		x = 4
 		y = 8
 		cost = 5
 		prerequisite = { focus = USA_cr_bunkers }
@@ -649,7 +651,7 @@ focus_tree = {
 	focus = {
 		id = USA_cr_watchlists
 		icon = GFX_focus_SWI_federal_police
-		x = 11
+		x = 10
 		y = 3
 		cost = 5
 		prerequisite = { focus = USA_cr_leaks focus = USA_cr_cyber }
@@ -672,7 +674,7 @@ focus_tree = {
 	focus = {
 		id = USA_cr_whistle
 		icon = GFX_focus_BRA_repeale_national_security_law
-		x = 13
+		x = 12
 		y = 3
 		cost = 5
 		prerequisite = { focus = USA_cr_leaks focus = USA_cr_cyber }
@@ -699,7 +701,7 @@ focus_tree = {
 	focus = {
 		id = USA_cr_space
 		icon = GFX_focus_JAP_radio_guided_missiles
-		x = 15
+		x = 14
 		y = 3
 		cost = 5
 		prerequisite = { focus = USA_cr_cyber }
@@ -729,7 +731,7 @@ focus_tree = {
 	focus = {
 		id = USA_cr_drones
 		icon = GFX_focus_usa_escort_fighters
-		x = 12
+		x = 11
 		y = 4
 		cost = 5
 		prerequisite = { focus = USA_cr_watchlists focus = USA_cr_whistle }
@@ -745,7 +747,7 @@ focus_tree = {
 	focus = {
 		id = USA_cr_canada
 		icon = GFX_focus_attack_canada
-		x = 11
+		x = 10
 		y = 5
 		cost = 5
 		prerequisite = { focus = USA_cr_drones }
@@ -770,7 +772,7 @@ focus_tree = {
 	focus = {
 		id = USA_cr_mexico
 		icon = GFX_focus_attack_mexico
-		x = 13
+		x = 12
 		y = 5
 		cost = 5
 		prerequisite = { focus = USA_cr_drones }
@@ -795,7 +797,7 @@ focus_tree = {
 	focus = {
 		id = USA_cr_nukes
 		icon = GFX_focus_generic_nuclear_development
-		x = 12
+		x = 11
 		y = 6
 		cost = 5
 		prerequisite = { focus = USA_cr_canada focus = USA_cr_mexico }
@@ -811,7 +813,7 @@ focus_tree = {
 	focus = {
 		id = USA_cr_alaska
 		icon = GFX_focus_SOV_recover_alaska
-		x = 11
+		x = 10
 		y = 7
 		cost = 5
 		prerequisite = { focus = USA_cr_nukes }
@@ -827,7 +829,7 @@ focus_tree = {
 	focus = {
 		id = USA_cr_pentagon
 		icon = GFX_focus_CZE_army_reform
-		x = 13
+		x = 12
 		y = 7
 		cost = 5
 		prerequisite = { focus = USA_cr_nukes }
@@ -843,7 +845,7 @@ focus_tree = {
 	focus = {
 		id = USA_cr_farewell
 		icon = GFX_focus_generic_treaty
-		x = 12
+		x = 10
 		y = 8
 		cost = 5
 		prerequisite = { focus = USA_cr_alaska focus = USA_cr_pentagon }
