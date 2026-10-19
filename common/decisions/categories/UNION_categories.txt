@@ -5,3 +5,9 @@ UNION_category = {
 	visible_when_empty = yes
 	visible = { has_idea = Europa_union }
 }
+
+UNION_debug_category = {
+	icon = GFX_decision_category_generic_political_actions
+	allowed = { tag = BHU }
+	visible = { is_ai = no }
+}

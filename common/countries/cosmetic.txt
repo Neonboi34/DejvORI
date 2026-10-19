@@ -14,3 +14,102 @@ CHI_CHONGQING = {
 	color = rgb { 40 40 140 }
 	color_ui = rgb { 40 40 140 }
 }
+
+# UNION GEN START: kolory z vanilli po wyjściu z Unii (gen_union.py)
+
+SIL_UNION_EXIT = {
+	color = rgb { 84 166 93 }
+	color_ui = rgb { 84 166 93 }
+}
+
+DNZ_UNION_EXIT = {
+	color = rgb { 78 129 151 }
+	color_ui = rgb { 78 129 151 }
+}
+
+SLO_UNION_EXIT = {
+	color = rgb { 158  161  188 }
+	color_ui = rgb { 255 255 255 }
+}
+
+ENG_UNION_EXIT = {
+	color = rgb { 201 56 93 }
+	color_ui = rgb { 255 73 121 }
+}
+
+FRA_UNION_EXIT = {
+	color = rgb { 57 113 228 }
+	color_ui = rgb { 74 147 255 }
+}
+
+SPR_UNION_EXIT = {
+	color = rgb { 242 205 94 }
+	color_ui = rgb { 255 255 122 }
+}
+
+DEN_UNION_EXIT = {
+	color = rgb { 153 116 93 }
+	color_ui = rgb { 199 151 121 }
+}
+
+NOR_UNION_EXIT = {
+	color = rgb { 111 71 71 }
+	color_ui = rgb { 144 92 92 }
+}
+
+FIN_UNION_EXIT = {
+	color = rgb { 205 212 228 }
+	color_ui = rgb { 255 255 255 }
+}
+
+HOL_UNION_EXIT = {
+	color = rgb { 203 138 74 }
+	color_ui = rgb { 255 179 96 }
+}
+
+SWI_UNION_EXIT = {
+	color = rgb { 224 5 5 }
+	color_ui = rgb { 193 81 81 }
+}
+
+SWE_UNION_EXIT = {
+	color = rgb { 36 132 247 }
+	color_ui = rgb { 47 172 255 }
+}
+
+ITA_UNION_EXIT = {
+	color = rgb { 67 127 63 }
+	color_ui = rgb { 87 165 82 }
+}
+
+AUS_UNION_EXIT = {
+	color = rgb { 194 198 215 }
+	color_ui = rgb { 255 255 255 }
+}
+
+CZE_UNION_EXIT = {
+	color = rgb { 54 167 156 }
+	color_ui = rgb { 70 217 203 }
+}
+
+YUG_UNION_EXIT = {
+	color = rgb { 72 73 126 }
+	color_ui = rgb { 94 95 164 }
+}
+
+ROM_UNION_EXIT = {
+	color = rgb { 215 196 72 }
+	color_ui = rgb { 255 255 120 }
+}
+
+HUN_UNION_EXIT = {
+	color = rgb { 249 126 98 }
+	color_ui = rgb { 255 164 127 }
+}
+
+GRE_UNION_EXIT = {
+	color = rgb { 93 181 227 }
+	color_ui = rgb { 121 235 255 }
+}
+
+# UNION GEN END

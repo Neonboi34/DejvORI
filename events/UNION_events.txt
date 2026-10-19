@@ -21,9 +21,13 @@ country_event = {
 	desc = union.2.d
 	picture = GFX_report_event_generic_sign_treaty1
 	is_triggered_only = yes
+	trigger = {
+		has_idea = Europa_union
+	}
 	option = {
 		name = union.2.a
 		UNION_leave_effect = yes
+		UNION_announce_exit = yes
 		ai_chance = {
 			base = 10
 		}
@@ -38,6 +42,26 @@ news_event = {
 	is_triggered_only = yes
 	option = {
 		name = union.3.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = union.4
+	title = union.4.t
+	desc = union.4.d
+	picture = GFX_news_event_dv_union_1
+	is_triggered_only = yes
+	option = {
+		name = union.4.a
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = union.4.b
 		ai_chance = {
 			base = 10
 		}

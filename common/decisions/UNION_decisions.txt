@@ -614,3 +614,360 @@ UNION_category = {
 		ai_will_do = { base = 8 }
 	}
 }
+
+UNION_debug_category = {
+	UNION_debug_random_leave = {
+		icon = GFX_decision_generic_independence
+		available = { any_country = { has_idea = Europa_union NOT = { original_tag = BEL } } }
+		complete_effect = {
+			random_country = {
+				limit = { has_idea = Europa_union NOT = { original_tag = BEL } }
+				country_event = { id = union.2 }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	UNION_debug_cohesion_down = {
+		icon = GFX_decision_generic_political_discourse
+		complete_effect = {
+			add_to_variable = { global.union_cohesion = -25 }
+			clamp_variable = { var = global.union_cohesion min = 0 max = 100 }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	UNION_debug_collapse = {
+		icon = GFX_decision_generic_independence
+		available = {
+			country_exists = BEL
+			NOT = { has_global_flag = UNION_collapsed }
+		}
+		complete_effect = {
+			set_variable = { global.union_cohesion = 0 }
+			BEL = { UNION_monthly_tick = yes }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	UNION_debug_check_trees = {
+		icon = GFX_decision_generic_political_discourse
+		complete_effect = {
+			every_country = {
+				limit = { OR = { has_idea = Europa_union has_country_flag = UNION_left } }
+				if = {
+					limit = { has_focus_tree = generic_focus }
+					log = "UNION DEBUG BLAD: [This.GetTag] ma generic_focus zamiast drzewka Unii"
+				}
+				else_if = {
+					limit = { has_focus_tree = union_member_tree }
+					log = "UNION DEBUG ok: [This.GetTag] union_member_tree"
+				}
+				else = {
+					log = "UNION DEBUG ok: [This.GetTag] wlasne drzewko"
+				}
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	UNION_debug_leave_EUR = {
+		icon = GFX_decision_generic_independence
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = EUR }
+		}
+		visible = {
+			country_exists = EUR
+			EUR = { has_idea = Europa_union }
+		}
+		complete_effect = {
+			EUR = { country_event = { id = union.2 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	UNION_debug_leave_SIL = {
+		icon = GFX_decision_generic_independence
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = SIL }
+		}
+		visible = {
+			country_exists = SIL
+			SIL = { has_idea = Europa_union }
+		}
+		complete_effect = {
+			SIL = { country_event = { id = union.2 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	UNION_debug_leave_DNZ = {
+		icon = GFX_decision_generic_independence
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = DNZ }
+		}
+		visible = {
+			country_exists = DNZ
+			DNZ = { has_idea = Europa_union }
+		}
+		complete_effect = {
+			DNZ = { country_event = { id = union.2 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	UNION_debug_leave_SLO = {
+		icon = GFX_decision_generic_independence
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = SLO }
+		}
+		visible = {
+			country_exists = SLO
+			SLO = { has_idea = Europa_union }
+		}
+		complete_effect = {
+			SLO = { country_event = { id = union.2 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	UNION_debug_leave_ENG = {
+		icon = GFX_decision_generic_independence
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = ENG }
+		}
+		visible = {
+			country_exists = ENG
+			ENG = { has_idea = Europa_union }
+		}
+		complete_effect = {
+			ENG = { country_event = { id = union.2 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	UNION_debug_leave_FRA = {
+		icon = GFX_decision_generic_independence
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = FRA }
+		}
+		visible = {
+			country_exists = FRA
+			FRA = { has_idea = Europa_union }
+		}
+		complete_effect = {
+			FRA = { country_event = { id = union.2 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	UNION_debug_leave_SPR = {
+		icon = GFX_decision_generic_independence
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = SPR }
+		}
+		visible = {
+			country_exists = SPR
+			SPR = { has_idea = Europa_union }
+		}
+		complete_effect = {
+			SPR = { country_event = { id = union.2 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	UNION_debug_leave_DEN = {
+		icon = GFX_decision_generic_independence
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = DEN }
+		}
+		visible = {
+			country_exists = DEN
+			DEN = { has_idea = Europa_union }
+		}
+		complete_effect = {
+			DEN = { country_event = { id = union.2 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	UNION_debug_leave_NOR = {
+		icon = GFX_decision_generic_independence
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = NOR }
+		}
+		visible = {
+			country_exists = NOR
+			NOR = { has_idea = Europa_union }
+		}
+		complete_effect = {
+			NOR = { country_event = { id = union.2 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	UNION_debug_leave_FIN = {
+		icon = GFX_decision_generic_independence
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = FIN }
+		}
+		visible = {
+			country_exists = FIN
+			FIN = { has_idea = Europa_union }
+		}
+		complete_effect = {
+			FIN = { country_event = { id = union.2 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	UNION_debug_leave_HOL = {
+		icon = GFX_decision_generic_independence
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = HOL }
+		}
+		visible = {
+			country_exists = HOL
+			HOL = { has_idea = Europa_union }
+		}
+		complete_effect = {
+			HOL = { country_event = { id = union.2 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	UNION_debug_leave_SWI = {
+		icon = GFX_decision_generic_independence
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = SWI }
+		}
+		visible = {
+			country_exists = SWI
+			SWI = { has_idea = Europa_union }
+		}
+		complete_effect = {
+			SWI = { country_event = { id = union.2 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	UNION_debug_leave_SWE = {
+		icon = GFX_decision_generic_independence
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = SWE }
+		}
+		visible = {
+			country_exists = SWE
+			SWE = { has_idea = Europa_union }
+		}
+		complete_effect = {
+			SWE = { country_event = { id = union.2 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	UNION_debug_leave_ITA = {
+		icon = GFX_decision_generic_independence
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = ITA }
+		}
+		visible = {
+			country_exists = ITA
+			ITA = { has_idea = Europa_union }
+		}
+		complete_effect = {
+			ITA = { country_event = { id = union.2 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	UNION_debug_leave_AUS = {
+		icon = GFX_decision_generic_independence
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = AUS }
+		}
+		visible = {
+			country_exists = AUS
+			AUS = { has_idea = Europa_union }
+		}
+		complete_effect = {
+			AUS = { country_event = { id = union.2 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	UNION_debug_leave_CZE = {
+		icon = GFX_decision_generic_independence
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = CZE }
+		}
+		visible = {
+			country_exists = CZE
+			CZE = { has_idea = Europa_union }
+		}
+		complete_effect = {
+			CZE = { country_event = { id = union.2 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	UNION_debug_leave_YUG = {
+		icon = GFX_decision_generic_independence
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = YUG }
+		}
+		visible = {
+			country_exists = YUG
+			YUG = { has_idea = Europa_union }
+		}
+		complete_effect = {
+			YUG = { country_event = { id = union.2 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	UNION_debug_leave_ROM = {
+		icon = GFX_decision_generic_independence
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = ROM }
+		}
+		visible = {
+			country_exists = ROM
+			ROM = { has_idea = Europa_union }
+		}
+		complete_effect = {
+			ROM = { country_event = { id = union.2 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	UNION_debug_leave_HUN = {
+		icon = GFX_decision_generic_independence
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = HUN }
+		}
+		visible = {
+			country_exists = HUN
+			HUN = { has_idea = Europa_union }
+		}
+		complete_effect = {
+			HUN = { country_event = { id = union.2 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	UNION_debug_leave_GRE = {
+		icon = GFX_decision_generic_independence
+		highlight_states = {
+			highlight_states_trigger = { is_owned_by = GRE }
+		}
+		visible = {
+			country_exists = GRE
+			GRE = { has_idea = Europa_union }
+		}
+		complete_effect = {
+			GRE = { country_event = { id = union.2 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+}

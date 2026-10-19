@@ -68,7 +68,32 @@ UNION_leave_effect = {
 		}
 		leave_faction = yes
 	}
+	# kolor z vanilli zamiast koloru Unii
+	if = { limit = { original_tag = SIL } set_cosmetic_tag = SIL_UNION_EXIT }
+	else_if = { limit = { original_tag = DNZ } set_cosmetic_tag = DNZ_UNION_EXIT }
+	else_if = { limit = { original_tag = SLO } set_cosmetic_tag = SLO_UNION_EXIT }
+	else_if = { limit = { original_tag = ENG } set_cosmetic_tag = ENG_UNION_EXIT }
+	else_if = { limit = { original_tag = FRA } set_cosmetic_tag = FRA_UNION_EXIT }
+	else_if = { limit = { original_tag = SPR } set_cosmetic_tag = SPR_UNION_EXIT }
+	else_if = { limit = { original_tag = DEN } set_cosmetic_tag = DEN_UNION_EXIT }
+	else_if = { limit = { original_tag = NOR } set_cosmetic_tag = NOR_UNION_EXIT }
+	else_if = { limit = { original_tag = FIN } set_cosmetic_tag = FIN_UNION_EXIT }
+	else_if = { limit = { original_tag = HOL } set_cosmetic_tag = HOL_UNION_EXIT }
+	else_if = { limit = { original_tag = SWI } set_cosmetic_tag = SWI_UNION_EXIT }
+	else_if = { limit = { original_tag = SWE } set_cosmetic_tag = SWE_UNION_EXIT }
+	else_if = { limit = { original_tag = ITA } set_cosmetic_tag = ITA_UNION_EXIT }
+	else_if = { limit = { original_tag = AUS } set_cosmetic_tag = AUS_UNION_EXIT }
+	else_if = { limit = { original_tag = CZE } set_cosmetic_tag = CZE_UNION_EXIT }
+	else_if = { limit = { original_tag = YUG } set_cosmetic_tag = YUG_UNION_EXIT }
+	else_if = { limit = { original_tag = ROM } set_cosmetic_tag = ROM_UNION_EXIT }
+	else_if = { limit = { original_tag = HUN } set_cosmetic_tag = HUN_UNION_EXIT }
+	else_if = { limit = { original_tag = GRE } set_cosmetic_tag = GRE_UNION_EXIT }
 	set_country_flag = UNION_left
 	add_to_variable = { global.union_cohesion = -5 }
 	clamp_variable = { var = global.union_cohesion min = 0 max = 100 }
+}
+
+# news o wyjściu dla reszty świata (scope i ROOT = kto wychodzi)
+UNION_announce_exit = {
+	every_other_country = { news_event = { id = union.4 days = 1 } }
 }

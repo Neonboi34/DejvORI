@@ -1,11 +1,29 @@
 # Unia: drzewko członków bez własnego drzewka (gen_union.py)
+# lista tagów z historii, bo has_idea przy wyborze drzewka nie jest pewne
 focus_tree = {
 	id = union_member_tree
 	country = {
 		factor = 0
 		modifier = {
 			add = 5
-			has_idea = Europa_union
+			OR = {
+				has_idea = Europa_union
+				original_tag = SLO
+				original_tag = ENG
+				original_tag = FRA
+				original_tag = SPR
+				original_tag = DEN
+				original_tag = NOR
+				original_tag = FIN
+				original_tag = HOL
+				original_tag = SWI
+				original_tag = SWE
+				original_tag = ITA
+				original_tag = CZE
+				original_tag = ROM
+				original_tag = HUN
+				original_tag = GRE
+			}
 		}
 	}
 	default = no

@@ -24,6 +24,14 @@ on_actions = {
 			ROM = { set_variable = { union_stability = 50 } }
 			HUN = { set_variable = { union_stability = 40 } }
 			GRE = { set_variable = { union_stability = 50 } }
+			# zapas: członek, któremu gra dała generic_focus, dostaje drzewko Unii
+			every_country = {
+				limit = {
+					has_idea = Europa_union
+					has_focus_tree = generic_focus
+				}
+				load_focus_tree = union_member_tree
+			}
 		}
 	}
 	on_monthly_BEL = {
