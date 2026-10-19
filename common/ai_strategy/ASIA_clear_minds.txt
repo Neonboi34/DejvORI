@@ -62,6 +62,36 @@ JAP_invade_china = {
 	}
 }
 
+# Japonia: dopóki nie ma Tajwanu, desanty idą najpierw tam
+JAP_take_taiwan = {
+	allowed = { original_tag = JAP }
+	enable = {
+		has_war_with = CHI
+		NOT = { 524 = { is_controlled_by = JAP } }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = invasion_unit_request
+		state = 524
+		value = 600
+	}
+	ai_strategy = {
+		type = front_control
+		state = 524
+		priority = 200
+		ordertype = invasion
+		execution_type = rush
+		execute_order = yes
+	}
+	# inne desanty na Chiny mniej ważne, póki Tajwan nie jest nasz
+	ai_strategy = {
+		type = invade
+		id = "CHI"
+		value = -50
+	}
+}
+
 # Mongolia i Indie: parcie na Chiny, szczególnie w pierwszym roku (ASIA_first_strike)
 ASIA_pact_push_china = {
 	allowed = {

@@ -1,6 +1,17 @@
 # pokój na Pacyfiku (gen_asia_peace.py)
 ideas = {
 	country = {
+		ASIA_formosa_prep = {
+			picture = generic_navy_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				naval_invasion_prep_speed = 0.5
+				naval_invasion_planning_bonus_speed = 0.5
+				naval_invasion_capacity = 20
+				amphibious_invasion = 0.3
+			}
+		}
+
 		ASIA_friendly_government = {
 			picture = generic_pp_unity_bonus
 			allowed_civil_war = { always = yes }

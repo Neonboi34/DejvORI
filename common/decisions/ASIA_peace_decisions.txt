@@ -40,4 +40,27 @@ ASIA_peace_category = {
 		}
 		ai_will_do = { base = 100 }
 	}
+
+	ASIA_operation_formosa = {
+		icon = GFX_decision_generic_naval
+		visible = {
+			tag = JAP
+			NOT = { has_country_flag = ASIA_formosa_op }
+		}
+		available = {
+			has_war_with = CHI
+			NOT = { 524 = { is_controlled_by = JAP } }
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = ASIA_formosa_op
+			add_timed_idea = { idea = ASIA_formosa_prep days = 180 }
+			524 = {
+				add_dynamic_modifier = { modifier = ASIA_formosa_blockade days = 180 }
+			}
+			custom_effect_tooltip = ASIA_formosa_tt
+		}
+		ai_will_do = { base = 200 }
+	}
 }

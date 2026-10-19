@@ -1,0 +1,6 @@
+# Japonia: blokada Tajwanu (decyzja ASIA_operation_formosa, gen_asia_peace.py)
+ASIA_formosa_blockade = {
+	icon = GFX_modifiers_generic_supply
+	attrition_for_controller = 0.15
+	local_supplies = -0.5
+}
