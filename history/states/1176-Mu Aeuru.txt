@@ -1,8 +1,15 @@
 state={
 	id=1176
 	name="STATE_1176" # Mu: Aeuru
-	manpower = 7699296
+	manpower = 5827626
 	state_category = town
+
+	resources={
+		aluminium=3
+		oil=6
+		rubber=7
+	}
+
 
 	history={
 		victory_points = {
@@ -17,7 +24,7 @@ state={
 	}
 
 	provinces={
-		5558 5601 5755 5781 6472 6660 8887 13544 13545 13546 13609 13660 
+		5558 5601 5755 5781 6472 6660 8887 13544 13552 13609 13660 
 	}
 
 	local_supplies=0.0

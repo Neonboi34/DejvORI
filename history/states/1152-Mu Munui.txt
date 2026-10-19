@@ -1,8 +1,15 @@
 state={
 	id=1152
 	name="STATE_1152" # Mu: Munui
-	manpower = 3999534
+	manpower = 3648112
 	state_category = rural
+
+	resources={
+		aluminium=9
+		oil=3
+		rubber=5
+	}
+
 
 	history={
 		victory_points = {

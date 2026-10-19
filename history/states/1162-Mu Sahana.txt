@@ -1,8 +1,14 @@
 state={
 	id=1162
 	name="STATE_1162" # Mu: Sahana
-	manpower = 2925958
+	manpower = 1629354
 	state_category = pastoral
+
+	resources={
+		aluminium=2
+		rubber=2
+	}
+
 
 	history={
 		victory_points = {
@@ -17,7 +23,7 @@ state={
 	}
 
 	provinces={
-		2306 2330 2355 5737 13568 13649 
+		2306 2330 5737 13568 
 	}
 
 	local_supplies=0.0

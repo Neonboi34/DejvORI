@@ -1,8 +1,14 @@
 state={
 	id=1175
 	name="STATE_1175" # Mu: Nahana
-	manpower = 3182456
+	manpower = 2517940
 	state_category = town
+
+	resources={
+		steel=2
+		tungsten=2
+	}
+
 
 	history={
 		victory_points = {
@@ -19,7 +25,7 @@ state={
 	}
 
 	provinces={
-		1002 2414 2438 7287 13041 13042 13043 13044 13045 13046 
+		1002 2438 2487 7287 13041 13044 13045 13046 
 	}
 
 	local_supplies=0.0

@@ -1,8 +1,14 @@
 state={
 	id=1172
 	name="STATE_1172" # Mu: Momar
-	manpower = 4745087
+	manpower = 4099018
 	state_category = town
+
+	resources={
+		oil=5
+		steel=4
+	}
+
 
 	history={
 		victory_points = {
@@ -17,7 +23,7 @@ state={
 	}
 
 	provinces={
-		4894 6655 6849 7962 8279 13618 
+		4894 6655 6849 7962 8279 13545 13618 
 	}
 
 	local_supplies=0.0

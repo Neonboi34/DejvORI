@@ -1,8 +1,14 @@
 state={
 	id=1157
 	name="STATE_1157" # Mu: Paianui
-	manpower = 5634917
+	manpower = 5529501
 	state_category = town
+
+	resources={
+		aluminium=7
+		oil=4
+	}
+
 
 	history={
 		victory_points = {

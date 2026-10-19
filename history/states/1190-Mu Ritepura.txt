@@ -1,12 +1,22 @@
 state={
 	id=1190
 	name="STATE_1190" # Mu: Ritepura
-	manpower = 4057351
+	manpower = 4864971
 	state_category = town
+
+	resources={
+		chromium=3
+		steel=13
+		tungsten=7
+	}
+
 
 	history={
 		victory_points = {
 			8420 3 
+		}
+		victory_points = {
+			13549 1 
 		}
 		owner = MUU
 		add_core_of = MUU
@@ -17,7 +27,7 @@ state={
 	}
 
 	provinces={
-		5968 6019 7928 8420 8498 8524 
+		5968 6019 7928 8420 8498 8524 13549 
 	}
 
 	local_supplies=0.0

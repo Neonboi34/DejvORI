@@ -1,4 +1,4 @@
 graphical_culture = asian_gfx
 graphical_culture_2d = asian_2d
 
-color = { 38 166 154 }
+color = { 232 140 30 } # pomaranczowe zloto, kontrast z oceanem

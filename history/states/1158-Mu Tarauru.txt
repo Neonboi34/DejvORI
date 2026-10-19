@@ -1,8 +1,13 @@
 state={
 	id=1158
 	name="STATE_1158" # Mu: Tarauru
-	manpower = 3645216
+	manpower = 3577022
 	state_category = town
+
+	resources={
+		steel=2
+	}
+
 
 	history={
 		victory_points = {

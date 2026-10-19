@@ -1,7 +1,7 @@
 state={
 	id=1192
 	name="STATE_1192" # Mu: Old Rolatea
-	manpower = 2358769
+	manpower = 2255831
 	state_category = town
 
 	history={

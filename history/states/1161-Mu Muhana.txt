@@ -1,12 +1,17 @@
 state={
 	id=1161
 	name="STATE_1161" # Mu: Muhana
-	manpower = 2548085
+	manpower = 2207788
 	state_category = town
+
+	resources={
+		steel=2
+	}
+
 
 	history={
 		victory_points = {
-			13650 3 
+			13679 1 
 		}
 		owner = MUU
 		add_core_of = MUU
@@ -17,7 +22,7 @@ state={
 	}
 
 	provinces={
-		2487 5988 13579 13606 13650 13658 13679 
+		5988 13579 13606 13658 13679 
 	}
 
 	local_supplies=0.0

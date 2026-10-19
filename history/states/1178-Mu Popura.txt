@@ -1,8 +1,14 @@
 state={
 	id=1178
 	name="STATE_1178" # Mu: Popura
-	manpower = 4742488
+	manpower = 4508628
 	state_category = rural
+
+	resources={
+		steel=4
+		tungsten=2
+	}
+
 
 	history={
 		victory_points = {

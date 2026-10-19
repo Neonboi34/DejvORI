@@ -1,8 +1,14 @@
 state={
 	id=1188
 	name="STATE_1188" # Mu: Lotea
-	manpower = 4035779
+	manpower = 4497854
 	state_category = town
+
+	resources={
+		aluminium=2
+		steel=2
+	}
+
 
 	history={
 		victory_points = {

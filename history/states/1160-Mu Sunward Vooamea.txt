@@ -1,8 +1,14 @@
 state={
 	id=1160
 	name="STATE_1160" # Mu: Sunward Vooamea
-	manpower = 4776243
+	manpower = 4686891
 	state_category = town
+
+	resources={
+		rubber=3
+		steel=3
+	}
+
 
 	history={
 		victory_points = {

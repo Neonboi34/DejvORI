@@ -1,12 +1,23 @@
 state={
 	id=1186
 	name="STATE_1186" # Mu: Lower Patapura
-	manpower = 4974943
+	manpower = 6522851
 	state_category = town
+
+	resources={
+		aluminium=6
+		oil=3
+		steel=5
+		tungsten=4
+	}
+
 
 	history={
 		victory_points = {
-			3252 3 
+			2990 1 
+		}
+		victory_points = {
+			13600 1 
 		}
 		owner = MUU
 		add_core_of = MUU
@@ -17,7 +28,7 @@ state={
 	}
 
 	provinces={
-		3252 5757 5784 5893 5935 13584 13597 13601 13605 13656 
+		2916 2990 5757 5784 5810 5893 5935 13597 13600 13651 13656 
 	}
 
 	local_supplies=0.0

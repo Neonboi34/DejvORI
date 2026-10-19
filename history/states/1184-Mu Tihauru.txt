@@ -1,8 +1,15 @@
 state={
 	id=1184
 	name="STATE_1184" # Mu: Tihauru
-	manpower = 5317089
+	manpower = 5740499
 	state_category = rural
+
+	resources={
+		chromium=2
+		steel=8
+		tungsten=3
+	}
+
 
 	history={
 		victory_points = {

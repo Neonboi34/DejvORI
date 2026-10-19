@@ -1,8 +1,14 @@
 state={
 	id=1191
 	name="STATE_1191" # Mu: Tinui
-	manpower = 7937659
+	manpower = 6519026
 	state_category = large_town
+
+	resources={
+		chromium=3
+		steel=4
+	}
+
 
 	history={
 		victory_points = {
@@ -17,7 +23,7 @@ state={
 	}
 
 	provinces={
-		5820 5847 5897 5920 5944 5991 6031 6228 6239 7740 13603 13607 13659 
+		5847 5897 5920 5944 6031 7740 13603 
 	}
 
 	local_supplies=0.0

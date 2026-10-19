@@ -1,8 +1,14 @@
 state={
 	id=1156
 	name="STATE_1156" # Mu: Lavonui
-	manpower = 6428784
+	manpower = 6105614
 	state_category = large_town
+
+	resources={
+		aluminium=3
+		rubber=2
+	}
+
 
 	history={
 		victory_points = {
@@ -16,7 +22,7 @@ state={
 	}
 
 	provinces={
-		3445 5983 6018 6276 6475 7514 7739 13557 13610 
+		3445 5983 6018 6276 6475 7514 7739 13610 
 	}
 
 	local_supplies=0.0

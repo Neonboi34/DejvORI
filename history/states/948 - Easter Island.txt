@@ -1,8 +1,14 @@
 state={
 	id=948
 	name="STATE_948"
-	manpower = 5498116
+	manpower = 5395259
 	state_category = rural
+
+	resources={
+		rubber=2
+		steel=2
+	}
+
 
 	history={
 		victory_points = {

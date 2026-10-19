@@ -1,8 +1,14 @@
 state={
 	id=1166
 	name="STATE_1166" # Mu: Aelan
-	manpower = 7043755
+	manpower = 4928228
 	state_category = town
+
+	resources={
+		oil=3
+		rubber=8
+	}
+
 
 	history={
 		victory_points = {

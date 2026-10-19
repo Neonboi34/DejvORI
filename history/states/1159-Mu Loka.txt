@@ -1,8 +1,15 @@
 state={
 	id=1159
 	name="STATE_1159" # Mu: Loka
-	manpower = 5112192
+	manpower = 5016555
 	state_category = town
+
+	resources={
+		aluminium=2
+		oil=3
+		rubber=3
+	}
+
 
 	history={
 		victory_points = {

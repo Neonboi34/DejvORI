@@ -1,8 +1,14 @@
 state={
 	id=1181
 	name="STATE_1181" # Mu: Nekemea
-	manpower = 7444638
+	manpower = 4509734
 	state_category = pastoral
+
+	resources={
+		oil=6
+		rubber=2
+	}
+
 
 	history={
 		victory_points = {
@@ -16,7 +22,7 @@ state={
 	}
 
 	provinces={
-		6425 6809 7234 8741 8811 8911 8984 9007 13608 13642 
+		6425 6809 7234 8741 9007 13556 13642 
 	}
 
 	local_supplies=0.0

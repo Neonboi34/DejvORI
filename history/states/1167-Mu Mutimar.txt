@@ -1,8 +1,14 @@
 state={
 	id=1167
 	name="STATE_1167" # Mu: Mutimar
-	manpower = 6940397
+	manpower = 6268431
 	state_category = large_town
+
+	resources={
+		aluminium=3
+		steel=3
+	}
+
 
 	history={
 		victory_points = {
@@ -16,7 +22,7 @@ state={
 	}
 
 	provinces={
-		2727 2893 5434 5451 5476 5482 5528 5762 13553 13592 
+		2727 2893 5434 5451 5476 5482 5528 5762 13592 
 	}
 
 	local_supplies=0.0

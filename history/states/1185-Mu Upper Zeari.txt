@@ -1,8 +1,15 @@
 state={
 	id=1185
 	name="STATE_1185" # Mu: Upper Zeari
-	manpower = 8606629
+	manpower = 6456032
 	state_category = town
+
+	resources={
+		aluminium=2
+		chromium=2
+		steel=13
+	}
+
 
 	history={
 		victory_points = {

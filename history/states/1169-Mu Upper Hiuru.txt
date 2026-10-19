@@ -1,10 +1,20 @@
 state={
 	id=1169
 	name="STATE_1169" # Mu: Upper Hiuru
-	manpower = 5079861
+	manpower = 4935888
 	state_category = town
 
+	resources={
+		aluminium=6
+		steel=2
+		tungsten=9
+	}
+
+
 	history={
+		victory_points = {
+			13650 3 
+		}
 		victory_points = {
 			7515 1 
 		}
@@ -17,7 +27,7 @@ state={
 	}
 
 	provinces={
-		2974 3014 6617 7515 13548 13581 13615 13663 
+		2974 3014 6617 7515 13548 13581 13615 13650 13663 
 	}
 
 	local_supplies=0.0

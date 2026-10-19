@@ -1,13 +1,15 @@
 state={
 	id=1180
 	name="STATE_1180" # Mu: Sapouru
-	manpower = 5996284
+	manpower = 5592821
 	state_category = rural
 
+	resources={
+		aluminium=2
+	}
+
+
 	history={
-		victory_points = {
-			3043 3 
-		}
 		victory_points = {
 			3638 1 
 		}
@@ -19,7 +21,7 @@ state={
 	}
 
 	provinces={
-		3043 3244 3638 4264 8259 13582 13586 13587 13621 13652 13676 
+		3638 4264 8259 13582 13586 13587 13621 13652 13676 
 	}
 
 	local_supplies=0.0

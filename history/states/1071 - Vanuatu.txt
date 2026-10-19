@@ -1,9 +1,7 @@
 state={
 	id=1071
 	name="STATE_1071"
-	manpower = 647420
-	resources = {
-	}
+	manpower = 160721
 	state_category = rural
 
 	history={
@@ -21,7 +19,7 @@ state={
 	}
 
 	provinces={
-		1237 4247 8368 12120 13558 
+		1237 4247 12120 
 	}
 
 	local_supplies=0.0

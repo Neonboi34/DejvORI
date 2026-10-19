@@ -1,10 +1,22 @@
 state={
 	id=1189
 	name="STATE_1189" # Mu: Iaka
-	manpower = 4354865
+	manpower = 5391530
 	state_category = town
 
+	resources={
+		aluminium=3
+		chromium=5
+		rubber=2
+		steel=8
+		tungsten=4
+	}
+
+
 	history={
+		victory_points = {
+			3252 3 
+		}
 		victory_points = {
 			3051 1 
 		}
@@ -16,7 +28,7 @@ state={
 	}
 
 	provinces={
-		3051 3647 5789 5815 13580 13598 
+		3051 3252 3647 5789 5815 13553 13580 13584 13598 13601 13605 
 	}
 
 	local_supplies=0.0

@@ -1,8 +1,14 @@
 state={
 	id=1182
 	name="STATE_1182" # Mu: Nelumar
-	manpower = 5271236
+	manpower = 4709564
 	state_category = rural
+
+	resources={
+		aluminium=3
+		steel=2
+	}
+
 
 	history={
 		victory_points = {

@@ -1,8 +1,14 @@
 state={
 	id=1171
 	name="STATE_1171" # Mu: Old Kauru
-	manpower = 3599785
+	manpower = 4097296
 	state_category = town
+
+	resources={
+		steel=3
+		tungsten=6
+	}
+
 
 	history={
 		victory_points = {

@@ -1,8 +1,14 @@
 state={
 	id=1173
 	name="STATE_1173" # Mu: Moneari
-	manpower = 3791050
+	manpower = 4384306
 	state_category = town
+
+	resources={
+		aluminium=2
+		oil=3
+	}
+
 
 	history={
 		victory_points = {
@@ -17,7 +23,7 @@ state={
 	}
 
 	provinces={
-		2866 3243 8327 13556 13578 13583 
+		2866 3243 8327 13557 13578 13583 
 	}
 
 	local_supplies=0.0

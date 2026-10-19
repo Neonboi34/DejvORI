@@ -1,8 +1,16 @@
 state={
 	id=725
 	name="STATE_725"
-	manpower = 4164486
+	manpower = 5649485
 	state_category = tiny_island
+
+	resources={
+		aluminium=2
+		oil=3
+		rubber=7
+		steel=2
+	}
+
 
 	history={
 		victory_points = {
@@ -19,7 +27,7 @@ state={
 	}
 
 	provinces={
-		5894 8570 8593 8647 13038 13631 
+		5894 8570 8593 8647 8673 8699 13020 13038 13054 
 	}
 
 	local_supplies=0.0

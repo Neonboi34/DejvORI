@@ -1,8 +1,13 @@
 state={
 	id=1187
 	name="STATE_1187" # Mu: Kurika
-	manpower = 6183361
+	manpower = 5711013
 	state_category = rural
+
+	resources={
+		steel=11
+	}
+
 
 	history={
 		victory_points = {
@@ -20,7 +25,7 @@ state={
 	}
 
 	provinces={
-		5551 5575 5703 5729 5807 8885 13593 13596 13653 13677 
+		5551 5575 5703 5729 5807 8885 13546 13593 13596 13653 13677 
 	}
 
 	local_supplies=0.0

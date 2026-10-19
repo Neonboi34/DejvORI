@@ -4,6 +4,12 @@ state={
 	manpower = 10533086
 	state_category = megalopolis
 
+	resources={
+		aluminium=3
+		oil=3
+	}
+
+
 	history={
 		victory_points = {
 			8910 25 
@@ -19,7 +25,7 @@ state={
 	}
 
 	provinces={
-		8663 8689 8910 8935 8958 9030 13552 13633 13638 13672 
+		8663 8689 8910 8935 8958 9030 13550 13633 13638 13672 
 	}
 
 	local_supplies=0.0

@@ -1,12 +1,22 @@
 state={
 	id=727
 	name="STATE_727"
-	manpower = 6853606
+	manpower = 7234531
 	state_category = rural
+
+	resources={
+		oil=8
+		rubber=9
+		steel=2
+	}
+
 
 	history={
 		victory_points = {
 			2599 1 
+		}
+		victory_points = {
+			13574 1 
 		}
 		owner = MUU
 		add_core_of = MUU
@@ -16,7 +26,7 @@ state={
 	}
 
 	provinces={
-		461 645 2573 2599 2674 2747 2770 8439 9087 13049 13053 
+		461 645 2573 2599 2674 2747 2770 8439 9087 13049 13053 13574 
 	}
 
 	local_supplies=0.0
