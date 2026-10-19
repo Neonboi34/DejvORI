@@ -1,0 +1,65 @@
+# wojny domowe na Bałkanach: skryptowe końce wojen i przełamanie patu w Rumunii
+on_actions = {
+	# ROOT = skapitulował, FROM = zwycięzca
+	on_capitulation_immediate = {
+		effect = {
+			# Rumunia: przegrany jest anektowany w całości, żeby nie zostawały resztki bez claimów (np. TRA w 154)
+			if = {
+				limit = {
+					has_global_flag = rom_breakup_WAR_MOD
+					is_ROM_cw_faction = yes
+					FROM = { is_ROM_cw_faction = yes }
+				}
+				ROM_cw_annex_loser = yes
+			}
+			# SER pokonała YUG: SER bierze swoje zdobycze, resztę YUG (Słowenia, wybrzeże) anektuje AUS
+			if = {
+				limit = {
+					tag = YUG
+					country_exists = SER
+					has_war_with = SER
+				}
+				YUG_serbia_wins = yes
+			}
+		}
+	}
+
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = rom_breakup_WAR_MOD
+					is_ROM_cw_faction = yes
+					ROM_cw_at_war = yes
+				}
+				# zapas, gdyby kapitulacja przeszła bokiem
+				if = {
+					limit = { has_capitulated = yes }
+					ROM_cw_annex_loser = yes
+				}
+				# zryw: losowa ofensywa co jakiś czas, żeby front nie stał latami
+				else_if = {
+					limit = {
+						NOT = { has_idea = ROM_cw_offensive }
+						NOT = { has_country_flag = ROM_cw_offensive_cd }
+					}
+					random = {
+						chance = 8
+						set_country_flag = { flag = ROM_cw_offensive_cd days = 75 value = 1 }
+						add_timed_idea = { idea = ROM_cw_offensive days = 30 }
+					}
+				}
+			}
+			# zapas dla YUG, gdyby kapitulacja przeszła bokiem
+			if = {
+				limit = {
+					tag = YUG
+					country_exists = SER
+					has_war_with = SER
+					has_capitulated = yes
+				}
+				YUG_serbia_wins = yes
+			}
+		}
+	}
+}

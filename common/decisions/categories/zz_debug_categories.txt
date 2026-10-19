@@ -13,6 +13,13 @@ UKR_debug_category = {
 	visible = { is_ai = no }
 }
 
+# wojny domowe w Jugosławii i Rumunii
+BALKAN_debug_category = {
+	icon = GFX_decision_category_military_operation
+	allowed = { tag = BHU }
+	visible = { is_ai = no }
+}
+
 # balans polityczny ORI (przeniesione z ORI_decisions.txt)
 ORI_debug_category = {
 	icon = GFX_decision_category_generic_political_actions

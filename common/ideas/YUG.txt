@@ -63,7 +63,8 @@ ideas = {
 			}
 			modifier = {
 				industry_repair_factor = -0.65
-			    surrender_limit = 1
+			    #surrender_limit = 1 # wyłączone: nikt nie kapitulował i wojna stała w miejscu
+			    surrender_limit = 0.15
 			    equipment_capture = 0.2
 			    ai_focus_aggressive_factor = 0.5
 			    conscription = 0.05

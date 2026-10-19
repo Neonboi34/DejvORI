@@ -7,3 +7,42 @@ YUG_annex_serbia = {
 	set_global_flag = YUG_serbia_reunited
 	news_event = { id = YUG_civil_war_news.10 hours = 6 }
 }
+
+# SER wygrała z YUG (wołane z BALKAN_civil_war_on_actions lub debug, scope YUG)
+# SER bierze wszystko poza północnym zachodem (Słowenia, Istria, Litorale, Zadar), resztę YUG anektuje AUS
+YUG_serbia_wins = {
+	set_global_flag = YUG_serbia_won
+	every_owned_state = {
+		limit = {
+			OR = {
+				is_controlled_by = SER
+				NOT = {
+					state = 102
+					state = 853
+					state = 852
+					state = 736
+					state = 163
+				}
+			}
+		}
+		SER = { transfer_state = PREV }
+	}
+	if = {
+		limit = { country_exists = AUS }
+		AUS = {
+			annex_country = {
+				target = YUG
+				transfer_troops = no
+			}
+		}
+	}
+	else = {
+		SER = {
+			annex_country = {
+				target = YUG
+				transfer_troops = no
+			}
+		}
+	}
+	news_event = { id = YUG_civil_war_news.11 hours = 6 }
+}

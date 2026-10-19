@@ -1,0 +1,15 @@
+ideas = {
+	country = {
+		# rumuńska wojna domowa: krótka ofensywa z on_weekly (BALKAN_civil_war_on_actions.txt)
+		ROM_cw_offensive = {
+			picture = generic_infantry_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_attack_factor = 0.2
+				army_speed_factor = 0.1
+				army_org_factor = 0.1
+				max_dig_in_factor = -0.3
+			}
+		}
+	}
+}

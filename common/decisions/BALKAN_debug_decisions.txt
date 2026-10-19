@@ -1,0 +1,92 @@
+# debug: wojny domowe w Jugosławii i Rumunii (gracz BHU)
+
+BALKAN_debug_category = {
+	BALKAN_debug_start_yug = {
+		icon = GFX_decision_generic_military
+		available = { NOT = { has_global_flag = yugo_breakup_MOD } }
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = { YUG = { country_event = { id = YUG_civil_war.1 } } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	BALKAN_debug_serbia_war = {
+		icon = GFX_decision_generic_military
+		available = {
+			has_global_flag = yugo_breakup_MOD
+			NOT = { has_global_flag = yugo_breakup_1_MOD }
+		}
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = { YUG = { country_event = { id = YUG_civil_war.2 } } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	BALKAN_debug_ser_wins = {
+		icon = GFX_decision_generic_political_discourse
+		available = {
+			country_exists = YUG
+			country_exists = SER
+		}
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = { YUG = { YUG_serbia_wins = yes } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	BALKAN_debug_yug_wins = {
+		icon = GFX_decision_generic_political_discourse
+		available = {
+			country_exists = YUG
+			country_exists = SER
+		}
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = { YUG = { YUG_annex_serbia = yes } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	BALKAN_debug_start_rom = {
+		icon = GFX_decision_generic_military
+		available = { NOT = { has_global_flag = rom_breakup_MOD } }
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = { ROM = { country_event = { id = ROM_civil_war.1 } } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	BALKAN_debug_rom_war = {
+		icon = GFX_decision_generic_military
+		available = {
+			has_global_flag = rom_breakup_1_MOD
+			NOT = { has_global_flag = rom_breakup_WAR_MOD }
+		}
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = { ROM = { country_event = { id = ROM_civil_war.3 } } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	BALKAN_debug_rom_offensive = {
+		icon = GFX_decision_generic_military
+		available = { has_global_flag = rom_breakup_WAR_MOD }
+		complete_effect = {
+			hidden_effect = {
+				every_country = {
+					limit = {
+						is_ROM_cw_faction = yes
+						ROM_cw_at_war = yes
+					}
+					add_timed_idea = { idea = ROM_cw_offensive days = 30 }
+				}
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+}

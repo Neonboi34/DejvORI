@@ -1,0 +1,46 @@
+# Rumunia: skapitulowana strona wojny domowej znika (scope i ROOT = przegrany)
+ROM_cw_annex_loser = {
+	# stany zajęte przez innych wrogów idą do okupanta
+	every_owned_state = {
+		limit = {
+			CONTROLLER = {
+				NOT = { tag = ROOT }
+				has_war_with = ROOT
+				is_ROM_cw_faction = yes
+			}
+		}
+		CONTROLLER = { transfer_state = PREV }
+	}
+	if = {
+		limit = { exists = yes }
+		# resztę bierze ten, kto trzyma stolicę, a jak nikt z Rumunów, to losowy wróg z wojny domowej
+		if = {
+			limit = {
+				capital_scope = {
+					CONTROLLER = {
+						NOT = { tag = ROOT }
+						has_war_with = ROOT
+						is_ROM_cw_faction = yes
+					}
+				}
+			}
+			capital_scope = {
+				CONTROLLER = {
+					annex_country = {
+						target = ROOT
+						transfer_troops = no
+					}
+				}
+			}
+		}
+		else = {
+			random_enemy_country = {
+				limit = { is_ROM_cw_faction = yes }
+				annex_country = {
+					target = ROOT
+					transfer_troops = no
+				}
+			}
+		}
+	}
+}

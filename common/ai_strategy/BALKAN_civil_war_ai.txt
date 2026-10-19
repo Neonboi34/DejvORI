@@ -1,0 +1,169 @@
+# Rumunia: strony wojny domowej mają się bić, a nie stać na granicy
+ROM_cw_ai_ORL = {
+	enable = {
+		original_tag = ORL
+		has_global_flag = rom_breakup_WAR_MOD
+	}
+	abort = {
+		NOT = { has_global_flag = rom_breakup_WAR_MOD }
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "CIG"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "CIG"
+		value = 100
+	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = CIG
+		value = 50
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "TRA"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "TRA"
+		value = 100
+	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = TRA
+		value = 50
+	}
+}
+
+ROM_cw_ai_CIG = {
+	enable = {
+		original_tag = CIG
+		has_global_flag = rom_breakup_WAR_MOD
+	}
+	abort = {
+		NOT = { has_global_flag = rom_breakup_WAR_MOD }
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "ORL"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "ORL"
+		value = 100
+	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = ORL
+		value = 50
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "TRA"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "TRA"
+		value = 100
+	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = TRA
+		value = 50
+	}
+}
+
+ROM_cw_ai_TRA = {
+	enable = {
+		original_tag = TRA
+		has_global_flag = rom_breakup_WAR_MOD
+	}
+	abort = {
+		NOT = { has_global_flag = rom_breakup_WAR_MOD }
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "CIG"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "CIG"
+		value = 100
+	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = CIG
+		value = 50
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "ORL"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "ORL"
+		value = 100
+	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = ORL
+		value = 50
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "EHU"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "EHU"
+		value = 100
+	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = EHU
+		value = 50
+	}
+}
+
+ROM_cw_ai_EHU = {
+	enable = {
+		original_tag = EHU
+		has_global_flag = rom_breakup_WAR_MOD
+	}
+	abort = {
+		NOT = { has_global_flag = rom_breakup_WAR_MOD }
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "TRA"
+		value = 150
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "TRA"
+		value = 100
+	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = TRA
+		value = 50
+	}
+}
+

@@ -1,0 +1,17 @@
+# wojna domowa w Rumunii: strony konfliktu
+is_ROM_cw_faction = {
+	OR = {
+		original_tag = ROM
+		original_tag = TRA
+		original_tag = MOL
+		original_tag = CIG
+		original_tag = BUC
+		original_tag = EHU
+		original_tag = ORL
+	}
+}
+
+# trwa wojna z inną stroną rumuńskiej wojny domowej
+ROM_cw_at_war = {
+	any_enemy_country = { is_ROM_cw_faction = yes }
+}
