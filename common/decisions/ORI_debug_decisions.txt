@@ -28,4 +28,24 @@ ORI_debug_category = {
 		}
 		ai_will_do = { base = 0 }
 	}
+
+	# Białoruś od razu niezaangażowana, inwazja SOV za 3 dni
+	ORI_debug_bls_invasion = {
+		icon = GFX_decision_generic_military
+		available = {
+			country_exists = BLS
+			country_exists = SOV
+			NOT = { has_global_flag = BLS_inv_done }
+			NOT = { has_global_flag = BLS_inv_war }
+		}
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				set_global_flag = BLS_independence_secured
+				BLS = { add_ideas = BLS_non_aligned }
+				SOV = { country_event = { id = BLS_inv.4 days = 3 } }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
 }

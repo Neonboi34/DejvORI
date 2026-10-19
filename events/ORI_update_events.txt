@@ -55,10 +55,12 @@ country_event = {
 		set_country_flag = choosed_haj
 		ORI_start_campaign = yes
 		custom_effect_tooltip = ORI_campaign_timer_tt
-		ai_chance = {
-			base = 40
-			modifier = { factor = 2 has_country_flag = choosed_haj }
-		}
+		# wyłączone: HAJ nie ma jeszcze kontentu, AI nie przechodzi na Komiego
+		#ai_chance = {
+		#	base = 40
+		#	modifier = { factor = 2 has_country_flag = choosed_haj }
+		#}
+		ai_chance = { base = 0 }
 	}
 }
 
@@ -950,8 +952,26 @@ news_event = {
 	is_triggered_only = yes
 	major = yes
 
+	# opcje zależne od widza (major: każdy widzi ze swoim ROOT)
 	option = {
 		name = BLS_indep.1.a
+		trigger = {
+			NOT = { tag = ORI }
+			NOT = { tag = SOV }
+			NOT = { tag = BLS }
+		}
+	}
+	option = {
+		name = BLS_indep.1.b
+		trigger = { tag = ORI }
+	}
+	option = {
+		name = BLS_indep.1.c
+		trigger = { tag = SOV }
+	}
+	option = {
+		name = BLS_indep.1.e
+		trigger = { tag = BLS }
 	}
 }
 

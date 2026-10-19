@@ -31,3 +31,5 @@
  BALKAN_debug_rom_offensive_desc: "Every side of the Romanian civil war gets the 30 day offensive bonus."
  ORI_debug_category: "[DEBUG] Oritopian Politics"
  ORI_debug_category_desc: "Move the Oritopian balance of power from the comfort of the Himalayas."
+ ORI_debug_bls_invasion: "[DEBUG] Non-Aligned Belarus + Invasion"
+ ORI_debug_bls_invasion_desc: "Belarus becomes non-aligned right now and CyberEntropia gets the invasion question in 3 days."

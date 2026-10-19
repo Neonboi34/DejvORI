@@ -1,0 +1,154 @@
+add_namespace = BLS_inv
+
+# Białoruś ogłosiła niezaangażowanie (BLS_indep.1), po 8-12 miesiącach CyberEntropia próbuje ją wziąć siłą
+# wynik: wygrana SOV -> BLR_russian_war.4, porażka -> BLR_russian_war.2 albo .5 (kompromitacja)
+country_event = {
+	id = BLS_inv.1
+	title = BLS_inv.1.t
+	desc = BLS_inv.1.d
+	picture = GFX_country_event_soviet_belarus
+	is_triggered_only = yes
+
+	trigger = {
+		tag = SOV
+		BLS_inv_can_start = yes
+	}
+
+	option = {
+		name = BLS_inv.1.a
+		set_global_flag = BLS_inv_war
+		set_global_flag = { flag = BLS_inv_clock days = 300 value = 1 }
+		declare_war_on = {
+			target = BLS
+			type = annex_everything
+		}
+		hidden_effect = {
+			news_event = { id = BLR_russian_war.1 random_hours = 2 }
+			country_event = { id = BLS_inv.2 days = 30 }
+			if = {
+				limit = {
+					country_exists = ORI
+					ORI = { NOT = { has_war_with = BLS } }
+				}
+				ORI = { country_event = { id = BLS_inv.3 days = 14 random_days = 7 } }
+			}
+		}
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = BLS_inv.1.b
+		custom_effect_tooltip = BLS_inv_later_tt
+		hidden_effect = { country_event = { id = BLS_inv.4 days = 180 } }
+		ai_chance = { base = 0 }
+	}
+}
+
+# co miesiąc: czy wojna o Białoruś się rozstrzygnęła (scope SOV)
+country_event = {
+	id = BLS_inv.2
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_global_flag = BLS_inv_war } }
+			# koniec już obsłużony (np. kapitulacja w on_actions)
+		}
+		# Białoruś padła albo zniknęła
+		else_if = {
+			limit = {
+				OR = {
+					NOT = { country_exists = BLS }
+					BLS = { has_capitulated = yes }
+				}
+			}
+			BLS_inv_sov_wins = yes
+		}
+		# SOV nie jest już w wojnie z BLS (pokój z innej strony): Białoruś przetrwała
+		else_if = {
+			limit = { NOT = { has_war_with = BLS } }
+			BLS_inv_sov_fails = yes
+		}
+		# po 300 dniach albo przy bliskiej kapitulacji SOV: biały pokój i kompromitacja
+		else_if = {
+			limit = {
+				OR = {
+					NOT = { has_global_flag = BLS_inv_clock }
+					surrender_progress > 0.3
+				}
+			}
+			# najpierw wybór newsa (zależy od okupacji), potem pokój
+			BLS_inv_sov_fails = yes
+			white_peace = { tag = BLS }
+		}
+		else = {
+			country_event = { id = BLS_inv.2 days = 30 }
+		}
+	}
+}
+
+# Oritopia: Mińsk prosi o pomoc
+country_event = {
+	id = BLS_inv.3
+	title = BLS_inv.3.t
+	desc = BLS_inv.3.d
+	picture = GFX_country_event_soviet_belarus_B
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = BLS_inv_war
+		country_exists = BLS
+	}
+
+	option = {
+		name = BLS_inv.3.a
+		custom_effect_tooltip = BLS_inv_help_tt
+		add_political_power = -50
+		hidden_effect = {
+			send_equipment = {
+				type = infantry_equipment
+				amount = 2000
+				target = BLS
+			}
+			BLS = {
+				add_manpower = 15000
+				add_timed_idea = { idea = BLS_oritopian_volunteers days = 180 }
+			}
+			news_event = { id = BLR_russian_war.3 hours = 6 }
+		}
+		ai_chance = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = yes
+			}
+		}
+	}
+	option = {
+		name = BLS_inv.3.b
+		ai_chance = { base = 40 }
+	}
+}
+
+# planista inwazji (scope SOV): zła chwila na wojnę -> spróbuj za 90 dni
+country_event = {
+	id = BLS_inv.4
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { BLS_inv_can_start = yes }
+			country_event = { id = BLS_inv.1 }
+		}
+		else_if = {
+			limit = {
+				has_global_flag = BLS_independence_secured
+				NOT = { has_global_flag = BLS_inv_done }
+				NOT = { has_global_flag = BLS_inv_war }
+				country_exists = BLS
+			}
+			country_event = { id = BLS_inv.4 days = 90 }
+		}
+	}
+}

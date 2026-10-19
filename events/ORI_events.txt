@@ -119,7 +119,8 @@ country_event = {
 		#complete_national_focus = ORI_focus_haj1 # wyłączone: gałąź HAJ usunięta, Komi startuje z tego samego drzewka
 		complete_national_focus = ORI_focus_1
 		set_country_flag = choosed_haj
-		ai_chance = { base = 20 }
+		#ai_chance = { base = 20 } # wyłączone: HAJ nie ma jeszcze kontentu, AI zawsze wybiera Ori
+		ai_chance = { base = 0 }
 	}
 }
 

@@ -396,15 +396,22 @@ BLS_fate_pulse = {
 		}
 		set_global_flag = BLS_independence_secured
 		add_ideas = BLS_non_aligned
-		every_country = {
-			limit = {
-				OR = {
-					tag = BLS
-					tag = ORI
-					tag = SOV
-				}
-			}
-			news_event = { id = BLS_indep.1 }
+		# wyłączone: major news wysłany 3 krajom wyskakiwał każdemu 3 razy
+		#every_country = {
+		#	limit = {
+		#		OR = {
+		#			tag = BLS
+		#			tag = ORI
+		#			tag = SOV
+		#		}
+		#	}
+		#	news_event = { id = BLS_indep.1 }
+		#}
+		news_event = { id = BLS_indep.1 } # major: raz, gra sama pokazuje wszystkim
+		# CyberEntropia nie odpuści: inwazja za 8-12 miesięcy (events/BLS_invasion_events.txt)
+		if = {
+			limit = { country_exists = SOV }
+			SOV = { country_event = { id = BLS_inv.4 days = 240 random_days = 120 } }
 		}
 	}
 }

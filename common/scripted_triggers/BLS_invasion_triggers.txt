@@ -1,0 +1,13 @@
+# scope SOV: można zacząć inwazję na niezaangażowaną Białoruś
+BLS_inv_can_start = {
+	has_global_flag = BLS_independence_secured
+	NOT = { has_global_flag = BLS_inv_done }
+	NOT = { has_global_flag = BLS_inv_war }
+	country_exists = BLS
+	BLS = {
+		is_subject = no
+		is_in_faction = no
+	}
+	is_subject = no
+	NOT = { has_war_with = BLS }
+}

@@ -1,0 +1,26 @@
+# inwazja SOV na niezaangażowaną Białoruś: koniec przez kapitulację (ROOT = skapitulował, FROM = zwycięzca)
+on_actions = {
+	on_capitulation_immediate = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = BLS_inv_war
+					tag = BLS
+					FROM = { tag = SOV }
+				}
+				SOV = { BLS_inv_sov_wins = yes }
+			}
+			else_if = {
+				limit = {
+					has_global_flag = BLS_inv_war
+					tag = SOV
+					has_war_with = BLS
+				}
+				SOV = {
+					BLS_inv_sov_fails = yes
+					white_peace = { tag = BLS }
+				}
+			}
+		}
+	}
+}
