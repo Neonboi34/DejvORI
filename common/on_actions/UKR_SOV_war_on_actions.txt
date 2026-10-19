@@ -27,6 +27,90 @@ on_actions = {
 				}
 				UKR_total_victory_effect = yes
 			}
+			# AI z celem wojennym na UKS albo SOV czeka 60 dni i atakuje, nawet gdy jest słabsza
+			if = {
+				limit = {
+					is_ai = yes
+					has_war = no
+					OR = {
+						AND = {
+							country_exists = UKS
+							has_wargoal_against = UKS
+						}
+						AND = {
+							country_exists = SOV
+							has_wargoal_against = SOV
+						}
+					}
+				}
+				if = {
+					limit = { NOT = { has_country_flag = UKR_ai_war_timer_on } }
+					set_country_flag = UKR_ai_war_timer_on
+					set_country_flag = { flag = UKR_ai_war_wait days = 60 value = 1 }
+				}
+				else_if = {
+					limit = { NOT = { has_country_flag = UKR_ai_war_wait } }
+					clr_country_flag = UKR_ai_war_timer_on
+					if = {
+						limit = {
+							country_exists = UKS
+							has_wargoal_against = UKS
+						}
+						declare_war_on = {
+							target = UKS
+							type = annex_everything
+						}
+					}
+					else = {
+						declare_war_on = {
+							target = SOV
+							type = topple_government
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# UKR skapitulowała przed SOV: skryptowy pokój zamiast zmiany rządu i UKS w 834 (ROOT = UKR, FROM = zwycięzca)
+	on_capitulation_immediate = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = UKR
+					country_exists = SOV
+					has_war_with = SOV
+					OR = {
+						FROM = { tag = SOV }
+						FROM = { is_subject_of = SOV }
+					}
+				}
+				# stany zajęte przez innych wrogów idą do okupanta
+				every_owned_state = {
+					limit = {
+						CONTROLLER = {
+							NOT = { tag = ROOT }
+							NOT = { tag = SOV }
+							has_war_with = ROOT
+						}
+					}
+					CONTROLLER = { transfer_state = PREV }
+				}
+				if = {
+					limit = { is_ai = yes }
+					SOV = {
+						annex_country = {
+							target = UKR
+							transfer_troops = no
+						}
+						news_event = { id = UKR_respawn.4 hours = 6 }
+					}
+				}
+				# gracz nie traci kraju: marionetka CyberEntropii
+				else = {
+					SOV = { puppet = UKR }
+				}
+			}
 		}
 	}
 }
