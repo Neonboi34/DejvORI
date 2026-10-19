@@ -18,7 +18,7 @@ focus_tree = {
 	focus = {
 		id = USA_cr_sotu
 		icon = GFX_focus_usa_guarantee_the_american_dream
-		x = 0
+		x = 2
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_STABILITY }
@@ -33,7 +33,7 @@ focus_tree = {
 	focus = {
 		id = USA_cr_shutdown
 		icon = GFX_focus_ARG_economic_reactivation_act
-		x = 0
+		x = 2
 		y = 1
 		cost = 8
 		prerequisite = { focus = USA_cr_sotu }
@@ -65,10 +65,10 @@ focus_tree = {
 	focus = {
 		id = USA_cr_border
 		icon = GFX_focus_AFG_border_guards
-		x = 0
-		y = 3
+		x = 2
+		y = 2
 		cost = 10
-		prerequisite = { focus = USA_cr_tariffs }
+		prerequisite = { focus = USA_cr_shutdown }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			country_event = { id = USA_cr.4 }
@@ -81,10 +81,10 @@ focus_tree = {
 	focus = {
 		id = USA_cr_guard
 		icon = GFX_focus_BRA_national_guard
-		x = 0
-		y = 4
+		x = 4
+		y = 2
 		cost = 10
-		prerequisite = { focus = USA_cr_border }
+		prerequisite = { focus = USA_cr_shutdown }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			country_event = { id = USA_cr.5 }
@@ -97,9 +97,11 @@ focus_tree = {
 	focus = {
 		id = USA_cr_midterms
 		icon = GFX_focus_generic_election
-		x = 0
-		y = 5
+		x = 2
+		y = 3
 		cost = 10
+		prerequisite = { focus = USA_cr_tariffs }
+		prerequisite = { focus = USA_cr_border }
 		prerequisite = { focus = USA_cr_guard }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -114,7 +116,7 @@ focus_tree = {
 		id = USA_cr_debt
 		icon = GFX_focus_usa_reestablish_the_gold_standard
 		x = 0
-		y = 6
+		y = 4
 		cost = 10
 		prerequisite = { focus = USA_cr_midterms }
 		search_filters = { FOCUS_FILTER_STABILITY }
@@ -129,10 +131,10 @@ focus_tree = {
 	focus = {
 		id = USA_cr_court
 		icon = GFX_focus_generic_court
-		x = 0
-		y = 7
+		x = 2
+		y = 4
 		cost = 10
-		prerequisite = { focus = USA_cr_debt }
+		prerequisite = { focus = USA_cr_midterms }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			country_event = { id = USA_cr.8 }
@@ -145,10 +147,10 @@ focus_tree = {
 	focus = {
 		id = USA_cr_patch
 		icon = GFX_goal_tfv_generic_tech_sharing
-		x = 0
-		y = 8
+		x = 4
+		y = 4
 		cost = 10
-		prerequisite = { focus = USA_cr_court }
+		prerequisite = { focus = USA_cr_midterms }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			country_event = { id = USA_cr.9 }
@@ -161,9 +163,11 @@ focus_tree = {
 	focus = {
 		id = USA_cr_summer
 		icon = GFX_focus_PER_stage_mass_protests
-		x = 0
-		y = 9
+		x = 2
+		y = 5
 		cost = 10
+		prerequisite = { focus = USA_cr_debt }
+		prerequisite = { focus = USA_cr_court }
 		prerequisite = { focus = USA_cr_patch }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -177,8 +181,8 @@ focus_tree = {
 	focus = {
 		id = USA_cr_texas
 		icon = GFX_focus_CONGO_kasai_secessionist_state
-		x = 0
-		y = 10
+		x = 1
+		y = 6
 		cost = 10
 		prerequisite = { focus = USA_cr_summer }
 		search_filters = { FOCUS_FILTER_STABILITY }
@@ -193,10 +197,10 @@ focus_tree = {
 	focus = {
 		id = USA_cr_grid
 		icon = GFX_focus_generic_electrification
-		x = 0
-		y = 11
+		x = 3
+		y = 6
 		cost = 10
-		prerequisite = { focus = USA_cr_texas }
+		prerequisite = { focus = USA_cr_summer }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			country_event = { id = USA_cr.12 }
@@ -209,9 +213,10 @@ focus_tree = {
 	focus = {
 		id = USA_cr_primaries
 		icon = GFX_focus_usa_voter_registration_act
-		x = 0
-		y = 12
+		x = 2
+		y = 7
 		cost = 10
+		prerequisite = { focus = USA_cr_texas }
 		prerequisite = { focus = USA_cr_grid }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -225,8 +230,8 @@ focus_tree = {
 	focus = {
 		id = USA_cr_militias
 		icon = GFX_focus_SWI_patriotic_shooting_clubs
-		x = 0
-		y = 13
+		x = 1
+		y = 8
 		cost = 10
 		prerequisite = { focus = USA_cr_primaries }
 		search_filters = { FOCUS_FILTER_STABILITY }
@@ -241,10 +246,10 @@ focus_tree = {
 	focus = {
 		id = USA_cr_governors
 		icon = GFX_goal_generic_national_unity
-		x = 0
-		y = 14
+		x = 3
+		y = 8
 		cost = 10
-		prerequisite = { focus = USA_cr_militias }
+		prerequisite = { focus = USA_cr_primaries }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			country_event = { id = USA_cr.15 }
@@ -257,9 +262,10 @@ focus_tree = {
 	focus = {
 		id = USA_cr_continuity
 		icon = GFX_focus_usa_build_the_pentagon
-		x = 0
-		y = 15
+		x = 2
+		y = 9
 		cost = 10
+		prerequisite = { focus = USA_cr_militias }
 		prerequisite = { focus = USA_cr_governors }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -273,8 +279,8 @@ focus_tree = {
 	focus = {
 		id = USA_cr_election
 		icon = GFX_focus_NOR_vote_of_no_confidence
-		x = 0
-		y = 16
+		x = 2
+		y = 10
 		cost = 10
 		prerequisite = { focus = USA_cr_continuity }
 		search_filters = { FOCUS_FILTER_STABILITY }
@@ -289,8 +295,8 @@ focus_tree = {
 	focus = {
 		id = USA_cr_last
 		icon = GFX_focus_generic_government_in_exile
-		x = 0
-		y = 17
+		x = 2
+		y = 11
 		cost = 10
 		prerequisite = { focus = USA_cr_election }
 		search_filters = { FOCUS_FILTER_STABILITY }
