@@ -1,6 +1,8 @@
 # USA 2026-2028 (gen_usa_crisis.py)
 USA_cr_category = {
 	icon = GFX_decision_category_generic_crisis
+	# widoczna też, gdy wszystkie decyzje czekają na odnowienie
+	visible_when_empty = yes
 	visible = {
 		tag = USA
 		NOT = { has_global_flag = usa_civil_war_MOD }
