@@ -14,3 +14,11 @@ USW_category = {
 		is_USW_warlord = yes
 	}
 }
+
+USA_region_war_category = {
+	icon = GFX_decision_category_generic_crisis
+	visible = {
+		has_global_flag = usa_civil_war_MOD
+		is_USA_civil_war_warlord = yes
+	}
+}

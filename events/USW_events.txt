@@ -51,3 +51,18 @@ news_event = {
 		}
 	}
 }
+
+country_event = {
+	id = USW.4
+	title = USW.4.t
+	desc = USW.4.d
+	picture = GFX_report_event_chinese_soldiers_running
+	is_triggered_only = yes
+	option = {
+		name = USW.4.a
+		add_war_support = 0.05
+		ai_chance = {
+			base = 10
+		}
+	}
+}

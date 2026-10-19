@@ -8,15 +8,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 261
+			NOT = { has_country_flag = USA_levied_261 }
 		}
 		available = {
 			controls_state = 261
-			NOT = { has_country_flag = USA_levied_261 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_261
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_4_tt
 			add_manpower = 26000
 			USA_levy_template = yes
@@ -48,15 +50,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 357
+			NOT = { has_country_flag = USA_levied_357 }
 		}
 		available = {
 			controls_state = 357
-			NOT = { has_country_flag = USA_levied_357 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_357
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_4_tt
 			add_manpower = 20000
 			USA_levy_template = yes
@@ -88,15 +92,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 358
+			NOT = { has_country_flag = USA_levied_358 }
 		}
 		available = {
 			controls_state = 358
-			NOT = { has_country_flag = USA_levied_358 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_358
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_5_tt
 			add_manpower = 60000
 			USA_levy_template = yes
@@ -128,15 +134,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 359
+			NOT = { has_country_flag = USA_levied_359 }
 		}
 		available = {
 			controls_state = 359
-			NOT = { has_country_flag = USA_levied_359 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_359
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_3_tt
 			add_manpower = 16000
 			USA_levy_template = yes
@@ -168,15 +176,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 360
+			NOT = { has_country_flag = USA_levied_360 }
 		}
 		available = {
 			controls_state = 360
-			NOT = { has_country_flag = USA_levied_360 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_360
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_5_tt
 			add_manpower = 38000
 			USA_levy_template = yes
@@ -208,15 +218,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 361
+			NOT = { has_country_flag = USA_levied_361 }
 		}
 		available = {
 			controls_state = 361
-			NOT = { has_country_flag = USA_levied_361 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_361
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_3_tt
 			add_manpower = 8000
 			USA_levy_template = yes
@@ -248,15 +260,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 362
+			NOT = { has_country_flag = USA_levied_362 }
 		}
 		available = {
 			controls_state = 362
-			NOT = { has_country_flag = USA_levied_362 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_362
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_3_tt
 			add_manpower = 8000
 			USA_levy_template = yes
@@ -288,15 +302,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 363
+			NOT = { has_country_flag = USA_levied_363 }
 		}
 		available = {
 			controls_state = 363
-			NOT = { has_country_flag = USA_levied_363 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_363
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_3_tt
 			add_manpower = 12000
 			USA_levy_template = yes
@@ -328,15 +344,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 364
+			NOT = { has_country_flag = USA_levied_364 }
 		}
 		available = {
 			controls_state = 364
-			NOT = { has_country_flag = USA_levied_364 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_364
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_3_tt
 			add_manpower = 6000
 			USA_levy_template = yes
@@ -368,15 +386,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 365
+			NOT = { has_country_flag = USA_levied_365 }
 		}
 		available = {
 			controls_state = 365
-			NOT = { has_country_flag = USA_levied_365 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_365
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_3_tt
 			add_manpower = 11000
 			USA_levy_template = yes
@@ -408,15 +428,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 366
+			NOT = { has_country_flag = USA_levied_366 }
 		}
 		available = {
 			controls_state = 366
-			NOT = { has_country_flag = USA_levied_366 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_366
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_3_tt
 			add_manpower = 5000
 			USA_levy_template = yes
@@ -448,15 +470,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 367
+			NOT = { has_country_flag = USA_levied_367 }
 		}
 		available = {
 			controls_state = 367
-			NOT = { has_country_flag = USA_levied_367 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_367
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_3_tt
 			add_manpower = 10000
 			USA_levy_template = yes
@@ -488,15 +512,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 368
+			NOT = { has_country_flag = USA_levied_368 }
 		}
 		available = {
 			controls_state = 368
-			NOT = { has_country_flag = USA_levied_368 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_368
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_3_tt
 			add_manpower = 10000
 			USA_levy_template = yes
@@ -528,15 +554,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 369
+			NOT = { has_country_flag = USA_levied_369 }
 		}
 		available = {
 			controls_state = 369
-			NOT = { has_country_flag = USA_levied_369 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_369
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_3_tt
 			add_manpower = 10000
 			USA_levy_template = yes
@@ -568,15 +596,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 370
+			NOT = { has_country_flag = USA_levied_370 }
 		}
 		available = {
 			controls_state = 370
-			NOT = { has_country_flag = USA_levied_370 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_370
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_3_tt
 			add_manpower = 8000
 			USA_levy_template = yes
@@ -608,15 +638,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 371
+			NOT = { has_country_flag = USA_levied_371 }
 		}
 		available = {
 			controls_state = 371
-			NOT = { has_country_flag = USA_levied_371 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_371
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_3_tt
 			add_manpower = 8000
 			USA_levy_template = yes
@@ -648,15 +680,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 372
+			NOT = { has_country_flag = USA_levied_372 }
 		}
 		available = {
 			controls_state = 372
-			NOT = { has_country_flag = USA_levied_372 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_372
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_2_tt
 			add_manpower = 7000
 			USA_levy_template = yes
@@ -688,15 +722,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 373
+			NOT = { has_country_flag = USA_levied_373 }
 		}
 		available = {
 			controls_state = 373
-			NOT = { has_country_flag = USA_levied_373 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_373
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_3_tt
 			add_manpower = 14000
 			USA_levy_template = yes
@@ -728,15 +764,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 374
+			NOT = { has_country_flag = USA_levied_374 }
 		}
 		available = {
 			controls_state = 374
-			NOT = { has_country_flag = USA_levied_374 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_374
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_3_tt
 			add_manpower = 9000
 			USA_levy_template = yes
@@ -768,15 +806,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 375
+			NOT = { has_country_flag = USA_levied_375 }
 		}
 		available = {
 			controls_state = 375
-			NOT = { has_country_flag = USA_levied_375 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_375
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_4_tt
 			add_manpower = 34000
 			USA_levy_template = yes
@@ -808,15 +848,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 376
+			NOT = { has_country_flag = USA_levied_376 }
 		}
 		available = {
 			controls_state = 376
-			NOT = { has_country_flag = USA_levied_376 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_376
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_1_tt
 			add_manpower = 3000
 			USA_levy_template = yes
@@ -848,15 +890,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 377
+			NOT = { has_country_flag = USA_levied_377 }
 		}
 		available = {
 			controls_state = 377
-			NOT = { has_country_flag = USA_levied_377 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_377
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_1_tt
 			add_manpower = 3000
 			USA_levy_template = yes
@@ -888,15 +932,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 378
+			NOT = { has_country_flag = USA_levied_378 }
 		}
 		available = {
 			controls_state = 378
-			NOT = { has_country_flag = USA_levied_378 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_378
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_4_tt
 			add_manpower = 22000
 			USA_levy_template = yes
@@ -928,15 +974,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 380
+			NOT = { has_country_flag = USA_levied_380 }
 		}
 		available = {
 			controls_state = 380
-			NOT = { has_country_flag = USA_levied_380 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_380
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_1_tt
 			add_manpower = 3000
 			USA_levy_template = yes
@@ -968,15 +1016,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 381
+			NOT = { has_country_flag = USA_levied_381 }
 		}
 		available = {
 			controls_state = 381
-			NOT = { has_country_flag = USA_levied_381 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_381
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_1_tt
 			add_manpower = 3000
 			USA_levy_template = yes
@@ -1008,15 +1058,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 382
+			NOT = { has_country_flag = USA_levied_382 }
 		}
 		available = {
 			controls_state = 382
-			NOT = { has_country_flag = USA_levied_382 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_382
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_2_tt
 			add_manpower = 4000
 			USA_levy_template = yes
@@ -1048,15 +1100,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 383
+			NOT = { has_country_flag = USA_levied_383 }
 		}
 		available = {
 			controls_state = 383
-			NOT = { has_country_flag = USA_levied_383 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_383
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_3_tt
 			add_manpower = 7000
 			USA_levy_template = yes
@@ -1088,15 +1142,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 384
+			NOT = { has_country_flag = USA_levied_384 }
 		}
 		available = {
 			controls_state = 384
-			NOT = { has_country_flag = USA_levied_384 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_384
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_2_tt
 			add_manpower = 5000
 			USA_levy_template = yes
@@ -1128,15 +1184,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 385
+			NOT = { has_country_flag = USA_levied_385 }
 		}
 		available = {
 			controls_state = 385
-			NOT = { has_country_flag = USA_levied_385 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_385
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_2_tt
 			add_manpower = 3000
 			USA_levy_template = yes
@@ -1168,15 +1226,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 386
+			NOT = { has_country_flag = USA_levied_386 }
 		}
 		available = {
 			controls_state = 386
-			NOT = { has_country_flag = USA_levied_386 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_386
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_2_tt
 			add_manpower = 6000
 			USA_levy_template = yes
@@ -1208,15 +1268,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 387
+			NOT = { has_country_flag = USA_levied_387 }
 		}
 		available = {
 			controls_state = 387
-			NOT = { has_country_flag = USA_levied_387 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_387
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_1_tt
 			add_manpower = 3000
 			USA_levy_template = yes
@@ -1248,15 +1310,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 388
+			NOT = { has_country_flag = USA_levied_388 }
 		}
 		available = {
 			controls_state = 388
-			NOT = { has_country_flag = USA_levied_388 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_388
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_1_tt
 			add_manpower = 3000
 			USA_levy_template = yes
@@ -1288,15 +1352,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 389
+			NOT = { has_country_flag = USA_levied_389 }
 		}
 		available = {
 			controls_state = 389
-			NOT = { has_country_flag = USA_levied_389 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_389
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_1_tt
 			add_manpower = 3000
 			USA_levy_template = yes
@@ -1328,15 +1394,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 390
+			NOT = { has_country_flag = USA_levied_390 }
 		}
 		available = {
 			controls_state = 390
-			NOT = { has_country_flag = USA_levied_390 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_390
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_1_tt
 			add_manpower = 3000
 			USA_levy_template = yes
@@ -1368,15 +1436,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 391
+			NOT = { has_country_flag = USA_levied_391 }
 		}
 		available = {
 			controls_state = 391
-			NOT = { has_country_flag = USA_levied_391 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_391
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_3_tt
 			add_manpower = 10000
 			USA_levy_template = yes
@@ -1408,15 +1478,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 392
+			NOT = { has_country_flag = USA_levied_392 }
 		}
 		available = {
 			controls_state = 392
-			NOT = { has_country_flag = USA_levied_392 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_392
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_3_tt
 			add_manpower = 9000
 			USA_levy_template = yes
@@ -1448,15 +1520,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 393
+			NOT = { has_country_flag = USA_levied_393 }
 		}
 		available = {
 			controls_state = 393
-			NOT = { has_country_flag = USA_levied_393 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_393
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_4_tt
 			add_manpower = 19000
 			USA_levy_template = yes
@@ -1488,15 +1562,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 394
+			NOT = { has_country_flag = USA_levied_394 }
 		}
 		available = {
 			controls_state = 394
-			NOT = { has_country_flag = USA_levied_394 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_394
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_3_tt
 			add_manpower = 11000
 			USA_levy_template = yes
@@ -1528,15 +1604,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 395
+			NOT = { has_country_flag = USA_levied_395 }
 		}
 		available = {
 			controls_state = 395
-			NOT = { has_country_flag = USA_levied_395 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_395
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_3_tt
 			add_manpower = 30000
 			USA_levy_template = yes
@@ -1568,15 +1646,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 396
+			NOT = { has_country_flag = USA_levied_396 }
 		}
 		available = {
 			controls_state = 396
-			NOT = { has_country_flag = USA_levied_396 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_396
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_3_tt
 			add_manpower = 12000
 			USA_levy_template = yes
@@ -1608,15 +1688,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 816
+			NOT = { has_country_flag = USA_levied_816 }
 		}
 		available = {
 			controls_state = 816
-			NOT = { has_country_flag = USA_levied_816 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_816
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_2_tt
 			add_manpower = 7000
 			USA_levy_template = yes
@@ -1648,15 +1730,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 1119
+			NOT = { has_country_flag = USA_levied_1119 }
 		}
 		available = {
 			controls_state = 1119
-			NOT = { has_country_flag = USA_levied_1119 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_1119
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_1_tt
 			add_manpower = 19000
 			USA_levy_template = yes
@@ -1688,15 +1772,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 1125
+			NOT = { has_country_flag = USA_levied_1125 }
 		}
 		available = {
 			controls_state = 1125
-			NOT = { has_country_flag = USA_levied_1125 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_1125
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_1_tt
 			add_manpower = 3000
 			USA_levy_template = yes
@@ -1728,15 +1814,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 1126
+			NOT = { has_country_flag = USA_levied_1126 }
 		}
 		available = {
 			controls_state = 1126
-			NOT = { has_country_flag = USA_levied_1126 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_1126
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_1_tt
 			add_manpower = 3000
 			USA_levy_template = yes
@@ -1768,15 +1856,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 1127
+			NOT = { has_country_flag = USA_levied_1127 }
 		}
 		available = {
 			controls_state = 1127
-			NOT = { has_country_flag = USA_levied_1127 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_1127
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_2_tt
 			add_manpower = 3000
 			USA_levy_template = yes
@@ -1808,15 +1898,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 1129
+			NOT = { has_country_flag = USA_levied_1129 }
 		}
 		available = {
 			controls_state = 1129
-			NOT = { has_country_flag = USA_levied_1129 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_1129
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_4_tt
 			add_manpower = 48000
 			USA_levy_template = yes
@@ -1848,15 +1940,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 1130
+			NOT = { has_country_flag = USA_levied_1130 }
 		}
 		available = {
 			controls_state = 1130
-			NOT = { has_country_flag = USA_levied_1130 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_1130
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_5_tt
 			add_manpower = 10000
 			USA_levy_template = yes
@@ -1888,15 +1982,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 1131
+			NOT = { has_country_flag = USA_levied_1131 }
 		}
 		available = {
 			controls_state = 1131
-			NOT = { has_country_flag = USA_levied_1131 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_1131
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_1_tt
 			add_manpower = 3000
 			USA_levy_template = yes
@@ -1928,15 +2024,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 1132
+			NOT = { has_country_flag = USA_levied_1132 }
 		}
 		available = {
 			controls_state = 1132
-			NOT = { has_country_flag = USA_levied_1132 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_1132
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_4_tt
 			add_manpower = 34000
 			USA_levy_template = yes
@@ -1968,15 +2066,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 1133
+			NOT = { has_country_flag = USA_levied_1133 }
 		}
 		available = {
 			controls_state = 1133
-			NOT = { has_country_flag = USA_levied_1133 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_1133
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_5_tt
 			add_manpower = 34000
 			USA_levy_template = yes
@@ -2008,15 +2108,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 1134
+			NOT = { has_country_flag = USA_levied_1134 }
 		}
 		available = {
 			controls_state = 1134
-			NOT = { has_country_flag = USA_levied_1134 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_1134
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_5_tt
 			add_manpower = 13000
 			USA_levy_template = yes
@@ -2048,15 +2150,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 1135
+			NOT = { has_country_flag = USA_levied_1135 }
 		}
 		available = {
 			controls_state = 1135
-			NOT = { has_country_flag = USA_levied_1135 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_1135
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_1_tt
 			add_manpower = 19000
 			USA_levy_template = yes
@@ -2088,15 +2192,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 1136
+			NOT = { has_country_flag = USA_levied_1136 }
 		}
 		available = {
 			controls_state = 1136
-			NOT = { has_country_flag = USA_levied_1136 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_1136
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_1_tt
 			add_manpower = 6000
 			USA_levy_template = yes
@@ -2128,15 +2234,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 1137
+			NOT = { has_country_flag = USA_levied_1137 }
 		}
 		available = {
 			controls_state = 1137
-			NOT = { has_country_flag = USA_levied_1137 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_1137
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_4_tt
 			add_manpower = 22000
 			USA_levy_template = yes
@@ -2168,15 +2276,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 1138
+			NOT = { has_country_flag = USA_levied_1138 }
 		}
 		available = {
 			controls_state = 1138
-			NOT = { has_country_flag = USA_levied_1138 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_1138
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_2_tt
 			add_manpower = 17000
 			USA_levy_template = yes
@@ -2208,15 +2318,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 1139
+			NOT = { has_country_flag = USA_levied_1139 }
 		}
 		available = {
 			controls_state = 1139
-			NOT = { has_country_flag = USA_levied_1139 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_1139
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_1_tt
 			add_manpower = 15000
 			USA_levy_template = yes
@@ -2248,15 +2360,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 1140
+			NOT = { has_country_flag = USA_levied_1140 }
 		}
 		available = {
 			controls_state = 1140
-			NOT = { has_country_flag = USA_levied_1140 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_1140
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_1_tt
 			add_manpower = 4000
 			USA_levy_template = yes
@@ -2288,15 +2402,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 1141
+			NOT = { has_country_flag = USA_levied_1141 }
 		}
 		available = {
 			controls_state = 1141
-			NOT = { has_country_flag = USA_levied_1141 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_1141
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_2_tt
 			add_manpower = 11000
 			USA_levy_template = yes
@@ -2328,15 +2444,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 1142
+			NOT = { has_country_flag = USA_levied_1142 }
 		}
 		available = {
 			controls_state = 1142
-			NOT = { has_country_flag = USA_levied_1142 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_1142
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_5_tt
 			add_manpower = 13000
 			USA_levy_template = yes
@@ -2368,15 +2486,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 1143
+			NOT = { has_country_flag = USA_levied_1143 }
 		}
 		available = {
 			controls_state = 1143
-			NOT = { has_country_flag = USA_levied_1143 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_1143
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_2_tt
 			add_manpower = 9000
 			USA_levy_template = yes
@@ -2408,15 +2528,17 @@ USA_recruitment_category = {
 		}
 		visible = {
 			controls_state = 1144
+			NOT = { has_country_flag = USA_levied_1144 }
 		}
 		available = {
 			controls_state = 1144
-			NOT = { has_country_flag = USA_levied_1144 }
+			NOT = { has_country_flag = USA_levy_cooldown }
 		}
 		cost = 10
 		fire_only_once = no
 		complete_effect = {
 			set_country_flag = USA_levied_1144
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_2_tt
 			add_manpower = 4000
 			USA_levy_template = yes
@@ -2502,44 +2624,6 @@ USW_category = {
 			set_country_flag = USW_mountain_united
 			every_state = {
 				limit = { is_USW_mountain_state = yes }
-				add_core_of = ROOT
-			}
-			if = {
-				limit = { NOT = { has_idea = USW_regional_power } NOT = { has_idea = USW_western_hegemon } }
-				add_ideas = USW_regional_power
-			}
-			add_political_power = 50
-			hidden_effect = {
-				every_country = {
-					limit = { is_USA_civil_war_warlord = yes }
-					news_event = { id = USW.3 }
-				}
-			}
-		}
-		ai_will_do = { base = 100 }
-	}
-
-	USW_unite_plains = {
-		icon = GFX_decision_generic_form_nation
-		highlight_states = {
-			highlight_states_trigger = { is_USW_plains_state = yes }
-		}
-		visible = {
-			is_USW_plains_warlord = yes
-			NOT = { has_country_flag = USW_plains_united }
-		}
-		available = {
-			custom_trigger_tooltip = {
-				tooltip = USW_tt_owns_plains
-				USW_owns_plains = yes
-			}
-		}
-		cost = 25
-		fire_only_once = yes
-		complete_effect = {
-			set_country_flag = USW_plains_united
-			every_state = {
-				limit = { is_USW_plains_state = yes }
 				add_core_of = ROOT
 			}
 			if = {
@@ -2668,5 +2752,153 @@ USW_category = {
 			add_manpower = 10000
 		}
 		ai_will_do = { base = 30 }
+	}
+
+	MID_march_east = {
+		icon = GFX_decision_generic_nationalism
+		visible = {
+			original_tag = MID
+			NOT = { has_country_flag = MID_march_east }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = USW_tt_owns_plains
+				USW_owns_plains = yes
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = MID_march_east
+			custom_effect_tooltip = MID_march_east_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						is_EUS_state = yes
+						NOT = { is_owned_by = ROOT }
+					}
+					add_claim_by = ROOT
+				}
+			}
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	MID_unite_east = {
+		icon = GFX_decision_generic_form_nation
+		highlight_states = {
+			highlight_states_trigger = {
+				OR = {
+					is_EUS_state = yes
+					is_USW_plains_state = yes
+				}
+			}
+		}
+		visible = {
+			original_tag = MID
+			has_country_flag = MID_march_east
+			NOT = { has_country_flag = EUS_united }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = USW_tt_owns_plains
+				USW_owns_plains = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = EUS_tt_owns_region
+				EUS_owns_region = yes
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = EUS_united
+			every_state = {
+				limit = {
+					OR = {
+						is_EUS_state = yes
+						is_USW_plains_state = yes
+					}
+				}
+				add_core_of = ROOT
+			}
+			if = {
+				limit = { NOT = { has_idea = USW_regional_power } NOT = { has_idea = USW_western_hegemon } }
+				add_ideas = USW_regional_power
+			}
+			custom_effect_tooltip = EUS_claim_usa_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						NOT = { is_owned_by = ROOT }
+						OR = {
+							is_core_of = USA
+							OWNER = { is_USA_civil_war_warlord = yes }
+						}
+					}
+					add_claim_by = ROOT
+				}
+				save_global_event_target_as = EAST_unifier
+				news_event = { id = USA_civil_war.21 }
+			}
+		}
+		ai_will_do = { base = 100 }
+	}
+}
+
+USA_region_war_category = {
+	USA_region_war = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			is_USA_civil_war_warlord = yes
+		}
+		targets = { CHG FED CAS CAL SAN LEG ADT MID TEX KET NFR WEE FLO CSA DET ALM NWE NEY VER CHV FRG HRD IRF KAP NRU TFC }
+		target_root_trigger = {
+			has_global_flag = usa_civil_war_MOD
+			is_USA_civil_war_warlord = yes
+		}
+		target_trigger = {
+			FROM = {
+				is_USA_civil_war_warlord = yes
+				any_owned_state = { USA_state_in_root_region = yes }
+			}
+		}
+		visible = {
+			NOT = { tag = FROM }
+			NOT = { has_war_with = FROM }
+			NOT = { is_in_faction_with = FROM }
+			NOT = { is_subject_of = FROM }
+			NOT = { FROM = { is_subject_of = ROOT } }
+		}
+		available = {
+			NOT = { has_country_flag = USA_region_war_cooldown }
+		}
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = { flag = USA_region_war_cooldown days = 30 value = 1 }
+			FROM = {
+				every_owned_state = {
+					limit = { USA_state_in_root_region = yes }
+					add_claim_by = ROOT
+				}
+			}
+			declare_war_on = {
+				target = FROM
+				type = annex_everything
+			}
+			FROM = { country_event = { id = USW.4 } }
+		}
+		ai_will_do = {
+			base = 20
+			modifier = {
+				factor = 0
+				USA_at_war_with_warlord = yes
+			}
+			modifier = {
+				factor = 3
+				FROM = { num_of_controlled_states < 3 }
+			}
+		}
 	}
 }

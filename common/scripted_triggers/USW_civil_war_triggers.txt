@@ -156,3 +156,17 @@ USW_owns_west = {
 	USW_owns_mountain = yes
 	USW_owns_plains = yes
 }
+
+# scope stan, ROOT = watażka: stan leży w regionie ROOT
+USA_state_in_root_region = {
+	OR = {
+		AND = { is_USW_coast_state = yes ROOT = { is_USW_coast_warlord = yes } }
+		AND = { is_USW_mountain_state = yes ROOT = { is_USW_mountain_warlord = yes } }
+		AND = { is_USW_plains_state = yes ROOT = { is_USW_plains_warlord = yes } }
+		AND = { is_USW_texas_state = yes ROOT = { is_USW_texas_warlord = yes } }
+		AND = { is_EUS_state = yes ROOT = { OR = { is_EUS_warlord = yes has_country_flag = MID_march_east } } }
+		AND = { is_NE_east_state = yes ROOT = { is_NE_east_warlord = yes } }
+		AND = { is_NE_north_state = yes ROOT = { is_NE_north_warlord = yes } }
+		AND = { is_NE_west_state = yes ROOT = { is_NE_west_warlord = yes } }
+	}
+}

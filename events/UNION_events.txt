@@ -23,6 +23,7 @@ country_event = {
 	is_triggered_only = yes
 	trigger = {
 		has_idea = Europa_union
+		has_war = no
 	}
 	option = {
 		name = union.2.a

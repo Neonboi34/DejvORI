@@ -9,726 +9,15 @@ country_event = {
 	is_triggered_only = yes
 	fire_only_once = yes
 
-	option = {
-		name = USA_civil_war.1.a
-		set_global_flag  = usa_civil_war_MOD
-		add_named_threat = { threat = 25 name = USA_civil_war_threat } # napięcie światowe +25 (łącznie)
-		357 = {
-		add_core_of = NWE
-		}
-		1136 = {
-		add_core_of = VER
-		}
-		1141 = {
-		add_core_of = ALM
-		}
-		358 = {
-		add_core_of = NEY
-		}
-		363 = {
-		add_core_of = CSA
-		}
-		364 = {
-		add_core_of = CSA
-		}
-		365 = {
-		add_core_of = CSA
-		}
-		367 = {
-		add_core_of = CSA
-		}
-		370 = {
-		add_core_of = CSA
-		}
-		366 = {
-		add_core_of = FLO
-		}
-		393 = {
-		add_core_of = DET
-		}
-		1133 = {
-		add_core_of = CHG
-		}
-		1135 = {
-		add_core_of = WEE
-		}
-		394 = {
-		add_core_of = WEE
-		}
-		395 = {
-		add_core_of = WEE
-		}
-		373 = {
-		add_core_of = MID
-		}
-		392 = {
-		add_core_of = MID
-		}
-		391 = {
-		add_core_of = MID
-		}
-		374 = {
-		add_core_of = MID
-		}
-		383 = {
-		add_core_of = MID
-		}
-		384 = {
-		add_core_of = MID
-		}
-		390 = {
-		add_core_of = MID
-		}
-		389 = {
-		add_core_of = MID
-		}
-		382 = {
-		add_core_of = MID
-		}
-		381 = {
-		add_core_of = MID
-		}
-		388 = {
-		add_core_of = MID
-		}
-		371 = {
-		add_core_of = NFR
-		}
-		372 = {
-		add_core_of = NFR
-		}
-		1129 = {
-		add_core_of = KET
-		}
-		1132 = {
-		add_core_of = KET
-		}
-		1128 = {
-		add_core_of = TEX
-		}
-		375 = {
-		add_core_of = TEX
-		}
-		376 = {
-		add_core_of = TEX
-		}
-		379 = {
-		add_core_of = TFC
-		}
-		379 = {
-		add_core_of = LEG
-		}
-		1130 = {
-		add_core_of = LEG
-		}
-		377 = {
-		add_core_of = LEG
-		}
-		380 = {
-		add_core_of = LEG
-		}
-		1127 = {
-		add_core_of = LEG
-		}
-		1131 = {
-		add_core_of = LEG
-		}
-		1125 = {
-		add_core_of = ADT
-		}
-		387 = {
-		add_core_of = ADT
-		}
-		1126 = {
-		add_core_of = ADT
-		}
-		386 = {
-		add_core_of = CAS
-		}
-		385 = {
-		add_core_of = CAS
-		}
-		1119 = {
-		add_core_of = CAS
-		}
-		1137 = {
-		add_core_of = SAN
-		}
-		378 = {
-		add_core_of = CAL
-		}
-		362 = {
-		add_core_of = FED
-		}
-		368 = {
-		add_core_of = FED
-		}
-		369 = {
-		add_core_of = FED
-		}
-		816 = {
-		add_core_of = FED
-		}
-		361 = {
-		add_core_of = FED
-		}
-		360 = {
-		add_core_of = FED
-		}
-		1134 = {
-		add_core_of = FED
-		}
-		359 = {
-		add_core_of = FED
-		}
-		261 = {
-		add_core_of = FED
-		}
-		396 = {
-		add_core_of = FED
-		}
-		1138 = {
-		add_core_of = CHV
-		}
-		1139 = {
-		add_core_of = FRG
-		}
-		1140 = {
-		add_core_of = HRD
-		}
-		1142 = {
-		add_core_of = IRF
-		}
-		1143 = {
-		add_core_of = KAP
-		}
-		1144 = {
-		add_core_of = NRU
-		}
-		release = HRD
-		release = KAP
-		release = NRU
-		release = IRF
-		release = CHG
-		release = VER
-		release = CAS
-		release = CAL
-		release = SAN
-		release = TFC
-        release = LEG
-        release = ADT
-		release = MID
-		release = TEX
-		release = KET
-        release = NFR
-        release = WEE
-		release = FLO
-		release = CSA
-		release = DET
-        release = ALM
-        release = NWE
-		release = NEY
-		release = CHV
-		release = FRG
-		release = FED
-		CSA = { load_oob = "CSA_civil_war" }
-		CAL = { load_oob = "CAL_civil_war" }
-		TEX = { load_oob = "TEX_civil_war" }
-		CHG = { load_oob = "CHG_civil_war" }
-		SAN = { load_oob = "SAN_civil_war" }
-		LEG = { load_oob = "LEG_civil_war" }
-		NEY = { load_oob = "NEY_civil_war" }
-		NWE = { load_oob = "NWE_civil_war" }
-		VER = { load_oob = "VER_civil_war" }
-		ALM = { load_oob = "ALM_civil_war" }
-		CHV = { load_oob = "CHV_civil_war" }
-		FRG = { load_oob = "FRG_civil_war" }
-		HRD = { load_oob = "HRD_civil_war" }
-		IRF = {
-			# czołgi Iron Frontu
-			if = {
-				limit = { has_dlc = "No Step Back" }
-				set_technology = {
-					gwtank_chassis = 1
-					basic_medium_tank_chassis = 1
-				}
-				# projekty z działami, sam chassis ma 0 ataku
-				USA_create_tank_designs = yes
-				add_equipment_to_stockpile = {
-					type = medium_tank_chassis_1
-					variant_name = "M28 Liberty"
-					amount = 300
-					producer = IRF
-				}
-			}
-			else = {
-				set_technology = {
-					gwtank = 1
-					basic_medium_tank = 1
-				}
-				add_equipment_to_stockpile = {
-					type = medium_tank_equipment_1
-					amount = 300
-					producer = IRF
-				}
-			}
-			add_ideas = USA_civil_war_IRF_iron_armor
-			load_oob = "IRF_civil_war"
-		}
-		KAP = { load_oob = "KAP_civil_war" }
-		NRU = { load_oob = "NRU_civil_war" }
-		NWE = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 300
-				producer = USA
-			}
-		}
-		VER = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 300
-				producer = USA
-			}
-		}
-		ALM = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 300
-				producer = USA
-			}
-		}
-		NEY = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 300
-				producer = USA
-			}
-		}
-		CHV = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 300
-				producer = USA
-			}
-		}
-		FRG = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 300
-				producer = USA
-			}
-		}
-		HRD = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 300
-				producer = USA
-			}
-		}
-		IRF = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 300
-				producer = USA
-			}
-		}
-		KAP = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 300
-				producer = USA
-			}
-		}
-		NRU = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 300
-				producer = USA
-			}
-		}
-		CHG = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 3000
-				producer = USA
-			}
-		}
-		CAS = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 3000
-				producer = USA
-			}
-		}
-		CAL = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 3000
-				producer = USA
-			}
-		}
-		SAN = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 300
-				producer = USA
-			}
-		}
-		LEG = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 3000
-				producer = USA
-			}
-		}
-		ADT = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 300
-				producer = USA
-			}
-		}
-		MID = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 3000
-				producer = USA
-			}
-		}
-		TEX = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 300
-				producer = USA
-			}
-		}
-		KET = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 300
-				producer = USA
-			}
-		}
-		NFR = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 1500 # było 300, balans CSA vs NFR/FLO
-				producer = USA
-			}
-		}
-		WEE = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 3000
-				producer = USA
-			}
-		}
-		FLO = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 1500 # było 300, balans CSA vs NFR/FLO
-				producer = USA
-			}
-		}
-		CSA = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 1500 # było 3000, balans CSA vs NFR/FLO
-				producer = USA
-			}
-		}
-		DET = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 3000
-				producer = USA
-			}
-		}
-		TFC = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 300
-				producer = USA
-			}
-		}
-		FED = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 3000
-				producer = USA
-			}
-		}
-		FED = {
-			# projekty z działami, sam chassis ma 0 ataku
-			USA_create_tank_designs = yes
-			if = {
-				limit = { has_dlc = "No Step Back" }
-				add_equipment_to_stockpile = {
-					type = medium_tank_chassis_1
-					variant_name = "M28 Liberty"
-					amount = 700
-					producer = FED
-				}
-				add_equipment_to_stockpile = {
-					type = light_tank_chassis_1
-					variant_name = "M28 Bulldog"
-					amount = 300
-					producer = FED
-				}
-			}
-		}
-		MID = { load_oob = "MID_civil_war" }
-		WEE = { load_oob = "WEE_civil_war" }
-		CAS = { load_oob = "CAS_civil_war" }
-		DET = { load_oob = "DET_civil_war" }
-		FLO = { load_oob = "FLO_civil_war" }
-		NFR = { load_oob = "NFR_civil_war" }
-		KET = { load_oob = "KET_civil_war" }
-		ADT = { load_oob = "ADT_civil_war" }
-		FED = { load_oob = "FED_civil_war" }
-		TFC = { load_oob = "TFC_civil_war" }
-
-		# gracz przechodzi na watażkę wybranego w USA_cr.70 (przed aneksją resztek USA)
-		USA_cr_switch_player = yes
-		CAN = {
-			news_event = {
-			id = USA_civil_war.2
-			days = 1
-			random_hours = 6
-		}
-		annex_country = {
- 	 	target = USA
-   		transfer_troops = no
-		}
-}
-		FED = {
-			add_state_claim = 393
-			add_state_claim = 395
-			add_state_claim = 394
-			add_state_claim = 1133
-		}
-		CSA = {
-			add_state_claim = 372
-			add_state_claim = 371
-			add_state_claim = 366
-			add_state_claim = 1129
-		}
-		DET = {
-			add_state_claim = 359
-			add_state_claim = 361
-			add_state_claim = 360
-			add_state_claim = 1134
-			add_state_claim = 362
-			add_state_claim = 816
-			add_state_claim = 369
-			add_state_claim = 368
-			add_state_claim = 261
-			add_state_claim = 359
-			add_state_claim = 361
-			add_state_claim = 396
-			add_state_claim = 1133
-		}
-		WEE = {
-			add_state_claim = 359
-			add_state_claim = 361
-			add_state_claim = 360
-			add_state_claim = 1134
-			add_state_claim = 362
-			add_state_claim = 816
-			add_state_claim = 369
-			add_state_claim = 368
-			add_state_claim = 261
-			add_state_claim = 359
-			add_state_claim = 361
-			add_state_claim = 396
-			add_state_claim = 1133
-		}
-		KET = {
-			add_state_claim = 375
-			add_state_claim = 376
-			add_state_claim = 1128
-		}
-		TEX = {
-			add_state_claim = 1132
-			add_state_claim = 1129
-			add_state_claim = 1127
-		}
-		CAL = {
-			add_state_claim = 1127
-			add_state_claim = 1131
-			add_state_claim = 380
-			add_state_claim = 377
-			add_state_claim = 1126
-			add_state_claim = 387
-			add_state_claim = 385
-			add_state_claim = 1125
-			add_state_claim = 386
-			add_state_claim = 1130
-			add_state_claim = 379
-			add_state_claim = 378
-			add_state_claim = 1137
-			add_state_claim = 1119
-		}
-		MID = {
-			add_state_claim = 1127
-			add_state_claim = 1131
-			add_state_claim = 380
-			add_state_claim = 377
-			add_state_claim = 1126
-			add_state_claim = 387
-			add_state_claim = 385
-			add_state_claim = 1125
-			add_state_claim = 386
-			add_state_claim = 1130
-			add_state_claim = 379
-			add_state_claim = 378
-			add_state_claim = 1137
-			add_state_claim = 1119
-		}
-		LEG = {
-			add_state_claim = 374
-			add_state_claim = 373
-			add_state_claim = 383
-			add_state_claim = 382
-			add_state_claim = 392
-			add_state_claim = 384
-			add_state_claim = 391
-			add_state_claim = 390
-			add_state_claim = 389
-			add_state_claim = 381
-			add_state_claim = 388
-			add_state_claim = 1127
-			add_state_claim = 1131
-			add_state_claim = 380
-			add_state_claim = 377
-			add_state_claim = 1126
-			add_state_claim = 387
-			add_state_claim = 385
-			add_state_claim = 1125
-			add_state_claim = 386
-			add_state_claim = 1130
-			add_state_claim = 379
-			add_state_claim = 378
-			add_state_claim = 1137
-			add_state_claim = 1119
-		}
-		CAS = {
-			add_state_claim = 1127
-			add_state_claim = 1131
-			add_state_claim = 380
-			add_state_claim = 377
-			add_state_claim = 1126
-			add_state_claim = 387
-			add_state_claim = 385
-			add_state_claim = 1125
-			add_state_claim = 386
-			add_state_claim = 1130
-			add_state_claim = 379
-			add_state_claim = 378
-			add_state_claim = 1137
-			add_state_claim = 1119
-		}
-		# claimy NE między sektorami wyłączone, claimy sektorowe daje USA_civil_war.10
-		#NWE = {
-		#	add_state_claim = 358
-		#	add_state_claim = 1136
-		#	add_state_claim = 357
-		#}
-		#NEY = {
-		#	add_state_claim = 358
-		#	add_state_claim = 1136
-		#	add_state_claim = 357
-		#}
-		#ALM = {
-		#	add_state_claim = 358
-		#	add_state_claim = 1136
-		#	add_state_claim = 357
-		#}
-
-		every_country = {
-			limit = {
-				OR = {
-					original_tag = CHG
-					original_tag = FED
-					original_tag = CAS
-					original_tag = CAL
-					original_tag = LEG
-					original_tag = MID
-					original_tag = WEE
-					original_tag = CSA
-					original_tag = DET
-				}
-			}
-			add_ideas = USA_civil_war
-		}
-
-		every_country = {
-			limit = {
-				OR = {
-					original_tag = NWE
-					original_tag = VER
-					original_tag = ALM
-					original_tag = NEY
-					original_tag = CHV
-					original_tag = FRG
-					original_tag = HRD
-					original_tag = IRF
-					original_tag = KAP
-					original_tag = NRU
-					original_tag = NFR
-					original_tag = TFC
-					original_tag = TEX
-					original_tag = SAN
-					original_tag = FLO
-					original_tag = KET
-					original_tag = ADT
-				}
-			}
-			add_ideas = USA_civil_war_minor
-		}
-
-		# blokada szablonów tylko dla watażków AI, gracz edytuje dowolnie
-		every_country = {
-			limit = {
-				is_USA_civil_war_warlord = yes
-				is_ai = yes
-			}
-			add_ideas = USA_civil_war_template_lock
-		}
-
-		FED = {
-			add_timed_idea = {
-			idea = USA_civil_war_FED_start
-			days = 90
+	# skutki 3 dni po evencie, niezależnie od kliknięcia (USA_civil_war.101)
+	immediate = {
+		hidden_effect = {
+			country_event = { id = USA_civil_war.101 days = 3 }
 		}
 	}
 
-		CSA = {
-			add_ideas = USA_civil_war_CSA
-		}
-		# wyłączone: z tymi fabrykami CSA za łatwo dobijało NFR i FLO, a potem szło na północ
-		## CSA: +2 fabryki wojskowe w Georgii i Alabamie (nie dawali rady dobić NFR)
-		#365 = { # Georgia
-		#	add_extra_state_shared_building_slots = 2
-		#	add_building_construction = {
-		#		type = arms_factory
-		#		level = 2
-		#		instant_build = yes
-		#	}
-		#}
-		#367 = { # Alabama
-		#	add_extra_state_shared_building_slots = 2
-		#	add_building_construction = {
-		#		type = arms_factory
-		#		level = 2
-		#		instant_build = yes
-		#	}
-		#}
-		NFR = { add_ideas = USA_civil_war_southern_holdouts }
-		FLO = { add_ideas = USA_civil_war_southern_holdouts }
-
-
+	option = {
+		name = USA_civil_war.1.a
 		ai_chance = { base = 100 }
 	}
 }
@@ -820,22 +109,15 @@ country_event = {
 		tag = FED
 	}
 
+	# skutki 3 dni po evencie, niezależnie od kliknięcia (USA_civil_war.103)
+	immediate = {
+		hidden_effect = {
+			country_event = { id = USA_civil_war.103 days = 3 }
+		}
+	}
+
 	option = {
 		name = USA_civil_war.3.a
-
-		DET = {
-			declare_war_on = {
-				target = FED
-				type = annex_everything
-			}
-		}
-		WEE = {
-			declare_war_on = {
-				target = FED
-				type = annex_everything
-			}
-		}
-
 		ai_chance = { base = 100 }
 	}
 }
@@ -853,20 +135,15 @@ country_event = {
 		tag = CSA
 	}
 
+	# skutki 3 dni po evencie, niezależnie od kliknięcia (USA_civil_war.104)
+	immediate = {
+		hidden_effect = {
+			country_event = { id = USA_civil_war.104 days = 3 }
+		}
+	}
+
 	option = {
 		name = USA_civil_war.4.a
-
-		CSA = {
-			declare_war_on = {
-				target = NFR
-				type = annex_everything
-			}
-			declare_war_on = {
-				target = FLO
-				type = annex_everything
-			}
-		}
-
 		ai_chance = { base = 100 }
 	}
 }
@@ -911,16 +188,15 @@ country_event = {
 		tag = TEX
 	}
 
+	# skutki 3 dni po evencie, niezależnie od kliknięcia (USA_civil_war.106)
+	immediate = {
+		hidden_effect = {
+			country_event = { id = USA_civil_war.106 days = 3 }
+		}
+	}
+
 	option = {
 		name = USA_civil_war.6.a
-
-		TEX = {
-			declare_war_on = {
-				target = KET
-				type = annex_everything
-			}
-		}
-
 		ai_chance = { base = 100 }
 	}
 }
@@ -939,35 +215,15 @@ country_event = {
 		tag = CAS
 	}
 
+	# skutki 3 dni po evencie, niezależnie od kliknięcia (USA_civil_war.107)
+	immediate = {
+		hidden_effect = {
+			country_event = { id = USA_civil_war.107 days = 3 }
+		}
+	}
+
 	option = {
 		name = USA_civil_war.6.a
-
-		CAS = {
-			declare_war_on = {
-				target = ADT
-				type = annex_everything
-			}
-		}
-
-		CAS = {
-			declare_war_on = {
-				target = CAL
-				type = annex_everything
-			}
-		}
-
-		SAN = {
-			declare_war_on = {
-				target = CAL
-				type = annex_everything
-			}
-			# krótki zryw SAN na start wojny
-			add_timed_idea = {
-				idea = USA_civil_war_SAN_rush
-				days = 25
-			}
-		}
-
 		ai_chance = { base = 100 }
 	}
 }
@@ -985,44 +241,15 @@ country_event = {
 		tag = MID
 	}
 
+	# skutki 3 dni po evencie, niezależnie od kliknięcia (USA_civil_war.108)
+	immediate = {
+		hidden_effect = {
+			country_event = { id = USA_civil_war.108 days = 3 }
+		}
+	}
+
 	option = {
 		name = USA_civil_war.6.a
-
-		MID = {
-			declare_war_on = {
-				target = ADT
-				type = annex_everything
-			}
-		}
-
-		MID = {
-			declare_war_on = {
-				target = LEG
-				type = annex_everything
-			}
-		}
-
-		MID = {
-			declare_war_on = {
-				target = CAL
-				type = annex_everything
-			}
-		}
-
-		LEG = {
-			declare_war_on = {
-				target = ADT
-				type = annex_everything
-			}
-		}
-
-		LEG = {
-			declare_war_on = {
-				target = CAL
-				type = annex_everything
-			}
-		}
-
 		ai_chance = { base = 100 }
 	}
 }
@@ -1527,5 +754,885 @@ news_event = {
 		name = USA_civil_war.22.b
 		trigger = { NOT = { tag = event_target:TX_unifier } }
 		ai_chance = { base = 100 }
+	}
+}
+
+# ===== Opóźnione skutki eventów wojny domowej (3 dni po evencie) =====
+
+# ukryte skutki USA_civil_war.1
+country_event = {
+	id = USA_civil_war.101
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		set_global_flag  = usa_civil_war_MOD
+		add_named_threat = { threat = 25 name = USA_civil_war_threat } # napięcie światowe +25 (łącznie)
+		357 = {
+		add_core_of = NWE
+		}
+		1136 = {
+		add_core_of = VER
+		}
+		1141 = {
+		add_core_of = ALM
+		}
+		358 = {
+		add_core_of = NEY
+		}
+		363 = {
+		add_core_of = CSA
+		}
+		364 = {
+		add_core_of = CSA
+		}
+		365 = {
+		add_core_of = CSA
+		}
+		367 = {
+		add_core_of = CSA
+		}
+		370 = {
+		add_core_of = CSA
+		}
+		366 = {
+		add_core_of = FLO
+		}
+		393 = {
+		add_core_of = DET
+		}
+		1133 = {
+		add_core_of = CHG
+		}
+		1135 = {
+		add_core_of = WEE
+		}
+		394 = {
+		add_core_of = WEE
+		}
+		395 = {
+		add_core_of = WEE
+		}
+		373 = {
+		add_core_of = MID
+		}
+		392 = {
+		add_core_of = MID
+		}
+		391 = {
+		add_core_of = MID
+		}
+		374 = {
+		add_core_of = MID
+		}
+		383 = {
+		add_core_of = MID
+		}
+		384 = {
+		add_core_of = MID
+		}
+		390 = {
+		add_core_of = MID
+		}
+		389 = {
+		add_core_of = MID
+		}
+		382 = {
+		add_core_of = MID
+		}
+		381 = {
+		add_core_of = MID
+		}
+		388 = {
+		add_core_of = MID
+		}
+		371 = {
+		add_core_of = NFR
+		}
+		372 = {
+		add_core_of = NFR
+		}
+		1129 = {
+		add_core_of = KET
+		}
+		1132 = {
+		add_core_of = KET
+		}
+		1128 = {
+		add_core_of = TEX
+		}
+		375 = {
+		add_core_of = TEX
+		}
+		376 = {
+		add_core_of = TEX
+		}
+		379 = {
+		add_core_of = TFC
+		}
+		379 = {
+		add_core_of = LEG
+		}
+		1130 = {
+		add_core_of = LEG
+		}
+		377 = {
+		add_core_of = LEG
+		}
+		380 = {
+		add_core_of = LEG
+		}
+		1127 = {
+		add_core_of = LEG
+		}
+		1131 = {
+		add_core_of = LEG
+		}
+		1125 = {
+		add_core_of = ADT
+		}
+		387 = {
+		add_core_of = ADT
+		}
+		1126 = {
+		add_core_of = ADT
+		}
+		386 = {
+		add_core_of = CAS
+		}
+		385 = {
+		add_core_of = CAS
+		}
+		1119 = {
+		add_core_of = CAS
+		}
+		1137 = {
+		add_core_of = SAN
+		}
+		378 = {
+		add_core_of = CAL
+		}
+		362 = {
+		add_core_of = FED
+		}
+		368 = {
+		add_core_of = FED
+		}
+		369 = {
+		add_core_of = FED
+		}
+		816 = {
+		add_core_of = FED
+		}
+		361 = {
+		add_core_of = FED
+		}
+		360 = {
+		add_core_of = FED
+		}
+		1134 = {
+		add_core_of = FED
+		}
+		359 = {
+		add_core_of = FED
+		}
+		261 = {
+		add_core_of = FED
+		}
+		396 = {
+		add_core_of = FED
+		}
+		1138 = {
+		add_core_of = CHV
+		}
+		1139 = {
+		add_core_of = FRG
+		}
+		1140 = {
+		add_core_of = HRD
+		}
+		1142 = {
+		add_core_of = IRF
+		}
+		1143 = {
+		add_core_of = KAP
+		}
+		1144 = {
+		add_core_of = NRU
+		}
+		release = HRD
+		release = KAP
+		release = NRU
+		release = IRF
+		release = CHG
+		release = VER
+		release = CAS
+		release = CAL
+		release = SAN
+		release = TFC
+        release = LEG
+        release = ADT
+		release = MID
+		release = TEX
+		release = KET
+        release = NFR
+        release = WEE
+		release = FLO
+		release = CSA
+		release = DET
+        release = ALM
+        release = NWE
+		release = NEY
+		release = CHV
+		release = FRG
+		release = FED
+		# FED przejmuje technologie USA
+		FED = { inherit_technology = USA }
+		# gracz przechodzi na watażkę od razu po wyzwoleniu, przed load_oob, żeby AI nie zdążyło wydać rozkazów jego dywizjom
+		USA_cr_switch_player = yes
+		CSA = { load_oob = "CSA_civil_war" }
+		CAL = { load_oob = "CAL_civil_war" }
+		TEX = { load_oob = "TEX_civil_war" }
+		CHG = { load_oob = "CHG_civil_war" }
+		SAN = { load_oob = "SAN_civil_war" }
+		LEG = { load_oob = "LEG_civil_war" }
+		NEY = { load_oob = "NEY_civil_war" }
+		NWE = { load_oob = "NWE_civil_war" }
+		VER = { load_oob = "VER_civil_war" }
+		ALM = { load_oob = "ALM_civil_war" }
+		CHV = { load_oob = "CHV_civil_war" }
+		FRG = { load_oob = "FRG_civil_war" }
+		HRD = { load_oob = "HRD_civil_war" }
+		IRF = {
+			# czołgi Iron Frontu
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				set_technology = {
+					gwtank_chassis = 1
+					basic_medium_tank_chassis = 1
+				}
+				# projekty z działami, sam chassis ma 0 ataku
+				USA_create_tank_designs = yes
+				add_equipment_to_stockpile = {
+					type = medium_tank_chassis_1
+					variant_name = "M28 Liberty"
+					amount = 300
+					producer = IRF
+				}
+			}
+			else = {
+				set_technology = {
+					gwtank = 1
+					basic_medium_tank = 1
+				}
+				add_equipment_to_stockpile = {
+					type = medium_tank_equipment_1
+					amount = 300
+					producer = IRF
+				}
+			}
+			add_ideas = USA_civil_war_IRF_iron_armor
+			load_oob = "IRF_civil_war"
+		}
+		KAP = { load_oob = "KAP_civil_war" }
+		NRU = { load_oob = "NRU_civil_war" }
+		NWE = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 300
+				producer = USA
+			}
+		}
+		VER = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 300
+				producer = USA
+			}
+		}
+		ALM = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 300
+				producer = USA
+			}
+		}
+		NEY = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 300
+				producer = USA
+			}
+		}
+		CHV = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 300
+				producer = USA
+			}
+		}
+		FRG = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 300
+				producer = USA
+			}
+		}
+		HRD = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 300
+				producer = USA
+			}
+		}
+		IRF = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 300
+				producer = USA
+			}
+		}
+		KAP = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 300
+				producer = USA
+			}
+		}
+		NRU = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 300
+				producer = USA
+			}
+		}
+		CHG = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 3000
+				producer = USA
+			}
+		}
+		CAS = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 3000
+				producer = USA
+			}
+		}
+		CAL = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 3000
+				producer = USA
+			}
+		}
+		SAN = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 300
+				producer = USA
+			}
+		}
+		LEG = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 3000
+				producer = USA
+			}
+		}
+		ADT = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 300
+				producer = USA
+			}
+		}
+		MID = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 3000
+				producer = USA
+			}
+		}
+		TEX = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 300
+				producer = USA
+			}
+		}
+		KET = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 300
+				producer = USA
+			}
+		}
+		NFR = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 1500 # było 300, balans CSA vs NFR/FLO
+				producer = USA
+			}
+		}
+		WEE = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 3000
+				producer = USA
+			}
+		}
+		FLO = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 1500 # było 300, balans CSA vs NFR/FLO
+				producer = USA
+			}
+		}
+		CSA = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 1500 # było 3000, balans CSA vs NFR/FLO
+				producer = USA
+			}
+		}
+		DET = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 3000
+				producer = USA
+			}
+		}
+		TFC = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 300
+				producer = USA
+			}
+		}
+		FED = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 3000
+				producer = USA
+			}
+		}
+		FED = {
+			# projekty z działami, sam chassis ma 0 ataku
+			USA_create_tank_designs = yes
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				add_equipment_to_stockpile = {
+					type = medium_tank_chassis_1
+					variant_name = "M28 Liberty"
+					amount = 700
+					producer = FED
+				}
+				add_equipment_to_stockpile = {
+					type = light_tank_chassis_1
+					variant_name = "M28 Bulldog"
+					amount = 300
+					producer = FED
+				}
+			}
+		}
+		MID = { load_oob = "MID_civil_war" }
+		WEE = { load_oob = "WEE_civil_war" }
+		CAS = { load_oob = "CAS_civil_war" }
+		DET = { load_oob = "DET_civil_war" }
+		FLO = { load_oob = "FLO_civil_war" }
+		NFR = { load_oob = "NFR_civil_war" }
+		KET = { load_oob = "KET_civil_war" }
+		ADT = { load_oob = "ADT_civil_war" }
+		FED = { load_oob = "FED_civil_war" }
+		TFC = { load_oob = "TFC_civil_war" }
+
+		# przeniesione wyżej, zaraz po release (USA_cr.70 ustawia wybór gracza)
+		#USA_cr_switch_player = yes
+		CAN = {
+			news_event = {
+			id = USA_civil_war.2
+			days = 1
+			random_hours = 6
+		}
+		annex_country = {
+ 	 	target = USA
+   		transfer_troops = no
+		}
+}
+		FED = {
+			add_state_claim = 393
+			add_state_claim = 395
+			add_state_claim = 394
+			add_state_claim = 1133
+		}
+		CSA = {
+			add_state_claim = 372
+			add_state_claim = 371
+			add_state_claim = 366
+			add_state_claim = 1129
+		}
+		DET = {
+			add_state_claim = 359
+			add_state_claim = 361
+			add_state_claim = 360
+			add_state_claim = 1134
+			add_state_claim = 362
+			add_state_claim = 816
+			add_state_claim = 369
+			add_state_claim = 368
+			add_state_claim = 261
+			add_state_claim = 359
+			add_state_claim = 361
+			add_state_claim = 396
+			add_state_claim = 1133
+		}
+		WEE = {
+			add_state_claim = 359
+			add_state_claim = 361
+			add_state_claim = 360
+			add_state_claim = 1134
+			add_state_claim = 362
+			add_state_claim = 816
+			add_state_claim = 369
+			add_state_claim = 368
+			add_state_claim = 261
+			add_state_claim = 359
+			add_state_claim = 361
+			add_state_claim = 396
+			add_state_claim = 1133
+		}
+		KET = {
+			add_state_claim = 375
+			add_state_claim = 376
+			add_state_claim = 1128
+		}
+		TEX = {
+			add_state_claim = 1132
+			add_state_claim = 1129
+			add_state_claim = 1127
+		}
+		CAL = {
+			add_state_claim = 1127
+			add_state_claim = 1131
+			add_state_claim = 380
+			add_state_claim = 377
+			add_state_claim = 1126
+			add_state_claim = 387
+			add_state_claim = 385
+			add_state_claim = 1125
+			add_state_claim = 386
+			add_state_claim = 1130
+			add_state_claim = 379
+			add_state_claim = 378
+			add_state_claim = 1137
+			add_state_claim = 1119
+		}
+		MID = {
+			add_state_claim = 1127
+			add_state_claim = 1131
+			add_state_claim = 380
+			add_state_claim = 377
+			add_state_claim = 1126
+			add_state_claim = 387
+			add_state_claim = 385
+			add_state_claim = 1125
+			add_state_claim = 386
+			add_state_claim = 1130
+			add_state_claim = 379
+			add_state_claim = 378
+			add_state_claim = 1137
+			add_state_claim = 1119
+		}
+		LEG = {
+			add_state_claim = 374
+			add_state_claim = 373
+			add_state_claim = 383
+			add_state_claim = 382
+			add_state_claim = 392
+			add_state_claim = 384
+			add_state_claim = 391
+			add_state_claim = 390
+			add_state_claim = 389
+			add_state_claim = 381
+			add_state_claim = 388
+			add_state_claim = 1127
+			add_state_claim = 1131
+			add_state_claim = 380
+			add_state_claim = 377
+			add_state_claim = 1126
+			add_state_claim = 387
+			add_state_claim = 385
+			add_state_claim = 1125
+			add_state_claim = 386
+			add_state_claim = 1130
+			add_state_claim = 379
+			add_state_claim = 378
+			add_state_claim = 1137
+			add_state_claim = 1119
+		}
+		CAS = {
+			add_state_claim = 1127
+			add_state_claim = 1131
+			add_state_claim = 380
+			add_state_claim = 377
+			add_state_claim = 1126
+			add_state_claim = 387
+			add_state_claim = 385
+			add_state_claim = 1125
+			add_state_claim = 386
+			add_state_claim = 1130
+			add_state_claim = 379
+			add_state_claim = 378
+			add_state_claim = 1137
+			add_state_claim = 1119
+		}
+		# claimy NE między sektorami wyłączone, claimy sektorowe daje USA_civil_war.10
+		#NWE = {
+		#	add_state_claim = 358
+		#	add_state_claim = 1136
+		#	add_state_claim = 357
+		#}
+		#NEY = {
+		#	add_state_claim = 358
+		#	add_state_claim = 1136
+		#	add_state_claim = 357
+		#}
+		#ALM = {
+		#	add_state_claim = 358
+		#	add_state_claim = 1136
+		#	add_state_claim = 357
+		#}
+
+		every_country = {
+			limit = {
+				OR = {
+					original_tag = CHG
+					original_tag = FED
+					original_tag = CAS
+					original_tag = CAL
+					original_tag = LEG
+					original_tag = MID
+					original_tag = WEE
+					original_tag = CSA
+					original_tag = DET
+				}
+			}
+			add_ideas = USA_civil_war
+		}
+
+		every_country = {
+			limit = {
+				OR = {
+					original_tag = NWE
+					original_tag = VER
+					original_tag = ALM
+					original_tag = NEY
+					original_tag = CHV
+					original_tag = FRG
+					original_tag = HRD
+					original_tag = IRF
+					original_tag = KAP
+					original_tag = NRU
+					original_tag = NFR
+					original_tag = TFC
+					original_tag = TEX
+					original_tag = SAN
+					original_tag = FLO
+					original_tag = KET
+					original_tag = ADT
+				}
+			}
+			add_ideas = USA_civil_war_minor
+		}
+
+		# blokada szablonów tylko dla watażków AI, gracz edytuje dowolnie
+		every_country = {
+			limit = {
+				is_USA_civil_war_warlord = yes
+				is_ai = yes
+			}
+			add_ideas = USA_civil_war_template_lock
+		}
+
+		FED = {
+			add_timed_idea = {
+			idea = USA_civil_war_FED_start
+			days = 90
+		}
+	}
+
+		CSA = {
+			add_ideas = USA_civil_war_CSA
+		}
+		# wyłączone: z tymi fabrykami CSA za łatwo dobijało NFR i FLO, a potem szło na północ
+		## CSA: +2 fabryki wojskowe w Georgii i Alabamie (nie dawali rady dobić NFR)
+		#365 = { # Georgia
+		#	add_extra_state_shared_building_slots = 2
+		#	add_building_construction = {
+		#		type = arms_factory
+		#		level = 2
+		#		instant_build = yes
+		#	}
+		#}
+		#367 = { # Alabama
+		#	add_extra_state_shared_building_slots = 2
+		#	add_building_construction = {
+		#		type = arms_factory
+		#		level = 2
+		#		instant_build = yes
+		#	}
+		#}
+		NFR = { add_ideas = USA_civil_war_southern_holdouts }
+		FLO = { add_ideas = USA_civil_war_southern_holdouts }
+	}
+}
+
+# ukryte skutki USA_civil_war.3
+country_event = {
+	id = USA_civil_war.103
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+
+		DET = {
+			declare_war_on = {
+				target = FED
+				type = annex_everything
+			}
+		}
+		WEE = {
+			declare_war_on = {
+				target = FED
+				type = annex_everything
+			}
+		}
+	}
+}
+
+# ukryte skutki USA_civil_war.4
+country_event = {
+	id = USA_civil_war.104
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+
+		CSA = {
+			declare_war_on = {
+				target = NFR
+				type = annex_everything
+			}
+			declare_war_on = {
+				target = FLO
+				type = annex_everything
+			}
+		}
+	}
+}
+
+# ukryte skutki USA_civil_war.6
+country_event = {
+	id = USA_civil_war.106
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+
+		TEX = {
+			declare_war_on = {
+				target = KET
+				type = annex_everything
+			}
+		}
+	}
+}
+
+# ukryte skutki USA_civil_war.7
+country_event = {
+	id = USA_civil_war.107
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+
+		CAS = {
+			declare_war_on = {
+				target = ADT
+				type = annex_everything
+			}
+		}
+
+		CAS = {
+			declare_war_on = {
+				target = CAL
+				type = annex_everything
+			}
+		}
+
+		SAN = {
+			declare_war_on = {
+				target = CAL
+				type = annex_everything
+			}
+			# krótki zryw SAN na start wojny
+			add_timed_idea = {
+				idea = USA_civil_war_SAN_rush
+				days = 25
+			}
+		}
+	}
+}
+
+# ukryte skutki USA_civil_war.8
+country_event = {
+	id = USA_civil_war.108
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+
+		MID = {
+			declare_war_on = {
+				target = ADT
+				type = annex_everything
+			}
+		}
+
+		MID = {
+			declare_war_on = {
+				target = LEG
+				type = annex_everything
+			}
+		}
+
+		MID = {
+			declare_war_on = {
+				target = CAL
+				type = annex_everything
+			}
+		}
+
+		LEG = {
+			declare_war_on = {
+				target = ADT
+				type = annex_everything
+			}
+		}
+
+		LEG = {
+			declare_war_on = {
+				target = CAL
+				type = annex_everything
+			}
+		}
 	}
 }

@@ -21,6 +21,7 @@ UNION_monthly_tick = {
 			limit = {
 				check_variable = { union_stability < 1 }
 				NOT = { original_tag = BEL }
+				has_war = no # bez wyjścia w trakcie wojny, czeka na pokój
 			}
 			country_event = { id = union.2 days = 3 }
 		}
