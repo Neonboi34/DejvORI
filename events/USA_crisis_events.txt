@@ -843,6 +843,627 @@ country_event = {
 }
 
 country_event = {
+	id = USA_cr.19
+	title = USA_cr.19.t
+	desc = USA_cr.19.d
+	picture = GFX_report_event_worker_protests
+	is_triggered_only = yes
+	option = {
+		name = USA_cr.19.a
+		custom_effect_tooltip = USA_cr_dp15
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = 1.5 }
+			USA_cr_debt = yes
+		}
+		custom_effect_tooltip = USA_cr_up4
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = 4 }
+			USA_cr_unity = yes
+		}
+		ai_chance = {
+			base = 4
+		}
+	}
+	option = {
+		name = USA_cr.19.b
+		custom_effect_tooltip = USA_cr_um5
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -5 }
+			USA_cr_unity = yes
+		}
+		add_stability = 0.03
+		add_war_support = 0.03
+		ai_chance = {
+			base = 2
+		}
+	}
+	option = {
+		name = USA_cr.19.c
+		custom_effect_tooltip = USA_cr_um7
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -7 }
+			USA_cr_unity = yes
+		}
+		custom_effect_tooltip = USA_cr_dm10
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -1 }
+			USA_cr_debt = yes
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = USA_cr.20
+	title = USA_cr.20.t
+	desc = USA_cr.20.d
+	picture = GFX_report_event_generic_stock_traders
+	is_triggered_only = yes
+	option = {
+		name = USA_cr.20.a
+		custom_effect_tooltip = USA_cr_coin_tt
+		random_list = {
+			50 = { custom_effect_tooltip = USA_cr_dm30
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -3 }
+			USA_cr_debt = yes
+		}
+		custom_effect_tooltip = USA_cr_up3
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = 3 }
+			USA_cr_unity = yes
+		} }
+			50 = { custom_effect_tooltip = USA_cr_dp30
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = 3 }
+			USA_cr_debt = yes
+		}
+		custom_effect_tooltip = USA_cr_um4
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -4 }
+			USA_cr_unity = yes
+		} }
+		}
+		ai_chance = {
+			base = 3
+		}
+	}
+	option = {
+		name = USA_cr.20.b
+		custom_effect_tooltip = USA_cr_dm10
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -1 }
+			USA_cr_debt = yes
+		}
+		custom_effect_tooltip = USA_cr_um2
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -2 }
+			USA_cr_unity = yes
+		}
+		ai_chance = {
+			base = 4
+		}
+	}
+	option = {
+		name = USA_cr.20.c
+		custom_effect_tooltip = USA_cr_dm20
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -2 }
+			USA_cr_debt = yes
+		}
+		custom_effect_tooltip = USA_cr_um6
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -6 }
+			USA_cr_unity = yes
+		}
+		add_political_power = 50
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = USA_cr.21
+	title = USA_cr.21.t
+	desc = USA_cr.21.d
+	picture = GFX_report_event_american_hunger_march
+	is_triggered_only = yes
+	option = {
+		name = USA_cr.21.a
+		custom_effect_tooltip = USA_cr_dp20
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = 2 }
+			USA_cr_debt = yes
+		}
+		custom_effect_tooltip = USA_cr_up3
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = 3 }
+			USA_cr_unity = yes
+		}
+		ai_chance = {
+			base = 4
+		}
+	}
+	option = {
+		name = USA_cr.21.b
+		custom_effect_tooltip = USA_cr_um6
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -6 }
+			USA_cr_unity = yes
+		}
+		add_political_power = 50
+		ai_chance = {
+			base = 2
+		}
+	}
+	option = {
+		name = USA_cr.21.c
+		custom_effect_tooltip = USA_cr_um3
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -3 }
+			USA_cr_unity = yes
+		}
+		custom_effect_tooltip = USA_cr_dm5
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -0.5 }
+			USA_cr_debt = yes
+		}
+		ai_chance = {
+			base = 2
+		}
+	}
+}
+
+country_event = {
+	id = USA_cr.22
+	title = USA_cr.22.t
+	desc = USA_cr.22.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = USA_cr.22.a
+		custom_effect_tooltip = USA_cr_um4
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -4 }
+			USA_cr_unity = yes
+		}
+		add_political_power = 75
+		ai_chance = {
+			base = 3
+		}
+	}
+	option = {
+		name = USA_cr.22.b
+		custom_effect_tooltip = USA_cr_up2
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = 2 }
+			USA_cr_unity = yes
+		}
+		add_stability = -0.05
+		set_global_flag = USA_cr_lg_pardoned
+		custom_effect_tooltip = USA_cr_lg_pardoned_tt
+		ai_chance = {
+			base = 2
+		}
+	}
+	option = {
+		name = USA_cr.22.c
+		custom_effect_tooltip = USA_cr_um1
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -1 }
+			USA_cr_unity = yes
+		}
+		add_political_power = -25
+		ai_chance = {
+			base = 4
+		}
+	}
+}
+
+country_event = {
+	id = USA_cr.23
+	title = USA_cr.23.t
+	desc = USA_cr.23.d
+	picture = GFX_report_event_generic_rally2
+	is_triggered_only = yes
+	option = {
+		name = USA_cr.23.a
+		custom_effect_tooltip = USA_cr_hp3
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = 3 }
+			USA_cr_hope = yes
+		}
+		custom_effect_tooltip = USA_cr_up1
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = 1 }
+			USA_cr_unity = yes
+		}
+		add_political_power = -50
+		ai_chance = {
+			base = 3
+		}
+	}
+	option = {
+		name = USA_cr.23.b
+		custom_effect_tooltip = USA_cr_up2
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = 2 }
+			USA_cr_unity = yes
+		}
+		ai_chance = {
+			base = 4
+		}
+	}
+	option = {
+		name = USA_cr.23.c
+		custom_effect_tooltip = USA_cr_um4
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -4 }
+			USA_cr_unity = yes
+		}
+		add_political_power = 50
+		ai_chance = {
+			base = 2
+		}
+	}
+}
+
+country_event = {
+	id = USA_cr.24
+	title = USA_cr.24.t
+	desc = USA_cr.24.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = USA_cr.24.a
+		custom_effect_tooltip = USA_cr_dm10
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -1 }
+			USA_cr_debt = yes
+		}
+		custom_effect_tooltip = USA_cr_um3
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -3 }
+			USA_cr_unity = yes
+		}
+		ai_chance = {
+			base = 3
+		}
+	}
+	option = {
+		name = USA_cr.24.b
+		custom_effect_tooltip = USA_cr_dp10
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = 1 }
+			USA_cr_debt = yes
+		}
+		custom_effect_tooltip = USA_cr_up2
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = 2 }
+			USA_cr_unity = yes
+		}
+		set_global_flag = USA_cr_lg_preppers
+		custom_effect_tooltip = USA_cr_lg_preppers_tt
+		ai_chance = {
+			base = 3
+		}
+	}
+	option = {
+		name = USA_cr.24.c
+		custom_effect_tooltip = USA_cr_um2
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -2 }
+			USA_cr_unity = yes
+		}
+		add_political_power = -25
+		set_global_flag = USA_cr_lg_cog_bunker
+		custom_effect_tooltip = USA_cr_lg_cog_bunker_tt
+		ai_chance = {
+			base = 3
+		}
+	}
+}
+
+country_event = {
+	id = USA_cr.25
+	title = USA_cr.25.t
+	desc = USA_cr.25.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	option = {
+		name = USA_cr.25.a
+		custom_effect_tooltip = USA_cr_um3
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -3 }
+			USA_cr_unity = yes
+		}
+		add_war_support = 0.03
+		ai_chance = {
+			base = 3
+		}
+	}
+	option = {
+		name = USA_cr.25.b
+		custom_effect_tooltip = USA_cr_up2
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = 2 }
+			USA_cr_unity = yes
+		}
+		add_stability = -0.03
+		ai_chance = {
+			base = 3
+		}
+	}
+	option = {
+		name = USA_cr.25.c
+		custom_effect_tooltip = USA_cr_um1
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -1 }
+			USA_cr_unity = yes
+		}
+		add_political_power = 25
+		ai_chance = {
+			base = 3
+		}
+	}
+}
+
+country_event = {
+	id = USA_cr.26
+	title = USA_cr.26.t
+	desc = USA_cr.26.d
+	picture = GFX_report_event_generic_research_lab
+	is_triggered_only = yes
+	option = {
+		name = USA_cr.26.a
+		custom_effect_tooltip = USA_cr_up2
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = 2 }
+			USA_cr_unity = yes
+		}
+		add_war_support = 0.03
+		SOV = { add_opinion_modifier = { target = ROOT modifier = medium_decrease } }
+		ai_chance = {
+			base = 3
+		}
+	}
+	option = {
+		name = USA_cr.26.b
+		custom_effect_tooltip = USA_cr_up3
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = 3 }
+			USA_cr_unity = yes
+		}
+		add_stability = -0.05
+		add_political_power = -50
+		ai_chance = {
+			base = 2
+		}
+	}
+	option = {
+		name = USA_cr.26.c
+		custom_effect_tooltip = USA_cr_up1
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = 1 }
+			USA_cr_unity = yes
+		}
+		custom_effect_tooltip = USA_cr_dp5
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = 0.5 }
+			USA_cr_debt = yes
+		}
+		ai_chance = {
+			base = 3
+		}
+	}
+}
+
+country_event = {
+	id = USA_cr.27
+	title = USA_cr.27.t
+	desc = USA_cr.27.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = USA_cr.27.a
+		custom_effect_tooltip = USA_cr_drone_tt
+		random_list = {
+			60 = { custom_effect_tooltip = USA_cr_up3
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = 3 }
+			USA_cr_unity = yes
+		}
+		add_war_support = 0.03 }
+			40 = { custom_effect_tooltip = USA_cr_um4
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -4 }
+			USA_cr_unity = yes
+		} }
+		}
+		ai_chance = {
+			base = 3
+		}
+	}
+	option = {
+		name = USA_cr.27.b
+		custom_effect_tooltip = USA_cr_um3
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -3 }
+			USA_cr_unity = yes
+		}
+		custom_effect_tooltip = USA_cr_hp1
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = 1 }
+			USA_cr_hope = yes
+		}
+		ai_chance = {
+			base = 3
+		}
+	}
+	option = {
+		name = USA_cr.27.c
+		custom_effect_tooltip = USA_cr_up1
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = 1 }
+			USA_cr_unity = yes
+		}
+		add_political_power = -25
+		ai_chance = {
+			base = 3
+		}
+	}
+}
+
+country_event = {
+	id = USA_cr.28
+	title = USA_cr.28.t
+	desc = USA_cr.28.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = USA_cr.28.a
+		custom_effect_tooltip = USA_cr_um3
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -3 }
+			USA_cr_unity = yes
+		}
+		set_global_flag = USA_cr_lg_nukes_fed
+		custom_effect_tooltip = USA_cr_lg_nukes_fed_tt
+		ai_chance = {
+			base = 4
+		}
+	}
+	option = {
+		name = USA_cr.28.b
+		custom_effect_tooltip = USA_cr_um5
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -5 }
+			USA_cr_unity = yes
+		}
+		set_global_flag = USA_cr_lg_nukes_split
+		custom_effect_tooltip = USA_cr_lg_nukes_split_tt
+		ai_chance = {
+			base = 1
+		}
+	}
+	option = {
+		name = USA_cr.28.c
+		custom_effect_tooltip = USA_cr_up2
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = 2 }
+			USA_cr_unity = yes
+		}
+		add_political_power = -100
+		ai_chance = {
+			base = 2
+		}
+	}
+}
+
+country_event = {
+	id = USA_cr.29
+	title = USA_cr.29.t
+	desc = USA_cr.29.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = USA_cr.29.a
+		custom_effect_tooltip = USA_cr_dp15
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = 1.5 }
+			USA_cr_debt = yes
+		}
+		custom_effect_tooltip = USA_cr_up2
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = 2 }
+			USA_cr_unity = yes
+		}
+		set_global_flag = USA_cr_lg_alaska_pipe
+		custom_effect_tooltip = USA_cr_lg_alaska_pipe_tt
+		ai_chance = {
+			base = 3
+		}
+	}
+	option = {
+		name = USA_cr.29.b
+		custom_effect_tooltip = USA_cr_um3
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -3 }
+			USA_cr_unity = yes
+		}
+		add_war_support = 0.03
+		ai_chance = {
+			base = 4
+		}
+	}
+	option = {
+		name = USA_cr.29.c
+		custom_effect_tooltip = USA_cr_dm20
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -2 }
+			USA_cr_debt = yes
+		}
+		custom_effect_tooltip = USA_cr_um6
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -6 }
+			USA_cr_unity = yes
+		}
+		SOV = { add_opinion_modifier = { target = ROOT modifier = medium_increase } }
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = USA_cr.30
+	title = USA_cr.30.t
+	desc = USA_cr.30.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = USA_cr.30.a
+		custom_effect_tooltip = USA_cr_um5
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -5 }
+			USA_cr_unity = yes
+		}
+		set_global_flag = USA_cr_lg_pentagon_purge
+		custom_effect_tooltip = USA_cr_lg_pentagon_purge_tt
+		ai_chance = {
+			base = 3
+		}
+	}
+	option = {
+		name = USA_cr.30.b
+		custom_effect_tooltip = USA_cr_um1
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = -1 }
+			USA_cr_unity = yes
+		}
+		ai_chance = {
+			base = 4
+		}
+	}
+	option = {
+		name = USA_cr.30.c
+		custom_effect_tooltip = USA_cr_up2
+		hidden_effect = {
+			set_temp_variable = { USA_cr_amt = 2 }
+			USA_cr_unity = yes
+		}
+		set_global_flag = USA_cr_lg_pentagon_free
+		custom_effect_tooltip = USA_cr_lg_pentagon_free_tt
+		ai_chance = {
+			base = 2
+		}
+	}
+}
+
+country_event = {
 	id = USA_cr.70
 	title = USA_cr.70.t
 	desc = USA_cr.70.d

@@ -18,9 +18,9 @@ focus_tree = {
 	focus = {
 		id = USA_cr_sotu
 		icon = GFX_focus_usa_guarantee_the_american_dream
-		x = 2
+		x = 6
 		y = 0
-		cost = 5
+		cost = 3
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			country_event = { id = USA_cr.1 }
@@ -33,9 +33,9 @@ focus_tree = {
 	focus = {
 		id = USA_cr_shutdown
 		icon = GFX_focus_ARG_economic_reactivation_act
-		x = 2
+		x = 6
 		y = 1
-		cost = 8
+		cost = 5
 		prerequisite = { focus = USA_cr_sotu }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -49,9 +49,9 @@ focus_tree = {
 	focus = {
 		id = USA_cr_tariffs
 		icon = GFX_goal_generic_trade
-		x = 0
+		x = 4
 		y = 2
-		cost = 8
+		cost = 5
 		prerequisite = { focus = USA_cr_shutdown }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -65,9 +65,9 @@ focus_tree = {
 	focus = {
 		id = USA_cr_border
 		icon = GFX_focus_AFG_border_guards
-		x = 2
+		x = 6
 		y = 2
-		cost = 10
+		cost = 5
 		prerequisite = { focus = USA_cr_shutdown }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -81,9 +81,9 @@ focus_tree = {
 	focus = {
 		id = USA_cr_guard
 		icon = GFX_focus_BRA_national_guard
-		x = 4
+		x = 8
 		y = 2
-		cost = 10
+		cost = 5
 		prerequisite = { focus = USA_cr_shutdown }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -97,9 +97,9 @@ focus_tree = {
 	focus = {
 		id = USA_cr_midterms
 		icon = GFX_focus_generic_election
-		x = 2
+		x = 6
 		y = 3
-		cost = 10
+		cost = 5
 		prerequisite = { focus = USA_cr_tariffs }
 		prerequisite = { focus = USA_cr_border }
 		prerequisite = { focus = USA_cr_guard }
@@ -115,9 +115,9 @@ focus_tree = {
 	focus = {
 		id = USA_cr_debt
 		icon = GFX_focus_usa_reestablish_the_gold_standard
-		x = 0
+		x = 4
 		y = 4
-		cost = 10
+		cost = 5
 		prerequisite = { focus = USA_cr_midterms }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -131,9 +131,9 @@ focus_tree = {
 	focus = {
 		id = USA_cr_court
 		icon = GFX_focus_generic_court
-		x = 2
+		x = 6
 		y = 4
-		cost = 10
+		cost = 5
 		prerequisite = { focus = USA_cr_midterms }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -147,9 +147,9 @@ focus_tree = {
 	focus = {
 		id = USA_cr_patch
 		icon = GFX_goal_tfv_generic_tech_sharing
-		x = 4
+		x = 8
 		y = 4
-		cost = 10
+		cost = 5
 		prerequisite = { focus = USA_cr_midterms }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -163,9 +163,9 @@ focus_tree = {
 	focus = {
 		id = USA_cr_summer
 		icon = GFX_focus_PER_stage_mass_protests
-		x = 2
+		x = 6
 		y = 5
-		cost = 10
+		cost = 5
 		prerequisite = { focus = USA_cr_debt }
 		prerequisite = { focus = USA_cr_court }
 		prerequisite = { focus = USA_cr_patch }
@@ -181,9 +181,9 @@ focus_tree = {
 	focus = {
 		id = USA_cr_texas
 		icon = GFX_focus_CONGO_kasai_secessionist_state
-		x = 1
+		x = 5
 		y = 6
-		cost = 10
+		cost = 5
 		prerequisite = { focus = USA_cr_summer }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -197,9 +197,9 @@ focus_tree = {
 	focus = {
 		id = USA_cr_grid
 		icon = GFX_focus_generic_electrification
-		x = 3
+		x = 7
 		y = 6
-		cost = 10
+		cost = 5
 		prerequisite = { focus = USA_cr_summer }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -213,9 +213,9 @@ focus_tree = {
 	focus = {
 		id = USA_cr_primaries
 		icon = GFX_focus_usa_voter_registration_act
-		x = 2
+		x = 6
 		y = 7
-		cost = 10
+		cost = 5
 		prerequisite = { focus = USA_cr_texas }
 		prerequisite = { focus = USA_cr_grid }
 		search_filters = { FOCUS_FILTER_STABILITY }
@@ -230,9 +230,9 @@ focus_tree = {
 	focus = {
 		id = USA_cr_militias
 		icon = GFX_focus_SWI_patriotic_shooting_clubs
-		x = 1
+		x = 5
 		y = 8
-		cost = 10
+		cost = 5
 		prerequisite = { focus = USA_cr_primaries }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -246,9 +246,9 @@ focus_tree = {
 	focus = {
 		id = USA_cr_governors
 		icon = GFX_goal_generic_national_unity
-		x = 3
+		x = 7
 		y = 8
-		cost = 10
+		cost = 5
 		prerequisite = { focus = USA_cr_primaries }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -262,9 +262,9 @@ focus_tree = {
 	focus = {
 		id = USA_cr_continuity
 		icon = GFX_focus_usa_build_the_pentagon
-		x = 2
+		x = 6
 		y = 9
-		cost = 10
+		cost = 5
 		prerequisite = { focus = USA_cr_militias }
 		prerequisite = { focus = USA_cr_governors }
 		search_filters = { FOCUS_FILTER_STABILITY }
@@ -279,10 +279,13 @@ focus_tree = {
 	focus = {
 		id = USA_cr_election
 		icon = GFX_focus_NOR_vote_of_no_confidence
-		x = 2
+		x = 6
 		y = 10
-		cost = 10
+		cost = 3
 		prerequisite = { focus = USA_cr_continuity }
+		available = {
+			date > 2028.10.15
+		}
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			country_event = { id = USA_cr.17 }
@@ -295,13 +298,569 @@ focus_tree = {
 	focus = {
 		id = USA_cr_last
 		icon = GFX_focus_generic_government_in_exile
-		x = 2
+		x = 6
 		y = 11
-		cost = 10
+		cost = 3
 		prerequisite = { focus = USA_cr_election }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			country_event = { id = USA_cr.18 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_printer
+		icon = GFX_focus_CHL_strengthen_the_central_bank
+		x = 2
+		y = 1
+		cost = 4
+		prerequisite = { focus = USA_cr_sotu }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_political_power = 75
+			custom_effect_tooltip = USA_cr_dp15
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 1.5 }
+				USA_cr_debt = yes
+			}
+			custom_effect_tooltip = USA_cr_up2
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 2 }
+				USA_cr_unity = yes
+			}
+			custom_effect_tooltip = USA_cr_unlock_print_tt
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_farm_bailout
+		icon = GFX_focus_generic_farmland
+		x = 1
+		y = 2
+		cost = 5
+		prerequisite = { focus = USA_cr_printer }
+		mutually_exclusive = { focus = USA_cr_farm_robots }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			custom_effect_tooltip = USA_cr_dp15
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 1.5 }
+				USA_cr_debt = yes
+			}
+			custom_effect_tooltip = USA_cr_up4
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 4 }
+				USA_cr_unity = yes
+			}
+			set_global_flag = USA_cr_lg_farm_bail
+			custom_effect_tooltip = USA_cr_lg_farm_bail_tt
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_farm_robots
+		icon = GFX_focus_generic_money_for_equipment
+		x = 3
+		y = 2
+		cost = 5
+		prerequisite = { focus = USA_cr_printer }
+		mutually_exclusive = { focus = USA_cr_farm_bailout }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			custom_effect_tooltip = USA_cr_dm5
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = -0.5 }
+				USA_cr_debt = yes
+			}
+			custom_effect_tooltip = USA_cr_um3
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = -3 }
+				USA_cr_unity = yes
+			}
+			set_global_flag = USA_cr_lg_robots
+			custom_effect_tooltip = USA_cr_lg_robots_tt
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_hollywood
+		icon = GFX_focus_SIA_sala_chaloem_thai_movie_theater
+		x = 0
+		y = 3
+		cost = 5
+		prerequisite = { focus = USA_cr_printer }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			custom_effect_tooltip = USA_cr_dp5
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 0.5 }
+				USA_cr_debt = yes
+			}
+			custom_effect_tooltip = USA_cr_hp3
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 3 }
+				USA_cr_hope = yes
+			}
+			custom_effect_tooltip = USA_cr_up2
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 2 }
+				USA_cr_unity = yes
+			}
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_strike
+		icon = GFX_focus_ITA_workers_unions
+		x = 2
+		y = 3
+		cost = 5
+		prerequisite = { focus = USA_cr_farm_bailout focus = USA_cr_farm_robots }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.19 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_crypto
+		icon = GFX_focus_RAJ_institutional_money_laundering
+		x = 1
+		y = 4
+		cost = 5
+		prerequisite = { focus = USA_cr_strike }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.20 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_pension
+		icon = GFX_focus_ETH_the_state_bank_of_ethiopia
+		x = 3
+		y = 4
+		cost = 5
+		prerequisite = { focus = USA_cr_strike }
+		bypass = {
+			check_variable = { USA_debt < 39 }
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.21 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_church
+		icon = GFX_focus_PHI_philippine_independent_church
+		x = 0
+		y = 5
+		cost = 5
+		prerequisite = { focus = USA_cr_hollywood }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			custom_effect_tooltip = USA_cr_hp2
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 2 }
+				USA_cr_hope = yes
+			}
+			custom_effect_tooltip = USA_cr_up2
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 2 }
+				USA_cr_unity = yes
+			}
+			set_global_flag = USA_cr_lg_church
+			custom_effect_tooltip = USA_cr_lg_church_tt
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_heartland
+		icon = GFX_focus_USA_uncle_sam
+		x = 2
+		y = 5
+		cost = 5
+		prerequisite = { focus = USA_cr_crypto focus = USA_cr_pension }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			custom_effect_tooltip = USA_cr_up3
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 3 }
+				USA_cr_unity = yes
+			}
+			custom_effect_tooltip = USA_cr_unlock_rally_tt
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_pardons
+		icon = GFX_focus_AUS_release_imprisoned_leaders
+		x = 1
+		y = 6
+		cost = 5
+		prerequisite = { focus = USA_cr_heartland }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.22 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_third_party
+		icon = GFX_focus_generic_blue_flags
+		x = 3
+		y = 6
+		cost = 5
+		prerequisite = { focus = USA_cr_heartland }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.23 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_bunkers
+		icon = GFX_focus_usa_recruit_the_free_corps
+		x = 2
+		y = 7
+		cost = 5
+		prerequisite = { focus = USA_cr_pardons focus = USA_cr_third_party }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.24 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_lifeboats
+		icon = GFX_focus_USA_fleet
+		x = 2
+		y = 8
+		cost = 5
+		prerequisite = { focus = USA_cr_bunkers }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			custom_effect_tooltip = USA_cr_um2
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = -2 }
+				USA_cr_unity = yes
+			}
+			custom_effect_tooltip = USA_cr_unlock_stash_tt
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_briefing
+		icon = GFX_focus_SWE_radiotjanst
+		x = 10
+		y = 1
+		cost = 4
+		prerequisite = { focus = USA_cr_sotu }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			custom_effect_tooltip = USA_cr_up1
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 1 }
+				USA_cr_unity = yes
+			}
+			set_country_flag = USA_cr_spin
+			custom_effect_tooltip = USA_cr_spin_tt
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_leaks
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 9
+		y = 2
+		cost = 5
+		prerequisite = { focus = USA_cr_briefing }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.25 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_cyber
+		icon = GFX_focus_generic_radio_communication
+		x = 11
+		y = 2
+		cost = 5
+		prerequisite = { focus = USA_cr_briefing }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.26 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_watchlists
+		icon = GFX_focus_SWI_federal_police
+		x = 9
+		y = 3
+		cost = 5
+		prerequisite = { focus = USA_cr_leaks focus = USA_cr_cyber }
+		mutually_exclusive = { focus = USA_cr_whistle }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			custom_effect_tooltip = USA_cr_up2
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 2 }
+				USA_cr_unity = yes
+			}
+			add_stability = 0.03
+			add_timed_idea = { idea = USA_cr_security_state days = 180 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_whistle
+		icon = GFX_focus_BRA_repeale_national_security_law
+		x = 11
+		y = 3
+		cost = 5
+		prerequisite = { focus = USA_cr_leaks focus = USA_cr_cyber }
+		mutually_exclusive = { focus = USA_cr_watchlists }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			custom_effect_tooltip = USA_cr_hp3
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 3 }
+				USA_cr_hope = yes
+			}
+			custom_effect_tooltip = USA_cr_um1
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = -1 }
+				USA_cr_unity = yes
+			}
+			add_political_power = -50
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_space
+		icon = GFX_focus_JAP_radio_guided_missiles
+		x = 12
+		y = 3
+		cost = 5
+		prerequisite = { focus = USA_cr_cyber }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			custom_effect_tooltip = USA_cr_hp2
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 2 }
+				USA_cr_hope = yes
+			}
+			custom_effect_tooltip = USA_cr_dp10
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 1 }
+				USA_cr_debt = yes
+			}
+			custom_effect_tooltip = USA_cr_up1
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 1 }
+				USA_cr_unity = yes
+			}
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_drones
+		icon = GFX_focus_usa_escort_fighters
+		x = 10
+		y = 4
+		cost = 5
+		prerequisite = { focus = USA_cr_watchlists focus = USA_cr_whistle }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.27 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_canada
+		icon = GFX_focus_attack_canada
+		x = 9
+		y = 5
+		cost = 5
+		prerequisite = { focus = USA_cr_drones }
+		mutually_exclusive = { focus = USA_cr_mexico }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			custom_effect_tooltip = USA_cr_up5
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 5 }
+				USA_cr_unity = yes
+			}
+			add_war_support = 0.05
+			CAN = { add_opinion_modifier = { target = ROOT modifier = large_decrease } }
+			set_global_flag = USA_cr_lg_canada_claim
+			custom_effect_tooltip = USA_cr_lg_canada_claim_tt
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_mexico
+		icon = GFX_focus_attack_mexico
+		x = 11
+		y = 5
+		cost = 5
+		prerequisite = { focus = USA_cr_drones }
+		mutually_exclusive = { focus = USA_cr_canada }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			custom_effect_tooltip = USA_cr_up4
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 4 }
+				USA_cr_unity = yes
+			}
+			add_war_support = 0.05
+			MEX = { add_opinion_modifier = { target = ROOT modifier = large_decrease } }
+			set_global_flag = USA_cr_lg_border_war
+			custom_effect_tooltip = USA_cr_lg_border_war_tt
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_nukes
+		icon = GFX_focus_generic_nuclear_development
+		x = 10
+		y = 6
+		cost = 5
+		prerequisite = { focus = USA_cr_canada focus = USA_cr_mexico }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.28 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_alaska
+		icon = GFX_focus_SOV_recover_alaska
+		x = 9
+		y = 7
+		cost = 5
+		prerequisite = { focus = USA_cr_nukes }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.29 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_pentagon
+		icon = GFX_focus_CZE_army_reform
+		x = 11
+		y = 7
+		cost = 5
+		prerequisite = { focus = USA_cr_nukes }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = USA_cr.30 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = USA_cr_farewell
+		icon = GFX_focus_generic_treaty
+		x = 10
+		y = 8
+		cost = 5
+		prerequisite = { focus = USA_cr_alaska focus = USA_cr_pentagon }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			custom_effect_tooltip = USA_cr_hp2
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 2 }
+				USA_cr_hope = yes
+			}
+			custom_effect_tooltip = USA_cr_up3
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 3 }
+				USA_cr_unity = yes
+			}
+			set_global_flag = USA_cr_lg_farewell
+			custom_effect_tooltip = USA_cr_lg_farewell_tt
 		}
 		ai_will_do = {
 			base = 10

@@ -7,6 +7,7 @@ USA_cr_init = {
 	set_variable = { USA_unity_cap = 95 }
 	set_variable = { USA_debt = 38 }
 	set_variable = { USA_months = 0 }
+	set_variable = { USA_hope = 0 }
 	add_dynamic_modifier = { modifier = USA_crisis_modifier }
 	USA_cr_refresh = yes
 }
@@ -26,6 +27,25 @@ USA_cr_unity = {
 USA_cr_debt = {
 	add_to_variable = { USA_debt = USA_cr_amt }
 	USA_cr_refresh = yes
+}
+
+# temp USA_cr_amt: zmiana premii nadziei (stale podnosi sufit)
+USA_cr_hope = {
+	add_to_variable = { USA_hope = USA_cr_amt }
+	USA_cr_cap = yes
+}
+
+# sufit nadziei: 95 - 2.5 na miesiąc + premia, w listopadzie 2028 około 10 + premia
+USA_cr_cap = {
+	set_variable = { USA_unity_cap = USA_months }
+	multiply_variable = { USA_unity_cap = -2.5 }
+	add_to_variable = { USA_unity_cap = 95 }
+	add_to_variable = { USA_unity_cap = USA_hope }
+	clamp_variable = {
+		var = USA_unity_cap
+		min = 5
+		max = 100
+	}
 }
 
 USA_cr_refresh = {
@@ -54,14 +74,7 @@ USA_cr_refresh = {
 # scope USA, co miesiąc do wojny domowej
 USA_cr_tick = {
 	add_to_variable = { USA_months = 1 }
-	# sufit nadziei: 95 - 2.5 na miesiąc, w listopadzie 2028 około 10
-	set_variable = { USA_unity_cap = USA_months }
-	multiply_variable = { USA_unity_cap = -2.5 }
-	add_to_variable = { USA_unity_cap = 95 }
-	clamp_variable = {
-		var = USA_unity_cap
-		min = 5
-	}
+	USA_cr_cap = yes
 	add_to_variable = { USA_debt = 0.15 }
 	USA_cr_refresh = yes
 	subtract_from_variable = { USA_unity = USA_decay }
@@ -405,5 +418,133 @@ USA_cr_legacy = {
 		}
 		add_political_power = 100
 		add_stability = 0.1
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_farm_bail
+			OR = { original_tag = MID }
+		}
+		add_stability = 0.1
+		add_manpower = 5000
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_robots
+			OR = { original_tag = DET }
+		}
+		add_war_support = 0.1
+		army_experience = 10
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_church
+			OR = { original_tag = CSA original_tag = FLO }
+		}
+		add_war_support = 0.1
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_pardoned
+			NOT = { original_tag = FED }
+		}
+		add_manpower = 3000
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_preppers
+			always = yes
+		}
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 500 producer = USA }
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_canada_claim
+			OR = { original_tag = FED original_tag = NEY original_tag = NWE }
+		}
+		add_war_support = 0.05
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_border_war
+			OR = { original_tag = TEX }
+		}
+		add_manpower = 15000
+		add_war_support = 0.05
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_nukes_fed
+			OR = { original_tag = FED }
+		}
+		add_nuclear_bombs = 3
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_nukes_split
+			always = yes
+		}
+		add_nuclear_bombs = 1
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_alaska_pipe
+			OR = { original_tag = CAS }
+		}
+		add_political_power = 75
+		add_stability = 0.05
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_pentagon_purge
+			OR = { original_tag = FED }
+		}
+		add_manpower = 20000
+		army_experience = 10
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_pentagon_free
+			NOT = { original_tag = FED }
+		}
+		army_experience = 10
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_farewell
+			always = yes
+		}
+		add_stability = 0.03
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_stash_FED
+			OR = { original_tag = FED }
+		}
+		add_manpower = 15000
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = USA }
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_stash_CSA
+			OR = { original_tag = CSA }
+		}
+		add_manpower = 15000
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = USA }
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_stash_CAL
+			OR = { original_tag = CAL }
+		}
+		add_manpower = 15000
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = USA }
+	}
+	if = {
+		limit = {
+			has_global_flag = USA_cr_lg_stash_TEX
+			OR = { original_tag = TEX }
+		}
+		add_manpower = 15000
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = USA }
 	}
 }

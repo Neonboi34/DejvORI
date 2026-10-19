@@ -48,6 +48,11 @@ USA_cr_category = {
 					}
 				}
 				35 = {
+					# rzecznik AI z fokusu USA_cr_briefing
+					modifier = {
+						factor = 0.4
+						has_country_flag = USA_cr_spin
+					}
 					custom_effect_tooltip = USA_cr_glitch_tt
 					custom_effect_tooltip = USA_cr_um2
 					hidden_effect = {
@@ -83,5 +88,241 @@ USA_cr_category = {
 			add_stability = -0.03
 		}
 		ai_will_do = { base = 2 }
+	}
+
+	USA_cr_bipartisan = {
+		icon = GFX_decision_generic_political_discourse
+		available = {
+			has_country_flag = USA_cr_started
+
+		}
+		cost = 60
+		days_re_enable = 120
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = USA_cr_up2
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 2 }
+				USA_cr_unity = yes
+			}
+			custom_effect_tooltip = USA_cr_hp1
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 1 }
+				USA_cr_hope = yes
+			}
+		}
+		ai_will_do = {
+			base = 3
+		}
+	}
+
+	USA_cr_sell_land = {
+		icon = GFX_decision_generic_construction
+		available = {
+			has_country_flag = USA_cr_started
+			check_variable = { USA_debt > 40 }
+		}
+		cost = 20
+		days_re_enable = 180
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = USA_cr_dm15
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = -1.5 }
+				USA_cr_debt = yes
+			}
+			custom_effect_tooltip = USA_cr_um3
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = -3 }
+				USA_cr_unity = yes
+			}
+		}
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	USA_cr_guard_riot = {
+		icon = GFX_decision_generic_military
+		available = {
+			has_country_flag = USA_cr_started
+			check_variable = { USA_unity < 60 }
+		}
+		cost = 25
+		days_re_enable = 60
+		fire_only_once = no
+		complete_effect = {
+			add_stability = 0.03
+			add_war_support = 0.02
+			custom_effect_tooltip = USA_cr_um2
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = -2 }
+				USA_cr_unity = yes
+			}
+		}
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	USA_cr_print = {
+		icon = GFX_decision_generic_fundraising
+		visible = {
+			has_completed_focus = USA_cr_printer
+		}
+		available = {
+			has_country_flag = USA_cr_started
+			has_completed_focus = USA_cr_printer
+		}
+		cost = 0
+		days_re_enable = 90
+		fire_only_once = no
+		complete_effect = {
+			add_political_power = 60
+			custom_effect_tooltip = USA_cr_dp10
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 1 }
+				USA_cr_debt = yes
+			}
+		}
+		ai_will_do = {
+			base = 3
+			modifier = {
+				factor = 0.2
+				check_variable = { USA_debt > 44 }
+			}
+		}
+	}
+
+	USA_cr_rally = {
+		icon = GFX_decision_generic_political_rally
+		visible = {
+			has_completed_focus = USA_cr_heartland
+		}
+		available = {
+			has_country_flag = USA_cr_started
+			has_completed_focus = USA_cr_heartland
+		}
+		cost = 40
+		days_re_enable = 75
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = USA_cr_rally_tt
+			random_list = {
+				60 = { custom_effect_tooltip = USA_cr_up4
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = 4 }
+				USA_cr_unity = yes
+			} }
+				40 = { custom_effect_tooltip = USA_cr_um3
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = -3 }
+				USA_cr_unity = yes
+			} }
+			}
+		}
+		ai_will_do = {
+			base = 3
+		}
+	}
+
+	USA_cr_stash_FED = {
+		icon = GFX_decision_generic_prepare_civil_war
+		visible = {
+			has_completed_focus = USA_cr_lifeboats
+		}
+		available = {
+			has_country_flag = USA_cr_started
+			has_completed_focus = USA_cr_lifeboats
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = USA_cr_um3
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = -3 }
+				USA_cr_unity = yes
+			}
+			set_global_flag = USA_cr_lg_stash_FED
+			custom_effect_tooltip = USA_cr_lg_stash_FED_tt
+		}
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	USA_cr_stash_CSA = {
+		icon = GFX_decision_generic_prepare_civil_war
+		visible = {
+			has_completed_focus = USA_cr_lifeboats
+		}
+		available = {
+			has_country_flag = USA_cr_started
+			has_completed_focus = USA_cr_lifeboats
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = USA_cr_um3
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = -3 }
+				USA_cr_unity = yes
+			}
+			set_global_flag = USA_cr_lg_stash_CSA
+			custom_effect_tooltip = USA_cr_lg_stash_CSA_tt
+		}
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	USA_cr_stash_CAL = {
+		icon = GFX_decision_generic_prepare_civil_war
+		visible = {
+			has_completed_focus = USA_cr_lifeboats
+		}
+		available = {
+			has_country_flag = USA_cr_started
+			has_completed_focus = USA_cr_lifeboats
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = USA_cr_um3
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = -3 }
+				USA_cr_unity = yes
+			}
+			set_global_flag = USA_cr_lg_stash_CAL
+			custom_effect_tooltip = USA_cr_lg_stash_CAL_tt
+		}
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	USA_cr_stash_TEX = {
+		icon = GFX_decision_generic_prepare_civil_war
+		visible = {
+			has_completed_focus = USA_cr_lifeboats
+		}
+		available = {
+			has_country_flag = USA_cr_started
+			has_completed_focus = USA_cr_lifeboats
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = USA_cr_um3
+			hidden_effect = {
+				set_temp_variable = { USA_cr_amt = -3 }
+				USA_cr_unity = yes
+			}
+			set_global_flag = USA_cr_lg_stash_TEX
+			custom_effect_tooltip = USA_cr_lg_stash_TEX_tt
+		}
+		ai_will_do = {
+			base = 1
+		}
 	}
 }
