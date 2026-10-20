@@ -75,8 +75,8 @@ ORI_controls_lomza = {
 }
 ORI_controls_choroszcz = {
 	OR = {
-		controls_province = 11274
-		any_allied_country = { controls_province = 11274 }
+		controls_province = 13715
+		any_allied_country = { controls_province = 13715 }
 	}
 }
 
@@ -93,7 +93,10 @@ ORI_dej_war_looming = {
 
 # walka o Białoruś jeszcze trwa
 BLS_struggle_open = {
-	NOT = { has_global_flag = BLS_independence_secured }
+	OR = {
+		NOT = { has_global_flag = BLS_independence_secured }
+		ORI_holds_belarus = yes # podbita przez Oritopie po niepodleglosci: SOV dalej sabotuje
+	}
 }
 
 # Dejvonia trzyma jakiś rdzeń Oritopii

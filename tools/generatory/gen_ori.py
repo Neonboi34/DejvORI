@@ -532,7 +532,7 @@ FO.f('ORI_kul_forest_brothers', 'GFX_focus_generic_forest_brothers', 75, 3, pre=
      desc='If Dejvonia comes, Podlasie goes into the forest. The Puszcza has hidden partisans before, and it does not ask for papers.')
 FO.f('ORI_kul_fortress', 'GFX_focus_CZE_flag_and_fortification', 79, 3, pre=[['ORI_kul_home_guard']], cost=5,
      reward=J('97 = {\n\tif = {\n\t\tlimit = { is_controlled_by = ROOT }\n\t\tadd_building_construction = { type = bunker level = 2 province = { id = 11301 } instant_build = yes }\n\t}\n}',
-              '1101 = {\n\tif = {\n\t\tlimit = { is_controlled_by = ROOT }\n\t\tadd_building_construction = { type = bunker level = 2 province = { id = 11329 id = 11274 } instant_build = yes }\n\t}\n}',
+              '1101 = {\n\tif = {\n\t\tlimit = { is_controlled_by = ROOT }\n\t\tadd_building_construction = { type = bunker level = 2 province = { id = 11329 id = 11274 id = 13715 } instant_build = yes }\n\t}\n}',
               'add_war_support = 0.03'),
      ai=ai(50), name='Fortress Podlasie',
      desc='Concrete, not wood. Kulkien made a point of that in the press release, and everyone in Dejvonia knew exactly who he meant.')

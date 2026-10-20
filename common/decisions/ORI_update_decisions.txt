@@ -405,6 +405,7 @@ ORI_war = {
 						province = {
 							id = 11329
 							id = 11274
+							id = 13715
 						}
 						instant_build = yes
 					}

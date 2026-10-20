@@ -11,6 +11,12 @@ state={
 		victory_points = {
 			11301 30
 		}
+		victory_points = {
+			13713 1 # Fasty
+		}
+		victory_points = {
+			13714 1 # Krupniki
+		}
 
 		
 		buildings = {
@@ -26,7 +32,7 @@ state={
 	}
 
 	provinces={
-		11301
+		11301 13713 13714
 	}
 	manpower=41572000
 	buildings_max_level_factor=1.000

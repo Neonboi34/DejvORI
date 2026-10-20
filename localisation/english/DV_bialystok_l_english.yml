@@ -1,0 +1,11 @@
+﻿l_english:
+ DV_bia.1.t: "Krupniki Has Fallen"
+ DV_bia.1.d: "Reports from west of Bialystok confirm that [DV_bia_krupniki_taker.GetNameDef] has taken Krupniki.\n\nThe village was not defended for its size or for its roads. It was defended because for many people in [DV_bia_defender.GetNameDef] Krupniki is not just a dot on the map, but a place they still carry with them, and not by choice.\n\nThere were no speeches in Bialystok today. People only looked west, toward a road they all know, and said nothing."
+ DV_bia.1.a: "We will come back for it."
+ DV_bia.1.b: "Hold the village."
+ DV_bia.1.c: "A quiet day in Podlasie."
+ DV_bia.2.t: "Fasty Falls"
+ DV_bia.2.d: "The northern gate of Bialystok is closed, just from the wrong side. [DV_bia_fasty_taker.GetAdjective] troops have marched into Fasty, a strategic settlement of several streets, one bus stop and an unknown number of dogs that have not yet chosen a side.\n\nMilitary analysts warn that whoever holds Fasty holds the road to Bialystok. Locals warn that whoever holds Fasty now has to deal with the bus timetable, which has broken stronger armies than this one."
+ DV_bia.2.a: "Fasty? FASTY?!"
+ DV_bia.2.b: "Next stop: Bialystok"
+ DV_bia.2.c: "Never heard of it. Sounds important."

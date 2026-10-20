@@ -1,0 +1,11 @@
+on_actions = {
+	# upadek Krupnik i Fastów (DV_bialystok_effects.txt)
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { owns_state = 97 }
+				DV_bia_weekly = yes
+			}
+		}
+	}
+}

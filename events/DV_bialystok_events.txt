@@ -1,0 +1,55 @@
+add_namespace = DV_bia
+
+# news: upadek Krupnik (DV_bia_check_one); pisać poważnie, bez żartów (lore)
+news_event = {
+	id = DV_bia.1
+	title = DV_bia.1.t
+	desc = DV_bia.1.d
+	picture = GFX_news_event_generic_army
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = DV_bia.1.a
+		trigger = { tag = event_target:DV_bia_defender }
+		add_war_support = 0.03
+	}
+	option = {
+		name = DV_bia.1.b
+		trigger = { tag = event_target:DV_bia_krupniki_taker }
+	}
+	option = {
+		name = DV_bia.1.c
+		trigger = {
+			NOT = { tag = event_target:DV_bia_defender }
+			NOT = { tag = event_target:DV_bia_krupniki_taker }
+		}
+	}
+}
+
+# news: upadek Fastów
+news_event = {
+	id = DV_bia.2
+	title = DV_bia.2.t
+	desc = DV_bia.2.d
+	picture = GFX_news_event_ast_army
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = DV_bia.2.a
+		trigger = { tag = event_target:DV_bia_defender }
+		add_stability = -0.02
+	}
+	option = {
+		name = DV_bia.2.b
+		trigger = { tag = event_target:DV_bia_fasty_taker }
+	}
+	option = {
+		name = DV_bia.2.c
+		trigger = {
+			NOT = { tag = event_target:DV_bia_defender }
+			NOT = { tag = event_target:DV_bia_fasty_taker }
+		}
+	}
+}

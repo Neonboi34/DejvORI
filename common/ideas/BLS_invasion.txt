@@ -83,5 +83,30 @@ ideas = {
 				war_support_factor = -0.1
 			}
 		}
+		# BLS: wygrana obrona przed SOV (BLS_inv_sov_fails, BLS_inv_bls_takes_smolensk)
+		BLS_inv_pushcha_held = {
+			picture = generic_morale_bonus
+			allowed = { original_tag = BLS }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.10
+				war_support_factor = 0.05
+				political_power_factor = 0.10
+				army_core_defence_factor = 0.10
+			}
+		}
+		# SOV: przegrana z BLS, jak CBE_kernel_panic po UKR, ale slabsza
+		CBE_inv_blue_screen = {
+			picture = generic_disjointed_gov
+			allowed = { original_tag = SOV }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.10
+				war_support_factor = -0.10
+				political_power_factor = -0.15
+				research_speed_factor = -0.05
+				army_org_factor = -0.05
+			}
+		}
 	}
 }

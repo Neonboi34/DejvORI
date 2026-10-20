@@ -60,7 +60,7 @@ for _s, _tag in CHW_SPLIT.items():
     _other = 'AFG' if _tag == 'MJH' else 'MJH'
     _split.append(f'\t\tif = {{\n\t\t\tlimit = {{ {_s} = {{ is_owned_by = CHW }} country_exists = {_tag} }}\n\t\t\t{_tag} = {{ transfer_state = {_s} }}\n\t\t}}\n'
                   f'\t\telse_if = {{\n\t\t\tlimit = {{ {_s} = {{ is_owned_by = CHW }} country_exists = {_other} }}\n\t\t\t{_other} = {{ transfer_state = {_s} }}\n\t\t}}')
-_split += ['\t\tevery_country = { news_event = { id = CBE_afg.20 hours = 6 } }', '\t}', '}']
+_split += ['\t\tevery_country = { news_event = { id = CBE_afg.20 hours = 60 } }', '\t}', '}']
 SPLIT_EFFECT = '\n'.join(_split) + '\n'
 loc.add('CBE_afg_split_tt', 'The §YCyberian Highways§! are dissolved. §YAfghanistan§! and the §YMujahideen§! split the roads between them.')
 EV.ev('CBE_afg.20', 'The Highways Change Hands',

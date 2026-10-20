@@ -47,3 +47,8 @@
  CBE_inv_drone_swarm_desc: "A new batch of attack drones, freshly flashed with the latest NixOS. This time somebody read the documentation."
  CBE_inv_drones: "Drone Swarm"
  CBE_inv_drones_desc: "The sky over Belarus buzzes day and night. Half of the drones hit their targets. The other half landed in a potato field and surrendered to a farmer."
+
+ BLS_inv_pushcha_held: "The Pushcha Held"
+ BLS_inv_pushcha_held_desc: "The steam tanks came, the steam tanks stalled, and now the steam tanks are a tourist attraction outside Barysaw. Minsk has learned that it can survive almost anything, including its neighbours."
+ CBE_inv_blue_screen: "Belarusian Blue Screen"
+ CBE_inv_blue_screen_desc: "The invasion of the smallest country on the list has been rolled back to the previous version. Entropia calls it a planned stress test. Moscow is still generating the error report, and nobody dares to press Send."

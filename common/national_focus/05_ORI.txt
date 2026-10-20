@@ -1393,6 +1393,7 @@ focus_tree = {
 					province = {
 						id = 11329
 						id = 11274
+						id = 13715
 					}
 					instant_build = yes
 				}
@@ -4708,7 +4709,7 @@ focus_tree = {
 			1101 = {
 				if = {
 					limit = { is_controlled_by = ROOT }
-					add_building_construction = { type = bunker level = 2 province = { id = 11329 id = 11274 } instant_build = yes }
+					add_building_construction = { type = bunker level = 2 province = { id = 11329 id = 11274 id = 13715 } instant_build = yes }
 				}
 			}
 			add_war_support = 0.03

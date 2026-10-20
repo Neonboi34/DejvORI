@@ -59,6 +59,6 @@ CBE_afg_split_chw = {
 			limit = { 1151 = { is_owned_by = CHW } country_exists = MJH }
 			MJH = { transfer_state = 1151 }
 		}
-		every_country = { news_event = { id = CBE_afg.20 hours = 6 } }
+		every_country = { news_event = { id = CBE_afg.20 hours = 60 } }
 	}
 }

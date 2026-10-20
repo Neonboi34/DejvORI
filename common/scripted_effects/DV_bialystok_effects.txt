@@ -1,0 +1,58 @@
+# Białystok: upadek Krupnik (13714) i Fastów (13713), prowincje w stanie 97
+# on_state_control_changed łapie tylko cały stan, więc sprawdzamy co tydzień u właściciela 97
+# scope: właściciel stanu 97
+DV_bia_weekly = {
+	DV_bia_check_krupniki = yes
+	DV_bia_check_fasty = yes
+}
+
+# upadek raz na rok, znowu możliwy dopiero po odzyskaniu prowincji
+DV_bia_check_krupniki = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = DV_bia_krupniki_fallen }
+			NOT = { has_global_flag = DV_bia_krupniki_cd }
+			any_enemy_country = { controls_province = 13714 }
+		}
+		set_global_flag = DV_bia_krupniki_fallen
+		set_global_flag = { flag = DV_bia_krupniki_cd days = 365 }
+		save_global_event_target_as = DV_bia_defender
+		random_enemy_country = {
+			limit = { controls_province = 13714 }
+			save_global_event_target_as = DV_bia_krupniki_taker
+		}
+		news_event = { id = DV_bia.1 hours = 6 } # major: raz, gra sama pokazuje wszystkim
+	}
+	else_if = {
+		limit = {
+			has_global_flag = DV_bia_krupniki_fallen
+			NOT = { any_enemy_country = { controls_province = 13714 } }
+		}
+		clr_global_flag = DV_bia_krupniki_fallen
+	}
+}
+# upadek raz na rok, znowu możliwy dopiero po odzyskaniu prowincji
+DV_bia_check_fasty = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = DV_bia_fasty_fallen }
+			NOT = { has_global_flag = DV_bia_fasty_cd }
+			any_enemy_country = { controls_province = 13713 }
+		}
+		set_global_flag = DV_bia_fasty_fallen
+		set_global_flag = { flag = DV_bia_fasty_cd days = 365 }
+		save_global_event_target_as = DV_bia_defender
+		random_enemy_country = {
+			limit = { controls_province = 13713 }
+			save_global_event_target_as = DV_bia_fasty_taker
+		}
+		news_event = { id = DV_bia.2 hours = 6 } # major: raz, gra sama pokazuje wszystkim
+	}
+	else_if = {
+		limit = {
+			has_global_flag = DV_bia_fasty_fallen
+			NOT = { any_enemy_country = { controls_province = 13713 } }
+		}
+		clr_global_flag = DV_bia_fasty_fallen
+	}
+}
