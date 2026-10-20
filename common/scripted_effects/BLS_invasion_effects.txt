@@ -1,3 +1,37 @@
+# scope SOV: start wojny (event BLS_inv.1 i decyzja SOV_invade_BLS)
+BLS_inv_start = {
+	set_global_flag = BLS_inv_war
+	set_global_flag = { flag = BLS_inv_clock days = 300 value = 1 }
+	declare_war_on = {
+		target = BLS
+		type = annex_everything
+	}
+	hidden_effect = {
+		add_timed_idea = { idea = CBE_inv_steam_push days = 120 }
+		news_event = { id = BLR_russian_war.1 random_hours = 2 }
+		country_event = { id = BLS_inv.2 days = 30 }
+		country_event = { id = BLS_inv.6 days = 120 random_days = 10 }
+		BLS = { country_event = { id = BLS_inv.5 days = 1 } }
+		if = {
+			limit = {
+				country_exists = ORI
+				ORI = { NOT = { has_war_with = BLS } }
+			}
+			ORI = { country_event = { id = BLS_inv.3 days = 14 random_days = 7 } }
+		}
+		if = {
+			limit = {
+				country_exists = UKR
+				UKR = {
+					is_subject = no
+					NOT = { has_war_with = BLS }
+				}
+			}
+			UKR = { country_event = { id = BLS_inv.7 days = 21 random_days = 7 } }
+		}
+	}
+}
+
 # scope SOV: Białoruś padła
 BLS_inv_sov_wins = {
 	clr_global_flag = BLS_inv_war
@@ -19,6 +53,14 @@ BLS_inv_sov_fails = {
 	clr_global_flag = BLS_inv_war
 	set_global_flag = BLS_inv_done
 	set_global_flag = BLS_inv_bls_survived
+	if = {
+		limit = { NOT = { has_global_flag = BLS_independence_secured } }
+		set_global_flag = BLS_independence_secured
+		if = {
+			limit = { country_exists = BLS }
+			BLS = { add_ideas = BLS_non_aligned }
+		}
+	}
 	add_stability = -0.1
 	add_war_support = -0.1
 	if = {

@@ -2860,7 +2860,10 @@ USA_region_war_category = {
 		target_trigger = {
 			FROM = {
 				is_USA_civil_war_warlord = yes
-				any_owned_state = { USA_state_in_root_region = yes }
+				OR = {
+					any_owned_state = { USA_state_in_root_region = yes }
+					USW_texas_unifier = yes
+				}
 			}
 		}
 		visible = {
@@ -2879,7 +2882,15 @@ USA_region_war_category = {
 			set_country_flag = { flag = USA_region_war_cooldown days = 30 value = 1 }
 			FROM = {
 				every_owned_state = {
-					limit = { USA_state_in_root_region = yes }
+					limit = {
+						OR = {
+							USA_state_in_root_region = yes
+							AND = {
+								is_USW_texas_state = yes
+								PREV = { USW_texas_unifier = yes }
+							}
+						}
+					}
 					add_claim_by = ROOT
 				}
 			}
@@ -2898,6 +2909,11 @@ USA_region_war_category = {
 			modifier = {
 				factor = 3
 				FROM = { num_of_controlled_states < 3 }
+			}
+			modifier = {
+				factor = 0.3 # Teksas daleko: tylko sąsiedzi chętnie
+				FROM = { USW_texas_unifier = yes }
+				NOT = { is_neighbor_of = FROM }
 			}
 		}
 	}

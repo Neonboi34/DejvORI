@@ -1,0 +1,59 @@
+# wojna na Bałkanach trwa rok: BALKAN_war (+100% limitu kapitulacji) -> BALKAN_war_late (+50%)
+on_actions = {
+	on_monthly_ALB = {
+		effect = {
+			if = {
+				limit = {
+					has_idea = BALKAN_war
+					has_global_flag = { flag = yugo_breakup_WAR_MOD days > 365 }
+				}
+				swap_ideas = {
+					remove_idea = BALKAN_war
+					add_idea = BALKAN_war_late
+				}
+			}
+		}
+	}
+	on_monthly_BUL = {
+		effect = {
+			if = {
+				limit = {
+					has_idea = BALKAN_war
+					has_global_flag = { flag = yugo_breakup_WAR_MOD days > 365 }
+				}
+				swap_ideas = {
+					remove_idea = BALKAN_war
+					add_idea = BALKAN_war_late
+				}
+			}
+		}
+	}
+	on_monthly_MAC = {
+		effect = {
+			if = {
+				limit = {
+					has_idea = BALKAN_war
+					has_global_flag = { flag = yugo_breakup_WAR_MOD days > 365 }
+				}
+				swap_ideas = {
+					remove_idea = BALKAN_war
+					add_idea = BALKAN_war_late
+				}
+			}
+		}
+	}
+	on_monthly_TUK = {
+		effect = {
+			if = {
+				limit = {
+					has_idea = BALKAN_war
+					has_global_flag = { flag = yugo_breakup_WAR_MOD days > 365 }
+				}
+				swap_ideas = {
+					remove_idea = BALKAN_war
+					add_idea = BALKAN_war_late
+				}
+			}
+		}
+	}
+}

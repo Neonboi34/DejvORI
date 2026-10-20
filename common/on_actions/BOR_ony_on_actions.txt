@@ -1,0 +1,30 @@
+# Kraków (ONY) pokonał Tarnów: Bobsuki dostają gałąź Avenge Tarnow (gen_polcw.py)
+on_actions = {
+	# ROOT = kapitulujący, FROM = zwycięzca
+	on_capitulation_immediate = {
+		effect = {
+			if = {
+				limit = {
+					tag = TAR
+					has_war_with = ONY
+					NOT = { has_global_flag = ONY_beat_TAR }
+				}
+				BOR_ony_unlock = yes
+			}
+		}
+	}
+	# zapas: Tarnów zniknął, a Kraków trzyma jego stolicę
+	on_monthly_BOR = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = ONY_beat_TAR }
+					NOT = { country_exists = TAR }
+					country_exists = ONY
+					1099 = { is_controlled_by = ONY }
+				}
+				BOR_ony_unlock = yes
+			}
+		}
+	}
+}

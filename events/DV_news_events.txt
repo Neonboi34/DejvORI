@@ -626,6 +626,429 @@ news_event = {
 	}
 }
 
+news_event = {
+	id = DV_news.29
+	title = DV_news.29.t
+	desc = DV_news.29.d
+	picture = GFX_news_event_generic_army
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.29.a
+		trigger = { NOT = { tag = DEJ } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.29.b
+		trigger = { tag = DEJ }
+		army_experience = 5
+		add_political_power = -10
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.30
+	title = DV_news.30.t
+	desc = DV_news.30.d
+	picture = GFX_news_event_journalists_speech
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.30.a
+		trigger = { NOT = { tag = DEJ } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.30.b
+		trigger = { tag = DEJ }
+		add_war_support = 0.02
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.31
+	title = DV_news.31.t
+	desc = DV_news.31.d
+	picture = GFX_news_event_generic_rally_3
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.31.a
+		trigger = { NOT = { tag = ORI } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.31.b
+		trigger = { tag = ORI }
+		add_stability = 0.02
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.32
+	title = DV_news.32.t
+	desc = DV_news.32.d
+	picture = GFX_news_event_generic_research_lab
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.32.a
+		trigger = { NOT = { tag = RYP } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.32.b
+		trigger = { tag = RYP }
+		add_political_power = 20
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.33
+	title = DV_news.33.t
+	desc = DV_news.33.d
+	picture = GFX_news_event_generic_parliament
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.33.a
+		trigger = { NOT = { tag = SUW } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.33.b
+		trigger = { tag = SUW }
+		add_political_power = 25
+		add_stability = -0.01
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.34
+	title = DV_news.34.t
+	desc = DV_news.34.d
+	picture = GFX_news_event_generic_strike
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.34.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.35
+	title = DV_news.35.t
+	desc = DV_news.35.d
+	picture = GFX_news_event_generic_research_lab
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.35.a
+		trigger = { NOT = { tag = ORI } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.35.b
+		trigger = { tag = ORI }
+		add_stability = 0.02
+		add_political_power = 5
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.36
+	title = DV_news.36.t
+	desc = DV_news.36.d
+	picture = GFX_country_event_random_14
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.36.a
+		trigger = { NOT = { tag = KAP } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.36.b
+		trigger = { tag = KAP }
+		add_political_power = -20
+		add_war_support = 0.04
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.37
+	title = DV_news.37.t
+	desc = DV_news.37.d
+	picture = GFX_news_event_journalists_speech
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.37.a
+		trigger = { NOT = { tag = CHI } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.37.b
+		trigger = { tag = CHI }
+		add_political_power = 20
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.38
+	title = DV_news.38.t
+	desc = DV_news.38.d
+	picture = GFX_news_event_journalists_speech
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.38.a
+		trigger = { NOT = { tag = TEX } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.38.b
+		trigger = { tag = TEX }
+		add_war_support = 0.03
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.39
+	title = DV_news.39.t
+	desc = DV_news.39.d
+	picture = GFX_news_event_generic_strike
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.39.a
+		trigger = { NOT = { tag = SOV } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.39.b
+		trigger = { tag = SOV }
+		add_stability = -0.02
+		add_political_power = 10
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.40
+	title = DV_news.40.t
+	desc = DV_news.40.d
+	picture = GFX_news_event_generic_parliament
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.40.a
+		trigger = { NOT = { tag = BEL } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.40.b
+		trigger = { tag = BEL }
+		add_political_power = 15
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.41
+	title = DV_news.41.t
+	desc = DV_news.41.d
+	picture = GFX_news_event_generic_rally
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.41.a
+		trigger = { NOT = { tag = BRA } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.41.b
+		trigger = { tag = BRA }
+		add_stability = 0.02
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.42
+	title = DV_news.42.t
+	desc = DV_news.42.d
+	picture = GFX_news_event_generic_rally
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.42.a
+		trigger = { NOT = { tag = DEJ } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.42.b
+		trigger = { tag = DEJ }
+		add_stability = 0.02
+		add_political_power = -10
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.43
+	title = DV_news.43.t
+	desc = DV_news.43.d
+	picture = GFX_news_event_generic_parliament
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.43.a
+		trigger = { NOT = { tag = ORI } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.43.b
+		trigger = { tag = ORI }
+		add_political_power = 15
+		add_stability = -0.01
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.44
+	title = DV_news.44.t
+	desc = DV_news.44.d
+	picture = GFX_country_event_random_13
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.44.a
+		trigger = { NOT = { tag = SOV } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.44.b
+		trigger = { tag = SOV }
+		add_political_power = -15
+		army_experience = 5
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.45
+	title = DV_news.45.t
+	desc = DV_news.45.d
+	picture = GFX_country_event_random_14
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.45.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.46
+	title = DV_news.46.t
+	desc = DV_news.46.d
+	picture = GFX_news_event_generic_rally_3
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.46.a
+		trigger = { NOT = { tag = ORI } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.46.b
+		trigger = { tag = ORI }
+		add_stability = 0.02
+		add_political_power = -10
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
 country_event = {
 	id = BRA_jr.1
 	title = BRA_jr.1.t

@@ -16,23 +16,7 @@ country_event = {
 
 	option = {
 		name = BLS_inv.1.a
-		set_global_flag = BLS_inv_war
-		set_global_flag = { flag = BLS_inv_clock days = 300 value = 1 }
-		declare_war_on = {
-			target = BLS
-			type = annex_everything
-		}
-		hidden_effect = {
-			news_event = { id = BLR_russian_war.1 random_hours = 2 }
-			country_event = { id = BLS_inv.2 days = 30 }
-			if = {
-				limit = {
-					country_exists = ORI
-					ORI = { NOT = { has_war_with = BLS } }
-				}
-				ORI = { country_event = { id = BLS_inv.3 days = 14 random_days = 7 } }
-			}
-		}
+		BLS_inv_start = yes
 		ai_chance = { base = 100 }
 	}
 	option = {
@@ -150,5 +134,106 @@ country_event = {
 			}
 			country_event = { id = BLS_inv.4 days = 90 }
 		}
+	}
+}
+
+# Białoruś: pierwszy dzień wojny (scope BLS)
+country_event = {
+	id = BLS_inv.5
+	title = BLS_inv.5.t
+	desc = BLS_inv.5.d
+	picture = GFX_country_event_soviet_belarus_B
+	is_triggered_only = yes
+
+	trigger = { has_global_flag = BLS_inv_war }
+
+	option = {
+		name = BLS_inv.5.a
+		add_manpower = 20000
+		add_timed_idea = { idea = BLS_inv_total_mobilization days = 365 }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = BLS_inv.5.b
+		add_timed_idea = { idea = BLS_inv_partisan_network days = 365 }
+		SOV = { add_timed_idea = { idea = BLS_inv_partisan_raids days = 365 } }
+		ai_chance = { base = 50 }
+	}
+}
+
+# CyberEntropia: po ~4 miesiącach wojny (scope SOV)
+country_event = {
+	id = BLS_inv.6
+	title = BLS_inv.6.t
+	desc = BLS_inv.6.d
+	picture = GFX_country_event_soviet_belarus
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = BLS_inv_war
+		has_war_with = BLS
+	}
+
+	option = {
+		name = BLS_inv.6.a
+		add_political_power = -75
+		set_global_flag = { flag = BLS_inv_clock days = 240 value = 1 }
+		add_timed_idea = { idea = CBE_inv_second_wave days = 150 }
+		custom_effect_tooltip = BLS_inv_clock_tt
+		ai_chance = {
+			base = 80
+			modifier = {
+				factor = 0.25
+				surrender_progress > 0.15
+			}
+		}
+	}
+	option = {
+		name = BLS_inv.6.b
+		BLS_inv_sov_fails = yes
+		white_peace = { tag = BLS }
+		ai_chance = { base = 20 }
+	}
+}
+
+# Ukraina: Mińsk prosi Kijów o pomoc (scope UKR)
+country_event = {
+	id = BLS_inv.7
+	title = BLS_inv.7.t
+	desc = BLS_inv.7.d
+	picture = GFX_country_event_soviet_belarus_B
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = BLS_inv_war
+		country_exists = BLS
+	}
+
+	option = {
+		name = BLS_inv.7.a
+		add_political_power = -25
+		custom_effect_tooltip = BLS_inv_ukr_help_tt
+		hidden_effect = {
+			send_equipment = {
+				type = infantry_equipment
+				amount = 1500
+				target = BLS
+			}
+			BLS = {
+				add_manpower = 5000
+				add_opinion_modifier = { target = UKR modifier = large_increase }
+			}
+		}
+		ai_chance = {
+			base = 70
+			modifier = {
+				factor = 0.3
+				has_war = yes
+			}
+		}
+	}
+	option = {
+		name = BLS_inv.7.b
+		ai_chance = { base = 30 }
 	}
 }

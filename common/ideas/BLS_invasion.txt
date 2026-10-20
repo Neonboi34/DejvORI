@@ -9,5 +9,79 @@ ideas = {
 				army_core_defence_factor = 0.1
 			}
 		}
+		# BLS_inv.5: pobór
+		BLS_inv_total_mobilization = {
+			picture = generic_manpower_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				conscription = 0.03
+				army_core_defence_factor = 0.1
+				stability_factor = -0.1
+				consumer_goods_factor = 0.05
+			}
+		}
+		# BLS_inv.5: partyzantka
+		BLS_inv_partisan_network = {
+			picture = generic_fortify_the_borders
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_core_defence_factor = 0.2
+				army_org_factor = 0.1
+			}
+		}
+		# SOV: partyzanci z Puszczy na liniach zaopatrzenia
+		BLS_inv_partisan_raids = {
+			picture = generic_army_problems
+			allowed_civil_war = { always = yes }
+			modifier = {
+				supply_consumption_factor = 0.15
+				attrition = 0.05
+			}
+		}
+		# SOV: pierwsze uderzenie
+		CBE_inv_steam_push = {
+			picture = generic_armor
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_attack_factor = 0.1
+				army_speed_factor = 0.1
+			}
+		}
+		# SOV: BLS_inv.6, druga fala
+		CBE_inv_second_wave = {
+			picture = generic_war_preparation
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_attack_factor = 0.1
+				war_support_factor = -0.05
+			}
+		}
+		# SOV: decyzja Drone Swarm
+		CBE_inv_drones = {
+			picture = generic_air_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_attack_factor = 0.05
+				breakthrough_factor = 0.10
+			}
+		}
+		# BLS: decyzja Unplug the Routers, SOV traci łączność
+		BLS_inv_unplugged = {
+			picture = generic_spy_intel
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_org_factor = -0.1
+				planning_speed = -0.2
+			}
+		}
+		# SOV: decyzja Firmware Push, Mińsk w panice
+		BLS_inv_firmware_panic = {
+			picture = generic_disjointed_gov
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = -0.1
+				war_support_factor = -0.1
+			}
+		}
 	}
 }

@@ -319,6 +319,40 @@ ideas = {
 			}
 		}
 
+		BOR_ony_badger_refugees_idea = {
+			picture = generic_manpower_bonus
+			allowed = { original_tag = BOR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription = 0.02
+				research_speed_factor = 0.03
+			}
+		}
+
+		BOR_ony_beaver_engineers_idea = {
+			picture = generic_fortify_the_borders
+			allowed = { original_tag = BOR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				river_crossing_factor = -0.25
+				army_defence_factor = 0.10
+			}
+		}
+
+		BOR_ony_vengeance = {
+			picture = generic_morale_bonus
+			allowed = { original_tag = BOR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.15
+				army_morale_factor = 0.10
+				war_support_factor = 0.10
+			}
+		}
+
 		DBL_cw_spirit = {
 			picture = generic_morale_bonus
 			allowed = { original_tag = DBL }

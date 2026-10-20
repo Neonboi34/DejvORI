@@ -1381,15 +1381,25 @@ USA_civil = {
 	# Iron Front wygrał w NE i dobrowolnie wraca do Federacji
 	IRF_join_FED = {
 		icon = GFX_decision_generic_independence
+		highlight_states = {
+			highlight_states_trigger = { is_NE_state = yes }
+		}
 		visible = {
 			has_global_flag = usa_civil_war_MOD
 			original_tag = IRF
 			country_exists = FED
 		}
 		available = {
-			custom_trigger_tooltip = {
-				tooltip = NE_tt_united
-				has_country_flag = NE_united
+			# było tylko NE_united: jeden stan zajęty przez FED blokował zjednoczenie i powrót
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = NE_tt_united
+					has_country_flag = NE_united
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRF_tt_ne_held_with_fed
+					NE_held_by_irf_and_fed = yes
+				}
 			}
 			NOT = { has_war_with = FED }
 		}

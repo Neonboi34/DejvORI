@@ -115,6 +115,17 @@ NE_at_war_in_region = {
 	}
 }
 
+# Iron Front + Federacja kontrolują całą Nową Anglię (IRF_join_FED)
+NE_held_by_irf_and_fed = {
+	NOT = {
+		any_state = {
+			is_NE_state = yes
+			NOT = { is_controlled_by = IRF }
+			NOT = { is_controlled_by = FED }
+		}
+	}
+}
+
 # dowolny stan Nowej Anglii
 is_NE_state = {
 	OR = {

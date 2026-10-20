@@ -318,7 +318,10 @@ ORI_BELARUS_INFLUENCE_CATEGORY = {
 
 		cancel_trigger = {
 			OR = {
+				NOT = { country_exists = BLS }
 				has_war_with = BLS
+				BLS = { is_subject = yes }
+				has_global_flag = BLS_inv_war
 				check_variable = { global.sov_belarus_influence < 50 }
 			}
 		}
@@ -327,9 +330,10 @@ ORI_BELARUS_INFLUENCE_CATEGORY = {
 		# otherwise it would drop below 0% (and the gainer would exceed 100%).
 		available = {
 			BLS_struggle_open = yes # po niepodległości Mińska walka zamknięta
+			BLS_inv_decision_ok = yes # było bez warunków: wojna z nieistniejącą BLS i za wcześnie (Kulkien pompuje wpływy SOV)
 			custom_trigger_tooltip = {
 				tooltip = BLS_INF_REQ_SOV_2_TT
-				check_variable = { global.sov_belarus_influence > 49 }
+				check_variable = { global.sov_belarus_influence > 59 } # było 49
 			}
 		}
 
@@ -341,20 +345,33 @@ ORI_BELARUS_INFLUENCE_CATEGORY = {
 
 			custom_effect_tooltip = SOV_invade_belarus_TT
 
-			hidden_effect = {
-				declare_war_on = {
-					target = BLS
-					type = annex_everything
+			# wojna przez system BLS_inv: wcześniej bez aneksji po wygranej
+			#hidden_effect = {
+			#	declare_war_on = {
+			#		target = BLS
+			#		type = annex_everything
+			#	}
+			#	news_event = {
+			#		id = BLR_russian_war.1
+			#		random_hours = 2
+			#	}
+			#}
+			if = {
+				limit = {
+					country_exists = BLS
+					NOT = { has_war_with = BLS }
+					NOT = { has_global_flag = BLS_inv_war }
 				}
-				news_event = {
-					id = BLR_russian_war.1
-					random_hours = 2
-				}
+				BLS_inv_start = yes
 			}
 		}
 
 		ai_will_do = {
 			factor = 25 # było 1: przy 50% wpływów SOV ma faktycznie atakować
+			modifier = {
+				factor = 0.1 # nie w trakcie innej wojny
+				has_war = yes
+			}
 		}
 	}
 

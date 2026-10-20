@@ -50,6 +50,11 @@
  UKR_sov.10.a: "Slava Ukraini!"
  UKR_sov.10.b: "Its fucked up man"
  UKR_sov.10.c: "Didnt see that coming"
+ UKR_sov.14.t: "Minsk Is Free Again"
+ UKR_sov.14.d: "The Cybertropian garrison in Minsk left at night, quietly, the way you leave a party you were never invited to. By morning Ukrainian trucks were parked in front of the government building and somebody had already unplugged the mandatory onboarding video from every television in the country.\n\nBelarus is back on the map. Kyiv says it is a free country. Kyiv also says it will be handling the army, the borders, the foreign policy and the wifi password for now, just to be safe."
+ UKR_sov.14.a: "Slava Ukraini, Zhyvie Belarus!"
+ UKR_sov.14.b: "We had a merge request open on that"
+ UKR_sov.14.c: "New owner, same map"
  # Update 2031: partyzanci per region, tooltip decyzji, gospodarka, debuff SOV, Besarabia
  UKR_op_partisans: "Partisans in [FROM.GetName]"
  UKR_op_partisans_desc: "In occupied [FROM.GetName], the trains derail by themselves, the fuel turns into sugar water and every steam tank parked overnight has a potato in its chimney in the morning.\n\nThe sabotage lasts §Y60 days§! and §Gends at once§! when Cyberentropia loses control of the region."

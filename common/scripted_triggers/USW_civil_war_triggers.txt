@@ -157,6 +157,15 @@ USW_owns_west = {
 	USW_owns_plains = yes
 }
 
+# scope kraj: TEX albo KET zjednoczył Teksas (wtedy może go zaatakować każdy watażka)
+USW_texas_unifier = {
+	is_USW_texas_warlord = yes
+	OR = {
+		USW_owns_texas = yes
+		has_country_flag = USW_region_united
+	}
+}
+
 # scope stan, ROOT = watażka: stan leży w regionie ROOT
 USA_state_in_root_region = {
 	OR = {

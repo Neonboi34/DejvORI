@@ -11,3 +11,20 @@ BLS_inv_can_start = {
 	is_subject = no
 	NOT = { has_war_with = BLS }
 }
+
+# scope SOV: decyzja SOV_invade_BLS (przed niepodległością Mińska)
+BLS_inv_decision_ok = {
+	country_exists = BLS
+	BLS = {
+		is_subject = no
+		is_in_faction = no
+	}
+	is_subject = no
+	NOT = { has_war_with = BLS }
+	NOT = { has_global_flag = BLS_inv_war }
+	NOT = { has_global_flag = BLS_inv_done }
+	custom_trigger_tooltip = {
+		tooltip = BLS_inv_not_before_tt
+		date > 2028.1.1
+	}
+}

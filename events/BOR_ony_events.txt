@@ -1,0 +1,19 @@
+add_namespace = BOR_ony
+
+# Bobsuki: Tarnów upadł (BOR_ony_unlock)
+country_event = {
+	id = BOR_ony.1
+	title = BOR_ony.1.t
+	desc = BOR_ony.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	trigger = { country_exists = ONY }
+
+	option = {
+		name = BOR_ony.1.a
+		add_war_support = 0.05
+		custom_effect_tooltip = BOR_ony_unlocked_tt
+		ai_chance = { base = 100 }
+	}
+}

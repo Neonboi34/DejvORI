@@ -31,6 +31,29 @@ UKR_total_victory_effect = {
 		puppet = KRO
 	}
 
+	# Białoruś pod CyberEntropią: wyzwolona i zostaje marionetką Ukrainy (autor 2026-10-20)
+	if = {
+		limit = {
+			OR = {
+				any_state = {
+					is_core_of = BLS
+					OWNER = {
+						OR = {
+							tag = SOV
+							is_subject_of = SOV
+						}
+						NOT = { tag = BLS }
+					}
+				}
+				AND = {
+					country_exists = BLS
+					BLS = { is_subject_of = SOV }
+				}
+			}
+		}
+		UKR_liberate_belarus = yes
+	}
+
 	add_ideas = UKR_victors_of_the_east
 	if = {
 		limit = { country_exists = SOV }
@@ -38,4 +61,44 @@ UKR_total_victory_effect = {
 	}
 	mark_focus_tree_layout_dirty = yes
 	news_event = { id = UKR_sov.10 hours = 6 }
+}
+
+# scope UKR: Białoruś wyjęta spod CyberEntropii jako marionetka Ukrainy
+UKR_liberate_belarus = {
+	if = {
+		limit = {
+			NOT = { country_exists = BLS }
+			country_exists = SOV
+		}
+		SOV = { release = BLS }
+	}
+	every_state = {
+		limit = {
+			is_core_of = BLS
+			OWNER = {
+				OR = {
+					tag = SOV
+					is_subject_of = SOV
+				}
+				NOT = { tag = BLS }
+			}
+		}
+		BLS = { transfer_state = PREV }
+	}
+	if = {
+		limit = { BLS = { is_subject_of = SOV } }
+		SOV = {
+			set_autonomy = {
+				target = BLS
+				autonomy_state = autonomy_free
+			}
+		}
+	}
+	if = {
+		limit = { BLS = { has_war_with = UKR } }
+		white_peace = { tag = BLS }
+	}
+	UKR = { puppet = BLS }
+	set_global_flag = UKR_liberated_belarus
+	news_event = { id = UKR_sov.14 hours = 12 }
 }

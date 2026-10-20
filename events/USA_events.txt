@@ -1588,6 +1588,14 @@ country_event = {
 				days = 25
 			}
 		}
+
+		# Kalifornia okopuje się na start, żeby nie paść w pierwszym tygodniu
+		CAL = {
+			add_timed_idea = {
+				idea = USA_civil_war_CAL_bunker
+				days = 150
+			}
+		}
 	}
 }
 
@@ -1614,12 +1622,13 @@ country_event = {
 			}
 		}
 
-		MID = {
-			declare_war_on = {
-				target = CAL
-				type = annex_everything
-			}
-		}
+		# MID nie atakuje CAL na starcie: Kalifornia miała 5 frontów naraz i padała od razu
+		#MID = {
+		#	declare_war_on = {
+		#		target = CAL
+		#		type = annex_everything
+		#	}
+		#}
 
 		LEG = {
 			declare_war_on = {

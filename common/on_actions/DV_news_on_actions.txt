@@ -6,7 +6,7 @@ on_actions = {
 				limit = {
 					NOT = { has_global_flag = DV_news_lock }
 					date > 2026.1.15
-					date < 2031.1.1
+					date < 2033.1.1 # było 2031.1.1
 				}
 				set_global_flag = { flag = DV_news_lock value = 1 days = 26 }
 				DV_news_tick = yes

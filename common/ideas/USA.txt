@@ -159,6 +159,23 @@ ideas = {
 		}
 
 		# SAN: ogromny, krótki zryw na start wojny (25 dni, dawane w USA_civil_war.7)
+		# Kalifornia na start wojny domowej (USA_civil_war.107)
+		USA_civil_war_CAL_bunker = {
+			picture = generic_fortify_the_borders
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				original_tag = CAL
+			}
+			modifier = {
+				army_defence_factor = 0.35
+				army_core_defence_factor = 0.25
+				army_org_factor = 0.15
+				dig_in_speed_factor = 0.5
+				max_dig_in = 5
+			}
+		}
 		USA_civil_war_SAN_rush = {
 			picture = generic_morale_bonus
 			allowed_civil_war = { always = yes }

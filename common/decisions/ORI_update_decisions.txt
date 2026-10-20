@@ -688,6 +688,7 @@ ORI_front = {
 			country_exists = SUW
 			SUW = { is_in_faction = no }
 			NOT = { has_war_with = SUW }
+			ORI_not_kul = yes # Kulkien nie bierze SUW/RYP do frakcji
 		}
 		cost = 25
 		days_re_enable = 60
@@ -704,6 +705,7 @@ ORI_front = {
 			country_exists = RYP
 			RYP = { is_in_faction = no }
 			NOT = { has_war_with = RYP }
+			ORI_not_kul = yes # Kulkien nie bierze SUW/RYP do frakcji
 		}
 		cost = 25
 		days_re_enable = 60

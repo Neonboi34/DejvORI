@@ -22,6 +22,19 @@ ideas = {
 			}
 		}
 
+		KRS_cw_carrot_levy = {
+			picture = generic_manpower_bonus
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = KRS
+			}
+			modifier = {
+				conscription_factor = 0.30
+				production_factory_max_efficiency_factor = 0.15
+				industrial_capacity_factory = 0.15
+			}
+		}
+
 		EUR_cw_overstretched = {
 			picture = generic_disjointed_gov
 			allowed_civil_war = { always = yes }

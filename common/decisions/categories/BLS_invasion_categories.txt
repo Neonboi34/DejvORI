@@ -1,0 +1,12 @@
+# wojna CyberEntropii z Białorusią (BLS_inv)
+BLS_INV_WAR_CATEGORY = {
+	icon = generic_prepare_civil_war
+	priority = 110
+	visible = {
+		has_global_flag = BLS_inv_war
+		OR = {
+			tag = BLS
+			tag = SOV
+		}
+	}
+}

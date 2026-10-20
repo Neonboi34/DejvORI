@@ -11,7 +11,11 @@ country_event = {
 		name = USW.1.a
 		event_target:USW_victor = { annex_country = { target = ROOT transfer_troops = yes } }
 		ai_chance = {
-			base = 90
+			base = 10
+			modifier = {
+				factor = 9
+				has_capitulated = yes
+			}
 		}
 	}
 	option = {
@@ -19,7 +23,11 @@ country_event = {
 		add_war_support = 0.1
 		set_country_flag = { flag = USW_refused_terms days = 60 }
 		ai_chance = {
-			base = 10
+			base = 90
+			modifier = {
+				factor = 0.11
+				has_capitulated = yes
+			}
 		}
 	}
 }

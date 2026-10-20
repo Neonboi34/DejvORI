@@ -1,0 +1,77 @@
+BLS_INV_WAR_CATEGORY = {
+
+	# ===== Białoruś =====
+	BLS_inv_tractor_brigades = {
+		icon = generic_industry
+		allowed = { tag = BLS }
+		available = { has_war_with = SOV }
+		cost = 40
+		days_re_enable = 90
+		complete_effect = {
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 150 producer = BLS }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 500 producer = BLS }
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	BLS_inv_unplug_routers = {
+		icon = generic_civil_support
+		allowed = { tag = BLS }
+		available = { has_war_with = SOV }
+		cost = 60
+		days_re_enable = 120
+		complete_effect = {
+			SOV = { add_timed_idea = { idea = BLS_inv_unplugged days = 60 } }
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	BLS_inv_pushcha_hideouts = {
+		icon = generic_army_support
+		allowed = { tag = BLS }
+		available = {
+			has_war_with = SOV
+			any_owned_state = { is_controlled_by = SOV }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_manpower = 10000
+			SOV = {
+				if = {
+					limit = { has_idea = BLS_inv_partisan_raids }
+					remove_ideas = BLS_inv_partisan_raids
+				}
+				add_timed_idea = { idea = BLS_inv_partisan_raids days = 365 }
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	# ===== CyberEntropia =====
+	CBE_inv_firmware_push = {
+		icon = generic_political_discourse
+		allowed = { tag = SOV }
+		available = { has_war_with = BLS }
+		cost = 50
+		days_re_enable = 120
+		complete_effect = {
+			BLS = { add_timed_idea = { idea = BLS_inv_firmware_panic days = 90 } }
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	CBE_inv_drone_swarm = {
+		icon = generic_air
+		allowed = { tag = SOV }
+		available = { has_war_with = BLS }
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			# samoloty bez gotowego wariantu nie działają, więc dron = idea
+			add_timed_idea = { idea = CBE_inv_drones days = 120 }
+			BLS = { add_war_support = -0.05 }
+		}
+		ai_will_do = { base = 10 }
+	}
+}

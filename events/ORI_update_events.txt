@@ -650,9 +650,21 @@ country_event = {
 
 	option = {
 		name = ORI_front.1.a
-		FROM = {
-			add_to_faction = ROOT
-			country_event = { id = ORI_front.2 days = 1 }
+		if = {
+			# Kulkien nie bierze Suwałk ani Rypina (zaproszenie mogło wyjść przed jego przejęciem władzy)
+			limit = {
+				FROM = { has_country_flag = ORI_gov_kul }
+				OR = {
+					tag = SUW
+					tag = RYP
+				}
+			}
+		}
+		else = {
+			FROM = {
+				add_to_faction = ROOT
+				country_event = { id = ORI_front.2 days = 1 }
+			}
 		}
 		ai_chance = { base = 90 }
 	}
@@ -739,7 +751,10 @@ country_event = {
 			limit = {
 				has_country_flag = RYP_left_the_front
 				country_exists = ORI
-				ORI = { is_faction_leader = yes }
+				ORI = {
+					is_faction_leader = yes
+					NOT = { has_country_flag = ORI_gov_kul }
+				}
 				is_in_faction = no
 			}
 			ORI = { add_to_faction = ROOT }

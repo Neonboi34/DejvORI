@@ -38,7 +38,7 @@ EUR_cw_start = {
 	}
 	KRS = {
 		load_oob = "KRS_2026"
-		add_manpower = 250000
+		add_manpower = 400000
 	}
 	PND = {
 		load_oob = "PND_2026"
@@ -82,6 +82,23 @@ EUR_cw_start = {
 	}
 	custom_effect_tooltip = EUR_cw_fighter_tt
 	add_ideas = EUR_cw_overstretched
+	# pozytywne duchy przepadają (Europa_union zostaje: znacznik członkostwa w Unii)
+	if = { limit = { has_idea = EUR_kr_free_idea } remove_ideas = EUR_kr_free_idea }
+	if = { limit = { has_idea = EUR_kr_patrols_idea } remove_ideas = EUR_kr_patrols_idea }
+	if = { limit = { has_idea = EUR_kr_rabbit_proof_idea } remove_ideas = EUR_kr_rabbit_proof_idea }
+	if = { limit = { has_idea = POL_cw_volunteers } remove_ideas = POL_cw_volunteers }
+	if = { limit = { has_idea = UNI_euro_exercise_idea } remove_ideas = UNI_euro_exercise_idea }
+	if = { limit = { has_idea = UNI_european_army_pledge } remove_ideas = UNI_european_army_pledge }
+	if = { limit = { has_idea = UNI_federal_spirit } remove_ideas = UNI_federal_spirit }
+	if = { limit = { has_idea = UNI_missions_abroad } remove_ideas = UNI_missions_abroad }
+	if = { limit = { has_idea = UNI_plan_b } remove_ideas = UNI_plan_b }
+	KRS = {
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 producer = KRS }
+		add_equipment_to_stockpile = { type = support_equipment amount = 600 producer = KRS }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 800 producer = KRS }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 300 producer = KRS }
+		add_timed_idea = { idea = KRS_cw_carrot_levy days = 365 }
+	}
 	if = {
 		limit = { country_exists = PLA }
 		PLA = { country_event = { id = EUR_cw.4 days = 2 } }

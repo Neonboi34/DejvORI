@@ -1,0 +1,11 @@
+# Kraków pokonał Tarnów (dowolny scope)
+BOR_ony_unlock = {
+	set_global_flag = ONY_beat_TAR
+	if = {
+		limit = { country_exists = BOR }
+		BOR = {
+			mark_focus_tree_layout_dirty = yes
+			country_event = { id = BOR_ony.1 days = 3 }
+		}
+	}
+}

@@ -82,3 +82,35 @@ country_event = {
 		name = UKR_sov.13.a
 	}
 }
+
+# news: Białoruś wyzwolona spod CyberEntropii, marionetka Ukrainy (UKR_liberate_belarus)
+news_event = {
+	id = UKR_sov.14
+	title = UKR_sov.14.t
+	desc = UKR_sov.14.d
+	picture = GFX_news_event_dv_ukr_sov_10
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = UKR_sov.14.a
+		trigger = {
+			OR = {
+				tag = UKR
+				tag = BLS
+			}
+		}
+	}
+	option = {
+		name = UKR_sov.14.b
+		trigger = { tag = SOV }
+	}
+	option = {
+		name = UKR_sov.14.c
+		trigger = {
+			NOT = { tag = UKR }
+			NOT = { tag = BLS }
+			NOT = { tag = SOV }
+		}
+	}
+}

@@ -194,7 +194,7 @@
  USA_region_war_category: "Settling Old Scores"
  USA_region_war_category_desc: "Not every warlord joined the war. Some sit quietly behind their borders, waiting for the others to bleed. A region cannot be united while a neutral rival still holds a piece of it."
  USA_region_war: "Attack [From.GetName]"
- USA_region_war_desc: "[From.GetName] holds land in our region and refuses to pick a side. Neutrality is a luxury for countries that still exist. Declare war on them, claim their part of the region and finish what the civil war started."
+ USA_region_war_desc: "[From.GetName] holds land in our region and refuses to pick a side, or has swallowed all of Texas and is getting ideas. Neutrality is a luxury for countries that still exist. Declare war on them, claim their part of the region and finish what the civil war started."
  MID_march_east: "The Heartland Marches East"
  MID_march_east_desc: "The Great Plains were ours on the first day of the war, so there is nothing left to unite at home. The corn is planted, the silos are full and the road to Chicago, Detroit and Washington is flat all the way."
  MID_unite_east: "From the Plains to the Atlantic"

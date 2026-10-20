@@ -33,6 +33,15 @@ ORI_kul_take_power = {
 	ORI_pol_cw_realign = yes
 	ORI_apply_gov_identity = yes
 	# Kulkien nie broni Suwałk ani Rypina (autor 2026-10-20)
+	# i nie trzyma ich we frakcji
+	if = {
+		limit = { country_exists = SUW SUW = { is_in_faction_with = ORI } }
+		SUW = { leave_faction = yes }
+	}
+	if = {
+		limit = { country_exists = RYP RYP = { is_in_faction_with = ORI } }
+		RYP = { leave_faction = yes }
+	}
 	if = {
 		limit = { country_exists = SUW has_guaranteed = SUW }
 		diplomatic_relation = { country = SUW relation = guarantee active = no }

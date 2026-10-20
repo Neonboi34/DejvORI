@@ -4760,7 +4760,7 @@ focus_tree = {
 		completion_reward = {
 			ORI_create_front = yes
 			ORI_unlock_front_tree = yes
-			custom_effect_tooltip = ORI_front_invite_by_decision_tt
+			custom_effect_tooltip = ORI_kul_league_no_suw_tt
 			add_power_balance_value = { id = ORI_kul_balance value = 0.03 tooltip_side = ORI_kul_podlasie_side }
 			add_political_power = 100
 		}

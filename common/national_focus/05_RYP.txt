@@ -151,7 +151,10 @@ focus_tree = {
 		cost = 5
 		available = {
 			country_exists = ORI
-			ORI = { is_faction_leader = yes }
+			ORI = {
+				is_faction_leader = yes
+				NOT = { has_country_flag = ORI_gov_kul } # Kulkien bez SUW/RYP
+			}
 			is_in_faction = no
 			NOT = { has_war_with = ORI }
 		}

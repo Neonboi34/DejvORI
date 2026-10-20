@@ -65,6 +65,28 @@ ideas = {
 			ai_will_do = { factor = 1 }
 		}
 
+		# po roku wojny na Bałkanach (BALKAN_war_on_actions.txt): limit kapitulacji +50% zamiast +100%
+		BALKAN_war_late = {
+			picture = RAJ_private_military_complex
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				OR = {
+					original_tag = ALB
+					original_tag = BUL
+					original_tag = MAC
+					original_tag = TUK
+				}
+			}
+			modifier = {
+				surrender_limit = 0.5
+				max_surrender_limit_offset = 0.15
+				ai_focus_aggressive_factor = 0.8
+			}
+			ai_will_do = { factor = 1 }
+		}
+
 		# chaos w polskiej wojnie domowej: szybka wojna bez okopów (dawane w POL_civil_war.2)
 		POL_war_chaos = {
 			picture = SPR_subvert_soviet_control

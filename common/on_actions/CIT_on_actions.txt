@@ -14,7 +14,11 @@ on_actions = {
                         FROM = { tag = NSP }
                     }
 
-                    news_event = DEJ_miasto.1
+                    if = {
+                        limit = { NOT = { has_global_flag = DEJ_miasto_1_done } }
+                        set_global_flag = DEJ_miasto_1_done
+                        news_event = DEJ_miasto.1
+                    }
 
                     FROM.FROM = {
                         set_state_name = STATE_736_DEJ
@@ -44,7 +48,11 @@ on_actions = {
                         FROM = { tag = DEJ }
                     }
 
-                    news_event = ORI_miasto.1
+                    if = {
+                        limit = { NOT = { has_global_flag = ORI_miasto_1_done } }
+                        set_global_flag = ORI_miasto_1_done
+                        news_event = ORI_miasto.1
+                    }
                 }
                 else = {
                     FROM.FROM = {
@@ -65,7 +73,11 @@ on_actions = {
                         FROM = { tag = ORI }
                     }
 
-                    news_event = DEJ_miasto.2
+                    if = {
+                        limit = { NOT = { has_global_flag = DEJ_miasto_2_done } }
+                        set_global_flag = DEJ_miasto_2_done
+                        news_event = DEJ_miasto.2
+                    }
                 }
                 else = {
                     FROM.FROM = {
@@ -86,7 +98,11 @@ on_actions = {
                         FROM = { tag = SUW }
                     }
 
-                    news_event = ORI_miasto.2
+                    if = {
+                        limit = { NOT = { has_global_flag = ORI_miasto_2_done } }
+                        set_global_flag = ORI_miasto_2_done
+                        news_event = ORI_miasto.2
+                    }
                 }
                 else = {
                     FROM.FROM = {
@@ -107,7 +123,11 @@ on_actions = {
                         FROM = { tag = ORI }
                     }
 
-                    news_event = ORI_miasto.3
+                    if = {
+                        limit = { NOT = { has_global_flag = ORI_miasto_3_done } }
+                        set_global_flag = ORI_miasto_3_done
+                        news_event = ORI_miasto.3
+                    }
                 }
                 else = {
                     FROM.FROM = {
@@ -129,7 +149,11 @@ on_actions = {
                         FROM = { tag = ORI }
                     }
 
-                    news_event = ORI_miasto.4
+                    if = {
+                        limit = { NOT = { has_global_flag = ORI_miasto_4_done } }
+                        set_global_flag = ORI_miasto_4_done
+                        news_event = ORI_miasto.4
+                    }
                 }
                 else = {
                     FROM.FROM = {
@@ -150,7 +174,11 @@ on_actions = {
                         FROM = { tag = ORI }
                     }
 
-                    news_event = ORI_miasto.5
+                    if = {
+                        limit = { NOT = { has_global_flag = ORI_miasto_5_done } }
+                        set_global_flag = ORI_miasto_5_done
+                        news_event = ORI_miasto.5
+                    }
                 }
                 else = {
                     FROM.FROM = {
