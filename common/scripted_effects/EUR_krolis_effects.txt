@@ -33,6 +33,8 @@ EUR_krolis_monthly = {
 		if = { limit = { has_country_flag = EUR_kr_appeased } add_to_variable = { EUR_krolis = 1 } }
 		if = { limit = { has_idea = EUR_kr_patrols_idea } add_to_variable = { EUR_krolis = -1 } }
 		if = { limit = { has_idea = EUR_kr_free_idea } add_to_variable = { EUR_krolis = -2 } }
+		# reguła gry KROLIS: AI szybciej traci kontrolę
+		if = { limit = { is_ai = yes DV_ai_eur_krolis = yes } add_to_variable = { EUR_krolis = 2 } }
 		clamp_variable = { var = EUR_krolis min = 0 max = 100 }
 		# drobne wieści co jakiś czas
 		if = {
@@ -65,7 +67,16 @@ EUR_krolis_monthly = {
 		if = {
 			limit = { check_variable = { EUR_krolis > 99 } NOT = { has_country_flag = EUR_krolis_coup_cd } }
 			set_country_flag = { flag = EUR_krolis_coup_cd days = 60 value = 1 }
+			# reguła gry: AI ma wynik z góry
 			if = {
+				limit = { is_ai = yes DV_ai_eur_krolis = yes }
+				country_event = { id = EUR_krolis.5 days = 3 }
+			}
+			else_if = {
+				limit = { is_ai = yes DV_ai_eur_no_krolis = yes }
+				country_event = { id = EUR_krolis.4 days = 3 }
+			}
+			else_if = {
 				limit = {
 					NOT = { has_country_flag = EUR_kr_appeased }
 					OR = {

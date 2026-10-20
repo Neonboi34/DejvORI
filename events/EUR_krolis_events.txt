@@ -17,6 +17,8 @@ country_event = {
 		add_political_power = -25
 		ai_chance = {
 			base = 60
+			modifier = { factor = 0 DV_ai_eur_krolis = yes }
+			modifier = { factor = 2 DV_ai_eur_no_krolis = yes }
 		}
 	}
 	option = {
@@ -28,6 +30,8 @@ country_event = {
 		}
 		ai_chance = {
 			base = 40
+			modifier = { factor = 40 DV_ai_eur_krolis = yes }
+			modifier = { factor = 0 DV_ai_eur_no_krolis = yes }
 		}
 	}
 }
@@ -48,6 +52,8 @@ country_event = {
 		add_stability = 0.03
 		ai_chance = {
 			base = 20
+			modifier = { factor = 40 DV_ai_eur_krolis = yes }
+			modifier = { factor = 0 DV_ai_eur_no_krolis = yes }
 		}
 	}
 	option = {
@@ -60,6 +66,8 @@ country_event = {
 		add_stability = -0.05
 		ai_chance = {
 			base = 80
+			modifier = { factor = 0 DV_ai_eur_krolis = yes }
+			modifier = { factor = 2 DV_ai_eur_no_krolis = yes }
 		}
 	}
 }

@@ -1,0 +1,23 @@
+# wygenerowane przez gen_cbe_afg.py (generatory), nie edytuj ręcznie
+scripted_gui = {
+	CBE_afg_gui = {
+		context_type = decision_category
+		window_name = "CBE_afg_gui"
+
+		visible = {
+			has_country_flag = CBE_afg_stayed
+		}
+
+		properties = {
+			chw_flag = {
+				image = [CHW.GetFlag]
+			}
+			afg_flag = {
+				image = [AFG.GetFlag]
+			}
+			mjh_flag = {
+				image = [MJH.GetFlag]
+			}
+		}
+	}
+}

@@ -1,0 +1,191 @@
+# wygenerowane przez gen_cbe_afg.py (generatory), nie edytuj ręcznie
+# paski kontroli w GUI Afghan Operation (10 kresek)
+
+defined_text = {
+	name = CBE_GetAfgBar_roads
+
+	text = {
+		trigger = { check_variable = { CBE_afg_roads > 99 } }
+		localization_key = CBE_afg_bar_10
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_roads > 89 } }
+		localization_key = CBE_afg_bar_9
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_roads > 79 } }
+		localization_key = CBE_afg_bar_8
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_roads > 69 } }
+		localization_key = CBE_afg_bar_7
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_roads > 59 } }
+		localization_key = CBE_afg_bar_6
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_roads > 49 } }
+		localization_key = CBE_afg_bar_5
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_roads > 39 } }
+		localization_key = CBE_afg_bar_4
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_roads > 29 } }
+		localization_key = CBE_afg_bar_3
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_roads > 19 } }
+		localization_key = CBE_afg_bar_2
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_roads > 9 } }
+		localization_key = CBE_afg_bar_1
+	}
+
+	text = {
+		localization_key = CBE_afg_bar_0
+	}
+}
+
+defined_text = {
+	name = CBE_GetAfgBar_kabul
+
+	text = {
+		trigger = { check_variable = { CBE_afg_kabul > 99 } }
+		localization_key = CBE_afg_bar_10
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_kabul > 89 } }
+		localization_key = CBE_afg_bar_9
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_kabul > 79 } }
+		localization_key = CBE_afg_bar_8
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_kabul > 69 } }
+		localization_key = CBE_afg_bar_7
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_kabul > 59 } }
+		localization_key = CBE_afg_bar_6
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_kabul > 49 } }
+		localization_key = CBE_afg_bar_5
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_kabul > 39 } }
+		localization_key = CBE_afg_bar_4
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_kabul > 29 } }
+		localization_key = CBE_afg_bar_3
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_kabul > 19 } }
+		localization_key = CBE_afg_bar_2
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_kabul > 9 } }
+		localization_key = CBE_afg_bar_1
+	}
+
+	text = {
+		localization_key = CBE_afg_bar_0
+	}
+}
+
+defined_text = {
+	name = CBE_GetAfgBar_shura
+
+	text = {
+		trigger = { check_variable = { CBE_afg_shura > 99 } }
+		localization_key = CBE_afg_bar_10
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_shura > 89 } }
+		localization_key = CBE_afg_bar_9
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_shura > 79 } }
+		localization_key = CBE_afg_bar_8
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_shura > 69 } }
+		localization_key = CBE_afg_bar_7
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_shura > 59 } }
+		localization_key = CBE_afg_bar_6
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_shura > 49 } }
+		localization_key = CBE_afg_bar_5
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_shura > 39 } }
+		localization_key = CBE_afg_bar_4
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_shura > 29 } }
+		localization_key = CBE_afg_bar_3
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_shura > 19 } }
+		localization_key = CBE_afg_bar_2
+	}
+
+	text = {
+		trigger = { check_variable = { CBE_afg_shura > 9 } }
+		localization_key = CBE_afg_bar_1
+	}
+
+	text = {
+		localization_key = CBE_afg_bar_0
+	}
+}
+
+defined_text = {
+	name = CBE_GetAfgReady
+	text = {
+		trigger = {
+			check_variable = { CBE_afg_roads > 59 }
+			check_variable = { CBE_afg_kabul > 59 }
+			check_variable = { CBE_afg_shura > 59 }
+		}
+		localization_key = CBE_afg_ready_yes
+	}
+	text = {
+		localization_key = CBE_afg_ready_no
+	}
+}

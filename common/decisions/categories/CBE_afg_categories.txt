@@ -1,0 +1,13 @@
+# wygenerowane przez gen_cbe_afg.py (generatory), nie edytuj ręcznie
+CBE_AFG_CATEGORY = {
+	icon = military_operation
+	priority = 98
+	scripted_gui = CBE_afg_gui
+	visible_when_empty = yes
+	allowed = { original_tag = SOV }
+	visible = {
+		date > 2026.2.14 # ok. półtora miesiąca od startu
+		NOT = { has_country_flag = CBE_afg_withdrawn }
+		NOT = { has_country_flag = CBE_afg_invaded }
+	}
+}

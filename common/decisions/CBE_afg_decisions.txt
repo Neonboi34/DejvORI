@@ -1,0 +1,306 @@
+# wygenerowane przez gen_cbe_afg.py (generatory), nie edytuj ręcznie
+
+CBE_AFG_CATEGORY = {
+	CBE_afg_withdraw = {
+		icon = GFX_decision_generic_break_treaty
+		allowed = { original_tag = SOV }
+		visible = {
+			NOT = { has_country_flag = CBE_afg_stayed }
+			NOT = { has_country_flag = CBE_afg_withdrawn }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = CBE_afg_withdrawn
+			add_political_power = 75
+			if = {
+				limit = { country_exists = AFG AFG = { has_idea = AFG_soviet_advisors } }
+				AFG = { remove_ideas = AFG_soviet_advisors }
+			}
+			custom_effect_tooltip = CBE_afg_withdraw_tt
+		}
+		ai_will_do = {
+			base = 70
+			modifier = { factor = 0 DV_ai_afg_cbe = yes }
+		}
+	}
+
+	CBE_afg_stay = {
+		icon = GFX_decision_generic_military
+		allowed = { original_tag = SOV }
+		visible = {
+			NOT = { has_country_flag = CBE_afg_stayed }
+			NOT = { has_country_flag = CBE_afg_withdrawn }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = CBE_afg_stayed
+			add_stability = -0.10
+			add_political_power = -100
+			set_variable = { CBE_afg_roads = 20 }
+			set_variable = { CBE_afg_kabul = 20 }
+			set_variable = { CBE_afg_shura = 0 }
+			custom_effect_tooltip = CBE_afg_stay_tt
+		}
+		ai_will_do = {
+			base = 30
+			modifier = { factor = 40 DV_ai_afg_cbe = yes }
+			modifier = { factor = 0 OR = { DV_AFG_winner_AFG = yes DV_AFG_winner_MJH = yes } }
+		}
+	}
+
+	CBE_afg_free_vignettes = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = SOV }
+		visible = {
+			has_country_flag = CBE_afg_stayed
+			NOT = { has_country_flag = CBE_afg_invaded }
+		}
+		available = {
+			country_exists = CHW
+		}
+		cost = 25
+		days_re_enable = 60
+		complete_effect = {
+			custom_effect_tooltip = CBE_afg_roads_15_tt
+			hidden_effect = {
+				add_to_variable = { CBE_afg_roads = 15 }
+				clamp_variable = { var = CBE_afg_roads min = 0 max = 100 }
+			}
+			CHW = { add_opinion_modifier = { target = ROOT modifier = medium_increase } }
+		}
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 5 DV_ai_afg_cbe = yes }
+		}
+	}
+
+	CBE_afg_salang_depots = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = SOV }
+		visible = {
+			has_country_flag = CBE_afg_stayed
+			NOT = { has_country_flag = CBE_afg_invaded }
+		}
+		available = {
+			check_variable = { CBE_afg_roads > 29 }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = CBE_afg_roads_25_tt
+			hidden_effect = {
+				add_to_variable = { CBE_afg_roads = 25 }
+				clamp_variable = { var = CBE_afg_roads min = 0 max = 100 }
+			}
+			army_experience = 10
+		}
+		ai_will_do = {
+			base = 30
+			modifier = { factor = 5 DV_ai_afg_cbe = yes }
+		}
+	}
+
+	CBE_afg_more_advisors = {
+		icon = GFX_decision_generic_army_support
+		allowed = { original_tag = SOV }
+		visible = {
+			has_country_flag = CBE_afg_stayed
+			NOT = { has_country_flag = CBE_afg_invaded }
+		}
+		available = {
+			country_exists = AFG
+		}
+		cost = 30
+		days_re_enable = 60
+		complete_effect = {
+			custom_effect_tooltip = CBE_afg_kabul_15_tt
+			hidden_effect = {
+				add_to_variable = { CBE_afg_kabul = 15 }
+				clamp_variable = { var = CBE_afg_kabul min = 0 max = 100 }
+			}
+			AFG = { army_experience = 5 }
+		}
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 5 DV_ai_afg_cbe = yes }
+		}
+	}
+
+	CBE_afg_kabul_wifi = {
+		icon = GFX_decision_generic_electricity
+		allowed = { original_tag = SOV }
+		visible = {
+			has_country_flag = CBE_afg_stayed
+			NOT = { has_country_flag = CBE_afg_invaded }
+		}
+		available = {
+			country_exists = AFG
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = CBE_afg_kabul_20_tt
+			hidden_effect = {
+				add_to_variable = { CBE_afg_kabul = 20 }
+				clamp_variable = { var = CBE_afg_kabul min = 0 max = 100 }
+			}
+			AFG = { add_stability = 0.03 }
+		}
+		ai_will_do = {
+			base = 30
+			modifier = { factor = 5 DV_ai_afg_cbe = yes }
+		}
+	}
+
+	CBE_afg_firmware = {
+		icon = GFX_decision_generic_intelligence_operation
+		allowed = { original_tag = SOV }
+		visible = {
+			has_country_flag = CBE_afg_stayed
+			NOT = { has_country_flag = CBE_afg_invaded }
+		}
+		available = {
+			check_variable = { CBE_afg_kabul > 39 }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = CBE_afg_kabul_20_tt
+			hidden_effect = {
+				add_to_variable = { CBE_afg_kabul = 20 }
+				clamp_variable = { var = CBE_afg_kabul min = 0 max = 100 }
+			}
+			set_country_flag = CBE_afg_backdoor
+			custom_effect_tooltip = CBE_afg_backdoor_tt
+		}
+		ai_will_do = {
+			base = 30
+			modifier = { factor = 5 DV_ai_afg_cbe = yes }
+		}
+	}
+
+	CBE_afg_join_group_chat = {
+		icon = GFX_decision_generic_brainwash
+		allowed = { original_tag = SOV }
+		visible = {
+			has_country_flag = CBE_afg_stayed
+			NOT = { has_country_flag = CBE_afg_invaded }
+		}
+		available = {
+			country_exists = MJH
+		}
+		cost = 30
+		days_re_enable = 60
+		complete_effect = {
+			custom_effect_tooltip = CBE_afg_shura_15_tt
+			hidden_effect = {
+				add_to_variable = { CBE_afg_shura = 15 }
+				clamp_variable = { var = CBE_afg_shura min = 0 max = 100 }
+			}
+		}
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 5 DV_ai_afg_cbe = yes }
+		}
+	}
+
+	CBE_afg_steam_drones = {
+		icon = GFX_decision_generic_air
+		allowed = { original_tag = SOV }
+		visible = {
+			has_country_flag = CBE_afg_stayed
+			NOT = { has_country_flag = CBE_afg_invaded }
+		}
+		available = {
+			country_exists = MJH
+		}
+		cost = 40
+		days_re_enable = 90
+		complete_effect = {
+			custom_effect_tooltip = CBE_afg_shura_20_tt
+			hidden_effect = {
+				add_to_variable = { CBE_afg_shura = 20 }
+				clamp_variable = { var = CBE_afg_shura min = 0 max = 100 }
+			}
+			army_experience = 5
+		}
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 5 DV_ai_afg_cbe = yes }
+		}
+	}
+
+	CBE_afg_gigabyte_elders = {
+		icon = GFX_decision_generic_fundraising
+		allowed = { original_tag = SOV }
+		visible = {
+			has_country_flag = CBE_afg_stayed
+			NOT = { has_country_flag = CBE_afg_invaded }
+		}
+		available = {
+			check_variable = { CBE_afg_shura > 29 }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = CBE_afg_shura_25_tt
+			hidden_effect = {
+				add_to_variable = { CBE_afg_shura = 25 }
+				clamp_variable = { var = CBE_afg_shura min = 0 max = 100 }
+			}
+			set_country_flag = CBE_afg_elders_paid
+			custom_effect_tooltip = CBE_afg_elders_tt
+		}
+		ai_will_do = {
+			base = 30
+			modifier = { factor = 5 DV_ai_afg_cbe = yes }
+		}
+	}
+
+	CBE_afg_invasion = {
+		icon = GFX_decision_generic_military
+		allowed = { original_tag = SOV }
+		visible = {
+			has_country_flag = CBE_afg_stayed
+			NOT = { has_country_flag = CBE_afg_invaded }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = CBE_afg_ready_tt
+				check_variable = { CBE_afg_roads > 59 }
+				check_variable = { CBE_afg_kabul > 59 }
+				check_variable = { CBE_afg_shura > 59 }
+			}
+			OR = { country_exists = AFG country_exists = MJH }
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = CBE_afg_invaded
+			add_war_support = 0.05
+			if = {
+				limit = { country_exists = AFG NOT = { has_war_with = AFG } AFG = { is_subject = no } }
+				declare_war_on = { target = AFG type = annex_everything }
+			}
+			if = {
+				limit = { country_exists = MJH NOT = { has_war_with = MJH } MJH = { is_subject = no } }
+				declare_war_on = { target = MJH type = annex_everything }
+			}
+			if = {
+				limit = { has_country_flag = CBE_afg_backdoor country_exists = AFG }
+				AFG = { add_timed_idea = { idea = CBE_afg_compromised days = 365 } }
+			}
+			if = {
+				limit = { has_country_flag = CBE_afg_elders_paid country_exists = MJH }
+				MJH = { add_timed_idea = { idea = CBE_afg_compromised days = 365 } }
+			}
+			hidden_effect = { every_country = { news_event = { id = CBE_afg.1 hours = 6 } } }
+		}
+		ai_will_do = {
+			base = 100
+			modifier = { factor = 0.2 surrender_progress > 0.1 }
+		}
+	}
+}

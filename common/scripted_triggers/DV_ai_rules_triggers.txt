@@ -260,6 +260,150 @@ DV_UNION_ai_behavior_FEDERAL = {
 		}
 	}
 }
+DV_ASIA_pacific_winner_CHI = {
+	OR = {
+		has_game_rule = { rule = DV_ASIA_pacific_winner option = CHI }
+		AND = {
+			has_game_rule = { rule = DV_ASIA_pacific_winner option = RANDOM }
+			has_global_flag = DV_ASIA_pacific_winner_CHI
+		}
+	}
+}
+DV_ASIA_pacific_winner_PACT = {
+	OR = {
+		has_game_rule = { rule = DV_ASIA_pacific_winner option = PACT }
+		AND = {
+			has_game_rule = { rule = DV_ASIA_pacific_winner option = RANDOM }
+			has_global_flag = DV_ASIA_pacific_winner_PACT
+		}
+	}
+}
+DV_NE_winner_IRF = {
+	OR = {
+		has_game_rule = { rule = DV_NE_winner option = IRF }
+		AND = {
+			has_game_rule = { rule = DV_NE_winner option = RANDOM }
+			has_global_flag = DV_NE_winner_IRF
+		}
+	}
+}
+DV_NE_winner_KAP = {
+	OR = {
+		has_game_rule = { rule = DV_NE_winner option = KAP }
+		AND = {
+			has_game_rule = { rule = DV_NE_winner option = RANDOM }
+			has_global_flag = DV_NE_winner_KAP
+		}
+	}
+}
+DV_BRM_cw_winner_BRM = {
+	OR = {
+		has_game_rule = { rule = DV_BRM_cw_winner option = BRM }
+		AND = {
+			has_game_rule = { rule = DV_BRM_cw_winner option = RANDOM }
+			has_global_flag = DV_BRM_cw_winner_BRM
+		}
+	}
+}
+DV_BRM_cw_winner_NUG = {
+	OR = {
+		has_game_rule = { rule = DV_BRM_cw_winner option = NUG }
+		AND = {
+			has_game_rule = { rule = DV_BRM_cw_winner option = RANDOM }
+			has_global_flag = DV_BRM_cw_winner_NUG
+		}
+	}
+}
+DV_BRM_cw_winner_ARK = {
+	OR = {
+		has_game_rule = { rule = DV_BRM_cw_winner option = ARK }
+		AND = {
+			has_game_rule = { rule = DV_BRM_cw_winner option = RANDOM }
+			has_global_flag = DV_BRM_cw_winner_ARK
+		}
+	}
+}
+DV_BRM_cw_winner_NAL = {
+	OR = {
+		has_game_rule = { rule = DV_BRM_cw_winner option = NAL }
+		AND = {
+			has_game_rule = { rule = DV_BRM_cw_winner option = RANDOM }
+			has_global_flag = DV_BRM_cw_winner_NAL
+		}
+	}
+}
+DV_BRM_cw_winner_UWS = {
+	OR = {
+		has_game_rule = { rule = DV_BRM_cw_winner option = UWS }
+		AND = {
+			has_game_rule = { rule = DV_BRM_cw_winner option = RANDOM }
+			has_global_flag = DV_BRM_cw_winner_UWS
+		}
+	}
+}
+DV_AFG_winner_AFG = {
+	OR = {
+		has_game_rule = { rule = DV_AFG_winner option = AFG }
+		AND = {
+			has_game_rule = { rule = DV_AFG_winner option = RANDOM }
+			has_global_flag = DV_AFG_winner_AFG
+		}
+	}
+}
+DV_AFG_winner_MJH = {
+	OR = {
+		has_game_rule = { rule = DV_AFG_winner option = MJH }
+		AND = {
+			has_game_rule = { rule = DV_AFG_winner option = RANDOM }
+			has_global_flag = DV_AFG_winner_MJH
+		}
+	}
+}
+DV_AFG_winner_SOV = {
+	OR = {
+		has_game_rule = { rule = DV_AFG_winner option = SOV }
+		AND = {
+			has_game_rule = { rule = DV_AFG_winner option = RANDOM }
+			has_global_flag = DV_AFG_winner_SOV
+		}
+	}
+}
+DV_TAR_invasion_ONY = {
+	OR = {
+		has_game_rule = { rule = DV_TAR_invasion option = ONY }
+		AND = {
+			has_game_rule = { rule = DV_TAR_invasion option = RANDOM }
+			has_global_flag = DV_TAR_invasion_ONY
+		}
+	}
+}
+DV_TAR_invasion_TAR = {
+	OR = {
+		has_game_rule = { rule = DV_TAR_invasion option = TAR }
+		AND = {
+			has_game_rule = { rule = DV_TAR_invasion option = RANDOM }
+			has_global_flag = DV_TAR_invasion_TAR
+		}
+	}
+}
+DV_EUR_krolis_KROLIS = {
+	OR = {
+		has_game_rule = { rule = DV_EUR_krolis option = KROLIS }
+		AND = {
+			has_game_rule = { rule = DV_EUR_krolis option = RANDOM }
+			has_global_flag = DV_EUR_krolis_KROLIS
+		}
+	}
+}
+DV_EUR_krolis_DEFEATED = {
+	OR = {
+		has_game_rule = { rule = DV_EUR_krolis option = DEFEATED }
+		AND = {
+			has_game_rule = { rule = DV_EUR_krolis option = RANDOM }
+			has_global_flag = DV_EUR_krolis_DEFEATED
+		}
+	}
+}
 
 # skróty (scope dowolny)
 DV_ai_dej_prawda = { DV_DEJ_ai_behavior_PRAWDA = yes }
@@ -269,6 +413,10 @@ DV_ai_ori_komi = { DV_ORI_ai_behavior_KOMI = yes }
 DV_ai_ori_kul = { DV_ORI_ai_behavior_KULKIEN = yes }
 DV_ai_union_collapse = { DV_UNION_ai_behavior_COLLAPSE = yes }
 DV_ai_union_federal = { DV_UNION_ai_behavior_FEDERAL = yes }
+DV_ai_eur_krolis = { DV_EUR_krolis_KROLIS = yes }
+DV_ai_eur_no_krolis = { DV_EUR_krolis_DEFEATED = yes }
+DV_ai_tar_onyx = { DV_TAR_invasion_ONY = yes }
+DV_ai_afg_cbe = { DV_AFG_winner_SOV = yes }
 # ORI bez Kulkiena: wybrana ścieżka Ori albo Komi
 DV_ai_ori_no_kul = {
 	OR = {

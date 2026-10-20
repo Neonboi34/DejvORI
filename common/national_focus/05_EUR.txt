@@ -1386,6 +1386,8 @@ focus_tree = {
 		}
 		ai_will_do = {
 			base = 50
+			modifier = { factor = 0 DV_ai_eur_krolis = yes }
+			modifier = { factor = 2 DV_ai_eur_no_krolis = yes }
 		}
 	}
 
@@ -1424,6 +1426,8 @@ focus_tree = {
 		}
 		ai_will_do = {
 			base = 40
+			modifier = { factor = 0 DV_ai_eur_krolis = yes }
+			modifier = { factor = 2 DV_ai_eur_no_krolis = yes }
 		}
 	}
 
@@ -1447,6 +1451,8 @@ focus_tree = {
 		}
 		ai_will_do = {
 			base = 60
+			modifier = { factor = 0 DV_ai_eur_krolis = yes }
+			modifier = { factor = 2 DV_ai_eur_no_krolis = yes }
 		}
 	}
 
@@ -1468,6 +1474,8 @@ focus_tree = {
 		}
 		ai_will_do = {
 			base = 40
+			modifier = { factor = 0 DV_ai_eur_krolis = yes }
+			modifier = { factor = 2 DV_ai_eur_no_krolis = yes }
 		}
 	}
 
@@ -1493,6 +1501,8 @@ focus_tree = {
 		}
 		ai_will_do = {
 			base = 5
+			modifier = { factor = 40 DV_ai_eur_krolis = yes }
+			modifier = { factor = 0 DV_ai_eur_no_krolis = yes }
 		}
 	}
 
@@ -1512,6 +1522,8 @@ focus_tree = {
 		}
 		ai_will_do = {
 			base = 60
+			modifier = { factor = 0 DV_ai_eur_krolis = yes }
+			modifier = { factor = 2 DV_ai_eur_no_krolis = yes }
 		}
 	}
 
@@ -1534,6 +1546,8 @@ focus_tree = {
 		}
 		ai_will_do = {
 			base = 5
+			modifier = { factor = 40 DV_ai_eur_krolis = yes }
+			modifier = { factor = 0 DV_ai_eur_no_krolis = yes }
 		}
 	}
 
@@ -1558,6 +1572,8 @@ focus_tree = {
 		}
 		ai_will_do = {
 			base = 100
+			modifier = { factor = 0 DV_ai_eur_krolis = yes }
+			modifier = { factor = 2 DV_ai_eur_no_krolis = yes }
 		}
 	}
 	# <<< gen_eur.py

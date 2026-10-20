@@ -68,6 +68,52 @@ DV_ai_rules_roll = {
 				50 = { set_global_flag = DV_UNION_ai_behavior_FEDERAL }
 			}
 		}
+		if = {
+			limit = { has_game_rule = { rule = DV_ASIA_pacific_winner option = RANDOM } }
+			random_list = {
+				50 = { set_global_flag = DV_ASIA_pacific_winner_CHI }
+				50 = { set_global_flag = DV_ASIA_pacific_winner_PACT }
+			}
+		}
+		if = {
+			limit = { has_game_rule = { rule = DV_NE_winner option = RANDOM } }
+			random_list = {
+				50 = { set_global_flag = DV_NE_winner_IRF }
+				50 = { set_global_flag = DV_NE_winner_KAP }
+			}
+		}
+		if = {
+			limit = { has_game_rule = { rule = DV_BRM_cw_winner option = RANDOM } }
+			random_list = {
+				20 = { set_global_flag = DV_BRM_cw_winner_BRM }
+				20 = { set_global_flag = DV_BRM_cw_winner_NUG }
+				20 = { set_global_flag = DV_BRM_cw_winner_ARK }
+				20 = { set_global_flag = DV_BRM_cw_winner_NAL }
+				20 = { set_global_flag = DV_BRM_cw_winner_UWS }
+			}
+		}
+		if = {
+			limit = { has_game_rule = { rule = DV_AFG_winner option = RANDOM } }
+			random_list = {
+				33 = { set_global_flag = DV_AFG_winner_AFG }
+				33 = { set_global_flag = DV_AFG_winner_MJH }
+				33 = { set_global_flag = DV_AFG_winner_SOV }
+			}
+		}
+		if = {
+			limit = { has_game_rule = { rule = DV_TAR_invasion option = RANDOM } }
+			random_list = {
+				50 = { set_global_flag = DV_TAR_invasion_ONY }
+				50 = { set_global_flag = DV_TAR_invasion_TAR }
+			}
+		}
+		if = {
+			limit = { has_game_rule = { rule = DV_EUR_krolis option = RANDOM } }
+			random_list = {
+				50 = { set_global_flag = DV_EUR_krolis_KROLIS }
+				50 = { set_global_flag = DV_EUR_krolis_DEFEATED }
+			}
+		}
 	}
 }
 

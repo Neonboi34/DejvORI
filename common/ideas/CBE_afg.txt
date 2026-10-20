@@ -1,0 +1,14 @@
+# wygenerowane przez gen_cbe_afg.py (generatory), nie edytuj ręcznie
+ideas = {
+	country = {
+		CBE_afg_compromised = {
+			picture = generic_disjointed_gov
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_defence_factor = -0.15
+				army_org_factor = -0.10
+				enemy_operative_detection_chance_factor = -0.25
+			}
+		}
+	}
+}
