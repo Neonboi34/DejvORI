@@ -570,6 +570,116 @@ DV_news_tick = {
 			set_global_flag = DV_news_51_done
 			news_event = { id = DV_news.51 }
 		}
+		7 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_52_done
+					NOT = { AND = { country_exists = ORI date > 2027.1.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_52_done
+			news_event = { id = DV_news.52 }
+		}
+		8 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_53_done
+					NOT = { AND = { country_exists = ORI date > 2026.8.1 ORI = { has_country_flag = ORI_gov_kul } } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_53_done
+			news_event = { id = DV_news.53 }
+		}
+		7 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_54_done
+					NOT = { AND = { country_exists = POL date > 2026.4.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_54_done
+			news_event = { id = DV_news.54 }
+		}
+		7 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_55_done
+					NOT = { AND = { date > 2026.6.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_55_done
+			news_event = { id = DV_news.55 }
+		}
+		6 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_56_done
+					NOT = { AND = { date > 2027.2.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_56_done
+			news_event = { id = DV_news.56 }
+		}
+		6 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_57_done
+					NOT = { AND = { date > 2027.6.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_57_done
+			news_event = { id = DV_news.57 }
+		}
+		7 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_58_done
+					NOT = { AND = { country_exists = POL date > 2027.9.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_58_done
+			news_event = { id = DV_news.58 }
+		}
+		6 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_59_done
+					NOT = { AND = { date > 2028.2.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_59_done
+			news_event = { id = DV_news.59 }
+		}
+		6 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_60_done
+					NOT = { AND = { date > 2028.6.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_60_done
+			news_event = { id = DV_news.60 }
+		}
+		8 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_61_done
+					NOT = { AND = { country_exists = EUR date > 2026.5.1 NOT = { has_global_flag = EUR_civil_war } } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_61_done
+			news_event = { id = DV_news.61 }
+		}
 	}
 }
 

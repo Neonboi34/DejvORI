@@ -1143,6 +1143,212 @@ news_event = {
 	}
 }
 
+news_event = {
+	id = DV_news.52
+	title = DV_news.52.t
+	desc = DV_news.52.d
+	picture = GFX_news_event_generic_research_lab
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.52.a
+		trigger = { NOT = { tag = ORI } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.52.b
+		trigger = { tag = ORI }
+		add_war_support = 0.03
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.53
+	title = DV_news.53.t
+	desc = DV_news.53.d
+	picture = GFX_news_event_generic_rally
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.53.a
+		trigger = { NOT = { tag = ORI } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.53.b
+		trigger = { tag = ORI }
+		add_stability = 0.03
+		add_political_power = -10
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.54
+	title = DV_news.54.t
+	desc = DV_news.54.d
+	picture = GFX_news_event_generic_parliament
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.54.a
+		trigger = { NOT = { tag = POL } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.54.b
+		trigger = { tag = POL }
+		add_political_power = 15
+		add_stability = -0.01
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.55
+	title = DV_news.55.t
+	desc = DV_news.55.d
+	picture = GFX_news_event_generic_rally_3
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.55.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.56
+	title = DV_news.56.t
+	desc = DV_news.56.d
+	picture = GFX_news_event_generic_strike
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.56.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.57
+	title = DV_news.57.t
+	desc = DV_news.57.d
+	picture = GFX_news_event_journalists_speech
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.57.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.58
+	title = DV_news.58.t
+	desc = DV_news.58.d
+	picture = GFX_news_event_generic_research_lab
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.58.a
+		trigger = { NOT = { tag = POL } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.58.b
+		trigger = { tag = POL }
+		add_political_power = -10
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.59
+	title = DV_news.59.t
+	desc = DV_news.59.d
+	picture = GFX_news_event_generic_parliament
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.59.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.60
+	title = DV_news.60.t
+	desc = DV_news.60.d
+	picture = GFX_news_event_generic_strike
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.60.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.61
+	title = DV_news.61.t
+	desc = DV_news.61.d
+	picture = GFX_news_event_generic_research_lab
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.61.a
+		trigger = { NOT = { tag = EUR } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.61.b
+		trigger = { tag = EUR }
+		add_stability = 0.02
+		add_political_power = 25
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.61.c
+		trigger = { tag = EUR }
+		add_political_power = -10
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
 country_event = {
 	id = BRA_jr.1
 	title = BRA_jr.1.t

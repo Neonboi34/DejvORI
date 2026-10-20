@@ -36,3 +36,6 @@ set_popularities = {
 	communism = 19
 	neutrality = 38
 }
+
+# lider z lore autora (2026-10-20)
+recruit_character = POL_dogme
