@@ -5,6 +5,8 @@
  POL_cw_tree.1.d: "A delegation from [FROM.GetName] arrived in Bialystok this morning by train, which was only an hour late. They want to join the Anti-Dejvonia Front. They brought soldiers, factories and a social media team that already made three videos about how cool our alliance would be.\n\nThe ministers are not sure. Warsaw is big, loud and expensive. But Dejvonia is bigger, louder and much more dangerous."
  POL_cw_tree.1.a: "Welcome to the Front"
  POL_cw_tree.1.b: "We have enough problems"
+ POL_cw_tree.1.c: "Komi: we only ride with PKP"
+ POL_cw_tree.1.e: "Kulkien: Podlasie stays out of this"
 
  POL_cw_tree.2.t: "[FROM.GetName] Says Yes"
  POL_cw_tree.2.d: "The answer came today: [FROM.GetName] accepts us into its alliance. The ambassadors celebrated in the hotel bar until four in the morning. The bar bill was sent to the ministry of defence, as a military expense."

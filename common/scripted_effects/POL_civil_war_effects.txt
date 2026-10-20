@@ -62,3 +62,53 @@ POL_cw_tree_flags = {
 		set_country_flag = POL_cw_winner
 	}
 }
+
+# ORI w wojnie domowej: Ori wspiera WSC, Komi PKP, Kulkien nikogo (scope ORI, przy każdej zmianie rządu)
+ORI_pol_cw_realign = {
+	if = {
+		limit = {
+			has_global_flag = poland_civil_war_weapons_MOD
+			NOT = { has_global_flag = POL_civil_war_won_MOD }
+		}
+		custom_effect_tooltip = ORI_pol_cw_realign_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = { ORI_ori_in_charge = yes }
+					country_exists = WSC
+				}
+				recall_volunteers_from = WSC
+				if = {
+					limit = {
+						is_faction_leader = yes
+						WSC = { is_in_faction_with = ROOT }
+					}
+					remove_from_faction = WSC
+				}
+			}
+			if = {
+				limit = {
+					NOT = { ORI_komi_in_charge = yes }
+					country_exists = PKP
+				}
+				recall_volunteers_from = PKP
+				if = {
+					limit = {
+						is_faction_leader = yes
+						PKP = { is_in_faction_with = ROOT }
+					}
+					remove_from_faction = PKP
+				}
+			}
+			# Kulkien nie wysyła ochotników
+			if = {
+				limit = { ORI_kul_in_charge = yes }
+				remove_ideas = POL_cw_volunteers
+			}
+			else_if = {
+				limit = { NOT = { has_idea = POL_cw_volunteers } }
+				add_ideas = POL_cw_volunteers
+			}
+		}
+	}
+}

@@ -340,6 +340,7 @@ POL_cw_DEJ = {
 }
 
 # Oritopia wspiera War Slop City (dawne ORI_poland_war_1 = POL_cw_ORI_WSC_guns)
+# za rządów Komi PKP Militia, za Kulkiena nikogo (ORI_pol_cw_realign)
 POL_cw_ORI = {
 
 	POL_cw_ORI_WSC_guns = {
@@ -348,6 +349,7 @@ POL_cw_ORI = {
 			original_tag = ORI
 		}
 		visible = {
+			ORI_ori_in_charge = yes # Komi wspiera PKP, Kulkien nikogo
 			country_exists = WSC
 			WSC = {
 				has_war = yes
@@ -402,6 +404,7 @@ POL_cw_ORI = {
 			original_tag = ORI
 		}
 		visible = {
+			ORI_ori_in_charge = yes # Komi wspiera PKP, Kulkien nikogo
 			country_exists = WSC
 			WSC = {
 				has_war = yes
@@ -456,6 +459,7 @@ POL_cw_ORI = {
 			original_tag = ORI
 		}
 		visible = {
+			ORI_ori_in_charge = yes # Komi wspiera PKP, Kulkien nikogo
 			country_exists = WSC
 			WSC = {
 				has_war = yes
@@ -510,6 +514,7 @@ POL_cw_ORI = {
 			original_tag = ORI
 		}
 		visible = {
+			ORI_ori_in_charge = yes # Komi wspiera PKP, Kulkien nikogo
 			country_exists = WSC
 			WSC = {
 				has_war = yes
@@ -564,6 +569,7 @@ POL_cw_ORI = {
 			original_tag = ORI
 		}
 		visible = {
+			ORI_ori_in_charge = yes # Komi wspiera PKP, Kulkien nikogo
 			country_exists = WSC
 			WSC = {
 				has_war = yes
@@ -587,6 +593,270 @@ POL_cw_ORI = {
 		complete_effect = {
 			army_experience = -15
 			WSC = {
+				army_experience = 15
+			}
+		}
+
+		ai_will_do = {
+			base = 50
+			modifier = {
+				factor = 0 # nie oddawaj ostatniego doświadczenia
+				has_army_experience < 50
+			}
+		}
+	}
+
+	# Komi wspiera PKP Militia (te same paczki co dla WSC)
+	POL_cw_ORI_PKP_guns = {
+		icon = GFX_decision_SWI_dismiss_council
+		allowed = {
+			original_tag = ORI
+		}
+		visible = {
+			ORI_komi_in_charge = yes
+			country_exists = PKP
+			PKP = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PKP
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = has_500_guns_15_political_power
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				infantry_equipment > 499
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 500
+				target = PKP
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				PKP = {
+					has_equipment = {
+						infantry_equipment > 500
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ORI_PKP_art = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			original_tag = ORI
+		}
+		visible = {
+			ORI_komi_in_charge = yes
+			country_exists = PKP
+			PKP = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PKP
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_art
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				artillery_equipment > 35
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = artillery_equipment
+				amount = 36
+				target = PKP
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				PKP = {
+					has_equipment = {
+						artillery_equipment > 100
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ORI_PKP_planes = {
+		icon = GFX_decision_generic_air
+		allowed = {
+			original_tag = ORI
+		}
+		visible = {
+			ORI_komi_in_charge = yes
+			country_exists = PKP
+			PKP = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PKP
+			}
+		}
+		available = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_planes
+		custom_cost_trigger = {
+			has_political_power > 14.99
+			has_equipment = {
+				small_plane_airframe > 11
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -15 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = small_plane_airframe
+				amount = 12
+				target = PKP
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				PKP = {
+					has_equipment = {
+						small_plane_airframe > 40
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ORI_PKP_aid = {
+		icon = GFX_decision_generic_consumer_goods
+		allowed = {
+			original_tag = ORI
+		}
+		visible = {
+			ORI_komi_in_charge = yes
+			country_exists = PKP
+			PKP = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PKP
+			}
+		}
+		available = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		days_remove = 3
+		days_re_enable = 35
+
+		custom_cost_text = POL_cw_cost_aid
+		custom_cost_trigger = {
+			has_political_power > 9.99
+			has_equipment = {
+				support_equipment > 49
+			}
+		}
+
+		complete_effect = {
+			add_political_power = -10 # custom cost nie zabiera PP sam
+			send_equipment = {
+				equipment = support_equipment
+				amount = 50
+				target = PKP
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0 # odbiorca ma zapas
+				PKP = {
+					has_equipment = {
+						support_equipment > 150
+					}
+				}
+			}
+		}
+	}
+
+	POL_cw_ORI_PKP_xp = {
+		icon = GFX_decision_generic_army_support
+		allowed = {
+			original_tag = ORI
+		}
+		visible = {
+			ORI_komi_in_charge = yes
+			country_exists = PKP
+			PKP = {
+				has_war = yes
+			}
+			NOT = {
+				has_war_with = PKP
+			}
+		}
+		available = {
+			has_army_experience > 14.99
+		}
+
+		days_remove = 3
+		days_re_enable = 60
+
+		custom_cost_text = POL_cw_cost_xp
+		custom_cost_trigger = {
+			has_army_experience > 14.99
+		}
+
+		complete_effect = {
+			army_experience = -15
+			PKP = {
 				army_experience = 15
 			}
 		}

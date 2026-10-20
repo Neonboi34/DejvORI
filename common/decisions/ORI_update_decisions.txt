@@ -717,7 +717,10 @@ ORI_front = {
 	ORI_front_invite_wsc = {
 		icon = generic_political_discourse
 		allowed = { original_tag = ORI }
-		visible = { country_exists = WSC }
+		visible = {
+			country_exists = WSC
+			NOT = { ORI_komi_in_charge = yes } # Komi zaprasza PKP
+		}
 		available = {
 			WSC = {
 				is_in_faction = no
@@ -729,6 +732,26 @@ ORI_front = {
 		days_re_enable = 90
 		complete_effect = {
 			WSC = { country_event = { id = ORI_front.1 days = 1 } }
+		}
+		ai_will_do = { base = 60 }
+	}
+
+	# za rządów Komi zamiast WarSlopCity (wojna domowa nie przeszkadza)
+	ORI_front_invite_pkp = {
+		icon = generic_political_discourse
+		allowed = { original_tag = ORI }
+		visible = {
+			country_exists = PKP
+			ORI_komi_in_charge = yes
+		}
+		available = {
+			PKP = { is_in_faction = no }
+			NOT = { has_war_with = PKP }
+		}
+		cost = 40
+		days_re_enable = 90
+		complete_effect = {
+			PKP = { country_event = { id = ORI_front.1 days = 1 } }
 		}
 		ai_will_do = { base = 60 }
 	}

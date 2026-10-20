@@ -212,6 +212,8 @@ ORI_apply_election_result = {
 		promote_character = ORI_komi
 		country_event = { id = ORI_elections.2 hours = 6 } # w opcji news ORI_elections.4 dla wszystkich
 	}
+	# polska wojna domowa: Ori wspiera WSC, Komi PKP
+	ORI_pol_cw_realign = yes
 
 	# czy wygrał nasz kandydat (system jak w The Fire Rises)
 	if = {

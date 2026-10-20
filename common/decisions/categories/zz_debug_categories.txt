@@ -20,9 +20,21 @@ BALKAN_debug_category = {
 	visible = { is_ai = no }
 }
 
-# balans polityczny ORI (przeniesione z ORI_decisions.txt)
+# mechaniki ORI (przeniesione z ORI_decisions.txt); gracz ORI widzi je tylko z -debug
 ORI_debug_category = {
 	icon = GFX_decision_category_generic_political_actions
-	allowed = { tag = BHU }
-	visible = { is_ai = no }
+	priority = 200
+	allowed = {
+		OR = {
+			tag = BHU
+			original_tag = ORI
+		}
+	}
+	visible = {
+		is_ai = no
+		OR = {
+			tag = BHU
+			is_debug = yes
+		}
+	}
 }

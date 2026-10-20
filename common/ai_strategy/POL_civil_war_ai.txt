@@ -326,6 +326,7 @@ POL_cw_volunteers_ORI = {
 	allowed = { original_tag = ORI }
 	enable = {
 		has_completed_focus = ORI_focus_1
+		ORI_ori_in_charge = yes
 		country_exists = WSC
 		WSC = { has_war = yes }
 		NOT = { has_war_with = WSC }
@@ -340,6 +341,30 @@ POL_cw_volunteers_ORI = {
 	ai_strategy = {
 		type = support
 		id = "WSC"
+		value = 200
+	}
+}
+
+# ORI za rządów Komi: ochotnicy dla PKP Militia
+POL_cw_volunteers_ORI_PKP = {
+	allowed = { original_tag = ORI }
+	enable = {
+		has_idea = POL_cw_volunteers
+		ORI_komi_in_charge = yes
+		country_exists = PKP
+		PKP = { has_war = yes }
+		NOT = { has_war_with = PKP }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "PKP"
+		value = 500
+	}
+	ai_strategy = {
+		type = support
+		id = "PKP"
 		value = 200
 	}
 }

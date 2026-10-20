@@ -113,3 +113,46 @@ defined_text = {
 		localization_key = ORI_cities_defended_0
 	}
 }
+
+# opis kategorii POL_cw_ORI: kogo wspiera obecny rząd
+defined_text = {
+	name = ORI_pol_cw_side
+	text = {
+		trigger = { has_country_flag = ORI_gov_haj }
+		localization_key = POL_cw_ORI_desc_komi
+	}
+	text = {
+		localization_key = POL_cw_ORI_desc_ori
+	}
+}
+
+# debug: kto rządzi ORI
+defined_text = {
+	name = ORI_debug_gov
+	text = {
+		trigger = { ORI = { has_country_flag = ORI_gov_kul } }
+		localization_key = ORI_debug_gov_kul
+	}
+	text = {
+		trigger = { ORI = { has_country_flag = ORI_gov_haj } }
+		localization_key = ORI_debug_gov_komi
+	}
+	text = {
+		trigger = { ORI = { has_country_flag = ORI_gov_ori } }
+		localization_key = ORI_debug_gov_ori
+	}
+	text = {
+		localization_key = ORI_debug_gov_none
+	}
+}
+
+defined_text = {
+	name = ORI_debug_campaign
+	text = {
+		trigger = { ORI = { has_country_flag = ORI_campaign_active } }
+		localization_key = ORI_debug_yes
+	}
+	text = {
+		localization_key = ORI_debug_no
+	}
+}

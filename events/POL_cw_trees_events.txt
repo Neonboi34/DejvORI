@@ -12,15 +12,33 @@ country_event = {
 
 	option = {
 		name = POL_cw_tree.1.a
-		trigger = { is_faction_leader = yes }
+		trigger = {
+			is_faction_leader = yes
+			ORI_ori_in_charge = yes # Komi i Kulkien odmawiają
+		}
 		add_to_faction = FROM
 		hidden_effect = { FROM = { country_event = { id = POL_cw_tree.2 days = 1 } } }
 		ai_chance = { base = 80 }
 	}
 	option = {
 		name = POL_cw_tree.1.b
+		trigger = { ORI_ori_in_charge = yes }
 		hidden_effect = { FROM = { country_event = { id = POL_cw_tree.3 days = 1 } } }
 		ai_chance = { base = 20 }
+	}
+	# Komi: tylko PKP
+	option = {
+		name = POL_cw_tree.1.c
+		trigger = { ORI_komi_in_charge = yes }
+		hidden_effect = { FROM = { country_event = { id = POL_cw_tree.3 days = 1 } } }
+		ai_chance = { base = 100 }
+	}
+	# Kulkien: neutralność
+	option = {
+		name = POL_cw_tree.1.e
+		trigger = { ORI_kul_in_charge = yes }
+		hidden_effect = { FROM = { country_event = { id = POL_cw_tree.3 days = 1 } } }
+		ai_chance = { base = 100 }
 	}
 }
 

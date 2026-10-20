@@ -9,7 +9,7 @@ focus_tree = {
 		}
 	}
 
-	continuous_focus_position = { x = 10 y = 2000 }
+	continuous_focus_position = { x = 10 y = 3000 }
 
 	shared_focus = ADF_charter # wspólne drzewko ORI/SUW/RYP/WSC (ORI_front_joint.txt)
 
@@ -3534,11 +3534,23 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			if = {
-				limit = { country_exists = WSC WSC = { is_in_faction = no has_war = no } NOT = { has_war_with = WSC } }
-				WSC = { country_event = { id = ORI_front.1 days = 1 } }
+				limit = { ORI_komi_in_charge = yes }
+				if = {
+					limit = { country_exists = PKP PKP = { is_in_faction = no } NOT = { has_war_with = PKP } }
+					PKP = { country_event = { id = ORI_front.1 days = 1 } }
+				}
+				else = {
+					add_political_power = 50
+				}
 			}
 			else = {
-				add_political_power = 50
+				if = {
+					limit = { country_exists = WSC WSC = { is_in_faction = no has_war = no } NOT = { has_war_with = WSC } }
+					WSC = { country_event = { id = ORI_front.1 days = 1 } }
+				}
+				else = {
+					add_political_power = 50
+				}
 			}
 		}
 		ai_will_do = {

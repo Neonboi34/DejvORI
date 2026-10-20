@@ -1,4 +1,4 @@
-# debug: balans polityczny ORI (u gracza BHU, działa na ORI)
+# debug: mechaniki ORI (u gracza BHU, a z -debug także u gracza ORI); wszystko działa na ORI
 
 ORI_debug_category = {
 	ORI_support_right_side_test = {
@@ -44,6 +44,258 @@ ORI_debug_category = {
 				set_global_flag = BLS_independence_secured
 				BLS = { add_ideas = BLS_non_aligned }
 				SOV = { country_event = { id = BLS_inv.4 days = 3 } }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	# wybory: kampania od razu, liczenie głosów przy obecnym BoP
+	ORI_debug_campaign_now = {
+		icon = GFX_decision_SWI_dismiss_council
+		available = {
+			country_exists = ORI
+			ORI = {
+				NOT = { has_country_flag = ORI_campaign_active }
+				NOT = { has_country_flag = ORI_gov_kul }
+			}
+		}
+		complete_effect = {
+			ORI = {
+				remove_mission = ORI_next_elections
+				country_event = { id = ORI_campaign.1 }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	ORI_debug_count_votes = {
+		icon = GFX_decision_SWI_dismiss_council
+		available = {
+			country_exists = ORI
+			ORI = { has_country_flag = ORI_campaign_active }
+		}
+		complete_effect = {
+			ORI = {
+				remove_mission = ORI_election_countdown
+				ORI_resolve_elections = yes
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	# wymuszony wynik wyborów (wyraźna wygrana)
+	ORI_debug_win_ori = {
+		icon = GFX_decision_eng_trade_unions_support
+		available = {
+			country_exists = ORI
+			ORI = { NOT = { has_country_flag = ORI_gov_kul } }
+		}
+		complete_effect = {
+			ORI = {
+				remove_mission = ORI_election_countdown
+				clr_country_flag = ORI_campaign_active
+				set_country_flag = ORI_elections_done
+				clr_country_flag = ORI_res_ori
+				clr_country_flag = ORI_res_haj
+				clr_country_flag = ORI_res_clear
+				clr_country_flag = ORI_res_tie
+				set_country_flag = ORI_res_ori
+				set_country_flag = ORI_res_clear
+				ORI_apply_election_result = yes
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	ORI_debug_win_komi = {
+		icon = GFX_decision_eng_trade_unions_support
+		available = {
+			country_exists = ORI
+			ORI = { NOT = { has_country_flag = ORI_gov_kul } }
+		}
+		complete_effect = {
+			ORI = {
+				remove_mission = ORI_election_countdown
+				clr_country_flag = ORI_campaign_active
+				set_country_flag = ORI_elections_done
+				clr_country_flag = ORI_res_ori
+				clr_country_flag = ORI_res_haj
+				clr_country_flag = ORI_res_clear
+				clr_country_flag = ORI_res_tie
+				set_country_flag = ORI_res_haj
+				set_country_flag = ORI_res_clear
+				ORI_apply_election_result = yes
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	# remis: Kulkien wchodzi na scenę (ORI_kul.1)
+	ORI_debug_tie = {
+		icon = GFX_decision_eng_trade_unions_support
+		available = {
+			country_exists = ORI
+			ORI = { NOT = { has_country_flag = ORI_gov_kul } }
+		}
+		complete_effect = {
+			ORI = {
+				remove_mission = ORI_election_countdown
+				clr_country_flag = ORI_campaign_active
+				set_country_flag = ORI_elections_done
+				clr_country_flag = ORI_res_ori
+				clr_country_flag = ORI_res_haj
+				clr_country_flag = ORI_res_clear
+				clr_country_flag = ORI_res_tie
+				set_country_flag = ORI_res_tie
+				ORI_apply_election_tie = yes
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	# Kulkien: przejęcie, BoP Podlasia, upadek
+	ORI_debug_kul_take_power = {
+		icon = GFX_decision_generic_political_discourse
+		available = {
+			country_exists = ORI
+			ORI = { NOT = { has_country_flag = ORI_gov_kul } }
+		}
+		complete_effect = {
+			ORI = {
+				remove_mission = ORI_election_countdown
+				remove_mission = ORI_next_elections
+				set_country_flag = ORI_kul_revealed
+				ORI_kul_take_power = yes
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	ORI_debug_kul_momentum = {
+		icon = GFX_decision_generic_political_discourse
+		available = {
+			country_exists = ORI
+			ORI = { NOT = { has_country_flag = ORI_gov_kul } }
+		}
+		complete_effect = {
+			ORI = {
+				add_to_variable = { ORI_kul_momentum = 1 }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	ORI_debug_kul_balance_up = {
+		icon = GFX_decision_generic_political_discourse
+		available = {
+			country_exists = ORI
+			ORI = { has_country_flag = ORI_gov_kul }
+		}
+		complete_effect = {
+			ORI = {
+				add_power_balance_value = { id = ORI_kul_balance value = 0.3 tooltip_side = ORI_kul_podlasie_side }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	ORI_debug_kul_balance_down = {
+		icon = GFX_decision_generic_political_discourse
+		available = {
+			country_exists = ORI
+			ORI = { has_country_flag = ORI_gov_kul }
+		}
+		complete_effect = {
+			ORI = {
+				add_power_balance_value = { id = ORI_kul_balance value = -0.3 tooltip_side = ORI_kul_opposition_side }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	ORI_debug_kul_fall = {
+		icon = GFX_decision_generic_political_discourse
+		available = {
+			country_exists = ORI
+			ORI = { has_country_flag = ORI_gov_kul }
+		}
+		complete_effect = {
+			ORI = {
+				country_event = { id = ORI_kul.20 }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	# nastrój Ori, wspólne drzewko frontu
+	ORI_debug_mood_up = {
+		icon = GFX_decision_generic_consumer_goods
+		available = {
+			country_exists = ORI
+
+		}
+		complete_effect = {
+			ORI = {
+				add_to_variable = { ORI_mood = 30 }
+				ORI_update_mood = yes
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	ORI_debug_mood_down = {
+		icon = GFX_decision_generic_consumer_goods
+		available = {
+			country_exists = ORI
+
+		}
+		complete_effect = {
+			ORI = {
+				subtract_from_variable = { ORI_mood = 30 }
+				ORI_update_mood = yes
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	ORI_debug_front_tree = {
+		icon = GFX_decision_generic_army_support
+		available = {
+			country_exists = ORI
+			NOT = { has_global_flag = ORI_front_tree_unlocked }
+		}
+		complete_effect = {
+			ORI = {
+				ORI_unlock_front_tree = yes
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	# polska wojna domowa od razu (zamiast po 25 dniach)
+	ORI_debug_pol_cw_start = {
+		icon = GFX_decision_generic_military
+		available = {
+			country_exists = ORI
+			country_exists = WSC
+			NOT = { has_global_flag = poland_civil_war_weapons_MOD }
+		}
+		complete_effect = {
+			WSC = { country_event = { id = POL_civil_war.2 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	# ponowne przypisanie strony bez zmiany rządu
+	ORI_debug_pol_cw_realign = {
+		icon = GFX_decision_generic_military
+		available = {
+			country_exists = ORI
+			has_global_flag = poland_civil_war_weapons_MOD
+		}
+		complete_effect = {
+			ORI = {
+				ORI_pol_cw_realign = yes
 			}
 		}
 		ai_will_do = { base = 0 }

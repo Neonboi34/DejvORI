@@ -376,6 +376,8 @@
  ORI_front_invite_ryp_desc: "Astra will think about it, take it personally, and then say yes."
  ORI_front_invite_wsc: "Invite War Slop City to the Front"
  ORI_front_invite_wsc_desc: "The civil war is over. War Slop City needs friends, and we need soldiers."
+ ORI_front_invite_pkp: "Invite the PKP Militia to the Front"
+ ORI_front_invite_pkp_desc: "Komi wants the railwaymen in the Front, war or no war. The invitation is printed on the back of a timetable."
  ORI_front_group_chat: "Moderate Oritopka"
  ORI_front_group_chat_desc: "Pin the important messages, mute the memes, and make sure nobody leaves in anger."
 

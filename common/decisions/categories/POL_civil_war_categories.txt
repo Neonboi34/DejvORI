@@ -20,6 +20,7 @@ POL_cw_ORI = {
 	}
 	visible = {
 		has_global_flag = poland_civil_war_weapons_MOD
+		NOT = { has_country_flag = ORI_gov_kul } # Kulkien neutralny
 	}
 }
 
