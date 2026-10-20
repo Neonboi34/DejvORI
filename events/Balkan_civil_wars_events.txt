@@ -409,7 +409,7 @@ country_event = {
 	option = {
 		name = ROM_civil_war.2.a
 		set_global_flag  = rom_breakup_1_MOD
-		every_country = { news_event = { id = YUG_civil_war_news.20 hours = 12 } } # news: upadek Rumunii
+		news_event = { id = YUG_civil_war_news.20 hours = 12 } # news: upadek Rumunii (major = yes, raz dla wszystkich)
 	ROM = {
 	load_oob = "ROM_2026"
 	}
@@ -658,7 +658,7 @@ country_event = {
 		if = {
 			limit = { NOT = { has_global_flag = DV_news_20_done } }
 			set_global_flag = DV_news_20_done
-			every_country = { news_event = { id = DV_news.20 } }
+			news_event = { id = DV_news.20 } # major = yes, raz dla wszystkich
 		}
 	}
 }

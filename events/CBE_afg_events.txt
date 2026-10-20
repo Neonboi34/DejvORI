@@ -6,7 +6,7 @@ country_event = {
 	hidden = yes
 	is_triggered_only = yes
 	immediate = {
-		every_country = { news_event = { id = DV_news.8 } }
+		news_event = { id = DV_news.8 } # major = yes: raz dla całego świata
 		if = {
 			limit = {
 				NOT = { has_country_flag = CBE_afg_withdrawn }
