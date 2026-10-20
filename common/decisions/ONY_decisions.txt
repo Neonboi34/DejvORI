@@ -36,6 +36,10 @@ ONY_tarnow_category = {
 				TAR = { has_war = yes } # Tarnów zajęty inną wojną
 			}
 			modifier = {
+				factor = 10
+				DV_ai_tar_onyx = yes # reguła gry: Kraków najeżdża Tarnów
+			}
+			modifier = {
 				factor = 0
 				has_war = yes # nie otwiera drugiego frontu
 			}

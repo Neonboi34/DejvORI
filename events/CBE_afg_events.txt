@@ -1,0 +1,16 @@
+# wygenerowane przez gen_cbe_afg.py (generatory), nie edytuj ręcznie
+add_namespace = CBE_afg
+
+news_event = {
+	id = CBE_afg.1
+	title = CBE_afg.1.t
+	desc = CBE_afg.1.d
+	picture = GFX_news_event_soldiers_marching
+	is_triggered_only = yes
+	option = {
+		name = CBE_afg.1.a
+		ai_chance = {
+			base = 100
+		}
+	}
+}

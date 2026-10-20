@@ -17,6 +17,8 @@ EUR_krolis_cat = {
 		ai_will_do = {
 			base = 30
 			modifier = { factor = 3 check_variable = { EUR_krolis > 59 } }
+			modifier = { factor = 0 DV_ai_eur_krolis = yes }
+			modifier = { factor = 2 DV_ai_eur_no_krolis = yes }
 		}
 	}
 
@@ -37,6 +39,8 @@ EUR_krolis_cat = {
 		ai_will_do = {
 			base = 20
 			modifier = { factor = 3 check_variable = { EUR_krolis > 59 } }
+			modifier = { factor = 0 DV_ai_eur_krolis = yes }
+			modifier = { factor = 2 DV_ai_eur_no_krolis = yes }
 		}
 	}
 
@@ -57,6 +61,8 @@ EUR_krolis_cat = {
 		ai_will_do = {
 			base = 20
 			modifier = { factor = 3 check_variable = { EUR_krolis > 59 } }
+			modifier = { factor = 0 DV_ai_eur_krolis = yes }
+			modifier = { factor = 2 DV_ai_eur_no_krolis = yes }
 		}
 	}
 
@@ -77,6 +83,8 @@ EUR_krolis_cat = {
 		ai_will_do = {
 			base = 15
 			modifier = { factor = 3 check_variable = { EUR_krolis > 59 } }
+			modifier = { factor = 0 DV_ai_eur_krolis = yes }
+			modifier = { factor = 2 DV_ai_eur_no_krolis = yes }
 		}
 	}
 
@@ -98,6 +106,8 @@ EUR_krolis_cat = {
 		ai_will_do = {
 			base = 50
 			modifier = { factor = 3 check_variable = { EUR_krolis > 59 } }
+			modifier = { factor = 0 DV_ai_eur_krolis = yes }
+			modifier = { factor = 2 DV_ai_eur_no_krolis = yes }
 		}
 	}
 }

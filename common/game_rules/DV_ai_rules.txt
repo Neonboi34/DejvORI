@@ -242,3 +242,167 @@ DV_UNION_ai_behavior = {
 		desc = "DV_RULE_RANDOM_PICK_DESC"
 	}
 }
+DV_ASIA_pacific_winner = {
+	name = "DV_ASIA_PACIFIC_WINNER"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "RULE_OPTION_DEFAULT_AI_DESC"
+	}
+	option = {
+		name = CHI
+		text = "DV_ASIA_PACIFIC_WINNER_CHI"
+		desc = "DV_ASIA_PACIFIC_WINNER_CHI_DESC"
+	}
+	option = {
+		name = PACT
+		text = "DV_ASIA_PACIFIC_WINNER_PACT"
+		desc = "DV_ASIA_PACIFIC_WINNER_PACT_DESC"
+	}
+	option = {
+		name = RANDOM
+		text = "RULE_OPTION_RANDOM"
+		desc = "DV_RULE_RANDOM_PICK_DESC"
+	}
+}
+DV_NE_winner = {
+	name = "DV_NE_WINNER"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "RULE_OPTION_DEFAULT_AI_DESC"
+	}
+	option = {
+		name = IRF
+		text = "DV_NE_WINNER_IRF"
+		desc = "DV_NE_WINNER_IRF_DESC"
+	}
+	option = {
+		name = KAP
+		text = "DV_NE_WINNER_KAP"
+		desc = "DV_NE_WINNER_KAP_DESC"
+	}
+	option = {
+		name = RANDOM
+		text = "RULE_OPTION_RANDOM"
+		desc = "DV_RULE_RANDOM_PICK_DESC"
+	}
+}
+DV_BRM_cw_winner = {
+	name = "DV_BRM_CW_WINNER"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "RULE_OPTION_DEFAULT_AI_DESC"
+	}
+	option = {
+		name = BRM
+		text = "DV_BRM_CW_WINNER_BRM"
+		desc = "DV_BRM_CW_WINNER_BRM_DESC"
+	}
+	option = {
+		name = NUG
+		text = "DV_BRM_CW_WINNER_NUG"
+		desc = "DV_BRM_CW_WINNER_NUG_DESC"
+	}
+	option = {
+		name = ARK
+		text = "DV_BRM_CW_WINNER_ARK"
+		desc = "DV_BRM_CW_WINNER_ARK_DESC"
+	}
+	option = {
+		name = NAL
+		text = "DV_BRM_CW_WINNER_NAL"
+		desc = "DV_BRM_CW_WINNER_NAL_DESC"
+	}
+	option = {
+		name = UWS
+		text = "DV_BRM_CW_WINNER_UWS"
+		desc = "DV_BRM_CW_WINNER_UWS_DESC"
+	}
+	option = {
+		name = RANDOM
+		text = "RULE_OPTION_RANDOM"
+		desc = "DV_RULE_RANDOM_PICK_DESC"
+	}
+}
+DV_AFG_winner = {
+	name = "DV_AFG_WINNER"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "RULE_OPTION_DEFAULT_AI_DESC"
+	}
+	option = {
+		name = AFG
+		text = "DV_AFG_WINNER_AFG"
+		desc = "DV_AFG_WINNER_AFG_DESC"
+	}
+	option = {
+		name = MJH
+		text = "DV_AFG_WINNER_MJH"
+		desc = "DV_AFG_WINNER_MJH_DESC"
+	}
+	option = {
+		name = SOV
+		text = "DV_AFG_WINNER_SOV"
+		desc = "DV_AFG_WINNER_SOV_DESC"
+	}
+	option = {
+		name = RANDOM
+		text = "RULE_OPTION_RANDOM"
+		desc = "DV_RULE_RANDOM_PICK_DESC"
+	}
+}
+DV_TAR_invasion = {
+	name = "DV_TAR_INVASION"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "RULE_OPTION_DEFAULT_AI_DESC"
+	}
+	option = {
+		name = ONY
+		text = "DV_TAR_INVASION_ONY"
+		desc = "DV_TAR_INVASION_ONY_DESC"
+	}
+	option = {
+		name = TAR
+		text = "DV_TAR_INVASION_TAR"
+		desc = "DV_TAR_INVASION_TAR_DESC"
+	}
+	option = {
+		name = RANDOM
+		text = "RULE_OPTION_RANDOM"
+		desc = "DV_RULE_RANDOM_PICK_DESC"
+	}
+}
+DV_EUR_krolis = {
+	name = "DV_EUR_KROLIS"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "RULE_OPTION_DEFAULT_AI_DESC"
+	}
+	option = {
+		name = KROLIS
+		text = "DV_EUR_KROLIS_KROLIS"
+		desc = "DV_EUR_KROLIS_KROLIS_DESC"
+	}
+	option = {
+		name = DEFEATED
+		text = "DV_EUR_KROLIS_DEFEATED"
+		desc = "DV_EUR_KROLIS_DEFEATED_DESC"
+	}
+	option = {
+		name = RANDOM
+		text = "RULE_OPTION_RANDOM"
+		desc = "DV_RULE_RANDOM_PICK_DESC"
+	}
+}
