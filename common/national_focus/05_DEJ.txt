@@ -4873,6 +4873,14 @@ add_resource = {
 		ai_will_do = {
 			base = 40
 			modifier = {
+				factor = 10
+				date > 2026.10.1
+			}
+			modifier = {
+				factor = 10
+				date > 2027.1.1
+			}
+			modifier = {
 				factor = 0.3
 				NOT = { has_completed_focus = DEJ_focus_75 }
 			}

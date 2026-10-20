@@ -369,7 +369,8 @@ f('DEJ_farm_militia', 'GFX_focus_AUS_properly_trained_militias', 40, 12, pre=[['
 # ======================================================================
 f('DEJ_nost_root', 'GFX_focus_generic_phone_alp', 46, 7, cost=3, avail=WON_OR_LOST,
   reward='set_country_flag = DEJ_nostalgia_on\ncustom_effect_tooltip = DEJ_nostalgia_on_tt\ncountry_event = { id = DEJ_nostalgia.1 days = 3 }',
-  ai='base = 40', name='O Kurwa, Dawno w To Nie Gralem',
+  # AI ma to wziąć najpóźniej do marca 2027 (autor 2026-10-20)
+  ai='base = 40\nmodifier = {\n\tfactor = 10\n\tdate > 2026.10.1\n}\nmodifier = {\n\tfactor = 10\n\tdate > 2027.1.1\n}', name='O Kurwa, Dawno w To Nie Gralem',
   desc='Dejv opens a game he has not touched in ten years, screams in joy, plays it for ten minutes, closes it and says: dobra, jebac, idziemy na Minecraft. His friends find it hilarious. For Dejv it is a way of life. For Dejvonia it is now official state policy.')
 f('DEJ_nost_minecraft', 'GFX_goal_generic_construction', 44, 8, pre=[['DEJ_nost_root']], cost=3,
   reward=unlock('DEJ_game_gta_ok', 'DEJ_unlock_game_gta_tt') + '\nset_country_flag = DEJ_minecraft_plus\ncustom_effect_tooltip = DEJ_minecraft_plus_tt',
