@@ -25,6 +25,7 @@ country_event = {
 
 	trigger = {
 		NOT = { has_country_flag = ORI_campaign_active }
+		NOT = { has_country_flag = ORI_gov_kul } # Kulkien zawiesił wybory
 	}
 
 	# pierwsza kampania: kandydat wybrany w ORI_bop.1

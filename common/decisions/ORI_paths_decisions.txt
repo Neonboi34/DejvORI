@@ -1,0 +1,300 @@
+# wygenerowane przez gen_ori.py (generatory), nie edytuj ręcznie
+
+ORI_komi_timetable = {
+	ORI_komi_line_lomza = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = ORI }
+		visible = { has_country_flag = ORI_komi_timetable_open }
+		available = {
+			97 = { is_controlled_by = ROOT }
+			1101 = { is_controlled_by_ROOT_or_ally = yes }
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			build_railway = { level = 1 build_only_on_allied = yes fallback = yes start_state = 97 target_state = 1101 }
+			1101 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			add_to_variable = { ORI_komi_lines = 1 }
+			add_stability = 0.01
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	ORI_komi_line_hajnowka = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = ORI }
+		visible = { has_country_flag = ORI_komi_timetable_open }
+		available = {
+			97 = { is_controlled_by = ROOT }
+			1088 = { is_controlled_by_ROOT_or_ally = yes }
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			build_railway = { level = 1 build_only_on_allied = yes fallback = yes start_state = 97 target_state = 1088 }
+			1088 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			add_to_variable = { ORI_komi_lines = 1 }
+			add_stability = 0.01
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	ORI_komi_line_sokolka = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = ORI }
+		visible = { has_country_flag = ORI_komi_timetable_open }
+		available = {
+			97 = { is_controlled_by = ROOT }
+			1100 = { is_controlled_by_ROOT_or_ally = yes }
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			build_railway = { level = 1 build_only_on_allied = yes fallback = yes start_state = 97 target_state = 1100 }
+			1100 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			add_to_variable = { ORI_komi_lines = 1 }
+			add_stability = 0.01
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	ORI_komi_line_suwalki = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = ORI }
+		visible = { has_country_flag = ORI_komi_timetable_open }
+		available = {
+			97 = { is_controlled_by = ROOT }
+			1090 = { is_controlled_by_ROOT_or_ally = yes }
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			build_railway = { level = 1 build_only_on_allied = yes fallback = yes start_state = 97 target_state = 1090 }
+			1090 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			add_to_variable = { ORI_komi_lines = 1 }
+			add_stability = 0.01
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	ORI_komi_line_minsk = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = ORI }
+		visible = { has_country_flag = ORI_komi_timetable_open }
+		available = {
+			97 = { is_controlled_by = ROOT }
+			206 = { is_controlled_by_ROOT_or_ally = yes }
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			build_railway = { level = 1 build_only_on_allied = yes fallback = yes start_state = 97 target_state = 206 }
+			206 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			add_to_variable = { ORI_komi_lines = 1 }
+			add_stability = 0.01
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	ORI_komi_post_thread = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = ORI }
+		visible = { has_completed_focus = ORI_komi_viral_threads }
+		cost = 15
+		days_re_enable = 30
+		complete_effect = {
+			custom_effect_tooltip = ORI_komi_thread_roll_tt
+			hidden_effect = {
+				random_list = {
+					45 = { country_event = { id = ORI_komi.10 days = 1 } }
+					30 = { country_event = { id = ORI_komi.12 days = 1 } }
+					25 = { country_event = { id = ORI_komi.11 days = 1 } }
+				}
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	ORI_komi_neon_1 = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = ORI }
+		visible = { has_country_flag = ORI_night_city_open }
+		available = {
+			97 = { is_controlled_by = ROOT }
+		}
+		cost = 75
+		fire_only_once = yes
+		days_remove = 60
+		remove_effect = {
+			97 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			set_country_flag = ORI_neon_1
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	ORI_komi_neon_2 = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = ORI }
+		visible = { has_country_flag = ORI_night_city_open has_country_flag = ORI_neon_1 }
+		available = {
+			97 = { is_controlled_by = ROOT }
+			has_country_flag = ORI_neon_1
+		}
+		cost = 100
+		fire_only_once = yes
+		days_remove = 60
+		remove_effect = {
+			97 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			97 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = radar_station level = 1 instant_build = yes }
+				}
+			}
+			set_country_flag = ORI_neon_2
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	ORI_komi_neon_3 = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = ORI }
+		visible = { has_country_flag = ORI_night_city_open has_country_flag = ORI_neon_2 }
+		available = {
+			97 = { is_controlled_by = ROOT }
+			has_country_flag = ORI_neon_2
+		}
+		cost = 125
+		fire_only_once = yes
+		days_remove = 60
+		remove_effect = {
+			97 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					set_state_category = megalopolis
+				}
+			}
+			set_country_flag = ORI_night_city_done
+		}
+		ai_will_do = { base = 20 }
+	}
+}
+
+ORI_kul_cat = {
+	ORI_kul_rally = {
+		icon = GFX_decision_generic_political_rally
+		allowed = { original_tag = ORI }
+		visible = { has_country_flag = ORI_gov_kul }
+		cost = 40
+		days_re_enable = 45
+		complete_effect = {
+			add_power_balance_value = { id = ORI_kul_balance value = 0.05 tooltip_side = ORI_kul_podlasie_side }
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	ORI_kul_buy_admin = {
+		icon = GFX_decision_generic_political_rally
+		allowed = { original_tag = ORI }
+		visible = { has_country_flag = ORI_gov_kul }
+		cost = 60
+		days_re_enable = 90
+		complete_effect = {
+			add_power_balance_value = { id = ORI_kul_balance value = 0.08 tooltip_side = ORI_kul_podlasie_side }
+			add_stability = -0.01
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	ORI_kul_kartacze_fest = {
+		icon = GFX_decision_generic_political_rally
+		allowed = { original_tag = ORI }
+		visible = { has_country_flag = ORI_gov_kul has_completed_focus = ORI_kul_kartacze }
+		cost = 30
+		days_re_enable = 60
+		complete_effect = {
+			add_power_balance_value = { id = ORI_kul_balance value = 0.03 tooltip_side = ORI_kul_podlasie_side }
+			add_stability = 0.02
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	ORI_kul_cut_stream = {
+		icon = GFX_decision_generic_political_rally
+		allowed = { original_tag = ORI }
+		visible = { has_country_flag = ORI_gov_kul }
+		cost = 25
+		days_re_enable = 60
+		complete_effect = {
+			add_power_balance_value = { id = ORI_kul_balance value = 0.06 tooltip_side = ORI_kul_podlasie_side }
+			add_stability = -0.03
+		}
+		ai_will_do = { base = 20 }
+	}
+}
+
+ORI_bop = {
+	ORI_kul_meet_secret = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = ORI }
+		visible = { has_country_flag = ORI_kul_window }
+		cost = 25
+		days_re_enable = 30
+		complete_effect = {
+			add_to_variable = { ORI_kul_momentum = 1 }
+			custom_effect_tooltip = ORI_kul_momentum_up_tt
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	ORI_kul_denounce = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = ORI }
+		visible = { has_country_flag = ORI_kul_window }
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { ORI_kul_momentum = -1 }
+			custom_effect_tooltip = ORI_kul_momentum_down_tt
+			add_stability = -0.02
+		}
+		ai_will_do = { base = 5 }
+	}
+}

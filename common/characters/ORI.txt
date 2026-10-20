@@ -33,6 +33,19 @@ characters = {
 		}
 	}
 
+	# Kulkien (he/him): nacjonalizm podlaski, przejmuje władzę po remisie w wyborach (ORI_kul.3), bez portretu
+	ORI_kulkien = {
+		name = ORI_kulkien
+		country_leader = {
+			ideology = despotism
+			traits = {
+				podlasie_firebrand
+				caretaker_for_life
+			}
+			expire = "2150.1.1"
+		}
+	}
+
 	# Rypin
 	RYP_astra = {
 		name = RYP_astra

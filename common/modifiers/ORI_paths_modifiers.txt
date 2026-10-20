@@ -1,0 +1,11 @@
+# wygenerowane przez gen_ori.py (generatory), nie edytuj ręcznie
+# dryf BoP Kulkiena (add_power_balance_modifier)
+ORI_kul_opposition_plots = {
+	power_balance_daily = -0.0015
+}
+ORI_kul_opposition_divided = {
+	power_balance_daily = 0.0006
+}
+ORI_kul_opposition_weakened = {
+	power_balance_daily = -0.0006
+}

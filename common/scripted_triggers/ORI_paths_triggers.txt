@@ -1,0 +1,39 @@
+# wygenerowane przez gen_ori.py (generatory), nie edytuj ręcznie
+# kto rządzi Oritopią (flagi z ORI_apply_election_result / ORI_kul_take_power)
+ORI_ori_in_charge = {
+	custom_trigger_tooltip = {
+		tooltip = ORI_ori_in_charge_tt
+		NOT = { has_country_flag = ORI_gov_haj }
+		NOT = { has_country_flag = ORI_gov_kul }
+	}
+}
+ORI_komi_in_charge = {
+	custom_trigger_tooltip = {
+		tooltip = ORI_komi_in_charge_tt
+		has_country_flag = ORI_gov_haj
+	}
+}
+ORI_kul_in_charge = {
+	custom_trigger_tooltip = {
+		tooltip = ORI_kul_in_charge_tt
+		has_country_flag = ORI_gov_kul
+	}
+}
+ORI_not_kul = {
+	custom_trigger_tooltip = {
+		tooltip = ORI_not_kul_tt
+		NOT = { has_country_flag = ORI_gov_kul }
+	}
+}
+# różowe drzewko (wojna z DEJ): po finale ścieżki dowolnego lidera albo w wojnie
+ORI_pink_unlocked = {
+	custom_trigger_tooltip = {
+		tooltip = ORI_pink_unlocked_tt
+		OR = {
+			has_completed_focus = ORI_focus_51
+			has_completed_focus = ORI_komi_doctrine
+			has_completed_focus = ORI_kul_alone
+			has_war_with = DEJ
+		}
+	}
+}

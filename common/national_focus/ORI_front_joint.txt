@@ -8,7 +8,7 @@ joint_focus = {
 	# allow_branch = { has_global_flag = ORI_front_tree_unlocked } # drzewko ma być zawsze widoczne
 	x = 0
 	y = 0
-	offset = { x = 37 y = 0 trigger = { has_focus_tree = oritopia_focus } }
+	offset = { x = 59 y = 0 trigger = { has_focus_tree = oritopia_focus } } # było 37, rework ORI 2026-10-20 (Komi x 37-53)
 	offset = { x = 24 y = 0 trigger = { has_focus_tree = RYP_focus_tree } } # było 10, własne fokusy przesunięte na x 10-15
 	offset = { x = 24 y = 0 trigger = { has_focus_tree = SUW_focus_tree } } # było 10, własne fokusy przesunięte na x 10-15
 	offset = { x = 24 y = 0 trigger = { has_focus_tree = WSC_cw_focus_tree } }

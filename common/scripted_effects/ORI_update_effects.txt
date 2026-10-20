@@ -141,6 +141,14 @@ ORI_apply_election_tie = {
 		set_country_flag = ORI_gov_ori
 	}
 	country_event = { id = ORI_elections.5 hours = 6 }
+	# nikt nie wygrał: na scenę wchodzi Kulkien (gen_ori.py, ORI_kul.1-3)
+	if = {
+		limit = {
+			NOT = { has_country_flag = ORI_gov_kul }
+			NOT = { has_country_flag = ORI_kul_fallen }
+		}
+		country_event = { id = ORI_kul.1 days = 10 }
+	}
 }
 
 # stara wersja wyniku

@@ -1,0 +1,436 @@
+# wygenerowane przez gen_ori.py (generatory), nie edytuj ręcznie
+add_namespace = ORI_kul
+add_namespace = ORI_komi
+add_namespace = ORI_ori
+
+country_event = {
+	id = ORI_ori.1
+	title = ORI_ori.1.t
+	desc = ORI_ori.1.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = ORI_ori.1.a
+		add_ideas = ORI_ori_medicinal
+		add_to_variable = { ORI_mood = 15 }
+		custom_effect_tooltip = ORI_mood_palm_tt
+		ORI_update_mood = yes
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = ORI_ori.1.b
+		add_political_power = 75
+		add_to_variable = { ORI_mood = -15 }
+		custom_effect_tooltip = ORI_mood_serious_tt
+		ORI_update_mood = yes
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+country_event = {
+	id = ORI_kul.1
+	title = ORI_kul.1.t
+	desc = ORI_kul.1.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	immediate = {
+		set_country_flag = ORI_kul_revealed
+		set_country_flag = ORI_kul_window
+		mark_focus_tree_layout_dirty = yes
+		country_event = { id = ORI_kul.2 days = 45 }
+		country_event = { id = ORI_kul.3 days = 100 }
+	}
+	option = {
+		name = ORI_kul.1.a
+		add_to_variable = { ORI_kul_momentum = 1 }
+		custom_effect_tooltip = ORI_kul_momentum_up_tt
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = ORI_kul.1.b
+		add_political_power = 10
+		ai_chance = {
+			base = 90
+		}
+	}
+}
+
+country_event = {
+	id = ORI_kul.2
+	title = ORI_kul.2.t
+	desc = ORI_kul.2.d
+	picture = GFX_report_event_generic_rally2
+	is_triggered_only = yes
+	option = {
+		name = ORI_kul.2.a
+		add_to_variable = { ORI_kul_momentum = 1 }
+		custom_effect_tooltip = ORI_kul_momentum_up_tt
+		add_stability = -0.02
+		ai_chance = {
+			base = 20
+		}
+	}
+	option = {
+		name = ORI_kul.2.b
+		add_to_variable = { ORI_kul_momentum = -1 }
+		custom_effect_tooltip = ORI_kul_momentum_down_tt
+		add_stability = -0.03
+		add_war_support = 0.02
+		ai_chance = {
+			base = 80
+		}
+	}
+}
+
+country_event = {
+	id = ORI_kul.3
+	title = ORI_kul.3.t
+	desc = ORI_kul.3.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	immediate = {
+		clr_country_flag = ORI_kul_window
+	}
+	option = {
+		name = ORI_kul.3.a
+		trigger = { check_variable = { ORI_kul_momentum > 1 } }
+		custom_effect_tooltip = ORI_kul_take_power_tt
+		ORI_kul_take_power = yes
+		ai_chance = {
+			base = 0
+		}
+	}
+	option = {
+		name = ORI_kul.3.b
+		clr_country_flag = ORI_kul_window
+		add_stability = 0.02
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+news_event = {
+	id = ORI_kul.4
+	title = ORI_kul.4.t
+	desc = ORI_kul.4.d
+	picture = GFX_news_event_dv_ori_elections_6
+	is_triggered_only = yes
+	option = {
+		name = ORI_kul.4.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = ORI_kul.5
+	title = ORI_kul.5.t
+	desc = ORI_kul.5.d
+	picture = GFX_report_event_gre_cabinet_meeting
+	is_triggered_only = yes
+	trigger = {
+		is_in_faction = yes
+	}
+	option = {
+		name = ORI_kul.5.a
+		if = {
+			limit = { is_faction_leader = yes }
+			dismantle_faction = yes
+		}
+		else = {
+			leave_faction = yes
+		}
+		add_power_balance_value = { id = ORI_kul_balance value = 0.15 tooltip_side = ORI_kul_podlasie_side }
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = ORI_kul.5.b
+		add_power_balance_value = { id = ORI_kul_balance value = -0.1 tooltip_side = ORI_kul_opposition_side }
+		if = {
+			limit = { country_exists = SUW }
+			SUW = { add_opinion_modifier = { target = ORI modifier = small_decrease } }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+country_event = {
+	id = ORI_kul.6
+	title = ORI_kul.6.t
+	desc = ORI_kul.6.d
+	picture = GFX_report_event_gathering_protest
+	is_triggered_only = yes
+	option = {
+		name = ORI_kul.6.a
+		add_political_power = 25
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = ORI_kul.6.b
+		add_power_balance_value = { id = ORI_kul_balance value = 0.05 tooltip_side = ORI_kul_podlasie_side }
+		add_stability = -0.03
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+country_event = {
+	id = ORI_kul.7
+	title = ORI_kul.7.t
+	desc = ORI_kul.7.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	option = {
+		name = ORI_kul.7.a
+		add_war_support = 0.05
+		add_opinion_modifier = { target = ORI modifier = large_decrease }
+		ai_chance = {
+			base = 80
+		}
+	}
+	option = {
+		name = ORI_kul.7.b
+		add_political_power = 50
+		add_stability = 0.02
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+country_event = {
+	id = ORI_kul.20
+	title = ORI_kul.20.t
+	desc = ORI_kul.20.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+	option = {
+		name = ORI_kul.20.a
+		custom_effect_tooltip = ORI_kul_fall_tt
+		ORI_kul_leave_power = yes
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+country_event = {
+	id = ORI_kul.21
+	title = ORI_kul.21.t
+	desc = ORI_kul.21.d
+	picture = GFX_report_event_gathering_protest
+	is_triggered_only = yes
+	option = {
+		name = ORI_kul.21.a
+		add_political_power = 25
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+country_event = {
+	id = ORI_kul.30
+	title = ORI_kul.30.t
+	desc = ORI_kul.30.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = ORI_kul.30.a
+		add_stability = 0.10
+		ORI_kul_leave_power = yes
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+country_event = {
+	id = ORI_kul.31
+	title = ORI_kul.31.t
+	desc = ORI_kul.31.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = ORI_kul.31.a
+		remove_all_power_balance_modifiers = { id = ORI_kul_balance }
+		add_ideas = ORI_kul_forever_idea
+		set_cosmetic_tag = ORI_KUL
+		add_power_balance_value = { id = ORI_kul_balance value = 0.3 tooltip_side = ORI_kul_podlasie_side }
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+country_event = {
+	id = ORI_komi.1
+	title = ORI_komi.1.t
+	desc = ORI_komi.1.d
+	picture = GFX_report_event_generic_dancing
+	is_triggered_only = yes
+	option = {
+		name = ORI_komi.1.a
+		add_stability = 0.02
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = ORI_komi.1.b
+		add_political_power = 40
+		add_war_support = 0.02
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+country_event = {
+	id = ORI_komi.2
+	title = ORI_komi.2.t
+	desc = ORI_komi.2.d
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+	option = {
+		name = ORI_komi.2.a
+		if = {
+			limit = { country_exists = SUW }
+			SUW = {
+				add_political_power = 25
+				add_opinion_modifier = { target = ORI modifier = small_increase }
+			}
+		}
+		if = {
+			limit = { country_exists = RYP }
+			RYP = {
+				add_political_power = 25
+				add_opinion_modifier = { target = ORI modifier = small_increase }
+			}
+		}
+		add_stability = 0.02
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+country_event = {
+	id = ORI_komi.3
+	title = ORI_komi.3.t
+	desc = ORI_komi.3.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	option = {
+		name = ORI_komi.3.a
+		add_war_support = 0.03
+		DEJ = { add_war_support = -0.05 }
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+country_event = {
+	id = ORI_komi.4
+	title = ORI_komi.4.t
+	desc = ORI_komi.4.d
+	picture = GFX_report_event_hungary_parliament
+	is_triggered_only = yes
+	option = {
+		name = ORI_komi.4.a
+		if = {
+			limit = { country_exists = HUN }
+			HUN = { add_opinion_modifier = { target = ORI modifier = large_increase } }
+			add_opinion_modifier = { target = HUN modifier = large_increase }
+		}
+		add_stability = 0.03
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = ORI_komi.4.b
+		add_political_power = 75
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+country_event = {
+	id = ORI_komi.6
+	title = ORI_komi.6.t
+	desc = ORI_komi.6.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	option = {
+		name = ORI_komi.6.a
+		add_war_support = 0.03
+		add_political_power = 25
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+country_event = {
+	id = ORI_komi.10
+	title = ORI_komi.10.t
+	desc = ORI_komi.10.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = ORI_komi.10.a
+		add_timed_idea = { idea = ORI_komi_viral days = 60 }
+		add_political_power = 30
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+country_event = {
+	id = ORI_komi.11
+	title = ORI_komi.11.t
+	desc = ORI_komi.11.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	option = {
+		name = ORI_komi.11.a
+		add_timed_idea = { idea = ORI_komi_ratioed days = 30 }
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+country_event = {
+	id = ORI_komi.12
+	title = ORI_komi.12.t
+	desc = ORI_komi.12.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	option = {
+		name = ORI_komi.12.a
+		add_political_power = 15
+		ai_chance = {
+			base = 100
+		}
+	}
+}

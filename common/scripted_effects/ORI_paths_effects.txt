@@ -1,0 +1,58 @@
+# wygenerowane przez gen_ori.py (generatory), nie edytuj ręcznie
+# Kulkien przejmuje władzę (ORI_kul.3)
+ORI_kul_take_power = {
+	clr_country_flag = ORI_kul_window
+	clr_country_flag = ORI_gov_ori
+	clr_country_flag = ORI_gov_haj
+	clr_country_flag = ORI_campaign_active
+	set_country_flag = ORI_gov_kul
+	set_country_flag = ORI_elections_suspended
+	remove_ideas = ORI_strong_mandate
+	remove_ideas = ORI_razor_thin_mandate
+	remove_ideas = ORI_disputed_result
+	set_politics = { ruling_party = neutrality elections_allowed = no }
+	add_popularity = { ideology = neutrality popularity = 0.2 }
+	if = {
+		limit = { NOT = { has_country_flag = ORI_kul_recruited } }
+		set_country_flag = ORI_kul_recruited
+		recruit_character = ORI_kulkien
+	}
+	promote_character = ORI_kulkien
+	# zamiast Białostockiej walki: Duch Podlasia kontra opozycja
+	remove_power_balance = { id = ORI_political_balance }
+	set_power_balance = {
+		id = ORI_kul_balance
+		left_side = ORI_kul_opposition_side
+		right_side = ORI_kul_podlasie_side
+		set_value = -0.2
+	}
+	add_power_balance_modifier = { id = ORI_kul_balance modifier = ORI_kul_opposition_plots }
+	add_ideas = ORI_kul_caretaker_regime
+	mark_focus_tree_layout_dirty = yes
+	every_country = { news_event = { id = ORI_kul.4 hours = 12 } }
+	country_event = { id = ORI_kul.5 days = 3 }
+	country_event = { id = ORI_kul.6 days = 20 }
+}
+
+# Kulkien odchodzi (obalony w ORI_kul.20 albo sam oddaje władzę w ORI_kul.30), Ori p.o. do wyborów
+ORI_kul_leave_power = {
+	clr_country_flag = ORI_gov_kul
+	set_country_flag = ORI_gov_ori
+	set_country_flag = ORI_kul_fallen
+	clr_country_flag = ORI_elections_suspended
+	remove_ideas = ORI_kul_caretaker_regime
+	remove_ideas = ORI_kul_unity_regime
+	remove_all_power_balance_modifiers = { id = ORI_kul_balance }
+	remove_power_balance = { id = ORI_kul_balance }
+	set_power_balance = {
+		id = ORI_political_balance
+		left_side = ORI_bop_left_side
+		right_side = ORI_bop_right_side
+		set_value = 0
+	}
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	promote_character = ORI_orizianka
+	drop_cosmetic_tag = yes
+	mark_focus_tree_layout_dirty = yes
+	country_event = { id = ORI_campaign.1 days = 14 }
+}

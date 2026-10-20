@@ -1,0 +1,330 @@
+# wygenerowane przez gen_ori.py (generatory), nie edytuj ręcznie
+ideas = {
+	country = {
+		ORI_red_tram_promise_idea = {
+			picture = generic_train_tracks
+			allowed_civil_war = { always = yes }
+			modifier = {
+				production_speed_infrastructure_factor = 0.10
+				stability_factor = 0.02
+			}
+		}
+
+		ORI_red_civil_defence_idea = {
+			picture = generic_fortify_the_borders
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_core_defence_factor = 0.05
+				war_support_factor = 0.03
+			}
+		}
+
+		ORI_red_pks = {
+			picture = generic_motorized_equipment_manufacturer_1
+			allowed_civil_war = { always = yes }
+			modifier = {
+				supply_consumption_factor = -0.05
+				army_speed_factor = 0.03
+			}
+		}
+
+		ORI_red_stands = {
+			picture = generic_supply_lines
+			allowed_civil_war = { always = yes }
+			modifier = {
+				industrial_capacity_factory = 0.05
+				production_factory_max_efficiency_factor = 0.05
+				stability_factor = 0.05
+				war_support_factor = 0.05
+			}
+		}
+
+		ORI_ori_welfare_1 = {
+			picture = FIN_socialist_welfare
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.04
+				consumer_goods_factor = 0.02
+			}
+		}
+
+		ORI_ori_welfare_2 = {
+			picture = FIN_socialist_welfare
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.06
+				consumer_goods_factor = 0.02
+				recruitable_population_factor = 0.03
+			}
+		}
+
+		ORI_ori_welfare_3 = {
+			picture = ARG_social_welfare_fund_ns
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.08
+				war_support_factor = 0.05
+				consumer_goods_factor = 0.02
+				recruitable_population_factor = 0.05
+				drift_defence_factor = 0.20
+			}
+		}
+
+		ORI_ori_free_east_idea = {
+			picture = FRA_national_resistance_council
+			allowed_civil_war = { always = yes }
+			modifier = {
+				war_support_factor = 0.10
+				army_core_defence_factor = 0.10
+				stability_factor = 0.05
+			}
+		}
+
+		ORI_ori_free_east_ally = {
+			picture = FRA_national_resistance_council
+			allowed_civil_war = { always = yes }
+			modifier = {
+				war_support_factor = 0.05
+				stability_factor = 0.05
+			}
+		}
+
+		ORI_ori_medicinal = {
+			picture = LIT_invested_in_farms
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.03
+				research_speed_factor = 0.02
+				consumer_goods_factor = -0.02
+			}
+		}
+
+		ORI_kamurocho_friends_idea = {
+			picture = generic_spy_intel
+			allowed_civil_war = { always = yes }
+			modifier = {
+				intel_network_gain_factor = 0.15
+				army_attack_factor = 0.02
+			}
+		}
+
+		ORI_menacing_idea = {
+			picture = generic_research_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				war_support_factor = 0.05
+				army_org_factor = 0.03
+			}
+		}
+
+		ORI_hl_komi_shelters = {
+			picture = generic_train_tracks
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.03
+				consumer_goods_factor = 0.01
+			}
+		}
+
+		ORI_hl_kul_kitchens_idea = {
+			picture = citizen_militia_1
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.03
+				recruitable_population_factor = 0.02
+			}
+		}
+
+		ORI_fd_razem_idea = {
+			picture = FIN_social_democratic_womens_union
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.05
+				political_power_factor = 0.05
+				consumer_goods_factor = 0.01
+			}
+		}
+
+		ORI_fd_pps_idea = {
+			picture = ARG_state_unions
+			allowed_civil_war = { always = yes }
+			modifier = {
+				war_support_factor = 0.05
+				training_time_army_factor = -0.05
+			}
+		}
+
+		ORI_fd_palikot_idea = {
+			picture = POL_sanation_left_opposition_1
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.03
+				research_speed_factor = 0.02
+				political_power_factor = -0.03
+			}
+		}
+
+		ORI_mil_biebrza_idea = {
+			picture = generic_fortify_the_borders
+			allowed_civil_war = { always = yes }
+			modifier = {
+				dig_in_speed_factor = 0.25
+				max_dig_in = 2
+				army_defence_factor = 0.05
+			}
+		}
+
+		ORI_mil_puszcza_rangers_idea = {
+			picture = BALTIC_forest_brothers
+			allowed_civil_war = { always = yes }
+			modifier = {
+				special_forces_cap = 0.02
+				army_attack_factor = 0.03
+			}
+		}
+
+		ORI_mil_territorials_idea = {
+			picture = citizen_militia_2
+			allowed_civil_war = { always = yes }
+			modifier = {
+				recruitable_population_factor = 0.05
+				training_time_army_factor = -0.10
+			}
+		}
+
+		ORI_komi_soyuz_idea = {
+			picture = generic_research_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.03
+				war_support_factor = 0.02
+			}
+		}
+
+		ORI_komi_timetable_state_idea = {
+			picture = SOV_soviet_railways
+			allowed_civil_war = { always = yes }
+			modifier = {
+				production_speed_railway_factor = 0.25
+				production_speed_infrastructure_factor = 0.15
+				supply_consumption_factor = -0.05
+				army_speed_factor = 0.05
+			}
+		}
+
+		ORI_komi_night_city_idea = {
+			picture = PRC_publicity_department_of_central_committee
+			allowed_civil_war = { always = yes }
+			modifier = {
+				research_speed_factor = 0.05
+				stability_factor = 0.03
+				consumer_goods_factor = -0.03
+			}
+		}
+
+		ORI_komi_doctrine_idea = {
+			picture = generic_railroads
+			allowed_civil_war = { always = yes }
+			modifier = {
+				production_speed_infrastructure_factor = 0.15
+				stability_factor = 0.05
+				war_support_factor = 0.05
+				political_power_factor = 0.10
+			}
+		}
+
+		ORI_komi_viral = {
+			picture = generic_radio_concern
+			allowed_civil_war = { always = yes }
+			modifier = {
+				war_support_factor = 0.05
+				political_power_factor = 0.05
+			}
+		}
+
+		ORI_komi_ratioed = {
+			picture = ARG_anti_american_propaganda
+			allowed_civil_war = { always = yes }
+			modifier = {
+				political_power_factor = -0.10
+			}
+		}
+
+		ORI_kul_caretaker_regime = {
+			picture = POL_sanation_right_opposition_1
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = -0.10
+				political_power_factor = -0.05
+				war_support_factor = 0.05
+			}
+		}
+
+		ORI_kul_unity_regime = {
+			picture = POL_sanation_right_opposition_2
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = -0.03
+				war_support_factor = 0.05
+			}
+		}
+
+		ORI_kul_identity_1 = {
+			picture = ARG_growing_nationalism_modifier
+			allowed_civil_war = { always = yes }
+			modifier = {
+				war_support_factor = 0.03
+				stability_factor = 0.02
+			}
+		}
+
+		ORI_kul_identity_2 = {
+			picture = ARG_growing_nationalism_modifier
+			allowed_civil_war = { always = yes }
+			modifier = {
+				war_support_factor = 0.06
+				stability_factor = 0.04
+				recruitable_population_factor = 0.03
+			}
+		}
+
+		ORI_kul_identity_3 = {
+			picture = ARG_argentine_nationalism
+			allowed_civil_war = { always = yes }
+			modifier = {
+				war_support_factor = 0.08
+				stability_factor = 0.06
+				recruitable_population_factor = 0.05
+				army_core_defence_factor = 0.05
+			}
+		}
+
+		ORI_kul_forest_brothers_idea = {
+			picture = BALTIC_forest_brothers
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_defence_factor = 0.05
+				special_forces_cap = 0.02
+			}
+		}
+
+		ORI_kul_alone_idea = {
+			picture = generic_fortify_the_borders
+			allowed_civil_war = { always = yes }
+			modifier = {
+				war_support_factor = 0.10
+				army_core_defence_factor = 0.10
+				recruitable_population_factor = 0.05
+			}
+		}
+
+		ORI_kul_forever_idea = {
+			picture = ARG_argentine_nationalism
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.10
+				political_power_factor = 0.10
+			}
+		}
+	}
+}

@@ -16,7 +16,7 @@ focus_tree = {
 	focus = {
 		id = ORI_focus_1
 		icon = GFX_focus_AST_rural_concessions
-		x = 12
+		x = 9
 		y = 1
 		cost = 0
 		available = {
@@ -66,9 +66,10 @@ focus_tree = {
 	focus = {
 		id = ORI_focus_2
 		icon = GFX_focus_INS_peg_indies_guilder_to_us_dollar
-		x = 11
+		x = 8
 		y = 2
 		cost = 7
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		prerequisite = { focus = ORI_focus_1 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -96,12 +97,13 @@ focus_tree = {
 	focus = {
 		id = ORI_focus_3
 		icon = GFX_focus_INS_peg_indies_guilder_to_dutch_guilder
-		x = 11
+		x = 8
 		y = 3
 		cost = 7
 		prerequisite = { focus = ORI_focus_2 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
+			ORI_ori_in_charge = yes # tylko Ori (rework 2026-10-20)
 			has_army_size = {
 				size > 10
 				type = infantry
@@ -137,12 +139,13 @@ focus_tree = {
 	focus = {
 		id = ORI_focus_4
 		icon = GFX_focus_ITA_devaluate_the_lire
-		x = 11
+		x = 8
 		y = 4
 		cost = 7
 		prerequisite = { focus = ORI_focus_3 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
+			ORI_ori_in_charge = yes # tylko Ori (rework 2026-10-20)
 			has_army_size = {
 				size > 15
 				type = infantry
@@ -169,12 +172,13 @@ focus_tree = {
 	focus = {
 		id = ORI_focus_soj
 		icon = GFX_focus_SIA_the_purge
-		x = 11
+		x = 8
 		y = 5
 		cost = 5
 		prerequisite = { focus = ORI_focus_4 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
+			ORI_ori_in_charge = yes # tylko Ori (rework 2026-10-20)
 			custom_trigger_tooltip = {
 				tooltip = bls_iflu_ORI_SOJ_25
 				check_variable = {
@@ -310,9 +314,7 @@ focus_tree = {
 		y = 1
 		cost = 5
 		mutually_exclusive = { focus = ORI_focus_7 }
-		available = {
-			has_country_flag = choosed_haj
-		}
+		#available = { has_country_flag = choosed_haj } # wyłączone: czerwone drzewko jest dla każdego, płaci się przesunięciem BoP
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			set_rule = { can_send_volunteers = yes }
@@ -362,9 +364,7 @@ focus_tree = {
 		x = 27
 		y = 1
 		cost = 5
-		available = {
-			has_country_flag = choosed_ori
-		}
+		#available = { has_country_flag = choosed_ori } # wyłączone: czerwone drzewko jest dla każdego, płaci się przesunięciem BoP
 		mutually_exclusive = { focus = ORI_focus_6 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -1046,9 +1046,10 @@ focus_tree = {
 	focus = {
 		id = ORI_focus_26
 		icon = GFX_focus_PER_embrace_opulence
-		x = 13
+		x = 10
 		y = 2
 		cost = 4
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		prerequisite = { focus = ORI_focus_1 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -1073,9 +1074,10 @@ focus_tree = {
 	focus = {
 		id = ORI_focus_27
 		icon = GFX_focus_PRC_equipment_from_copper_coins
-		x = 13
+		x = 10
 		y = 3
 		cost = 7
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		prerequisite = { focus = ORI_focus_26 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -1117,9 +1119,10 @@ focus_tree = {
 	focus = {
 		id = ORI_focus_28
 		icon = GFX_focus_SOV_organize_wreckers
-		x = 13
+		x = 10
 		y = 4
 		cost = 7
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		prerequisite = { focus = ORI_focus_27 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -1167,9 +1170,10 @@ focus_tree = {
 	focus = {
 		id = ORI_focus_29
 		icon = GFX_focus_generic_army_doctrines_2
-		x = 13
+		x = 10
 		y = 6
 		cost = 7
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		prerequisite = { focus = ORI_focus_28 }
 		prerequisite = { focus = ORI_focus_soj }
 		prerequisite = { focus = ORI_focus_32 }
@@ -1228,9 +1232,10 @@ focus_tree = {
 	focus = {
 		id = ORI_focus_30
 		icon = GFX_focus_PRC_petition_for_freedom
-		x = 15
+		x = 12
 		y = 3
 		cost = 5
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		prerequisite = { focus = ORI_focus_1 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -1256,9 +1261,10 @@ focus_tree = {
 	focus = {
 		id = ORI_focus_31
 		icon = GFX_focus_PRC_bolshevik_urbanization_completed
-		x = 15
+		x = 12
 		y = 4
 		cost = 7
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		prerequisite = { focus = ORI_focus_30 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -1342,9 +1348,10 @@ focus_tree = {
 	focus = {
 		id = ORI_focus_32
 		icon = GFX_focus_PRC_anti_air_effort
-		x = 15
+		x = 12
 		y = 5
 		cost = 7
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		prerequisite = { focus = ORI_focus_31 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -1405,10 +1412,11 @@ focus_tree = {
 	focus = {
 		id = ORI_focus_33
 		icon = GFX_focus_PRC_urbanization
-		x = 20
+		x = 18
 		y = 5
 		cost = 3
 		available = {
+			ORI_ori_in_charge = yes # tylko Ori (rework 2026-10-20)
 			has_country_flag = ORI_elections_done # było win_ori (gałąź dla każdego wyniku wyborów)
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1449,9 +1457,10 @@ focus_tree = {
 		id = ORI_focus_34
 		icon = GFX_focus_generic_energy
 		prerequisite = { focus = ORI_focus_33 }
-		x = 19
+		x = 17
 		y = 6
 		cost = 3
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
@@ -1491,9 +1500,10 @@ focus_tree = {
 		id = ORI_focus_35
 		icon = GFX_focus_PER_increase_oil_sales
 		prerequisite = { focus = ORI_focus_33 }
-		x = 21
+		x = 19
 		y = 6
 		cost = 3
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
@@ -1542,9 +1552,10 @@ focus_tree = {
 		id = ORI_focus_36
 		icon = GFX_focus_generic_economic_recovery
 		prerequisite = { focus = ORI_focus_35 }
-		x = 22
+		x = 20
 		y = 7
 		cost = 3
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
@@ -1566,9 +1577,10 @@ focus_tree = {
 		id = ORI_focus_37
 		icon = GFX_focus_generic_military_industry
 		prerequisite = { focus = ORI_focus_34 }
-		x = 18
+		x = 16
 		y = 7
 		cost = 3
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
@@ -1606,9 +1618,10 @@ focus_tree = {
 		icon = GFX_focus_generic_improve_the_administration_2
 		prerequisite = { focus = ORI_focus_34 }
 		prerequisite = { focus = ORI_focus_35 }
-		x = 20
+		x = 18
 		y = 7
 		cost = 3
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
@@ -1635,9 +1648,10 @@ focus_tree = {
 		prerequisite = { focus = ORI_focus_37 }
 		prerequisite = { focus = ORI_focus_38 }
 		prerequisite = { focus = ORI_focus_36 }
-		x = 20
+		x = 18
 		y = 8
 		cost = 7
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
@@ -1661,9 +1675,10 @@ focus_tree = {
 	focus = {
 		id = ORI_focus_40
 		icon = GFX_focus_AST_abolition_of_private_property
-		x = 20
+		x = 18
 		y = 1
 		cost = 3
+		allow_branch = { ORI_ori_in_charge = yes } # wersja Ori, Komi i Kulkien mają swoje (gen_ori.py)
 		available = {
 			has_country_flag = ORI_elections_done # było win_ori (gałąź dla każdego wyniku wyborów)
 		}
@@ -1681,7 +1696,7 @@ focus_tree = {
 		id = ORI_focus_41
 		icon = GFX_focus_BEL_the_grand_place
 		prerequisite = { focus = ORI_focus_40 }
-		x = 19
+		x = 17
 		y = 2
 		cost = 3
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1705,7 +1720,7 @@ focus_tree = {
 		prerequisite = { focus = ORI_focus_40 }
 		prerequisite = { focus = ORI_focus_41 }
 		prerequisite = { focus = ORI_focus_43 }
-		x = 20
+		x = 18
 		y = 3
 		cost = 7
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1729,7 +1744,7 @@ focus_tree = {
 		id = ORI_focus_43
 		icon = GFX_focus_ARG_women_in_industry
 		prerequisite = { focus = ORI_focus_40 }
-		x = 21
+		x = 19
 		y = 2
 		cost = 3
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1757,9 +1772,10 @@ focus_tree = {
 		mutually_exclusive = { focus = ORI_focus_45 }
 		prerequisite = { focus = ORI_focus_29 }
 		available = {
+			ORI_ori_in_charge = yes # tylko Ori (rework 2026-10-20)
 			has_country_flag = for_dem
 		}
-		x = 12
+		x = 9
 		y = 7
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1784,9 +1800,10 @@ focus_tree = {
 		mutually_exclusive = { focus = ORI_focus_44 }
 		prerequisite = { focus = ORI_focus_29 }
 		available = {
+			ORI_ori_in_charge = yes # tylko Ori (rework 2026-10-20)
 			has_country_flag = for_com
 		}
-		x = 14
+		x = 11
 		y = 7
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1813,9 +1830,10 @@ focus_tree = {
 		id = ORI_focus_46
 		icon = GFX_focus_generic_military_dictatorship
 		prerequisite = { focus = ORI_focus_29 }
-		x = 13
+		x = 10
 		y = 8
 		cost = 3
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
@@ -1833,9 +1851,10 @@ focus_tree = {
 		id = ORI_focus_47
 		icon = GFX_focus_generic_social_democracy
 		prerequisite = { focus = ORI_focus_45 }
-		x = 15
+		x = 12
 		y = 8
 		cost = 7
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
@@ -1863,9 +1882,10 @@ focus_tree = {
 		id = ORI_focus_48
 		icon = GFX_SOV_the_trade_union_as_labor_organizer_ccp_2d_sov_compatibility
 		prerequisite = { focus = ORI_focus_49 }
-		x = 12
+		x = 9
 		y = 9
 		cost = 5
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
@@ -1887,9 +1907,10 @@ focus_tree = {
 		id = ORI_focus_49
 		icon = GFX_focus_generic_the_council_of_europe
 		prerequisite = { focus = ORI_focus_44 }
-		x = 11
+		x = 8
 		y = 8
 		cost = 5
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
@@ -1912,9 +1933,10 @@ focus_tree = {
 		id = ORI_focus_50
 		icon = GFX_focus_generic_spur_communist_revolutions
 		prerequisite = { focus = ORI_focus_47 }
-		x = 14
+		x = 11
 		y = 9
 		cost = 5
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
@@ -1940,9 +1962,10 @@ focus_tree = {
 		icon = GFX_focus_ARG_defense_and_democracy
 		prerequisite = { focus = ORI_focus_48 focus = ORI_focus_50 }
 		prerequisite = { focus = ORI_focus_46 }
-		x = 13
+		x = 10
 		y = 10
 		cost = 10
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
@@ -1964,11 +1987,11 @@ focus_tree = {
 		id = ORI_focus_52
 		icon = GFX_focus_generic_anti_fascist_diplomacy
 		available = {
-			has_completed_focus = ORI_focus_51
+			ORI_pink_unlocked = yes # było has_completed_focus = ORI_focus_51 (tylko Ori)
 		}
 		mutually_exclusive = { focus = ORI_focus_53 }
-		x = 18
-		y = 10
+		x = 25
+		y = 11
 		cost = 3
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -1997,11 +2020,11 @@ focus_tree = {
 		id = ORI_focus_53
 		icon = GFX_focus_generic_anti_tank_guns
 		available = {
-			has_completed_focus = ORI_focus_51
+			ORI_pink_unlocked = yes # było has_completed_focus = ORI_focus_51 (tylko Ori)
 		}
 		mutually_exclusive = { focus = ORI_focus_52 }
-		x = 22
-		y = 10
+		x = 29
+		y = 11
 		cost = 3
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -2035,8 +2058,8 @@ focus_tree = {
 		id = ORI_focus_54
 		icon = GFX_focus_attack_italy
 		prerequisite = { focus = ORI_focus_53 }
-		x = 23
-		y = 11
+		x = 30
+		y = 12
 		cost = 10
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -2060,8 +2083,8 @@ focus_tree = {
 		id = ORI_focus_55
 		icon = GFX_focus_SWE_hedgehog_defense
 		prerequisite = { focus = ORI_focus_53 }
-		x = 21
-		y = 11
+		x = 28
+		y = 12
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -2102,8 +2125,8 @@ focus_tree = {
 		id = ORI_focus_56
 		icon = GFX_focus_SWE_refuge_for_revolutionaries
 		prerequisite = { focus = ORI_focus_52 }
-		x = 17
-		y = 11
+		x = 24
+		y = 12
 		cost = 7
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -2126,8 +2149,8 @@ focus_tree = {
 		id = ORI_focus_57
 		icon = GFX_focus_SWE_let_fly_all_guns
 		prerequisite = { focus = ORI_focus_52 }
-		x = 19
-		y = 11
+		x = 26
+		y = 12
 		cost = 10
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -2150,8 +2173,8 @@ focus_tree = {
 		icon = GFX_SOV_return_democracy_to_the_party_ccp_2d_sov_compatibility
 		prerequisite = { focus = ORI_focus_57 focus =  ORI_focus_55 }
 		prerequisite = { focus = ORI_focus_56 focus =  ORI_focus_54 }
-		x = 20
-		y = 12
+		x = 27
+		y = 13
 		cost = 10
 		available = {
 			has_war_with = DEJ
@@ -2178,8 +2201,8 @@ focus_tree = {
 		id = ORI_counter_operation_lipowa
 		icon = GFX_goal_generic_occupy_states_ongoing_war
 		prerequisite = { focus = ORI_focus_58 }
-		x = 18
-		y = 13
+		x = 25
+		y = 14
 		cost = 5
 		available = {
 			country_exists = DEJ
@@ -2202,8 +2225,8 @@ focus_tree = {
 		id = ORI_counter_every_bus
 		icon = GFX_goal_generic_army_motorized
 		prerequisite = { focus = ORI_focus_58 }
-		x = 20
-		y = 13
+		x = 27
+		y = 14
 		cost = 5
 		available = {
 			country_exists = DEJ
@@ -2227,8 +2250,8 @@ focus_tree = {
 		id = ORI_counter_road_to_olecko
 		icon = GFX_goal_generic_attack_allies
 		prerequisite = { focus = ORI_focus_58 }
-		x = 22
-		y = 13
+		x = 29
+		y = 14
 		cost = 5
 		available = {
 			country_exists = DEJ
@@ -2315,55 +2338,58 @@ focus_tree = {
 	#		}
 	#	}
 
-	focus = {
-		id = ORI_focus_uni1
-		icon = GFX_focus_chi_army_reform
-		x = 28
-		y = 10
-		cost = 3
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			army_experience = 50
-		}
+	# wyłączone: testowe drzewko uni, zastąpione przez ogólne ORI_mil_* (gen_ori.py, 2026-10-20)
+#	focus = {
+#		id = ORI_focus_uni1
+#		icon = GFX_focus_chi_army_reform
+#		x = 28
+#		y = 10
+#		cost = 3
+#		search_filters = { FOCUS_FILTER_POLITICAL }
+#		completion_reward = {
+#			army_experience = 50
+#		}
+#
+#		ai_will_do = {
+#			base = 1
+#		}
+#	}
 
-		ai_will_do = {
-			base = 1
-		}
-	}
+	# wyłączone: testowe drzewko uni, zastąpione przez ogólne ORI_mil_* (gen_ori.py, 2026-10-20)
+#	focus = {
+#		id = ORI_focus_uni2
+#		icon = GFX_goal_generic_army_artillery
+#		x = 29
+#		y = 11
+#		cost = 7
+#		prerequisite = { focus = ORI_focus_uni1 }
+#		search_filters = { FOCUS_FILTER_POLITICAL }
+#		completion_reward = {
+#			army_experience = 50
+#		}
+#
+#		ai_will_do = {
+#			base = 1
+#		}
+#	}
 
-	focus = {
-		id = ORI_focus_uni2
-		icon = GFX_goal_generic_army_artillery
-		x = 29
-		y = 11
-		cost = 7
-		prerequisite = { focus = ORI_focus_uni1 }
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			army_experience = 50
-		}
-
-		ai_will_do = {
-			base = 1
-		}
-	}
-
-	focus = {
-		id = ORI_focus_uni3
-		icon = GFX_focus_PER_communist_afghanistan_intervention
-		x = 27
-		y = 11
-		cost = 7
-		prerequisite = { focus = ORI_focus_uni1 }
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			army_experience = 50
-		}
-
-		ai_will_do = {
-			base = 1
-		}
-	}
+	# wyłączone: testowe drzewko uni, zastąpione przez ogólne ORI_mil_* (gen_ori.py, 2026-10-20)
+#	focus = {
+#		id = ORI_focus_uni3
+#		icon = GFX_focus_PER_communist_afghanistan_intervention
+#		x = 27
+#		y = 11
+#		cost = 7
+#		prerequisite = { focus = ORI_focus_uni1 }
+#		search_filters = { FOCUS_FILTER_POLITICAL }
+#		completion_reward = {
+#			army_experience = 50
+#		}
+#
+#		ai_will_do = {
+#			base = 1
+#		}
+#	}
 
 	# ================================================================
 	# UPDATE ORITOPII (2026-10-16): nowe gałęzie po lewej (x 0-9)
@@ -2373,9 +2399,10 @@ focus_tree = {
 	focus = {
 		id = ORI_server_room_focus
 		icon = GFX_focus_generic_energy
-		x = 1
+		x = 2
 		y = 1
 		cost = 3 # było 5
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_political_power = 40
@@ -2392,9 +2419,10 @@ focus_tree = {
 		id = ORI_babcia_protocols_focus
 		icon = GFX_focus_generic_improve_the_administration
 		prerequisite = { focus = ORI_server_room_focus }
-		x = 0
+		x = 1
 		y = 2
 		cost = 4 # było 7
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			add_ideas = ORI_babcia_protocols
@@ -2406,9 +2434,10 @@ focus_tree = {
 		id = ORI_starobojary_gardens
 		icon = GFX_focus_generic_land_reclamation
 		prerequisite = { focus = ORI_server_room_focus }
-		x = 2
+		x = 3
 		y = 2
 		cost = 4 # było 7
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			custom_effect_tooltip = ORI_starobojary_unlock_tt
@@ -2426,9 +2455,10 @@ focus_tree = {
 		id = ORI_wild_card_doctrine
 		icon = GFX_goal_generic_army_doctrines
 		prerequisite = { focus = ORI_babcia_protocols_focus }
-		x = -1
+		x = 0
 		y = 3
 		cost = 4 # było 7
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			add_ideas = ORI_wild_card
@@ -2441,9 +2471,10 @@ focus_tree = {
 		id = ORI_taco_diplomacy
 		icon = GFX_goal_generic_positive_trade_relations
 		prerequisite = { focus = ORI_babcia_protocols_focus focus = ORI_starobojary_gardens }
-		x = 1
+		x = 2
 		y = 3
 		cost = 3 # było 5
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			custom_effect_tooltip = ORI_mexico_unlock_tt
@@ -2462,9 +2493,10 @@ focus_tree = {
 		id = ORI_herbal_question
 		icon = GFX_focus_generic_coffee
 		prerequisite = { focus = ORI_starobojary_gardens }
-		x = 3
+		x = 4
 		y = 3
 		cost = 3 # było 5
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			custom_effect_tooltip = ORI_herbal_unlock_tt
@@ -2478,9 +2510,10 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = ORI_wild_card_doctrine }
 		prerequisite = { focus = ORI_taco_diplomacy }
-		x = 0
+		x = 1
 		y = 4
 		cost = 4 # było 7
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		completion_reward = {
 			add_ideas = ORI_bizarre_resolve
@@ -2492,9 +2525,10 @@ focus_tree = {
 		id = ORI_backup_the_backups
 		icon = GFX_goal_generic_radar
 		prerequisite = { focus = ORI_taco_diplomacy focus = ORI_herbal_question }
-		x = 2
+		x = 3
 		y = 4
 		cost = 4 # było 7
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			add_tech_bonus = {
@@ -2512,9 +2546,10 @@ focus_tree = {
 		id = ORI_fox_the_admin
 		icon = GFX_goal_generic_scientific_exchange
 		prerequisite = { focus = ORI_stand_proud }
-		x = 0
+		x = 1
 		y = 5
 		cost = 3
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			add_ideas = ORI_fox_server
@@ -2527,9 +2562,10 @@ focus_tree = {
 		id = ORI_whiteslop_server
 		icon = GFX_goal_generic_improve_relations
 		prerequisite = { focus = ORI_backup_the_backups }
-		x = 2
+		x = 3
 		y = 5
 		cost = 3
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			add_stability = 0.03
@@ -2543,9 +2579,10 @@ focus_tree = {
 		id = ORI_fl_studio_anthem
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = ORI_fox_the_admin }
-		x = -1
+		x = 0
 		y = 6
 		cost = 3
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		completion_reward = {
 			add_war_support = 0.04
@@ -2561,9 +2598,10 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity
 		prerequisite = { focus = ORI_fox_the_admin }
 		prerequisite = { focus = ORI_whiteslop_server }
-		x = 1
+		x = 2
 		y = 6
 		cost = 3
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
 			country_event = { id = ORI_lore.2 }
@@ -2575,9 +2613,10 @@ focus_tree = {
 		id = ORI_whitestock_for_all
 		icon = GFX_focus_generic_support_the_left_right
 		prerequisite = { focus = ORI_whiteslop_server }
-		x = 3
+		x = 4
 		y = 6
 		cost = 4
+		available = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_ideas = ORI_whiteslop_network
@@ -2587,328 +2626,343 @@ focus_tree = {
 	}
 
 	# ----- Anti-Dejvonian Front (x 5-9) -----
-	focus = {
-		id = ORI_front_manifesto
-		icon = GFX_goal_generic_major_alliance
-		x = 7
-		y = 1
-		cost = 3 # było 5
-		available = { is_faction_leader = yes }
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			ORI_unlock_front_tree = yes
-			if = {
-				limit = {
-					country_exists = SUW
-					SUW = { is_in_faction = no }
-				}
-				SUW = { country_event = { id = ORI_front.1 days = 1 } }
-			}
-			if = {
-				limit = {
-					country_exists = RYP
-					RYP = { is_in_faction = no }
-				}
-				RYP = { country_event = { id = ORI_front.1 days = 1 } }
-			}
-		}
-		ai_will_do = { base = 100 }
-	}
+	# wyłączone: stare brązowe drzewko frontu, zastąpione przez ORI_fd_* (gen_ori.py, 2026-10-20)
+#	focus = {
+#		id = ORI_front_manifesto
+#		icon = GFX_goal_generic_major_alliance
+#		x = 7
+#		y = 1
+#		cost = 3 # było 5
+#		available = { is_faction_leader = yes }
+#		search_filters = { FOCUS_FILTER_POLITICAL }
+#		completion_reward = {
+#			ORI_unlock_front_tree = yes
+#			if = {
+#				limit = {
+#					country_exists = SUW
+#					SUW = { is_in_faction = no }
+#				}
+#				SUW = { country_event = { id = ORI_front.1 days = 1 } }
+#			}
+#			if = {
+#				limit = {
+#					country_exists = RYP
+#					RYP = { is_in_faction = no }
+#				}
+#				RYP = { country_event = { id = ORI_front.1 days = 1 } }
+#			}
+#		}
+#		ai_will_do = { base = 100 }
+#	}
 
-	focus = {
-		id = ORI_call_maksymilian
-		icon = GFX_goal_generic_improve_relations
-		prerequisite = { focus = ORI_front_manifesto }
-		x = 6
-		y = 2
-		cost = 3 # było 5
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			country_event = { id = ORI_lore.1 days = 3 } # pluszak Soyuz
-			if = {
-				limit = { country_exists = SUW }
-				SUW = {
-					add_political_power = 50
-					add_opinion_modifier = { target = ORI modifier = medium_increase }
-				}
-			}
-			add_political_power = 25
-		}
-		ai_will_do = { base = 30 }
-	}
+	# wyłączone: stare brązowe drzewko frontu, zastąpione przez ORI_fd_* (gen_ori.py, 2026-10-20)
+#	focus = {
+#		id = ORI_call_maksymilian
+#		icon = GFX_goal_generic_improve_relations
+#		prerequisite = { focus = ORI_front_manifesto }
+#		x = 6
+#		y = 2
+#		cost = 3 # było 5
+#		search_filters = { FOCUS_FILTER_POLITICAL }
+#		completion_reward = {
+#			country_event = { id = ORI_lore.1 days = 3 } # pluszak Soyuz
+#			if = {
+#				limit = { country_exists = SUW }
+#				SUW = {
+#					add_political_power = 50
+#					add_opinion_modifier = { target = ORI modifier = medium_increase }
+#				}
+#			}
+#			add_political_power = 25
+#		}
+#		ai_will_do = { base = 30 }
+#	}
 
-	focus = {
-		id = ORI_text_astra_twice
-		icon = GFX_goal_generic_improve_relations
-		prerequisite = { focus = ORI_front_manifesto }
-		x = 8
-		y = 2
-		cost = 3 # było 5
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			if = {
-				limit = { country_exists = RYP }
-				RYP = {
-					add_political_power = 50
-					add_opinion_modifier = { target = ORI modifier = medium_increase }
-					set_country_flag = { flag = RYP_left_recently days = 365 value = 1 }
-				}
-			}
-			add_political_power = 25
-		}
-		ai_will_do = { base = 30 }
-	}
+	# wyłączone: stare brązowe drzewko frontu, zastąpione przez ORI_fd_* (gen_ori.py, 2026-10-20)
+#	focus = {
+#		id = ORI_text_astra_twice
+#		icon = GFX_goal_generic_improve_relations
+#		prerequisite = { focus = ORI_front_manifesto }
+#		x = 8
+#		y = 2
+#		cost = 3 # było 5
+#		search_filters = { FOCUS_FILTER_POLITICAL }
+#		completion_reward = {
+#			if = {
+#				limit = { country_exists = RYP }
+#				RYP = {
+#					add_political_power = 50
+#					add_opinion_modifier = { target = ORI modifier = medium_increase }
+#					set_country_flag = { flag = RYP_left_recently days = 365 value = 1 }
+#				}
+#			}
+#			add_political_power = 25
+#		}
+#		ai_will_do = { base = 30 }
+#	}
 
-	focus = {
-		id = ORI_letter_to_aurelistan
-		icon = GFX_focus_generic_treaty
-		prerequisite = { focus = ORI_call_maksymilian }
-		x = 5
-		y = 3
-		cost = 4 # było 7
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			add_to_variable = { ORI_war_decision_level = 1 }
-			custom_effect_tooltip = ORI_war_level_up_tt
-			if = {
-				limit = { country_exists = EUR }
-				EUR = { add_opinion_modifier = { target = ORI modifier = medium_increase } }
-				add_opinion_modifier = { target = EUR modifier = medium_increase }
-			}
-		}
-		ai_will_do = { base = 30 }
-	}
+	# wyłączone: stare brązowe drzewko frontu, zastąpione przez ORI_fd_* (gen_ori.py, 2026-10-20)
+#	focus = {
+#		id = ORI_letter_to_aurelistan
+#		icon = GFX_focus_generic_treaty
+#		prerequisite = { focus = ORI_call_maksymilian }
+#		x = 5
+#		y = 3
+#		cost = 4 # było 7
+#		search_filters = { FOCUS_FILTER_POLITICAL }
+#		completion_reward = {
+#			add_to_variable = { ORI_war_decision_level = 1 }
+#			custom_effect_tooltip = ORI_war_level_up_tt
+#			if = {
+#				limit = { country_exists = EUR }
+#				EUR = { add_opinion_modifier = { target = ORI modifier = medium_increase } }
+#				add_opinion_modifier = { target = EUR modifier = medium_increase }
+#			}
+#		}
+#		ai_will_do = { base = 30 }
+#	}
 
-	focus = {
-		id = ORI_slop_question
-		icon = GFX_focus_generic_diplomatic_treaty
-		prerequisite = { focus = ORI_call_maksymilian }
-		prerequisite = { focus = ORI_text_astra_twice }
-		x = 7
-		y = 3
-		cost = 4 # było 7
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			if = {
-				limit = {
-					country_exists = WSC
-					WSC = {
-						is_in_faction = no
-						has_war = no
-					}
-					NOT = { has_war_with = WSC }
-				}
-				WSC = { country_event = { id = ORI_front.1 days = 1 } }
-			}
-			else = {
-				add_political_power = 50
-			}
-		}
-		ai_will_do = { base = 30 }
-	}
+	# wyłączone: stare brązowe drzewko frontu, zastąpione przez ORI_fd_* (gen_ori.py, 2026-10-20)
+#	focus = {
+#		id = ORI_slop_question
+#		icon = GFX_focus_generic_diplomatic_treaty
+#		prerequisite = { focus = ORI_call_maksymilian }
+#		prerequisite = { focus = ORI_text_astra_twice }
+#		x = 7
+#		y = 3
+#		cost = 4 # było 7
+#		search_filters = { FOCUS_FILTER_POLITICAL }
+#		completion_reward = {
+#			if = {
+#				limit = {
+#					country_exists = WSC
+#					WSC = {
+#						is_in_faction = no
+#						has_war = no
+#					}
+#					NOT = { has_war_with = WSC }
+#				}
+#				WSC = { country_event = { id = ORI_front.1 days = 1 } }
+#			}
+#			else = {
+#				add_political_power = 50
+#			}
+#		}
+#		ai_will_do = { base = 30 }
+#	}
 
-	focus = {
-		id = ORI_front_war_council
-		icon = GFX_goal_generic_position_armies
-		prerequisite = { focus = ORI_text_astra_twice }
-		x = 9
-		y = 3
-		cost = 4 # było 7
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			add_to_variable = { ORI_war_decision_level = 1 }
-			custom_effect_tooltip = ORI_war_level_up_tt
-			army_experience = 15
-		}
-		ai_will_do = { base = 40 }
-	}
+	# wyłączone: stare brązowe drzewko frontu, zastąpione przez ORI_fd_* (gen_ori.py, 2026-10-20)
+#	focus = {
+#		id = ORI_front_war_council
+#		icon = GFX_goal_generic_position_armies
+#		prerequisite = { focus = ORI_text_astra_twice }
+#		x = 9
+#		y = 3
+#		cost = 4 # było 7
+#		search_filters = { FOCUS_FILTER_RESEARCH }
+#		completion_reward = {
+#			add_to_variable = { ORI_war_decision_level = 1 }
+#			custom_effect_tooltip = ORI_war_level_up_tt
+#			army_experience = 15
+#		}
+#		ai_will_do = { base = 40 }
+#	}
 
 	# ----- Front: Oritopka i partie lewicy (pod przyszłą mechanikę siły partii, flagi ORI_ally_*) -----
-	focus = {
-		id = ORI_oritopka_chat
-		icon = GFX_goal_generic_improve_relations
-		prerequisite = { focus = ORI_letter_to_aurelistan }
-		x = 5
-		y = 4
-		cost = 3
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			add_political_power = 25
-			add_stability = 0.02
-			if = {
-				limit = { country_exists = SUW }
-				SUW = { add_opinion_modifier = { target = ORI modifier = small_increase } }
-			}
-			if = {
-				limit = { country_exists = RYP }
-				RYP = { add_opinion_modifier = { target = ORI modifier = small_increase } }
-			}
-		}
-		ai_will_do = { base = 20 }
-	}
+	# wyłączone: stare brązowe drzewko frontu, zastąpione przez ORI_fd_* (gen_ori.py, 2026-10-20)
+#	focus = {
+#		id = ORI_oritopka_chat
+#		icon = GFX_goal_generic_improve_relations
+#		prerequisite = { focus = ORI_letter_to_aurelistan }
+#		x = 5
+#		y = 4
+#		cost = 3
+#		search_filters = { FOCUS_FILTER_POLITICAL }
+#		completion_reward = {
+#			add_political_power = 25
+#			add_stability = 0.02
+#			if = {
+#				limit = { country_exists = SUW }
+#				SUW = { add_opinion_modifier = { target = ORI modifier = small_increase } }
+#			}
+#			if = {
+#				limit = { country_exists = RYP }
+#				RYP = { add_opinion_modifier = { target = ORI modifier = small_increase } }
+#			}
+#		}
+#		ai_will_do = { base = 20 }
+#	}
 
-	focus = {
-		id = ORI_razem_together
-		icon = GFX_focus_generic_support_the_left_right
-		prerequisite = { focus = ORI_slop_question focus = ORI_front_war_council }
-		x = 8
-		y = 4
-		cost = 4
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
-		completion_reward = {
-			add_ideas = ORI_razem_partnership
-			set_country_flag = ORI_ally_razem
-		}
-		ai_will_do = { base = 20 }
-	}
+	# wyłączone: stare brązowe drzewko frontu, zastąpione przez ORI_fd_* (gen_ori.py, 2026-10-20)
+#	focus = {
+#		id = ORI_razem_together
+#		icon = GFX_focus_generic_support_the_left_right
+#		prerequisite = { focus = ORI_slop_question focus = ORI_front_war_council }
+#		x = 8
+#		y = 4
+#		cost = 4
+#		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+#		completion_reward = {
+#			add_ideas = ORI_razem_partnership
+#			set_country_flag = ORI_ally_razem
+#		}
+#		ai_will_do = { base = 20 }
+#	}
 
-	focus = {
-		id = ORI_three_arrows
-		icon = GFX_goal_generic_political_pressure
-		prerequisite = { focus = ORI_oritopka_chat }
-		x = 5
-		y = 5
-		cost = 3
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		completion_reward = {
-			set_country_flag = ORI_ally_three_arrows
-			add_war_support = 0.02
-			if = {
-				limit = { country_exists = SUW }
-				SUW = {
-					add_stability = 0.03
-					add_war_support = 0.03
-					add_opinion_modifier = { target = ORI modifier = medium_increase }
-				}
-			}
-		}
-		ai_will_do = { base = 20 }
-	}
+	# wyłączone: stare brązowe drzewko frontu, zastąpione przez ORI_fd_* (gen_ori.py, 2026-10-20)
+#	focus = {
+#		id = ORI_three_arrows
+#		icon = GFX_goal_generic_political_pressure
+#		prerequisite = { focus = ORI_oritopka_chat }
+#		x = 5
+#		y = 5
+#		cost = 3
+#		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+#		completion_reward = {
+#			set_country_flag = ORI_ally_three_arrows
+#			add_war_support = 0.02
+#			if = {
+#				limit = { country_exists = SUW }
+#				SUW = {
+#					add_stability = 0.03
+#					add_war_support = 0.03
+#					add_opinion_modifier = { target = ORI modifier = medium_increase }
+#				}
+#			}
+#		}
+#		ai_will_do = { base = 20 }
+#	}
 
-	focus = {
-		id = ORI_pps_old_guard
-		icon = GFX_focus_generic_treaty
-		prerequisite = { focus = ORI_razem_together }
-		x = 7
-		y = 5
-		cost = 3
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			set_country_flag = ORI_ally_pps
-			add_political_power = 50
-			add_stability = 0.02
-		}
-		ai_will_do = { base = 15 }
-	}
+	# wyłączone: stare brązowe drzewko frontu, zastąpione przez ORI_fd_* (gen_ori.py, 2026-10-20)
+#	focus = {
+#		id = ORI_pps_old_guard
+#		icon = GFX_focus_generic_treaty
+#		prerequisite = { focus = ORI_razem_together }
+#		x = 7
+#		y = 5
+#		cost = 3
+#		search_filters = { FOCUS_FILTER_POLITICAL }
+#		completion_reward = {
+#			set_country_flag = ORI_ally_pps
+#			add_political_power = 50
+#			add_stability = 0.02
+#		}
+#		ai_will_do = { base = 15 }
+#	}
 
-	focus = {
-		id = ORI_palikot_movement
-		icon = GFX_goal_generic_propaganda
-		prerequisite = { focus = ORI_razem_together }
-		x = 9
-		y = 5
-		cost = 3
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			set_country_flag = ORI_ally_palikot
-			add_political_power = 30
-			add_to_variable = { ORI_mood = 10 }
-			custom_effect_tooltip = ORI_mood_palm_tt
-			ORI_update_mood = yes
-		}
-		ai_will_do = { base = 15 }
-	}
+	# wyłączone: stare brązowe drzewko frontu, zastąpione przez ORI_fd_* (gen_ori.py, 2026-10-20)
+#	focus = {
+#		id = ORI_palikot_movement
+#		icon = GFX_goal_generic_propaganda
+#		prerequisite = { focus = ORI_razem_together }
+#		x = 9
+#		y = 5
+#		cost = 3
+#		search_filters = { FOCUS_FILTER_POLITICAL }
+#		completion_reward = {
+#			set_country_flag = ORI_ally_palikot
+#			add_political_power = 30
+#			add_to_variable = { ORI_mood = 10 }
+#			custom_effect_tooltip = ORI_mood_palm_tt
+#			ORI_update_mood = yes
+#		}
+#		ai_will_do = { base = 15 }
+#	}
 
 	# ----- rząd Komi (x 5-9, y 12+, było y 6): po wygranej strony Hajnówki -----
-	focus = {
-		id = ORI_haj_tram_line_one
-		icon = GFX_focus_generic_railroad
-		x = 7
-		y = 12
-		cost = 7
-		available = { has_country_flag = ORI_gov_haj }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			add_stability = 0.03
-			if = {
-				limit = { 97 = { is_controlled_by = ROOT } }
-				97 = {
-					add_building_construction = {
-						type = infrastructure
-						level = 1
-						instant_build = yes
-					}
-				}
-			}
-			if = {
-				limit = { 1101 = { is_controlled_by = ROOT } }
-				1101 = {
-					add_building_construction = {
-						type = infrastructure
-						level = 1
-						instant_build = yes
-					}
-				}
-			}
-		}
-		ai_will_do = { base = 50 }
-	}
+	# wyłączone: fokusy Komi przeniesione do drzewka Komi w gen_ori.py (te same id, 2026-10-20)
+#	focus = {
+#		id = ORI_haj_tram_line_one
+#		icon = GFX_focus_generic_railroad
+#		x = 7
+#		y = 12
+#		cost = 7
+#		available = { has_country_flag = ORI_gov_haj }
+#		search_filters = { FOCUS_FILTER_INDUSTRY }
+#		completion_reward = {
+#			add_stability = 0.03
+#			if = {
+#				limit = { 97 = { is_controlled_by = ROOT } }
+#				97 = {
+#					add_building_construction = {
+#						type = infrastructure
+#						level = 1
+#						instant_build = yes
+#					}
+#				}
+#			}
+#			if = {
+#				limit = { 1101 = { is_controlled_by = ROOT } }
+#				1101 = {
+#					add_building_construction = {
+#						type = infrastructure
+#						level = 1
+#						instant_build = yes
+#					}
+#				}
+#			}
+#		}
+#		ai_will_do = { base = 50 }
+#	}
 
-	focus = {
-		id = ORI_haj_night_buses
-		icon = GFX_focus_generic_truck
-		prerequisite = { focus = ORI_haj_tram_line_one }
-		x = 6
-		y = 13
-		cost = 7
-		search_filters = { FOCUS_FILTER_STABILITY }
-		completion_reward = {
-			add_ideas = ORI_haj_monthly_ticket
-		}
-		ai_will_do = { base = 50 }
-	}
+	# wyłączone: fokusy Komi przeniesione do drzewka Komi w gen_ori.py (te same id, 2026-10-20)
+#	focus = {
+#		id = ORI_haj_night_buses
+#		icon = GFX_focus_generic_truck
+#		prerequisite = { focus = ORI_haj_tram_line_one }
+#		x = 6
+#		y = 13
+#		cost = 7
+#		search_filters = { FOCUS_FILTER_STABILITY }
+#		completion_reward = {
+#			add_ideas = ORI_haj_monthly_ticket
+#		}
+#		ai_will_do = { base = 50 }
+#	}
 
-	focus = {
-		id = ORI_haj_governance_by_tweet
-		icon = GFX_goal_generic_propaganda
-		prerequisite = { focus = ORI_haj_tram_line_one }
-		x = 8
-		y = 13
-		cost = 7
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			add_ideas = ORI_haj_tweet_governance
-		}
-		ai_will_do = { base = 50 }
-	}
+	# wyłączone: fokusy Komi przeniesione do drzewka Komi w gen_ori.py (te same id, 2026-10-20)
+#	focus = {
+#		id = ORI_haj_governance_by_tweet
+#		icon = GFX_goal_generic_propaganda
+#		prerequisite = { focus = ORI_haj_tram_line_one }
+#		x = 8
+#		y = 13
+#		cost = 7
+#		search_filters = { FOCUS_FILTER_POLITICAL }
+#		completion_reward = {
+#			add_ideas = ORI_haj_tweet_governance
+#		}
+#		ai_will_do = { base = 50 }
+#	}
 
-	focus = {
-		id = ORI_haj_minsk_express
-		icon = GFX_focus_generic_improve_roads
-		prerequisite = { focus = ORI_haj_night_buses }
-		prerequisite = { focus = ORI_haj_governance_by_tweet }
-		x = 7
-		y = 14
-		cost = 7
-		available = { country_exists = BLS }
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			custom_effect_tooltip = ORI_bel_plus_5_bls_tt
-			hidden_effect = {
-				set_temp_variable = { ori_bi = 5 }
-				ORI_belarus_take_bls = yes
-			}
-			BLS = { add_opinion_modifier = { target = ORI modifier = medium_increase } }
-		}
-		ai_will_do = { base = 50 }
-	}
+	# wyłączone: fokusy Komi przeniesione do drzewka Komi w gen_ori.py (te same id, 2026-10-20)
+#	focus = {
+#		id = ORI_haj_minsk_express
+#		icon = GFX_focus_generic_improve_roads
+#		prerequisite = { focus = ORI_haj_night_buses }
+#		prerequisite = { focus = ORI_haj_governance_by_tweet }
+#		x = 7
+#		y = 14
+#		cost = 7
+#		available = { country_exists = BLS }
+#		search_filters = { FOCUS_FILTER_POLITICAL }
+#		completion_reward = {
+#			custom_effect_tooltip = ORI_bel_plus_5_bls_tt
+#			hidden_effect = {
+#				set_temp_variable = { ori_bi = 5 }
+#				ORI_belarus_take_bls = yes
+#			}
+#			BLS = { add_opinion_modifier = { target = ORI modifier = medium_increase } }
+#		}
+#		ai_will_do = { base = 50 }
+#	}
 
 	# ----- ścieżka radykalna (x 0-4, y 12+, było y 6): po przegranych wyborach popieranego kandydata -----
 	focus = {
 		id = ORI_rad_we_count_again
 		icon = GFX_goal_generic_political_pressure
-		x = 2
-		y = 12
+		x = 18
+		y = 11
 		cost = 5
 		available = { has_country_flag = ORI_radical_unlocked }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2924,8 +2978,8 @@ focus_tree = {
 		icon = GFX_focus_generic_conspiracy
 		prerequisite = { focus = ORI_rad_we_count_again }
 		mutually_exclusive = { focus = ORI_rad_grand_coalition }
-		x = 1
-		y = 13
+		x = 17
+		y = 12
 		cost = 7
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -2959,8 +3013,8 @@ focus_tree = {
 		icon = GFX_focus_generic_support_the_left_right
 		prerequisite = { focus = ORI_rad_we_count_again }
 		mutually_exclusive = { focus = ORI_rad_admin_override }
-		x = 3
-		y = 13
+		x = 19
+		y = 12
 		cost = 7
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -2975,8 +3029,8 @@ focus_tree = {
 		id = ORI_rad_restore_elections
 		icon = GFX_goal_generic_national_unity
 		prerequisite = { focus = ORI_rad_admin_override }
-		x = 1
-		y = 14
+		x = 17
+		y = 13
 		cost = 7
 		search_filters = { FOCUS_FILTER_STABILITY }
 		completion_reward = {
@@ -2987,4 +3041,1679 @@ focus_tree = {
 		}
 		ai_will_do = { base = 20 }
 	}
+	# >>> gen_ori.py (nie edytuj ręcznie)
+
+	focus = {
+		id = ORI_red_choroszcz_rally
+		icon = GFX_focus_generic_support_the_left_right
+		x = 23
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 40
+			add_to_variable = { ORI_mood = 5 }
+			custom_effect_tooltip = ORI_mood_palm_tt
+			ORI_update_mood = yes
+			add_power_balance_value = { id = ORI_political_balance value = -0.05 tooltip_side = ORI_bop_left_side }
+		}
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	focus = {
+		id = ORI_red_starobojary_doors
+		icon = GFX_focus_PRC_petition_for_freedom
+		x = 23
+		y = 2
+		cost = 5
+		prerequisite = { focus = ORI_red_choroszcz_rally }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.02
+			add_power_balance_value = { id = ORI_political_balance value = -0.05 tooltip_side = ORI_bop_left_side }
+		}
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	focus = {
+		id = ORI_red_serious_debate
+		icon = GFX_focus_generic_improve_the_administration
+		x = 23
+		y = 3
+		cost = 5
+		prerequisite = { focus = ORI_red_starobojary_doors }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_war_support = 0.03
+			add_to_variable = { ORI_mood = -15 }
+			custom_effect_tooltip = ORI_mood_serious_tt
+			ORI_update_mood = yes
+			add_power_balance_value = { id = ORI_political_balance value = -0.05 tooltip_side = ORI_bop_left_side }
+		}
+		ai_will_do = {
+			base = 25
+		}
+	}
+
+	focus = {
+		id = ORI_red_hajnowka_rally
+		icon = GFX_focus_generic_railroad
+		x = 33
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 40
+			97 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			add_power_balance_value = { id = ORI_political_balance value = 0.05 tooltip_side = ORI_bop_right_side }
+		}
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	focus = {
+		id = ORI_red_hashtag_front
+		icon = GFX_goal_generic_propaganda
+		x = 33
+		y = 2
+		cost = 5
+		prerequisite = { focus = ORI_red_hajnowka_rally }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			DEJ = { add_war_support = -0.02 }
+			add_power_balance_value = { id = ORI_political_balance value = 0.05 tooltip_side = ORI_bop_right_side }
+		}
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	focus = {
+		id = ORI_red_tram_promise
+		icon = GFX_focus_generic_truck
+		x = 33
+		y = 3
+		cost = 5
+		prerequisite = { focus = ORI_red_hashtag_front }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_timed_idea = { idea = ORI_red_tram_promise_idea days = 240 }
+			add_power_balance_value = { id = ORI_political_balance value = 0.05 tooltip_side = ORI_bop_right_side }
+		}
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	focus = {
+		id = ORI_red_civil_defence
+		icon = GFX_goal_generic_fortify_city
+		x = 23
+		y = 7
+		cost = 5
+		prerequisite = { focus = ORI_focus_20 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			97 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
+			}
+			1101 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = anti_air_building level = 1 instant_build = yes }
+				}
+			}
+			add_ideas = ORI_red_civil_defence_idea
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = ORI_red_pks_requisition
+		icon = GFX_focus_generic_truck
+		x = 33
+		y = 7
+		cost = 5
+		prerequisite = { focus = ORI_focus_18 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 200 producer = ORI }
+			add_ideas = ORI_red_pks
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = ORI_red_oritopia_stands
+		icon = GFX_goal_generic_national_unity
+		x = 28
+		y = 9
+		cost = 10
+		prerequisite = { focus = ORI_focus_25 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ORI_red_stands
+			army_experience = 25
+			add_war_support = 0.05
+		}
+		ai_will_do = {
+			base = 200
+		}
+	}
+
+	focus = {
+		id = ORI_ori_eastern_welfare
+		icon = GFX_focus_generic_social_democracy
+		x = 14
+		y = 2
+		cost = 5
+		prerequisite = { focus = ORI_focus_1 }
+		available = {
+			ORI_ori_in_charge = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ORI_ori_welfare_1
+			add_power_balance_value = { id = ORI_political_balance value = -0.03 tooltip_side = ORI_bop_left_side }
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = ORI_ori_free_hospital
+		icon = GFX_focus_generic_improve_the_administration_2
+		x = 14
+		y = 3
+		cost = 5
+		prerequisite = { focus = ORI_ori_eastern_welfare }
+		available = {
+			ORI_ori_in_charge = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			swap_ideas = { remove_idea = ORI_ori_welfare_1 add_idea = ORI_ori_welfare_2 }
+			add_manpower = 2000
+			add_power_balance_value = { id = ORI_political_balance value = -0.03 tooltip_side = ORI_bop_left_side }
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = ORI_ori_medicinal_question
+		icon = GFX_focus_generic_coffee
+		x = 14
+		y = 4
+		cost = 5
+		prerequisite = { focus = ORI_ori_free_hospital }
+		available = {
+			ORI_ori_in_charge = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			country_event = { id = ORI_ori.1 }
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = ORI_ori_charter_of_freedoms
+		icon = GFX_focus_ARG_defense_and_democracy
+		x = 14
+		y = 5
+		cost = 7
+		prerequisite = { focus = ORI_ori_medicinal_question }
+		available = {
+			ORI_ori_in_charge = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			swap_ideas = { remove_idea = ORI_ori_welfare_2 add_idea = ORI_ori_welfare_3 }
+			add_power_balance_value = { id = ORI_political_balance value = -0.05 tooltip_side = ORI_bop_left_side }
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = ORI_ori_free_east
+		icon = GFX_goal_generic_major_alliance
+		x = 10
+		y = 11
+		cost = 10
+		prerequisite = { focus = ORI_focus_51 }
+		prerequisite = { focus = ORI_ori_charter_of_freedoms }
+		available = {
+			ORI_ori_in_charge = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ORI_ori_free_east_idea
+			add_to_variable = { ORI_war_decision_level = 1 }
+			custom_effect_tooltip = ORI_war_level_up_tt
+			custom_effect_tooltip = ORI_free_east_allies_tt
+			hidden_effect = {
+				every_country = {
+					limit = { is_in_faction_with = ROOT NOT = { tag = ROOT } }
+					add_ideas = ORI_ori_free_east_ally
+				}
+			}
+		}
+		ai_will_do = {
+			base = 300
+		}
+	}
+
+	focus = {
+		id = ORI_kamurocho_friends
+		icon = GFX_focus_generic_conspiracy
+		x = 1
+		y = 7
+		cost = 4
+		prerequisite = { focus = ORI_fl_studio_anthem focus = ORI_krupniki_never_again }
+		available = {
+			ORI_ori_in_charge = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ORI_kamurocho_friends_idea
+			add_to_variable = { ORI_mood = 5 }
+			custom_effect_tooltip = ORI_mood_palm_tt
+			ORI_update_mood = yes
+		}
+		ai_will_do = {
+			base = 15
+		}
+	}
+
+	focus = {
+		id = ORI_dreamcatchers
+		icon = GFX_focus_generic_land_reclamation
+		x = 3
+		y = 7
+		cost = 4
+		prerequisite = { focus = ORI_krupniki_never_again focus = ORI_whitestock_for_all }
+		available = {
+			ORI_ori_in_charge = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.03
+			add_to_variable = { ORI_mood = 10 }
+			custom_effect_tooltip = ORI_mood_palm_tt
+			ORI_update_mood = yes
+		}
+		ai_will_do = {
+			base = 15
+		}
+	}
+
+	focus = {
+		id = ORI_menacing
+		icon = GFX_goal_generic_propaganda
+		x = 2
+		y = 8
+		cost = 5
+		prerequisite = { focus = ORI_kamurocho_friends }
+		prerequisite = { focus = ORI_dreamcatchers }
+		available = {
+			ORI_ori_in_charge = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ORI_menacing_idea
+			add_to_variable = { ORI_mood = 15 }
+			custom_effect_tooltip = ORI_mood_palm_tt
+			ORI_update_mood = yes
+		}
+		ai_will_do = {
+			base = 15
+		}
+	}
+
+	focus = {
+		id = ORI_fd_manifesto
+		icon = GFX_goal_generic_major_alliance
+		x = 4
+		y = 13
+		cost = 5
+		available = {
+			is_faction_leader = yes
+			ORI_not_kul = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			ORI_unlock_front_tree = yes
+			if = {
+				limit = { country_exists = SUW SUW = { is_in_faction = no } }
+				SUW = { country_event = { id = ORI_front.1 days = 1 } }
+			}
+			if = {
+				limit = { country_exists = RYP RYP = { is_in_faction = no } }
+				RYP = { country_event = { id = ORI_front.1 days = 1 } }
+			}
+			add_political_power = 50
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	focus = {
+		id = ORI_fd_razem
+		icon = GFX_focus_generic_support_the_left_right
+		x = 1
+		y = 14
+		cost = 5
+		prerequisite = { focus = ORI_fd_manifesto }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ORI_fd_razem_idea
+			set_country_flag = ORI_ally_razem
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = ORI_fd_pps
+		icon = GFX_focus_generic_treaty
+		x = 3
+		y = 14
+		cost = 5
+		prerequisite = { focus = ORI_fd_manifesto }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ORI_fd_pps_idea
+			set_country_flag = ORI_ally_pps
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = ORI_fd_palikot
+		icon = GFX_goal_generic_propaganda
+		x = 5
+		y = 14
+		cost = 5
+		prerequisite = { focus = ORI_fd_manifesto }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ORI_fd_palikot_idea
+			set_country_flag = ORI_ally_palikot
+			add_to_variable = { ORI_mood = 10 }
+			custom_effect_tooltip = ORI_mood_palm_tt
+			ORI_update_mood = yes
+		}
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	focus = {
+		id = ORI_fd_three_arrows
+		icon = GFX_goal_generic_political_pressure
+		x = 7
+		y = 14
+		cost = 5
+		prerequisite = { focus = ORI_fd_manifesto }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_country_flag = ORI_ally_three_arrows
+			add_war_support = 0.03
+			if = {
+				limit = { country_exists = SUW }
+				SUW = {
+					add_stability = 0.03
+					add_war_support = 0.03
+					add_opinion_modifier = { target = ORI modifier = medium_increase }
+				}
+			}
+			country_event = { id = ORI_lore.1 days = 3 }
+		}
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	focus = {
+		id = ORI_fd_letter_krotoszyn
+		icon = GFX_focus_generic_treaty
+		x = 2
+		y = 15
+		cost = 5
+		prerequisite = { focus = ORI_fd_razem focus = ORI_fd_pps }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_to_variable = { ORI_war_decision_level = 1 }
+			custom_effect_tooltip = ORI_war_level_up_tt
+			if = {
+				limit = { country_exists = EUR }
+				EUR = { add_opinion_modifier = { target = ORI modifier = medium_increase } }
+				add_opinion_modifier = { target = EUR modifier = medium_increase }
+			}
+		}
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	focus = {
+		id = ORI_fd_slop_question
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 6
+		y = 15
+		cost = 5
+		prerequisite = { focus = ORI_fd_palikot focus = ORI_fd_three_arrows }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { country_exists = WSC WSC = { is_in_faction = no has_war = no } NOT = { has_war_with = WSC } }
+				WSC = { country_event = { id = ORI_front.1 days = 1 } }
+			}
+			else = {
+				add_political_power = 50
+			}
+		}
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	focus = {
+		id = ORI_fd_oritopka
+		icon = GFX_goal_generic_improve_relations
+		x = 4
+		y = 16
+		cost = 5
+		prerequisite = { focus = ORI_fd_letter_krotoszyn focus = ORI_fd_slop_question }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.03
+			add_political_power = 50
+			every_country = {
+				limit = { is_in_faction_with = ROOT NOT = { tag = ROOT } }
+				add_opinion_modifier = { target = ROOT modifier = medium_increase }
+				add_stability = 0.02
+			}
+		}
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	focus = {
+		id = ORI_fd_war_council
+		icon = GFX_goal_generic_position_armies
+		x = 4
+		y = 17
+		cost = 7
+		prerequisite = { focus = ORI_fd_oritopka }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_to_variable = { ORI_war_decision_level = 1 }
+			custom_effect_tooltip = ORI_war_level_up_tt
+			army_experience = 20
+			every_country = {
+				limit = { is_in_faction_with = ROOT NOT = { tag = ROOT } }
+				army_experience = 15
+			}
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = ORI_mil_army_reform
+		icon = GFX_focus_chi_army_reform
+		x = 36
+		y = 11
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 50
+			add_war_support = 0.02
+		}
+		ai_will_do = {
+			base = 80
+		}
+	}
+
+	focus = {
+		id = ORI_mil_biebrza
+		icon = GFX_goal_generic_defence
+		x = 34
+		y = 12
+		cost = 5
+		prerequisite = { focus = ORI_mil_army_reform }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = ORI_mil_biebrza_idea
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = ORI_mil_artillery
+		icon = GFX_goal_generic_army_artillery
+		x = 36
+		y = 12
+		cost = 5
+		prerequisite = { focus = ORI_mil_army_reform }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = ORI_mil_artillery_bonus bonus = 0.5 uses = 2 category = artillery }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 60 producer = ORI }
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = ORI_mil_puszcza_rangers
+		icon = GFX_focus_generic_forest_brothers
+		x = 38
+		y = 12
+		cost = 5
+		prerequisite = { focus = ORI_mil_army_reform }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = ORI_mil_puszcza_rangers_idea
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = ORI_mil_bus_logistics
+		icon = GFX_goal_generic_army_motorized
+		x = 35
+		y = 13
+		cost = 5
+		prerequisite = { focus = ORI_mil_biebrza focus = ORI_mil_artillery }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 150 producer = ORI }
+			add_equipment_to_stockpile = { type = support_equipment amount = 200 producer = ORI }
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = ORI_mil_territorials
+		icon = GFX_focus_AUS_properly_trained_militias
+		x = 37
+		y = 13
+		cost = 5
+		prerequisite = { focus = ORI_mil_artillery focus = ORI_mil_puszcza_rangers }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_ideas = ORI_mil_territorials_idea
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = ORI_mil_unity_drills
+		icon = GFX_focus_PER_communist_afghanistan_intervention
+		x = 36
+		y = 14
+		cost = 7
+		prerequisite = { focus = ORI_mil_bus_logistics }
+		prerequisite = { focus = ORI_mil_territorials }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 50
+			add_tech_bonus = { name = ORI_mil_unity bonus = 1 uses = 1 category = land_doctrine }
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = ORI_komi_cabinet
+		icon = GFX_focus_generic_support_the_left_right
+		x = 45
+		y = 1
+		cost = 3
+		available = {
+			ORI_komi_in_charge = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+			custom_effect_tooltip = ORI_komi_cabinet_tt
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	focus = {
+		id = ORI_haj_tram_line_one
+		icon = GFX_focus_generic_railroad
+		x = 39
+		y = 2
+		cost = 5
+		prerequisite = { focus = ORI_komi_cabinet }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_stability = 0.03
+			97 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			1101 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = ORI_haj_night_buses
+		icon = GFX_focus_generic_truck
+		x = 37
+		y = 3
+		cost = 5
+		prerequisite = { focus = ORI_haj_tram_line_one }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_ideas = ORI_haj_monthly_ticket
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = ORI_komi_pkp_ours
+		icon = GFX_focus_IRQ_found_the_iraqi_state_railways
+		x = 41
+		y = 3
+		cost = 5
+		prerequisite = { focus = ORI_haj_tram_line_one }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			set_country_flag = ORI_komi_timetable_open
+			custom_effect_tooltip = ORI_komi_lines_tt
+			build_railway = { level = 1 build_only_on_allied = yes fallback = yes start_state = 97 target_state = 1101 }
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = ORI_komi_armoured_tram
+		icon = GFX_focus_generic_railway_gun
+		x = 37
+		y = 4
+		cost = 7
+		prerequisite = { focus = ORI_haj_night_buses }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			set_technology = { railway_gun = 1 }
+			add_equipment_to_stockpile = { type = railway_gun_equipment amount = 2 producer = ORI }
+		}
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	focus = {
+		id = ORI_komi_rail_baltica
+		icon = GFX_focus_NOR_build_the_northern_rail
+		x = 41
+		y = 4
+		cost = 5
+		prerequisite = { focus = ORI_komi_pkp_ours }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			build_railway = { level = 1 build_only_on_allied = yes fallback = yes start_state = 97 target_state = 1090 }
+			if = {
+				limit = { country_exists = SUW }
+				SUW = { add_opinion_modifier = { target = ORI modifier = small_increase } }
+			}
+		}
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	focus = {
+		id = ORI_komi_timetable_state
+		icon = GFX_focus_SOV_south_manchuria_railway
+		x = 39
+		y = 5
+		cost = 7
+		prerequisite = { focus = ORI_komi_armoured_tram }
+		prerequisite = { focus = ORI_komi_rail_baltica }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = ORI_komi_timetable_state_idea
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = ORI_komi_soyuz
+		icon = GFX_goal_generic_national_unity
+		x = 45
+		y = 2
+		cost = 5
+		prerequisite = { focus = ORI_komi_cabinet }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			country_event = { id = ORI_komi.1 }
+			add_ideas = ORI_komi_soyuz_idea
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = ORI_komi_soyuz_summit
+		icon = GFX_goal_generic_major_alliance
+		x = 43
+		y = 3
+		cost = 5
+		prerequisite = { focus = ORI_komi_soyuz }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { is_in_faction = no }
+				create_faction = Anti_Dejvonia_front
+			}
+			ORI_unlock_front_tree = yes
+			if = {
+				limit = { country_exists = SUW SUW = { is_in_faction = no } }
+				SUW = { country_event = { id = ORI_front.1 days = 1 } }
+			}
+			if = {
+				limit = { country_exists = RYP RYP = { is_in_faction = no } }
+				RYP = { country_event = { id = ORI_front.1 days = 1 } }
+			}
+		}
+		ai_will_do = {
+			base = 80
+		}
+	}
+
+	focus = {
+		id = ORI_komi_bialo_wieza
+		icon = GFX_focus_generic_forest_brothers
+		x = 47
+		y = 3
+		cost = 5
+		prerequisite = { focus = ORI_komi_soyuz }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { country_exists = BLS }
+				custom_effect_tooltip = ORI_bel_plus_5_bls_tt
+				hidden_effect = {
+					set_temp_variable = { ori_bi = 5 }
+					ORI_belarus_take_bls = yes
+				}
+			}
+			else = {
+				add_political_power = 50
+			}
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = ORI_komi_soyuz_tour
+		icon = GFX_goal_generic_improve_relations
+		x = 43
+		y = 4
+		cost = 5
+		prerequisite = { focus = ORI_komi_soyuz_summit }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			country_event = { id = ORI_komi.2 }
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = ORI_komi_bison_diplomacy
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 47
+		y = 4
+		cost = 5
+		prerequisite = { focus = ORI_komi_bialo_wieza }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { country_exists = BLS }
+				custom_effect_tooltip = ORI_bel_plus_5_bls_tt
+				hidden_effect = {
+					set_temp_variable = { ori_bi = 5 }
+					ORI_belarus_take_bls = yes
+				}
+				BLS = { add_opinion_modifier = { target = ORI modifier = medium_increase } }
+			}
+			else = {
+				add_political_power = 50
+			}
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = ORI_haj_minsk_express
+		icon = GFX_focus_generic_improve_roads
+		x = 49
+		y = 5
+		cost = 5
+		prerequisite = { focus = ORI_komi_bison_diplomacy }
+		available = {
+			country_exists = BLS
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = ORI_bel_plus_5_bls_tt
+			hidden_effect = {
+				set_temp_variable = { ori_bi = 5 }
+				ORI_belarus_take_bls = yes
+			}
+			BLS = { add_opinion_modifier = { target = ORI modifier = medium_increase } }
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = ORI_komi_hajnowka_heritage
+		icon = GFX_goal_generic_scientific_exchange
+		x = 45
+		y = 5
+		cost = 5
+		prerequisite = { focus = ORI_komi_soyuz_tour focus = ORI_komi_bison_diplomacy }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = ORI_komi_heritage bonus = 0.5 uses = 2 category = electronics }
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = ORI_komi_bridge_to_minsk
+		icon = GFX_focus_generic_treaty
+		x = 45
+		y = 6
+		cost = 7
+		prerequisite = { focus = ORI_komi_hajnowka_heritage }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { country_exists = BLS }
+				custom_effect_tooltip = ORI_bel_plus_10_bls_tt
+				hidden_effect = {
+					set_temp_variable = { ori_bi = 10 }
+					ORI_belarus_take_bls = yes
+				}
+			}
+			else = {
+				add_political_power = 100
+			}
+			add_war_support = 0.03
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = ORI_haj_governance_by_tweet
+		icon = GFX_goal_generic_propaganda
+		x = 51
+		y = 2
+		cost = 5
+		prerequisite = { focus = ORI_komi_cabinet }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ORI_haj_tweet_governance
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = ORI_komi_ratio_dejv
+		icon = GFX_focus_generic_fascist_propaganda
+		x = 49
+		y = 3
+		cost = 5
+		prerequisite = { focus = ORI_haj_governance_by_tweet }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			country_event = { id = ORI_komi.3 days = 2 }
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = ORI_komi_szia
+		icon = GFX_focus_generic_befriend_hungary
+		x = 53
+		y = 3
+		cost = 5
+		prerequisite = { focus = ORI_haj_governance_by_tweet }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			country_event = { id = ORI_komi.4 }
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = ORI_komi_viral_threads
+		icon = GFX_focus_JAP_propaganda
+		x = 49
+		y = 4
+		cost = 5
+		prerequisite = { focus = ORI_komi_ratio_dejv }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = ORI_komi_threads_tt
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = ORI_komi_hungarian_stock
+		icon = GFX_focus_HUN_expand_the_diosgyor_machinery_factory
+		x = 53
+		y = 4
+		cost = 5
+		prerequisite = { focus = ORI_komi_szia }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = train_equipment amount = 15 producer = ORI }
+			build_railway = { level = 1 build_only_on_allied = yes fallback = yes start_state = 97 target_state = 1100 }
+			if = {
+				limit = { country_exists = HUN }
+				HUN = { add_opinion_modifier = { target = ORI modifier = medium_increase } }
+			}
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = ORI_komi_night_city
+		icon = GFX_focus_ARG_rapid_urbanization
+		x = 51
+		y = 5
+		cost = 7
+		prerequisite = { focus = ORI_komi_viral_threads focus = ORI_komi_hungarian_stock }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			set_country_flag = ORI_night_city_open
+			custom_effect_tooltip = ORI_night_city_tt
+			97 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+				}
+			}
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = ORI_komi_wake_up_samurai
+		icon = GFX_focus_ARG_develop_the_electricity_sector
+		x = 51
+		y = 6
+		cost = 7
+		prerequisite = { focus = ORI_komi_night_city }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ORI_night_city_done_tt
+				has_country_flag = ORI_night_city_done
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_ideas = ORI_komi_night_city_idea
+			add_research_slot = 1
+			country_event = { id = ORI_komi.6 days = 7 }
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = ORI_komi_doctrine
+		icon = GFX_goal_generic_national_unity
+		x = 45
+		y = 8
+		cost = 10
+		prerequisite = { focus = ORI_komi_bridge_to_minsk }
+		prerequisite = { focus = ORI_komi_timetable_state focus = ORI_komi_wake_up_samurai }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ORI_komi_doctrine_idea
+			add_to_variable = { ORI_war_decision_level = 1 }
+			custom_effect_tooltip = ORI_war_level_up_tt
+		}
+		ai_will_do = {
+			base = 300
+		}
+	}
+
+	focus = {
+		id = ORI_kul_hour
+		icon = GFX_goal_generic_national_unity
+		x = 72
+		y = 1
+		cost = 3
+		allow_branch = {
+			has_country_flag = ORI_kul_revealed
+		}
+		available = {
+			ORI_kul_in_charge = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 50
+			add_power_balance_value = { id = ORI_kul_balance value = 0.05 tooltip_side = ORI_kul_podlasie_side }
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	focus = {
+		id = ORI_kul_caretaker
+		icon = GFX_focus_generic_military_dictatorship
+		x = 67
+		y = 2
+		cost = 5
+		prerequisite = { focus = ORI_kul_hour }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+			add_power_balance_value = { id = ORI_kul_balance value = 0.05 tooltip_side = ORI_kul_podlasie_side }
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = ORI_kul_choroszcz_tea
+		icon = GFX_goal_generic_improve_relations
+		x = 65
+		y = 3
+		cost = 5
+		prerequisite = { focus = ORI_kul_caretaker }
+		mutually_exclusive = { focus = ORI_kul_mute_chat }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_power_balance_modifier = { id = ORI_kul_balance modifier = ORI_kul_opposition_divided }
+			add_stability = 0.03
+			add_power_balance_value = { id = ORI_kul_balance value = 0.05 tooltip_side = ORI_kul_podlasie_side }
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = ORI_kul_mute_chat
+		icon = GFX_focus_generic_conspiracy
+		x = 69
+		y = 3
+		cost = 5
+		prerequisite = { focus = ORI_kul_caretaker }
+		mutually_exclusive = { focus = ORI_kul_choroszcz_tea }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_power_balance_value = { id = ORI_kul_balance value = 0.15 tooltip_side = ORI_kul_podlasie_side }
+			add_stability = -0.05
+			if = {
+				limit = { country_exists = SUW }
+				SUW = { add_opinion_modifier = { target = ORI modifier = medium_decrease } }
+			}
+			if = {
+				limit = { country_exists = RYP }
+				RYP = { add_opinion_modifier = { target = ORI modifier = medium_decrease } }
+			}
+		}
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	focus = {
+		id = ORI_kul_unity_government
+		icon = GFX_focus_HUN_government_of_national_unity
+		x = 67
+		y = 4
+		cost = 7
+		prerequisite = { focus = ORI_kul_choroszcz_tea focus = ORI_kul_mute_chat }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			remove_power_balance_modifier = { id = ORI_kul_balance modifier = ORI_kul_opposition_plots }
+			add_power_balance_modifier = { id = ORI_kul_balance modifier = ORI_kul_opposition_weakened }
+			swap_ideas = { remove_idea = ORI_kul_caretaker_regime add_idea = ORI_kul_unity_regime }
+			add_power_balance_value = { id = ORI_kul_balance value = 0.05 tooltip_side = ORI_kul_podlasie_side }
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = ORI_kul_kartacze
+		icon = GFX_focus_generic_farmland
+		x = 67
+		y = 5
+		cost = 5
+		prerequisite = { focus = ORI_kul_unity_government }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.03
+			add_power_balance_value = { id = ORI_kul_balance value = 0.05 tooltip_side = ORI_kul_podlasie_side }
+			custom_effect_tooltip = ORI_kul_kartacze_tt
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = ORI_kul_flag
+		icon = GFX_focus_generic_blue_flags
+		x = 72
+		y = 2
+		cost = 5
+		prerequisite = { focus = ORI_kul_hour }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ORI_kul_identity_1
+			add_power_balance_value = { id = ORI_kul_balance value = 0.05 tooltip_side = ORI_kul_podlasie_side }
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = ORI_kul_swoi
+		icon = GFX_focus_DEN_national_unity
+		x = 71
+		y = 3
+		cost = 5
+		prerequisite = { focus = ORI_kul_flag }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.04
+			add_power_balance_value = { id = ORI_kul_balance value = 0.05 tooltip_side = ORI_kul_podlasie_side }
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = ORI_kul_zubr
+		icon = GFX_goal_generic_national_unity
+		x = 73
+		y = 3
+		cost = 5
+		prerequisite = { focus = ORI_kul_flag }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_war_support = 0.05
+			army_experience = 10
+			add_power_balance_value = { id = ORI_kul_balance value = 0.03 tooltip_side = ORI_kul_podlasie_side }
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = ORI_kul_kruszyniany
+		icon = GFX_focus_GRE_an_orthodox_state
+		x = 71
+		y = 4
+		cost = 5
+		prerequisite = { focus = ORI_kul_swoi }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.03
+			add_manpower = 1500
+			add_power_balance_value = { id = ORI_kul_balance value = 0.03 tooltip_side = ORI_kul_podlasie_side }
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = ORI_kul_dialect
+		icon = GFX_focus_CHI_revise_the_national_curriculum
+		x = 73
+		y = 4
+		cost = 5
+		prerequisite = { focus = ORI_kul_zubr }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 50
+			add_power_balance_value = { id = ORI_kul_balance value = 0.05 tooltip_side = ORI_kul_podlasie_side }
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = ORI_kul_greater_podlasie
+		icon = GFX_focus_HUN_proclaim_greater_hungary
+		x = 72
+		y = 5
+		cost = 7
+		prerequisite = { focus = ORI_kul_kruszyniany }
+		prerequisite = { focus = ORI_kul_dialect }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_state_claim = 1090
+			add_state_claim = 1088
+			add_state_claim = 1089
+			add_state_claim = 1100
+			swap_ideas = { remove_idea = ORI_kul_identity_1 add_idea = ORI_kul_identity_2 }
+			if = {
+				limit = { country_exists = SUW }
+				SUW = { country_event = { id = ORI_kul.7 days = 2 } }
+			}
+			add_power_balance_value = { id = ORI_kul_balance value = 0.05 tooltip_side = ORI_kul_podlasie_side }
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = ORI_kul_home_guard
+		icon = GFX_focus_SWI_continuous_support_active_militias
+		x = 77
+		y = 2
+		cost = 5
+		prerequisite = { focus = ORI_kul_hour }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_template = "Straz Podlasia" } }
+				division_template = {
+					name = "Straz Podlasia"
+					division_names_group = GER_Inf_01
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+					}
+				}
+			}
+			capital_scope = {
+				create_unit = {
+					division = "name = \"Straz Podlasia\" division_template = \"Straz Podlasia\" start_experience_factor = 0.1 start_equipment_factor = 1.0" owner = ROOT count = 4
+				}
+			}
+			add_power_balance_value = { id = ORI_kul_balance value = 0.03 tooltip_side = ORI_kul_podlasie_side }
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = ORI_kul_forest_brothers
+		icon = GFX_focus_generic_forest_brothers
+		x = 75
+		y = 3
+		cost = 5
+		prerequisite = { focus = ORI_kul_home_guard }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = ORI_kul_forest_brothers_idea
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = ORI_kul_fortress
+		icon = GFX_focus_CZE_flag_and_fortification
+		x = 79
+		y = 3
+		cost = 5
+		prerequisite = { focus = ORI_kul_home_guard }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			97 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = bunker level = 2 province = { id = 11301 } instant_build = yes }
+				}
+			}
+			1101 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = bunker level = 2 province = { id = 11329 id = 11274 } instant_build = yes }
+				}
+			}
+			add_war_support = 0.03
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = ORI_kul_alone
+		icon = GFX_focus_LAT_threat_on_our_border
+		x = 77
+		y = 4
+		cost = 7
+		prerequisite = { focus = ORI_kul_forest_brothers }
+		prerequisite = { focus = ORI_kul_fortress }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ORI_kul_alone_idea
+			add_power_balance_value = { id = ORI_kul_balance value = 0.05 tooltip_side = ORI_kul_podlasie_side }
+		}
+		ai_will_do = {
+			base = 80
+		}
+	}
+
+	focus = {
+		id = ORI_kul_assembly
+		icon = GFX_focus_generic_the_council_of_europe
+		x = 72
+		y = 6
+		cost = 10
+		prerequisite = { focus = ORI_kul_greater_podlasie }
+		prerequisite = { focus = ORI_kul_kartacze }
+		prerequisite = { focus = ORI_kul_alone }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			swap_ideas = { remove_idea = ORI_kul_identity_2 add_idea = ORI_kul_identity_3 }
+			add_power_balance_value = { id = ORI_kul_balance value = 0.1 tooltip_side = ORI_kul_podlasie_side }
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	focus = {
+		id = ORI_kul_give_it_back
+		icon = GFX_focus_generic_support_the_left_right
+		x = 70
+		y = 8
+		cost = 5
+		prerequisite = { focus = ORI_kul_assembly }
+		mutually_exclusive = { focus = ORI_kul_forever }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = ORI_kul_give_back_tt
+			country_event = { id = ORI_kul.30 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ORI_kul_forever
+		icon = GFX_focus_ARG_argentine_nationalism
+		x = 74
+		y = 8
+		cost = 5
+		prerequisite = { focus = ORI_kul_assembly }
+		mutually_exclusive = { focus = ORI_kul_give_it_back }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = ORI_kul_forever_tt
+			country_event = { id = ORI_kul.31 }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# bezdomni: wersje Komi i Kulkiena w tym samym miejscu co wersja Ori
+	focus = {
+		id = ORI_hl_komi_root
+		icon = GFX_focus_AST_abolition_of_private_property
+		x = 18
+		y = 1
+		cost = 3
+		allow_branch = {
+			has_country_flag = ORI_gov_haj
+		}
+		available = {
+			has_country_flag = ORI_elections_done
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 25
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = ORI_hl_komi_stops
+		icon = GFX_focus_generic_railroad
+		x = 17
+		y = 2
+		cost = 3
+		prerequisite = { focus = ORI_hl_komi_root }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ORI_hl_komi_shelters
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = ORI_hl_komi_ticket
+		icon = GFX_focus_generic_truck
+		x = 19
+		y = 2
+		cost = 3
+		prerequisite = { focus = ORI_hl_komi_root }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_manpower = 1500
+			add_political_power = 30
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = ORI_hl_komi_night_bus
+		icon = GFX_focus_generic_diverse_army
+		x = 18
+		y = 3
+		cost = 7
+		prerequisite = { focus = ORI_hl_komi_stops }
+		prerequisite = { focus = ORI_hl_komi_ticket }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.08
+			add_war_support = 0.05
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = ORI_hl_kul_root
+		icon = GFX_focus_AST_abolition_of_private_property
+		x = 18
+		y = 1
+		cost = 3
+		allow_branch = {
+			has_country_flag = ORI_gov_kul
+		}
+		available = {
+			has_country_flag = ORI_elections_done
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 25
+			add_power_balance_value = { id = ORI_kul_balance value = 0.03 tooltip_side = ORI_kul_podlasie_side }
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = ORI_hl_kul_villages
+		icon = GFX_focus_generic_farmland
+		x = 17
+		y = 2
+		cost = 3
+		prerequisite = { focus = ORI_hl_kul_root }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_manpower = 2000
+			add_stability = 0.02
+			add_power_balance_value = { id = ORI_kul_balance value = 0.03 tooltip_side = ORI_kul_podlasie_side }
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = ORI_hl_kul_kitchens
+		icon = GFX_focus_generic_coffee
+		x = 19
+		y = 2
+		cost = 3
+		prerequisite = { focus = ORI_hl_kul_root }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ORI_hl_kul_kitchens_idea
+			add_power_balance_value = { id = ORI_kul_balance value = 0.03 tooltip_side = ORI_kul_podlasie_side }
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = ORI_hl_kul_nobody
+		icon = GFX_focus_generic_diverse_army
+		x = 18
+		y = 3
+		cost = 7
+		prerequisite = { focus = ORI_hl_kul_villages }
+		prerequisite = { focus = ORI_hl_kul_kitchens }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.06
+			add_war_support = 0.05
+			add_power_balance_value = { id = ORI_kul_balance value = 0.05 tooltip_side = ORI_kul_podlasie_side }
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+	# <<< gen_ori.py
 }

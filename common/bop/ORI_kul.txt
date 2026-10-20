@@ -1,0 +1,64 @@
+# wygenerowane przez gen_ori.py (generatory), nie edytuj ręcznie
+# Kulkien: lewo = opozycja (Ori i Komi razem), prawo = Duch Podlasia
+# aktywne tylko za rządów Kulkiena (ORI_kul_take_power), opozycja stale ciągnie w lewo
+ORI_kul_balance = {
+	initial_value = 0
+	left_side = ORI_kul_opposition_side
+	right_side = ORI_kul_podlasie_side
+	decision_category = ORI_kul_cat
+
+	range = {
+		id = ORI_kul_centre
+		min = -0.2
+		max = 0.2
+		modifier = {
+			political_power_factor = -0.05
+		}
+	}
+	side = {
+		id = ORI_kul_opposition_side
+		icon = GFX_PRC_bop_left_side
+		range = {
+			id = ORI_kul_opp_lean
+			min = -0.6
+			max = -0.2
+			modifier = {
+				stability_factor = -0.10
+				political_power_factor = -0.10
+			}
+		}
+		range = {
+			id = ORI_kul_opp_full
+			min = -1
+			max = -0.6
+			modifier = {
+				stability_factor = -0.20
+				political_power_factor = -0.20
+				war_support_factor = -0.10
+			}
+		}
+	}
+	side = {
+		id = ORI_kul_podlasie_side
+		icon = GFX_PRC_bop_right_side
+		range = {
+			id = ORI_kul_pod_lean
+			min = 0.2
+			max = 0.6
+			modifier = {
+				stability_factor = 0.10
+				war_support_factor = 0.05
+			}
+		}
+		range = {
+			id = ORI_kul_pod_full
+			min = 0.6
+			max = 1
+			modifier = {
+				stability_factor = 0.15
+				war_support_factor = 0.10
+				recruitable_population_factor = 0.05
+			}
+		}
+	}
+}
