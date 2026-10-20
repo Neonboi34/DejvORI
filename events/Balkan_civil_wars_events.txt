@@ -307,9 +307,12 @@ country_event = {
 		}
     }
 		BUL = {
-		declare_war_on = {
-		target = MAC
-		type = annex_everything
+		if = { # MAC wypowiada BUL wojnę wcześniej (log: BUL already at war with MAC)
+			limit = { country_exists = MAC NOT = { has_war_with = MAC } }
+			declare_war_on = {
+			target = MAC
+			type = annex_everything
+			}
 		}
 		if = { # bez spamu w logu, gdy cel nie istnieje albo wojna już trwa
 			limit = { country_exists = ALB NOT = { has_war_with = ALB } }

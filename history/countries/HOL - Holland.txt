@@ -1,6 +1,6 @@
 ﻿capital = 7
 
-oob = "HOL_2026"
+oob = "HOL_2026" # history/units/HOL_2026.txt (dywizje z HOL_1936 bez Indonezji)
 
 set_research_slots = 3
 set_stability = 0.75

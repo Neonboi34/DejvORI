@@ -509,5 +509,7 @@ write_script(MOD + '/common/scripted_triggers/DV_ai_rules_triggers.txt', '\n'.jo
 write_script(MOD + '/common/scripted_effects/DV_ai_rules_effects.txt', EFF)
 write_script(MOD + '/common/on_actions/DV_ai_rules_on_actions.txt', '\n'.join(ON) + '\n')
 write_script(MOD + '/common/ideas/DV_ai_rules.txt', ID.text('# reguły gry AI (gen_ai_rules.py)\n'))
-loc.write(MOD + '/localisation/english/DV_ai_rules_l_english.yml')
+os.makedirs(MOD + '/localisation/english/replace', exist_ok=True)
+# replace/: klucze custom_diff_strong_* nadpisują teksty gry (duplikaty w text.log)
+loc.write(MOD + '/localisation/english/replace/DV_ai_rules_l_english.yml')
 print('buffy', len(BUFFS), '| reguly', len(RULES), '| on_weekly', len(weekly), '| vanilla AI linie', b - a)
