@@ -1491,6 +1491,31 @@ news_event = {
 	}
 }
 
+news_event = {
+	id = DV_news.68
+	title = DV_news.68.t
+	desc = DV_news.68.d
+	picture = GFX_news_event_generic_rally_3
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.68.a
+		trigger = { NOT = { tag = SOV } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.68.b
+		trigger = { tag = SOV }
+		add_political_power = 15
+		add_stability = 0.01
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
 country_event = {
 	id = BRA_jr.1
 	title = BRA_jr.1.t
