@@ -52,6 +52,30 @@ DV_ORI_ai_behavior = {
 		desc = "DV_RULE_RANDOM_PICK_DESC"
 	}
 }
+DV_ROSPUDA_winner = {
+	name = "DV_ROSPUDA_WINNER"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "RULE_OPTION_DEFAULT_AI_DESC"
+	}
+	option = {
+		name = ORI
+		text = "DV_ROSPUDA_WINNER_ORI"
+		desc = "DV_ROSPUDA_WINNER_ORI_DESC"
+	}
+	option = {
+		name = DEJ
+		text = "DV_ROSPUDA_WINNER_DEJ"
+		desc = "DV_ROSPUDA_WINNER_DEJ_DESC"
+	}
+	option = {
+		name = RANDOM
+		text = "RULE_OPTION_RANDOM"
+		desc = "DV_RULE_RANDOM_PICK_DESC"
+	}
+}
 DV_USA_cw_winner = {
 	name = "DV_USA_CW_WINNER"
 	group = "RULE_GROUP_AI_BEHAVIOR"
@@ -211,6 +235,55 @@ DV_YUG_SER_winner = {
 		name = SER
 		text = "DV_YUG_SER_WINNER_SER"
 		desc = "DV_YUG_SER_WINNER_SER_DESC"
+	}
+	option = {
+		name = RANDOM
+		text = "RULE_OPTION_RANDOM"
+		desc = "DV_RULE_RANDOM_PICK_DESC"
+	}
+}
+DV_ROM_cw_winner = {
+	name = "DV_ROM_CW_WINNER"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "RULE_OPTION_DEFAULT_AI_DESC"
+	}
+	option = {
+		name = ROM
+		text = "DV_ROM_CW_WINNER_ROM"
+		desc = "DV_ROM_CW_WINNER_ROM_DESC"
+	}
+	option = {
+		name = TRA
+		text = "DV_ROM_CW_WINNER_TRA"
+		desc = "DV_ROM_CW_WINNER_TRA_DESC"
+	}
+	option = {
+		name = MOL
+		text = "DV_ROM_CW_WINNER_MOL"
+		desc = "DV_ROM_CW_WINNER_MOL_DESC"
+	}
+	option = {
+		name = CIG
+		text = "DV_ROM_CW_WINNER_CIG"
+		desc = "DV_ROM_CW_WINNER_CIG_DESC"
+	}
+	option = {
+		name = BUC
+		text = "DV_ROM_CW_WINNER_BUC"
+		desc = "DV_ROM_CW_WINNER_BUC_DESC"
+	}
+	option = {
+		name = EHU
+		text = "DV_ROM_CW_WINNER_EHU"
+		desc = "DV_ROM_CW_WINNER_EHU_DESC"
+	}
+	option = {
+		name = ORL
+		text = "DV_ROM_CW_WINNER_ORL"
+		desc = "DV_ROM_CW_WINNER_ORL_DESC"
 	}
 	option = {
 		name = RANDOM

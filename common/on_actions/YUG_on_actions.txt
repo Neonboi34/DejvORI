@@ -2,6 +2,8 @@ on_actions = {
     on_startup = {
         effect = {
         YUG = {
+            # news o stolicy Balkanii ok. 3 tygodnie przed wojną (dzień 401)
+            country_event = { id = YUG_civil_war_news.19 days = 380 }
             country_event = {
                 id = YUG_civil_war.1
                 days = 401 # było 766: wojna o rok wcześniej (łańcuch Rumunii idzie za nią)

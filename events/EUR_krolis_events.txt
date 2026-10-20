@@ -114,9 +114,19 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = EUR_krolis.5.a
-		EUR_krolis_takeover = yes
+		EUR_cw_start = yes
+		custom_effect_tooltip = EUR_cw_start_tt
 		ai_chance = {
 			base = 100
+		}
+	}
+	option = {
+		name = EUR_krolis.5.b
+		EUR_cw_start = yes
+		KRS = { change_tag_from = ROOT }
+		custom_effect_tooltip = EUR_cw_krs_tt
+		ai_chance = {
+			base = 0
 		}
 	}
 }

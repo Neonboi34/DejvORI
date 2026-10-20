@@ -1,0 +1,240 @@
+# wygenerowane przez gen_eur_cw.py (generatory), nie edytuj ręcznie
+# scope EUR: start wojny domowej (zamiast EUR_krolis_takeover)
+EUR_cw_start = {
+	set_global_flag = EUR_civil_war
+	set_country_flag = EUR_krolis_cw # wpływ Królisia nie rośnie w trakcie wojny
+	# Śląsk i Gdańsk wychodzą z Unii, Aurelistan opuszcza frakcję Unii (Unia nie bierze udziału)
+	if = {
+		limit = { country_exists = SIL }
+		SIL = { UNION_leave_effect = yes }
+	}
+	if = {
+		limit = { country_exists = DNZ }
+		DNZ = { UNION_leave_effect = yes }
+	}
+	if = {
+		limit = { is_in_faction = yes NOT = { is_faction_leader = yes } }
+		set_country_flag = EUR_cw_left_union_faction
+		leave_faction = yes
+	}
+	# podział Aurelistanu
+	63 = { add_core_of = KRS }
+	1117 = { add_core_of = PND }
+	68 = { add_core_of = NSM }
+	1120 = { add_core_of = DYN }
+	release = KRS
+	release = PND
+	release = NSM
+	release = DYN
+	if = {
+		limit = { country_exists = SIL }
+		SIL = {
+			transfer_state = 1121
+			transfer_state = 1122
+			transfer_state = 1123
+			transfer_state = 66
+		}
+	}
+	KRS = {
+		load_oob = "KRS_2026"
+		add_manpower = 250000
+	}
+	PND = {
+		load_oob = "PND_2026"
+		add_manpower = 120000
+	}
+	NSM = {
+		load_oob = "NSM_2026"
+		add_manpower = 120000
+	}
+	DYN = {
+		load_oob = "DYN_2026"
+		add_manpower = 120000
+	}
+	# wszyscy walczą: flaga, idea, claimy na cały Aurelistan
+	every_country = {
+		limit = {
+			OR = {
+				tag = KRS
+				tag = EUR
+				tag = SIL
+				tag = DNZ
+				tag = PND
+				tag = NSM
+				tag = DYN
+			}
+		}
+		set_country_flag = EUR_cw_fighter
+		add_ideas = EUR_cw_chaos
+		every_state = {
+			limit = {
+				OR = {
+					is_core_of = EUR
+					is_owned_by = SIL
+					is_owned_by = DNZ
+				}
+				NOT = { is_owned_by = PREV }
+			}
+			add_claim_by = PREV
+		}
+	}
+	custom_effect_tooltip = EUR_cw_fighter_tt
+	# każdy z każdym
+	if = {
+		limit = { country_exists = KRS country_exists = EUR NOT = { KRS = { has_war_with = EUR } } }
+		KRS = { declare_war_on = { target = EUR type = annex_everything } }
+	}
+	if = {
+		limit = { country_exists = KRS country_exists = SIL NOT = { KRS = { has_war_with = SIL } } }
+		KRS = { declare_war_on = { target = SIL type = annex_everything } }
+	}
+	if = {
+		limit = { country_exists = KRS country_exists = DNZ NOT = { KRS = { has_war_with = DNZ } } }
+		KRS = { declare_war_on = { target = DNZ type = annex_everything } }
+	}
+	if = {
+		limit = { country_exists = KRS country_exists = PND NOT = { KRS = { has_war_with = PND } } }
+		KRS = { declare_war_on = { target = PND type = annex_everything } }
+	}
+	if = {
+		limit = { country_exists = KRS country_exists = NSM NOT = { KRS = { has_war_with = NSM } } }
+		KRS = { declare_war_on = { target = NSM type = annex_everything } }
+	}
+	if = {
+		limit = { country_exists = KRS country_exists = DYN NOT = { KRS = { has_war_with = DYN } } }
+		KRS = { declare_war_on = { target = DYN type = annex_everything } }
+	}
+	if = {
+		limit = { country_exists = EUR country_exists = SIL NOT = { EUR = { has_war_with = SIL } } }
+		EUR = { declare_war_on = { target = SIL type = annex_everything } }
+	}
+	if = {
+		limit = { country_exists = EUR country_exists = DNZ NOT = { EUR = { has_war_with = DNZ } } }
+		EUR = { declare_war_on = { target = DNZ type = annex_everything } }
+	}
+	if = {
+		limit = { country_exists = EUR country_exists = PND NOT = { EUR = { has_war_with = PND } } }
+		EUR = { declare_war_on = { target = PND type = annex_everything } }
+	}
+	if = {
+		limit = { country_exists = EUR country_exists = NSM NOT = { EUR = { has_war_with = NSM } } }
+		EUR = { declare_war_on = { target = NSM type = annex_everything } }
+	}
+	if = {
+		limit = { country_exists = EUR country_exists = DYN NOT = { EUR = { has_war_with = DYN } } }
+		EUR = { declare_war_on = { target = DYN type = annex_everything } }
+	}
+	if = {
+		limit = { country_exists = SIL country_exists = DNZ NOT = { SIL = { has_war_with = DNZ } } }
+		SIL = { declare_war_on = { target = DNZ type = annex_everything } }
+	}
+	if = {
+		limit = { country_exists = SIL country_exists = PND NOT = { SIL = { has_war_with = PND } } }
+		SIL = { declare_war_on = { target = PND type = annex_everything } }
+	}
+	if = {
+		limit = { country_exists = SIL country_exists = NSM NOT = { SIL = { has_war_with = NSM } } }
+		SIL = { declare_war_on = { target = NSM type = annex_everything } }
+	}
+	if = {
+		limit = { country_exists = SIL country_exists = DYN NOT = { SIL = { has_war_with = DYN } } }
+		SIL = { declare_war_on = { target = DYN type = annex_everything } }
+	}
+	if = {
+		limit = { country_exists = DNZ country_exists = PND NOT = { DNZ = { has_war_with = PND } } }
+		DNZ = { declare_war_on = { target = PND type = annex_everything } }
+	}
+	if = {
+		limit = { country_exists = DNZ country_exists = NSM NOT = { DNZ = { has_war_with = NSM } } }
+		DNZ = { declare_war_on = { target = NSM type = annex_everything } }
+	}
+	if = {
+		limit = { country_exists = DNZ country_exists = DYN NOT = { DNZ = { has_war_with = DYN } } }
+		DNZ = { declare_war_on = { target = DYN type = annex_everything } }
+	}
+	if = {
+		limit = { country_exists = PND country_exists = NSM NOT = { PND = { has_war_with = NSM } } }
+		PND = { declare_war_on = { target = NSM type = annex_everything } }
+	}
+	if = {
+		limit = { country_exists = PND country_exists = DYN NOT = { PND = { has_war_with = DYN } } }
+		PND = { declare_war_on = { target = DYN type = annex_everything } }
+	}
+	if = {
+		limit = { country_exists = NSM country_exists = DYN NOT = { NSM = { has_war_with = DYN } } }
+		NSM = { declare_war_on = { target = DYN type = annex_everything } }
+	}
+	every_country = { news_event = { id = EUR_cw.1 hours = 6 } }
+}
+
+# scope zwycięzca: koniec wojny domowej
+EUR_cw_victory = {
+	set_global_flag = EUR_cw_over
+	clr_global_flag = EUR_civil_war
+	set_country_flag = EUR_cw_winner
+	remove_ideas = EUR_cw_chaos
+	if = {
+		limit = { tag = KRS }
+		every_country = { news_event = { id = EUR_cw.10 hours = 6 } }
+	}
+	else_if = {
+		limit = { tag = EUR }
+		set_country_flag = EUR_krolis_gone
+		clr_country_flag = EUR_krolis_cw
+		set_variable = { EUR_krolis = 0 }
+		if = {
+			limit = { has_country_flag = EUR_cw_left_union_faction country_exists = BEL has_idea = Europa_union BEL = { is_faction_leader = yes } }
+			BEL = { add_to_faction = EUR }
+		}
+		every_country = { news_event = { id = EUR_cw.11 hours = 6 } }
+	}
+	else_if = {
+		limit = { tag = SIL }
+		if = {
+			limit = { NOT = { country_exists = EUR } }
+			release_puppet = EUR
+		}
+		every_state = {
+			limit = { is_owned_by = EUR is_core_of = SIL }
+			SIL = { transfer_state = PREV }
+		}
+		if = {
+			limit = { NOT = { owns_state = 1120 } }
+			transfer_state = 1120
+		}
+		if = {
+			limit = { country_exists = EUR }
+			EUR = {
+				set_cosmetic_tag = EUR_GUB
+				set_country_flag = EUR_krolis_gone
+				remove_ideas = EUR_cw_chaos
+			}
+		}
+		set_country_flag = EUR_cw_union_choice
+		every_country = { news_event = { id = EUR_cw.12 hours = 6 } }
+	}
+	else_if = {
+		limit = { tag = DNZ }
+		set_cosmetic_tag = DNZ_PORT
+		set_country_flag = EUR_cw_union_choice
+		every_country = { news_event = { id = EUR_cw.13 hours = 6 } }
+	}
+	else_if = {
+		limit = { tag = PND }
+		set_cosmetic_tag = PND_PYRKON
+		if = {
+			limit = { NOT = { owns_state = 63 } }
+			transfer_state = 63
+		}
+		every_country = { news_event = { id = EUR_cw.14 hours = 6 } }
+	}
+	else_if = {
+		limit = { tag = NSM }
+		every_country = { news_event = { id = EUR_cw.15 hours = 6 } }
+	}
+	else_if = {
+		limit = { tag = DYN }
+		set_country_flag = EUR_cw_austria_choice
+		every_country = { news_event = { id = EUR_cw.16 hours = 6 } }
+	}
+}

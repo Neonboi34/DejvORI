@@ -20,6 +20,13 @@ DV_ai_rules_roll = {
 			}
 		}
 		if = {
+			limit = { has_game_rule = { rule = DV_ROSPUDA_winner option = RANDOM } }
+			random_list = {
+				50 = { set_global_flag = DV_ROSPUDA_winner_ORI }
+				50 = { set_global_flag = DV_ROSPUDA_winner_DEJ }
+			}
+		}
+		if = {
 			limit = { has_game_rule = { rule = DV_USA_cw_winner option = RANDOM } }
 			random_list = {
 				10 = { set_global_flag = DV_USA_cw_winner_FED }
@@ -59,6 +66,18 @@ DV_ai_rules_roll = {
 			random_list = {
 				50 = { set_global_flag = DV_YUG_SER_winner_YUG }
 				50 = { set_global_flag = DV_YUG_SER_winner_SER }
+			}
+		}
+		if = {
+			limit = { has_game_rule = { rule = DV_ROM_cw_winner option = RANDOM } }
+			random_list = {
+				14 = { set_global_flag = DV_ROM_cw_winner_ROM }
+				14 = { set_global_flag = DV_ROM_cw_winner_TRA }
+				14 = { set_global_flag = DV_ROM_cw_winner_MOL }
+				14 = { set_global_flag = DV_ROM_cw_winner_CIG }
+				14 = { set_global_flag = DV_ROM_cw_winner_BUC }
+				14 = { set_global_flag = DV_ROM_cw_winner_EHU }
+				14 = { set_global_flag = DV_ROM_cw_winner_ORL }
 			}
 		}
 		if = {

@@ -170,23 +170,27 @@ country_event = {
     }
 		ALB = {
 		load_oob = "ALB_2026"
-		add_ideas = POL_war
+		#add_ideas = POL_war # zamiana na własną wersję (BALKAN_war, te same bonusy)
+		add_ideas = BALKAN_war
         add_manpower = 100000
 		}
 		BUL = {
 		add_ideas =	Bulgarian_war_chaos
 		load_oob = "BUL_2026"
-		add_ideas = POL_war
+		#add_ideas = POL_war # zamiana na własną wersję (BALKAN_war, te same bonusy)
+		add_ideas = BALKAN_war
         add_manpower = 100000
 		}
 		MAC = {
 		load_oob = "MAC_2026"
-		add_ideas = POL_war
+		#add_ideas = POL_war # zamiana na własną wersję (BALKAN_war, te same bonusy)
+		add_ideas = BALKAN_war
         add_manpower = 100000
 		}
 		TUK = {
 		load_oob = "TUK_2026"
-		add_ideas = POL_war
+		#add_ideas = POL_war # zamiana na własną wersję (BALKAN_war, te same bonusy)
+		add_ideas = BALKAN_war
         add_manpower = 100000
 		}
 		YUG = {
@@ -405,6 +409,7 @@ country_event = {
 	option = {
 		name = ROM_civil_war.2.a
 		set_global_flag  = rom_breakup_1_MOD
+		every_country = { news_event = { id = YUG_civil_war_news.20 hours = 12 } } # news: upadek Rumunii
 	ROM = {
 	load_oob = "ROM_2026"
 	}
@@ -619,5 +624,41 @@ news_event = {
 	option = {
 		name = YUG_civil_war_news.10.a
 		ai_chance = { base = 100 }
+	}
+}
+
+# upadek Rumunii (z ROM_civil_war.2)
+news_event = {
+	id = YUG_civil_war_news.20
+	title = YUG_civil_war_news.20.t
+	desc = YUG_civil_war_news.20.d
+	picture = GFX_news_event_romania_parliament
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = YUG_civil_war_news.20.a
+		trigger = { NOT = { is_ROM_cw_faction = yes } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = YUG_civil_war_news.20.b
+		trigger = { is_ROM_cw_faction = yes }
+		ai_chance = { base = 1 }
+	}
+}
+
+# ok. 3 tygodnie przed wojną w Balkanii: news DV_news.20 (Balkania gubi stolicę), wcześniej losowany i trafiał w trakcie wojny
+country_event = {
+	id = YUG_civil_war_news.19
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_global_flag = DV_news_20_done } }
+			set_global_flag = DV_news_20_done
+			every_country = { news_event = { id = DV_news.20 } }
+		}
 	}
 }

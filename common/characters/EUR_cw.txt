@@ -1,0 +1,43 @@
+# wygenerowane przez gen_eur_cw.py (generatory), nie edytuj ręcznie
+# przywódcy stron wojny domowej w Aurelistanie; portrety klasyczne z gry, do podmiany
+characters = {
+	PND_pandom = {
+		name = PND_pandom
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Europe/portrait_europe_generic_4.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "2150.1.1"
+		}
+	}
+	NSM_commandant = {
+		name = NSM_commandant
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Europe/portrait_europe_generic_land_19.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "2150.1.1"
+		}
+	}
+	DYN_dynoxia = {
+		name = DYN_dynoxia
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Europe/portrait_europe_generic_5.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { }
+			expire = "2150.1.1"
+		}
+	}
+}

@@ -43,6 +43,28 @@ ideas = {
 			ai_will_do = { factor = 1 }
 		}
 
+		# wojny domowe na Bałkanach: własna wersja POL_war, te same bonusy (ALB, BUL, MAC, TUK w YUG_civil_war.1)
+		BALKAN_war = {
+			picture = RAJ_private_military_complex
+			allowed_civil_war = { always = yes }
+			cost = 0
+			removal_cost = -1
+			allowed = {
+				OR = {
+					original_tag = ALB
+					original_tag = BUL
+					original_tag = MAC
+					original_tag = TUK
+				}
+			}
+			modifier = {
+				surrender_limit = 1
+				max_surrender_limit_offset = 0.15
+				ai_focus_aggressive_factor = 0.8
+			}
+			ai_will_do = { factor = 1 }
+		}
+
 		# chaos w polskiej wojnie domowej: szybka wojna bez okopów (dawane w POL_civil_war.2)
 		POL_war_chaos = {
 			picture = SPR_subvert_soviet_control

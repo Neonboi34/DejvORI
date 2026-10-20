@@ -51,7 +51,7 @@ DV_news_tick = {
 				factor = 0
 				OR = {
 					has_global_flag = DV_news_5_done
-					NOT = { AND = { country_exists = EUR date > 2026.4.1 } } # NOT z kilkoma warunkami = zaden z nich
+					NOT = { AND = { always = no } } # NOT z kilkoma warunkami = zaden z nich
 				}
 			}
 			set_global_flag = DV_news_5_done
@@ -217,7 +217,7 @@ DV_news_tick = {
 				factor = 0
 				OR = {
 					has_global_flag = DV_news_20_done
-					NOT = { AND = { country_exists = YUG date > 2026.9.1 } } # NOT z kilkoma warunkami = zaden z nich
+					NOT = { AND = { always = no } } # NOT z kilkoma warunkami = zaden z nich
 				}
 			}
 			set_global_flag = DV_news_20_done

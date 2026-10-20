@@ -1,0 +1,51 @@
+# wygenerowane przez gen_eur_cw.py (generatory), nie edytuj ręcznie
+on_actions = {
+	# ROOT = kapitulujący, FROM = zwycięzca
+	on_capitulation_immediate = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = EUR_civil_war
+					has_country_flag = EUR_cw_fighter
+					FROM = { has_country_flag = EUR_cw_fighter }
+				}
+				every_owned_state = {
+					limit = {
+						CONTROLLER = {
+							NOT = { tag = ROOT }
+							NOT = { tag = FROM }
+							has_war_with = ROOT
+							has_country_flag = EUR_cw_fighter
+						}
+					}
+					CONTROLLER = { transfer_state = PREV }
+				}
+				FROM = {
+					annex_country = {
+						target = ROOT
+						transfer_troops = no
+					}
+				}
+				every_country = {
+					limit = {
+						has_country_flag = EUR_cw_fighter
+						NOT = { tag = ROOT }
+					}
+					country_event = { id = EUR_cw.2 days = 1 }
+				}
+			}
+		}
+	}
+	# zapas: ktoś spoza wojny mógł zjeść jedną ze stron
+	on_monthly = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = EUR_civil_war
+					has_country_flag = EUR_cw_fighter
+				}
+				country_event = { id = EUR_cw.2 }
+			}
+		}
+	}
+}

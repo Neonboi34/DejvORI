@@ -129,3 +129,17 @@ GRE_UNION_EXIT = {
 }
 
 # UNION GEN END
+# >>> gen_eur_cw.py: zwycięzcy wojny w Aurelistanie
+EUR_GUB = {
+	color = rgb { 84 140 93 }
+	color_ui = rgb { 84 140 93 }
+}
+DNZ_PORT = {
+	color = rgb { 40 110 160 }
+	color_ui = rgb { 40 110 160 }
+}
+PND_PYRKON = {
+	color = rgb { 140 30 190 }
+	color_ui = rgb { 140 30 190 }
+}
+# <<< gen_eur_cw.py

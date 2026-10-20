@@ -44,6 +44,24 @@ DV_ORI_ai_behavior_KULKIEN = {
 		}
 	}
 }
+DV_ROSPUDA_winner_ORI = {
+	OR = {
+		has_game_rule = { rule = DV_ROSPUDA_winner option = ORI }
+		AND = {
+			has_game_rule = { rule = DV_ROSPUDA_winner option = RANDOM }
+			has_global_flag = DV_ROSPUDA_winner_ORI
+		}
+	}
+}
+DV_ROSPUDA_winner_DEJ = {
+	OR = {
+		has_game_rule = { rule = DV_ROSPUDA_winner option = DEJ }
+		AND = {
+			has_game_rule = { rule = DV_ROSPUDA_winner option = RANDOM }
+			has_global_flag = DV_ROSPUDA_winner_DEJ
+		}
+	}
+}
 DV_USA_cw_winner_FED = {
 	OR = {
 		has_game_rule = { rule = DV_USA_cw_winner option = FED }
@@ -239,6 +257,69 @@ DV_YUG_SER_winner_SER = {
 		AND = {
 			has_game_rule = { rule = DV_YUG_SER_winner option = RANDOM }
 			has_global_flag = DV_YUG_SER_winner_SER
+		}
+	}
+}
+DV_ROM_cw_winner_ROM = {
+	OR = {
+		has_game_rule = { rule = DV_ROM_cw_winner option = ROM }
+		AND = {
+			has_game_rule = { rule = DV_ROM_cw_winner option = RANDOM }
+			has_global_flag = DV_ROM_cw_winner_ROM
+		}
+	}
+}
+DV_ROM_cw_winner_TRA = {
+	OR = {
+		has_game_rule = { rule = DV_ROM_cw_winner option = TRA }
+		AND = {
+			has_game_rule = { rule = DV_ROM_cw_winner option = RANDOM }
+			has_global_flag = DV_ROM_cw_winner_TRA
+		}
+	}
+}
+DV_ROM_cw_winner_MOL = {
+	OR = {
+		has_game_rule = { rule = DV_ROM_cw_winner option = MOL }
+		AND = {
+			has_game_rule = { rule = DV_ROM_cw_winner option = RANDOM }
+			has_global_flag = DV_ROM_cw_winner_MOL
+		}
+	}
+}
+DV_ROM_cw_winner_CIG = {
+	OR = {
+		has_game_rule = { rule = DV_ROM_cw_winner option = CIG }
+		AND = {
+			has_game_rule = { rule = DV_ROM_cw_winner option = RANDOM }
+			has_global_flag = DV_ROM_cw_winner_CIG
+		}
+	}
+}
+DV_ROM_cw_winner_BUC = {
+	OR = {
+		has_game_rule = { rule = DV_ROM_cw_winner option = BUC }
+		AND = {
+			has_game_rule = { rule = DV_ROM_cw_winner option = RANDOM }
+			has_global_flag = DV_ROM_cw_winner_BUC
+		}
+	}
+}
+DV_ROM_cw_winner_EHU = {
+	OR = {
+		has_game_rule = { rule = DV_ROM_cw_winner option = EHU }
+		AND = {
+			has_game_rule = { rule = DV_ROM_cw_winner option = RANDOM }
+			has_global_flag = DV_ROM_cw_winner_EHU
+		}
+	}
+}
+DV_ROM_cw_winner_ORL = {
+	OR = {
+		has_game_rule = { rule = DV_ROM_cw_winner option = ORL }
+		AND = {
+			has_game_rule = { rule = DV_ROM_cw_winner option = RANDOM }
+			has_global_flag = DV_ROM_cw_winner_ORL
 		}
 	}
 }

@@ -1,0 +1,269 @@
+# wygenerowane przez gen_eur_cw.py (generatory), nie edytuj ręcznie
+focus_tree = {
+	id = KRS_focus_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 30
+			original_tag = KRS
+		}
+	}
+	default = no
+	continuous_focus_position = { x = 50 y = 800 }
+
+	focus = {
+		id = KRS_thix_theven
+		icon = GFX_goal_support_fascism
+		x = 6
+		y = 0
+		cost = 3
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 100
+			add_war_support = 0.10
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	focus = {
+		id = KRS_burrow_infantry
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 2
+		y = 1
+		cost = 5
+		prerequisite = { focus = KRS_thix_theven }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 15
+			KRS_capital_spawn = yes
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = KRS_lettuce_requisition
+		icon = GFX_focus_generic_manpower
+		x = 6
+		y = 1
+		cost = 5
+		prerequisite = { focus = KRS_thix_theven }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_manpower = 40000
+			add_stability = -0.03
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = KRS_carrot_logistics
+		icon = GFX_focus_generic_modernize_agriculture_2
+		x = 10
+		y = 1
+		cost = 5
+		prerequisite = { focus = KRS_thix_theven }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = KRS_carrot_logistics_idea
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = KRS_ears_everywhere
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 0
+		y = 2
+		cost = 5
+		prerequisite = { focus = KRS_burrow_infantry }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = KRS_ears_idea
+		}
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	focus = {
+		id = KRS_storm_the_chancellery
+		icon = GFX_focus_generic_army_attack
+		x = 4
+		y = 2
+		cost = 7
+		prerequisite = { focus = KRS_burrow_infantry }
+		prerequisite = { focus = KRS_lettuce_requisition }
+		available = {
+			has_global_flag = EUR_civil_war
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_timed_idea = { idea = KRS_carrot_charge days = 180 }
+			army_experience = 10
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = KRS_hutch_factories
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 8
+		y = 2
+		cost = 7
+		prerequisite = { focus = KRS_lettuce_requisition }
+		prerequisite = { focus = KRS_carrot_logistics }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 1 include_locked = yes } }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = KRS_falcon_defence
+		icon = GFX_goal_generic_air_doctrine
+		x = 12
+		y = 2
+		cost = 5
+		prerequisite = { focus = KRS_carrot_logistics }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = KRS_falcon_defence bonus = 1 uses = 1 category = air_equipment }
+			air_experience = 15
+		}
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	focus = {
+		id = KRS_the_warren_state
+		icon = GFX_goal_generic_national_unity
+		x = 6
+		y = 3
+		cost = 10
+		prerequisite = { focus = KRS_storm_the_chancellery }
+		prerequisite = { focus = KRS_hutch_factories }
+		available = {
+			has_country_flag = EUR_cw_winner
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			remove_ideas = EUR_kr_regime
+			add_ideas = KRS_warren_state_idea
+			add_stability = 0.10
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	focus = {
+		id = KRS_breed_like_rabbits
+		icon = GFX_focus_generic_workers_and_farmers_rise
+		x = 2
+		y = 4
+		cost = 7
+		prerequisite = { focus = KRS_the_warren_state }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = KRS_breeding_programme
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = KRS_ministry_of_carrots
+		icon = GFX_goal_generic_production
+		x = 6
+		y = 4
+		cost = 7
+		prerequisite = { focus = KRS_the_warren_state }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = KRS_ministry_of_carrots_idea
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 1 include_locked = yes } }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = KRS_thix_theven_doctrine
+		icon = GFX_goal_generic_army_doctrines
+		x = 10
+		y = 4
+		cost = 7
+		prerequisite = { focus = KRS_the_warren_state }
+		prerequisite = { focus = KRS_falcon_defence }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = KRS_thix_doctrine_idea
+			army_experience = 25
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = KRS_look_east
+		icon = GFX_goal_generic_demand_territory
+		x = 4
+		y = 5
+		cost = 7
+		prerequisite = { focus = KRS_breed_like_rabbits }
+		prerequisite = { focus = KRS_ministry_of_carrots }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			87 = { add_claim_by = ROOT }
+			1116 = { add_claim_by = ROOT }
+			10 = { add_claim_by = ROOT }
+			custom_effect_tooltip = KRS_look_east_tt
+		}
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	focus = {
+		id = KRS_the_final_burrow
+		icon = GFX_goal_support_fascism
+		x = 8
+		y = 5
+		cost = 10
+		prerequisite = { focus = KRS_ministry_of_carrots }
+		prerequisite = { focus = KRS_thix_theven_doctrine }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = KRS_final_burrow_idea
+			add_political_power = 150
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+}

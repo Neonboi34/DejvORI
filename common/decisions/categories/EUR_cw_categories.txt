@@ -1,0 +1,6 @@
+# wygenerowane przez gen_eur_cw.py (generatory), nie edytuj ręcznie
+EUR_cw_after = {
+	icon = GFX_decision_category_generic_foreign_policy
+	allowed = { OR = { original_tag = SIL original_tag = DNZ original_tag = DYN } }
+	visible = { OR = { has_country_flag = EUR_cw_union_choice has_country_flag = EUR_cw_austria_choice } }
+}

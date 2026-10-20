@@ -1,0 +1,30 @@
+# wygenerowane przez gen_eur_cw.py (generatory), nie edytuj ręcznie
+# scope KRS: dwie dywizje Burrow Infantry w stolicy (fokus KRS_burrow_infantry)
+KRS_capital_spawn = {
+	division_template = {
+		name = "Burrow Infantry"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 2 y = 0 }
+		}
+		support = {
+			artillery = { x = 0 y = 0 }
+			engineer = { x = 0 y = 1 }
+		}
+	}
+	capital_scope = {
+		create_unit = {
+			division = "name = \"Burrow Guard I\" division_template = \"Burrow Infantry\" start_experience_factor = 0.6"
+			owner = ROOT
+		}
+		create_unit = {
+			division = "name = \"Burrow Guard II\" division_template = \"Burrow Infantry\" start_experience_factor = 0.6"
+			owner = ROOT
+		}
+	}
+}

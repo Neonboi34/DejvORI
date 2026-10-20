@@ -13,6 +13,9 @@ EUR_krolis_takeover = {
 	promote_character = EUR_krolis
 	remove_ideas = EUR_kr_unrest
 	add_ideas = EUR_kr_regime
+	# Króliś jest neutralny w polskiej wojnie domowej
+	if = { limit = { has_idea = POL_cw_volunteers } remove_ideas = POL_cw_volunteers }
+	if = { limit = { country_exists = PLA } recall_volunteers_from = PLA }
 	# Unia traci Aurelistan (gen_union.py)
 	if = {
 		limit = { has_idea = Europa_union }
@@ -25,7 +28,11 @@ EUR_krolis_takeover = {
 # co miesiąc (scope EUR): wzrost wpływu Królisia i progi
 EUR_krolis_monthly = {
 	if = {
-		limit = { NOT = { has_country_flag = EUR_krolis_rules } }
+		limit = {
+			NOT = { has_country_flag = EUR_krolis_rules }
+			NOT = { has_country_flag = EUR_krolis_cw }
+			NOT = { has_country_flag = EUR_krolis_gone }
+		}
 		add_to_variable = { EUR_krolis = 1 }
 		if = { limit = { check_variable = { global.union_cohesion < 50 } } add_to_variable = { EUR_krolis = 1 } }
 		if = { limit = { has_stability < 0.5 } add_to_variable = { EUR_krolis = 1 } }
@@ -36,9 +43,9 @@ EUR_krolis_monthly = {
 		# reguła gry KROLIS: AI szybciej traci kontrolę
 		if = { limit = { is_ai = yes DV_ai_eur_krolis = yes } add_to_variable = { EUR_krolis = 2 } }
 		clamp_variable = { var = EUR_krolis min = 0 max = 100 }
-		# drobne wieści co jakiś czas
+		# drobne wieści: teraz z fokusów Aurelii (KR_FOCUS_EVENTS w gen_eur.py), losowanie wyłączone
 		if = {
-			limit = { NOT = { has_country_flag = EUR_krolis_news_cd } }
+			limit = { always = no NOT = { has_country_flag = EUR_krolis_news_cd } }
 			random_list = {
 				75 = { }
 				5 = { country_event = { id = EUR_krolis.10 days = 3 } set_country_flag = { flag = EUR_krolis_news_cd days = 90 value = 1 } }

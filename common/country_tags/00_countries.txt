@@ -447,3 +447,9 @@ MJH = "countries/Mujahideen.txt"
 CHW = "countries/CyberianHighways.txt"
 # polska wojna domowa: powstanie Doblotydy w Kutnie
 DBL = "countries/Doblotyda.txt"
+# >>> gen_eur_cw.py: wojna domowa w Aurelistanie
+KRS = "countries/Krolisia.txt"
+PND = "countries/Pandom.txt"
+NSM = "countries/NowosolnaMilicja.txt"
+DYN = "countries/Dynoxia.txt"
+# <<< gen_eur_cw.py

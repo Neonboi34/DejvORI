@@ -307,6 +307,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
+			country_event = { id = EUR_krolis.14 days = 3 } # gen_eur.py
 			every_core_state = {
 				limit = {
 					is_fully_controlled_by = ROOT
@@ -405,6 +406,7 @@ focus_tree = {
 		id = EUR_focus_19
 		icon = GFX_focus_ARG_defense_and_democracy
 		available = {
+		NOT = { has_country_flag = EUR_krolis_rules } # Króliś neutralny w wojnie POL (gen_eur.py)
 		has_global_flag = poland_civil_war_MOD
 		has_political_power > 30
 		}
@@ -1035,6 +1037,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
+			country_event = { id = EUR_krolis.11 days = 3 } # gen_eur.py
 			add_political_power = -30
 			PLA = {
 				add_stability = 0.05
@@ -1212,6 +1215,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
+			country_event = { id = EUR_krolis.13 days = 3 } # gen_eur.py
 			every_core_state = {
 				limit = {
 					is_fully_controlled_by = ROOT
@@ -1247,6 +1251,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
+			country_event = { id = EUR_krolis.10 days = 3 } # gen_eur.py
 			every_core_state = {
 				limit = {
 					is_fully_controlled_by = ROOT
@@ -1342,6 +1347,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
+			country_event = { id = EUR_krolis.12 days = 3 } # gen_eur.py
 			add_research_slot = 1
 		}
 
@@ -1361,6 +1367,10 @@ focus_tree = {
 		completion_reward = {
 			set_country_flag = EUR_krolis_revealed
 			add_political_power = 50
+			hidden_effect = {
+				set_global_flag = DV_news_5_done
+				every_country = { news_event = { id = DV_news.5 days = 2 } }
+			}
 			custom_effect_tooltip = EUR_kr_reveal_tt
 		}
 		ai_will_do = {
