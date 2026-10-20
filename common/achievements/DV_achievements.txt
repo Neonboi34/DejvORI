@@ -1,0 +1,11 @@
+unique_id = dejvori
+
+# Testowy achievement: przetrwaj pierwszy tydzien, bez ironmana
+dejvori_test_still_breathing = {
+	possible = {
+		has_start_date < 2026.1.2
+	}
+	happened = {
+		date > 2026.1.8
+	}
+}
