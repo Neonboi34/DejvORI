@@ -159,6 +159,83 @@ on_actions = {
                     }
                 }
             }
+
+            # DEJ zajmuje Choroszcz (raz)
+            if = {
+                limit = {
+                    FROM.FROM = { state = 1101 }
+                    tag = DEJ
+                    FROM = { tag = ORI }
+                    NOT = { has_global_flag = DEJ_miasto_3_done }
+                }
+                set_global_flag = DEJ_miasto_3_done
+                news_event = DEJ_miasto.3
+            }
+            # DEJ zajmuje Rypin (raz)
+            if = {
+                limit = {
+                    FROM.FROM = { state = 1097 }
+                    tag = DEJ
+                    FROM = { tag = RYP }
+                    NOT = { has_global_flag = DEJ_miasto_4_done }
+                }
+                set_global_flag = DEJ_miasto_4_done
+                news_event = DEJ_miasto.4
+            }
+            # DEJ zajmuje Poznan (raz)
+            if = {
+                limit = {
+                    FROM.FROM = { state = 86 }
+                    tag = DEJ
+                    FROM = { tag = EUR }
+                    NOT = { has_global_flag = DEJ_miasto_5_done }
+                }
+                set_global_flag = DEJ_miasto_5_done
+                news_event = DEJ_miasto.5
+            }
+            # DEJ zajmuje Warszawe (raz)
+            if = {
+                limit = {
+                    FROM.FROM = { state = 10 }
+                    tag = DEJ
+                    NOT = { has_global_flag = DEJ_miasto_6_done }
+                }
+                set_global_flag = DEJ_miasto_6_done
+                news_event = DEJ_miasto.6
+            }
+            # ORI zajmuje Elk (raz)
+            if = {
+                limit = {
+                    FROM.FROM = { state = 1082 }
+                    tag = ORI
+                    FROM = { tag = DEJ }
+                    NOT = { has_global_flag = ORI_miasto_6_done }
+                }
+                set_global_flag = ORI_miasto_6_done
+                news_event = ORI_miasto.6
+            }
+            # ORI zajmuje Gizycko (raz)
+            if = {
+                limit = {
+                    FROM.FROM = { state = 1084 }
+                    tag = ORI
+                    FROM = { tag = DEJ }
+                    NOT = { has_global_flag = ORI_miasto_7_done }
+                }
+                set_global_flag = ORI_miasto_7_done
+                news_event = ORI_miasto.7
+            }
+            # ORI odbija Bialystok (raz)
+            if = {
+                limit = {
+                    FROM.FROM = { state = 97 }
+                    tag = ORI
+                    FROM = { tag = DEJ }
+                    NOT = { has_global_flag = ORI_miasto_8_done }
+                }
+                set_global_flag = ORI_miasto_8_done
+                news_event = ORI_miasto.8
+            }
         }
     }
 }

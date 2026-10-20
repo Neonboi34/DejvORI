@@ -81,12 +81,40 @@ news_event = {
 	id = ORI_miasto.6
 	title = ORI_miasto.6.t
 	desc = ORI_miasto.6.d
-	picture = GFX_news_event_the_megali_idea_fails
+	picture = GFX_news_event_chinese_soldiers_march
 	major = yes
 	is_triggered_only = yes
 
 	option = {
 		name = ORI_miasto.6.a
+		ai_chance = { base = 100 }
+	}
+}
+
+news_event = {
+	id = ORI_miasto.7
+	title = ORI_miasto.7.t
+	desc = ORI_miasto.7.d
+	picture = GFX_news_event_soviet_soldiers_ruins
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_miasto.7.a
+		ai_chance = { base = 100 }
+	}
+}
+
+news_event = {
+	id = ORI_miasto.8
+	title = ORI_miasto.8.t
+	desc = ORI_miasto.8.d
+	picture = GFX_news_event_french_parade
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ORI_miasto.8.a
 		ai_chance = { base = 100 }
 	}
 }
