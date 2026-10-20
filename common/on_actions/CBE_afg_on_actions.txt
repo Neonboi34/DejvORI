@@ -2,8 +2,8 @@
 on_actions = {
 	on_startup = {
 		effect = {
-			# 15 marca 2026 (start 1 stycznia + 73 dni)
-			SOV = { country_event = { id = CBE_afg.2 days = 73 } }
+			# 14 lutego 2026 (start 1 stycznia + 44 dni), dzień przed decyzjami wycofać/zostać
+			SOV = { country_event = { id = CBE_afg.2 days = 44 } }
 		}
 	}
 	# ROOT = kapitulujący, FROM = zwycięzca

@@ -28,5 +28,5 @@ focus_tree = {
 	}
 	default = no
 	shared_focus = UNI_root
-	continuous_focus_position = { x = 50 y = 800 }
+	continuous_focus_position = { x = 50 y = 1800 }
 }

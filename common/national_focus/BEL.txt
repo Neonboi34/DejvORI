@@ -1,6 +1,7 @@
 focus_tree = {
     id = BEL_focus_tree
 	shared_focus = UNI_root # wspólne drzewko Unii (gen_union.py)
+	continuous_focus_position = { x = 50 y = 1000 } # o 1000 niżej (domyślnie na górze)
 
     country = {
         factor = 0

@@ -10,7 +10,7 @@ focus_tree = {
 		}
 	}
 
-	continuous_focus_position = { x = 0 y = 1800 }
+	continuous_focus_position = { x = 0 y = 2800 } # o 1000 niżej (było y = 1800)
 
 	focus = {
 		id = SIL_test1
