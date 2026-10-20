@@ -4557,6 +4557,8 @@ focus_tree = {
 		}
 		ai_will_do = {
 			base = 10
+			modifier = { factor = 0 DV_ai_ori_kul = yes }
+			modifier = { factor = 10 DV_ai_ori_no_kul = yes }
 		}
 	}
 
@@ -4575,6 +4577,8 @@ focus_tree = {
 		}
 		ai_will_do = {
 			base = 10
+			modifier = { factor = 10 DV_ai_ori_kul = yes }
+			modifier = { factor = 0 DV_ai_ori_no_kul = yes }
 		}
 	}
 

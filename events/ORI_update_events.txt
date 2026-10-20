@@ -47,6 +47,7 @@ country_event = {
 		ai_chance = {
 			base = 60
 			modifier = { factor = 2 has_country_flag = choosed_ori }
+			modifier = { factor = 0 DV_ai_ori_komi = yes } # reguła gry AI ORI
 		}
 	}
 	option = {
@@ -61,7 +62,10 @@ country_event = {
 		#	base = 40
 		#	modifier = { factor = 2 has_country_flag = choosed_haj }
 		#}
-		ai_chance = { base = 0 }
+		ai_chance = {
+			base = 0
+			modifier = { add = 100 DV_ai_ori_komi = yes } # reguła gry AI ORI
+		}
 	}
 }
 

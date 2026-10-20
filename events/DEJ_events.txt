@@ -542,14 +542,20 @@ country_event = {
 		name = DEJ_economy.2.a
 		add_stability = 0.01
 		set_country_flag = choosed_urban
-		ai_chance = { base = 50 }
+		ai_chance = {
+			base = 50
+			modifier = { factor = 10 DV_ai_dej_prawda = yes } # reguła gry AI DEJ
+		}
 	}
 
 	option = {
 		name = DEJ_economy.2.b
 		add_stability = 0.01
 		set_country_flag = choosed_farm
-		ai_chance = { base = 50 }
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0 DV_ai_dej_prawda = yes } # reguła gry AI DEJ
+		}
 	}
 }
 

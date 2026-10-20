@@ -693,6 +693,8 @@ country_event = {
 		custom_effect_tooltip = DEJ_prawda_offer_tt
 		ai_chance = {
 			base = 30
+			modifier = { factor = 0 DV_ai_dej_no_prawda = yes }
+			modifier = { factor = 100 DV_ai_dej_prawda = yes }
 		}
 	}
 	option = {
@@ -703,6 +705,7 @@ country_event = {
 		add_political_power = -50
 		ai_chance = {
 			base = 70
+			modifier = { factor = 0 DV_ai_dej_prawda = yes }
 		}
 	}
 }

@@ -12,6 +12,9 @@ UNION_monthly_tick = {
 		if = { limit = { has_country_flag = UNION_supporter } add_to_variable = { union_stability = 1 } }
 		if = { limit = { has_country_flag = UNION_sovereigntist } add_to_variable = { union_stability = -1 } }
 		if = { limit = { has_stability < 0.4 } add_to_variable = { union_stability = -1 } }
+		# reguła gry AI Unii (gen_ai_rules.py), tylko członkowie AI
+		if = { limit = { is_ai = yes DV_ai_union_collapse = yes } add_to_variable = { union_stability = -2 } }
+		if = { limit = { is_ai = yes DV_ai_union_federal = yes } add_to_variable = { union_stability = 3 } }
 		clamp_variable = { var = union_stability min = 0 max = 100 }
 		if = {
 			limit = { check_variable = { union_stability < 40 } }
@@ -28,6 +31,9 @@ UNION_monthly_tick = {
 	}
 	# kryzys na świecie
 	if = { limit = { threat > 0.5 } add_to_variable = { global.union_drift = -0.5 } }
+	# reguła gry AI Unii (gen_ai_rules.py)
+	if = { limit = { DV_ai_union_collapse = yes } add_to_variable = { global.union_drift = -1 } }
+	if = { limit = { DV_ai_union_federal = yes } add_to_variable = { global.union_drift = 1.5 } }
 	add_to_variable = { global.union_cohesion = global.union_drift }
 	clamp_variable = { var = global.union_cohesion min = 0 max = 100 }
 	if = {

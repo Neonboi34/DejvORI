@@ -1,0 +1,269 @@
+# reguły gry AI (gen_ai_rules.py): opcja wybrana albo wylosowana na starcie (flaga globalna)
+DV_DEJ_ai_behavior_DEJV = {
+	OR = {
+		has_game_rule = { rule = DV_DEJ_ai_behavior option = DEJV }
+		AND = {
+			has_game_rule = { rule = DV_DEJ_ai_behavior option = RANDOM }
+			has_global_flag = DV_DEJ_ai_behavior_DEJV
+		}
+	}
+}
+DV_DEJ_ai_behavior_PRAWDA = {
+	OR = {
+		has_game_rule = { rule = DV_DEJ_ai_behavior option = PRAWDA }
+		AND = {
+			has_game_rule = { rule = DV_DEJ_ai_behavior option = RANDOM }
+			has_global_flag = DV_DEJ_ai_behavior_PRAWDA
+		}
+	}
+}
+DV_ORI_ai_behavior_ORI = {
+	OR = {
+		has_game_rule = { rule = DV_ORI_ai_behavior option = ORI }
+		AND = {
+			has_game_rule = { rule = DV_ORI_ai_behavior option = RANDOM }
+			has_global_flag = DV_ORI_ai_behavior_ORI
+		}
+	}
+}
+DV_ORI_ai_behavior_KOMI = {
+	OR = {
+		has_game_rule = { rule = DV_ORI_ai_behavior option = KOMI }
+		AND = {
+			has_game_rule = { rule = DV_ORI_ai_behavior option = RANDOM }
+			has_global_flag = DV_ORI_ai_behavior_KOMI
+		}
+	}
+}
+DV_ORI_ai_behavior_KULKIEN = {
+	OR = {
+		has_game_rule = { rule = DV_ORI_ai_behavior option = KULKIEN }
+		AND = {
+			has_game_rule = { rule = DV_ORI_ai_behavior option = RANDOM }
+			has_global_flag = DV_ORI_ai_behavior_KULKIEN
+		}
+	}
+}
+DV_USA_cw_winner_FED = {
+	OR = {
+		has_game_rule = { rule = DV_USA_cw_winner option = FED }
+		AND = {
+			has_game_rule = { rule = DV_USA_cw_winner option = RANDOM }
+			has_global_flag = DV_USA_cw_winner_FED
+		}
+	}
+}
+DV_USA_cw_winner_CSA = {
+	OR = {
+		has_game_rule = { rule = DV_USA_cw_winner option = CSA }
+		AND = {
+			has_game_rule = { rule = DV_USA_cw_winner option = RANDOM }
+			has_global_flag = DV_USA_cw_winner_CSA
+		}
+	}
+}
+DV_USA_cw_winner_CAL = {
+	OR = {
+		has_game_rule = { rule = DV_USA_cw_winner option = CAL }
+		AND = {
+			has_game_rule = { rule = DV_USA_cw_winner option = RANDOM }
+			has_global_flag = DV_USA_cw_winner_CAL
+		}
+	}
+}
+DV_USA_cw_winner_CAS = {
+	OR = {
+		has_game_rule = { rule = DV_USA_cw_winner option = CAS }
+		AND = {
+			has_game_rule = { rule = DV_USA_cw_winner option = RANDOM }
+			has_global_flag = DV_USA_cw_winner_CAS
+		}
+	}
+}
+DV_USA_cw_winner_TEX = {
+	OR = {
+		has_game_rule = { rule = DV_USA_cw_winner option = TEX }
+		AND = {
+			has_game_rule = { rule = DV_USA_cw_winner option = RANDOM }
+			has_global_flag = DV_USA_cw_winner_TEX
+		}
+	}
+}
+DV_USA_cw_winner_KET = {
+	OR = {
+		has_game_rule = { rule = DV_USA_cw_winner option = KET }
+		AND = {
+			has_game_rule = { rule = DV_USA_cw_winner option = RANDOM }
+			has_global_flag = DV_USA_cw_winner_KET
+		}
+	}
+}
+DV_USA_cw_winner_LEG = {
+	OR = {
+		has_game_rule = { rule = DV_USA_cw_winner option = LEG }
+		AND = {
+			has_game_rule = { rule = DV_USA_cw_winner option = RANDOM }
+			has_global_flag = DV_USA_cw_winner_LEG
+		}
+	}
+}
+DV_USA_cw_winner_WEE = {
+	OR = {
+		has_game_rule = { rule = DV_USA_cw_winner option = WEE }
+		AND = {
+			has_game_rule = { rule = DV_USA_cw_winner option = RANDOM }
+			has_global_flag = DV_USA_cw_winner_WEE
+		}
+	}
+}
+DV_USA_cw_winner_DET = {
+	OR = {
+		has_game_rule = { rule = DV_USA_cw_winner option = DET }
+		AND = {
+			has_game_rule = { rule = DV_USA_cw_winner option = RANDOM }
+			has_global_flag = DV_USA_cw_winner_DET
+		}
+	}
+}
+DV_USA_cw_winner_IRF = {
+	OR = {
+		has_game_rule = { rule = DV_USA_cw_winner option = IRF }
+		AND = {
+			has_game_rule = { rule = DV_USA_cw_winner option = RANDOM }
+			has_global_flag = DV_USA_cw_winner_IRF
+		}
+	}
+}
+DV_POL_cw_winner_PLA = {
+	OR = {
+		has_game_rule = { rule = DV_POL_cw_winner option = PLA }
+		AND = {
+			has_game_rule = { rule = DV_POL_cw_winner option = RANDOM }
+			has_global_flag = DV_POL_cw_winner_PLA
+		}
+	}
+}
+DV_POL_cw_winner_WSC = {
+	OR = {
+		has_game_rule = { rule = DV_POL_cw_winner option = WSC }
+		AND = {
+			has_game_rule = { rule = DV_POL_cw_winner option = RANDOM }
+			has_global_flag = DV_POL_cw_winner_WSC
+		}
+	}
+}
+DV_POL_cw_winner_ZUL = {
+	OR = {
+		has_game_rule = { rule = DV_POL_cw_winner option = ZUL }
+		AND = {
+			has_game_rule = { rule = DV_POL_cw_winner option = RANDOM }
+			has_global_flag = DV_POL_cw_winner_ZUL
+		}
+	}
+}
+DV_POL_cw_winner_PKP = {
+	OR = {
+		has_game_rule = { rule = DV_POL_cw_winner option = PKP }
+		AND = {
+			has_game_rule = { rule = DV_POL_cw_winner option = RANDOM }
+			has_global_flag = DV_POL_cw_winner_PKP
+		}
+	}
+}
+DV_POL_cw_winner_BOR = {
+	OR = {
+		has_game_rule = { rule = DV_POL_cw_winner option = BOR }
+		AND = {
+			has_game_rule = { rule = DV_POL_cw_winner option = RANDOM }
+			has_global_flag = DV_POL_cw_winner_BOR
+		}
+	}
+}
+DV_YUG_south_winner_ALB = {
+	OR = {
+		has_game_rule = { rule = DV_YUG_south_winner option = ALB }
+		AND = {
+			has_game_rule = { rule = DV_YUG_south_winner option = RANDOM }
+			has_global_flag = DV_YUG_south_winner_ALB
+		}
+	}
+}
+DV_YUG_south_winner_MAC = {
+	OR = {
+		has_game_rule = { rule = DV_YUG_south_winner option = MAC }
+		AND = {
+			has_game_rule = { rule = DV_YUG_south_winner option = RANDOM }
+			has_global_flag = DV_YUG_south_winner_MAC
+		}
+	}
+}
+DV_YUG_south_winner_BUL = {
+	OR = {
+		has_game_rule = { rule = DV_YUG_south_winner option = BUL }
+		AND = {
+			has_game_rule = { rule = DV_YUG_south_winner option = RANDOM }
+			has_global_flag = DV_YUG_south_winner_BUL
+		}
+	}
+}
+DV_YUG_south_winner_TUK = {
+	OR = {
+		has_game_rule = { rule = DV_YUG_south_winner option = TUK }
+		AND = {
+			has_game_rule = { rule = DV_YUG_south_winner option = RANDOM }
+			has_global_flag = DV_YUG_south_winner_TUK
+		}
+	}
+}
+DV_YUG_SER_winner_YUG = {
+	OR = {
+		has_game_rule = { rule = DV_YUG_SER_winner option = YUG }
+		AND = {
+			has_game_rule = { rule = DV_YUG_SER_winner option = RANDOM }
+			has_global_flag = DV_YUG_SER_winner_YUG
+		}
+	}
+}
+DV_YUG_SER_winner_SER = {
+	OR = {
+		has_game_rule = { rule = DV_YUG_SER_winner option = SER }
+		AND = {
+			has_game_rule = { rule = DV_YUG_SER_winner option = RANDOM }
+			has_global_flag = DV_YUG_SER_winner_SER
+		}
+	}
+}
+DV_UNION_ai_behavior_COLLAPSE = {
+	OR = {
+		has_game_rule = { rule = DV_UNION_ai_behavior option = COLLAPSE }
+		AND = {
+			has_game_rule = { rule = DV_UNION_ai_behavior option = RANDOM }
+			has_global_flag = DV_UNION_ai_behavior_COLLAPSE
+		}
+	}
+}
+DV_UNION_ai_behavior_FEDERAL = {
+	OR = {
+		has_game_rule = { rule = DV_UNION_ai_behavior option = FEDERAL }
+		AND = {
+			has_game_rule = { rule = DV_UNION_ai_behavior option = RANDOM }
+			has_global_flag = DV_UNION_ai_behavior_FEDERAL
+		}
+	}
+}
+
+# skróty (scope dowolny)
+DV_ai_dej_prawda = { DV_DEJ_ai_behavior_PRAWDA = yes }
+DV_ai_dej_no_prawda = { DV_DEJ_ai_behavior_DEJV = yes }
+DV_ai_ori_ori = { DV_ORI_ai_behavior_ORI = yes }
+DV_ai_ori_komi = { DV_ORI_ai_behavior_KOMI = yes }
+DV_ai_ori_kul = { DV_ORI_ai_behavior_KULKIEN = yes }
+DV_ai_union_collapse = { DV_UNION_ai_behavior_COLLAPSE = yes }
+DV_ai_union_federal = { DV_UNION_ai_behavior_FEDERAL = yes }
+# ORI bez Kulkiena: wybrana ścieżka Ori albo Komi
+DV_ai_ori_no_kul = {
+	OR = {
+		DV_ai_ori_ori = yes
+		DV_ai_ori_komi = yes
+	}
+}

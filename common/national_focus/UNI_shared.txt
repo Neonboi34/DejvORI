@@ -121,6 +121,8 @@ shared_focus = {
 	}
 	ai_will_do = {
 		base = 20
+		modifier = { factor = 0 DV_ai_union_collapse = yes }
+		modifier = { factor = 5 DV_ai_union_federal = yes }
 	}
 }
 
@@ -144,6 +146,8 @@ shared_focus = {
 	}
 	ai_will_do = {
 		base = 8
+		modifier = { factor = 10 DV_ai_union_collapse = yes }
+		modifier = { factor = 0 DV_ai_union_federal = yes }
 	}
 }
 
@@ -167,6 +171,8 @@ shared_focus = {
 	}
 	ai_will_do = {
 		base = 20
+		modifier = { factor = 0 DV_ai_union_collapse = yes }
+		modifier = { factor = 5 DV_ai_union_federal = yes }
 	}
 }
 
@@ -191,6 +197,8 @@ shared_focus = {
 	}
 	ai_will_do = {
 		base = 8
+		modifier = { factor = 10 DV_ai_union_collapse = yes }
+		modifier = { factor = 0 DV_ai_union_federal = yes }
 	}
 }
 
@@ -217,6 +225,8 @@ shared_focus = {
 	}
 	ai_will_do = {
 		base = 20
+		modifier = { factor = 0 DV_ai_union_collapse = yes }
+		modifier = { factor = 5 DV_ai_union_federal = yes }
 	}
 }
 
@@ -257,6 +267,8 @@ shared_focus = {
 	}
 	ai_will_do = {
 		base = 8
+		modifier = { factor = 10 DV_ai_union_collapse = yes }
+		modifier = { factor = 0 DV_ai_union_federal = yes }
 	}
 }
 
@@ -281,6 +293,8 @@ shared_focus = {
 	}
 	ai_will_do = {
 		base = 20
+		modifier = { factor = 0 DV_ai_union_collapse = yes }
+		modifier = { factor = 5 DV_ai_union_federal = yes }
 	}
 }
 
@@ -304,5 +318,7 @@ shared_focus = {
 	}
 	ai_will_do = {
 		base = 8
+		modifier = { factor = 10 DV_ai_union_collapse = yes }
+		modifier = { factor = 0 DV_ai_union_federal = yes }
 	}
 }

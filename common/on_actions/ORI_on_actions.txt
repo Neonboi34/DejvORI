@@ -3,6 +3,7 @@ on_actions = {
         effect = {
             ORI = {
                 set_country_flag = ori_bop_started
+                DV_ai_rules_roll = yes # reguły gry AI: losowanie przed wyborem kandydata
                 country_event = { id = ORI_bop.1 }
                 
             country_event = {

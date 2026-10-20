@@ -246,7 +246,11 @@ DEJ_r_prawda_category = {
 				DEJ_prawda_influence_add = yes
 			}
 		}
-		ai_will_do = { base = 3 }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 0 DV_ai_dej_no_prawda = yes }
+			modifier = { factor = 10 DV_ai_dej_prawda = yes }
+		}
 	}
 
 	DEJ_prawda_buyback = {
@@ -263,6 +267,10 @@ DEJ_r_prawda_category = {
 				DEJ_prawda_influence_add = yes
 			}
 		}
-		ai_will_do = { base = 2 }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 DV_ai_dej_prawda = yes }
+			modifier = { factor = 5 DV_ai_dej_no_prawda = yes }
+		}
 	}
 }

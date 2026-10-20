@@ -25,6 +25,8 @@ UNION_category = {
 		ai_will_do = {
 			base = 5
 			modifier = { factor = 0 has_country_flag = UNION_sovereigntist }
+			modifier = { factor = 0 DV_ai_union_collapse = yes }
+			modifier = { factor = 3 DV_ai_union_federal = yes }
 		}
 	}
 
@@ -53,6 +55,8 @@ UNION_category = {
 		ai_will_do = {
 			base = 0
 			modifier = { add = 4 has_country_flag = UNION_sovereigntist }
+			modifier = { add = 6 DV_ai_union_collapse = yes }
+			modifier = { factor = 0 DV_ai_union_federal = yes }
 		}
 	}
 
@@ -75,7 +79,11 @@ UNION_category = {
 		complete_effect = {
 			country_event = { id = union.2 }
 		}
-		ai_will_do = { base = 10 }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 5 DV_ai_union_collapse = yes }
+			modifier = { factor = 0 DV_ai_union_federal = yes }
+		}
 	}
 
 	UNION_summit = {

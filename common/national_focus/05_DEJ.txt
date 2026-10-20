@@ -4540,6 +4540,14 @@ add_resource = {
 				factor = 0.3
 				NOT = { has_completed_focus = DEJ_focus_75 }
 			}
+			modifier = {
+				factor = 0
+				DV_ai_dej_no_prawda = yes
+			}
+			modifier = {
+				factor = 20
+				DV_ai_dej_prawda = yes
+			}
 		}
 	}
 
@@ -4583,6 +4591,14 @@ add_resource = {
 				factor = 0.3
 				NOT = { has_completed_focus = DEJ_focus_75 }
 			}
+			modifier = {
+				factor = 0
+				DV_ai_dej_no_prawda = yes
+			}
+			modifier = {
+				factor = 20
+				DV_ai_dej_prawda = yes
+			}
 		}
 	}
 
@@ -4618,6 +4634,14 @@ add_resource = {
 				factor = 0.3
 				NOT = { has_completed_focus = DEJ_focus_75 }
 			}
+			modifier = {
+				factor = 0
+				DV_ai_dej_no_prawda = yes
+			}
+			modifier = {
+				factor = 20
+				DV_ai_dej_prawda = yes
+			}
 		}
 	}
 
@@ -4644,6 +4668,14 @@ add_resource = {
 			modifier = {
 				factor = 0.3
 				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+			modifier = {
+				factor = 0
+				DV_ai_dej_no_prawda = yes
+			}
+			modifier = {
+				factor = 20
+				DV_ai_dej_prawda = yes
 			}
 		}
 	}
@@ -4673,6 +4705,14 @@ add_resource = {
 			modifier = {
 				factor = 0.3
 				NOT = { has_completed_focus = DEJ_focus_75 }
+			}
+			modifier = {
+				factor = 0
+				DV_ai_dej_no_prawda = yes
+			}
+			modifier = {
+				factor = 20
+				DV_ai_dej_prawda = yes
 			}
 		}
 	}

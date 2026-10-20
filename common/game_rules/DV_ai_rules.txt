@@ -1,0 +1,239 @@
+# reguły AI moda (gen_ai_rules.py); vanilla AI Behavior wyłączone w 00_game_rules.txt
+DV_DEJ_ai_behavior = {
+	name = "DV_DEJ_AI_BEHAVIOR"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "RULE_OPTION_DEFAULT_AI_DESC"
+	}
+	option = {
+		name = DEJV
+		text = "DV_DEJ_AI_BEHAVIOR_DEJV"
+		desc = "DV_DEJ_AI_BEHAVIOR_DEJV_DESC"
+	}
+	option = {
+		name = PRAWDA
+		text = "DV_DEJ_AI_BEHAVIOR_PRAWDA"
+		desc = "DV_DEJ_AI_BEHAVIOR_PRAWDA_DESC"
+	}
+	option = {
+		name = RANDOM
+		text = "RULE_OPTION_RANDOM"
+		desc = "DV_RULE_RANDOM_PICK_DESC"
+	}
+}
+DV_ORI_ai_behavior = {
+	name = "DV_ORI_AI_BEHAVIOR"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "RULE_OPTION_DEFAULT_AI_DESC"
+	}
+	option = {
+		name = ORI
+		text = "DV_ORI_AI_BEHAVIOR_ORI"
+		desc = "DV_ORI_AI_BEHAVIOR_ORI_DESC"
+	}
+	option = {
+		name = KOMI
+		text = "DV_ORI_AI_BEHAVIOR_KOMI"
+		desc = "DV_ORI_AI_BEHAVIOR_KOMI_DESC"
+	}
+	option = {
+		name = KULKIEN
+		text = "DV_ORI_AI_BEHAVIOR_KULKIEN"
+		desc = "DV_ORI_AI_BEHAVIOR_KULKIEN_DESC"
+	}
+	option = {
+		name = RANDOM
+		text = "RULE_OPTION_RANDOM"
+		desc = "DV_RULE_RANDOM_PICK_DESC"
+	}
+}
+DV_USA_cw_winner = {
+	name = "DV_USA_CW_WINNER"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "RULE_OPTION_DEFAULT_AI_DESC"
+	}
+	option = {
+		name = FED
+		text = "DV_USA_CW_WINNER_FED"
+		desc = "DV_USA_CW_WINNER_FED_DESC"
+	}
+	option = {
+		name = CSA
+		text = "DV_USA_CW_WINNER_CSA"
+		desc = "DV_USA_CW_WINNER_CSA_DESC"
+	}
+	option = {
+		name = CAL
+		text = "DV_USA_CW_WINNER_CAL"
+		desc = "DV_USA_CW_WINNER_CAL_DESC"
+	}
+	option = {
+		name = CAS
+		text = "DV_USA_CW_WINNER_CAS"
+		desc = "DV_USA_CW_WINNER_CAS_DESC"
+	}
+	option = {
+		name = TEX
+		text = "DV_USA_CW_WINNER_TEX"
+		desc = "DV_USA_CW_WINNER_TEX_DESC"
+	}
+	option = {
+		name = KET
+		text = "DV_USA_CW_WINNER_KET"
+		desc = "DV_USA_CW_WINNER_KET_DESC"
+	}
+	option = {
+		name = LEG
+		text = "DV_USA_CW_WINNER_LEG"
+		desc = "DV_USA_CW_WINNER_LEG_DESC"
+	}
+	option = {
+		name = WEE
+		text = "DV_USA_CW_WINNER_WEE"
+		desc = "DV_USA_CW_WINNER_WEE_DESC"
+	}
+	option = {
+		name = DET
+		text = "DV_USA_CW_WINNER_DET"
+		desc = "DV_USA_CW_WINNER_DET_DESC"
+	}
+	option = {
+		name = IRF
+		text = "DV_USA_CW_WINNER_IRF"
+		desc = "DV_USA_CW_WINNER_IRF_DESC"
+	}
+	option = {
+		name = RANDOM
+		text = "RULE_OPTION_RANDOM"
+		desc = "DV_RULE_RANDOM_PICK_DESC"
+	}
+}
+DV_POL_cw_winner = {
+	name = "DV_POL_CW_WINNER"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "RULE_OPTION_DEFAULT_AI_DESC"
+	}
+	option = {
+		name = PLA
+		text = "DV_POL_CW_WINNER_PLA"
+		desc = "DV_POL_CW_WINNER_PLA_DESC"
+	}
+	option = {
+		name = WSC
+		text = "DV_POL_CW_WINNER_WSC"
+		desc = "DV_POL_CW_WINNER_WSC_DESC"
+	}
+	option = {
+		name = ZUL
+		text = "DV_POL_CW_WINNER_ZUL"
+		desc = "DV_POL_CW_WINNER_ZUL_DESC"
+	}
+	option = {
+		name = PKP
+		text = "DV_POL_CW_WINNER_PKP"
+		desc = "DV_POL_CW_WINNER_PKP_DESC"
+	}
+	option = {
+		name = BOR
+		text = "DV_POL_CW_WINNER_BOR"
+		desc = "DV_POL_CW_WINNER_BOR_DESC"
+	}
+	option = {
+		name = RANDOM
+		text = "RULE_OPTION_RANDOM"
+		desc = "DV_RULE_RANDOM_PICK_DESC"
+	}
+}
+DV_YUG_south_winner = {
+	name = "DV_YUG_SOUTH_WINNER"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "RULE_OPTION_DEFAULT_AI_DESC"
+	}
+	option = {
+		name = ALB
+		text = "DV_YUG_SOUTH_WINNER_ALB"
+		desc = "DV_YUG_SOUTH_WINNER_ALB_DESC"
+	}
+	option = {
+		name = MAC
+		text = "DV_YUG_SOUTH_WINNER_MAC"
+		desc = "DV_YUG_SOUTH_WINNER_MAC_DESC"
+	}
+	option = {
+		name = BUL
+		text = "DV_YUG_SOUTH_WINNER_BUL"
+		desc = "DV_YUG_SOUTH_WINNER_BUL_DESC"
+	}
+	option = {
+		name = TUK
+		text = "DV_YUG_SOUTH_WINNER_TUK"
+		desc = "DV_YUG_SOUTH_WINNER_TUK_DESC"
+	}
+	option = {
+		name = RANDOM
+		text = "RULE_OPTION_RANDOM"
+		desc = "DV_RULE_RANDOM_PICK_DESC"
+	}
+}
+DV_YUG_SER_winner = {
+	name = "DV_YUG_SER_WINNER"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "RULE_OPTION_DEFAULT_AI_DESC"
+	}
+	option = {
+		name = YUG
+		text = "DV_YUG_SER_WINNER_YUG"
+		desc = "DV_YUG_SER_WINNER_YUG_DESC"
+	}
+	option = {
+		name = SER
+		text = "DV_YUG_SER_WINNER_SER"
+		desc = "DV_YUG_SER_WINNER_SER_DESC"
+	}
+	option = {
+		name = RANDOM
+		text = "RULE_OPTION_RANDOM"
+		desc = "DV_RULE_RANDOM_PICK_DESC"
+	}
+}
+DV_UNION_ai_behavior = {
+	name = "DV_UNION_AI_BEHAVIOR"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "RULE_OPTION_DEFAULT_AI_DESC"
+	}
+	option = {
+		name = COLLAPSE
+		text = "DV_UNION_AI_BEHAVIOR_COLLAPSE"
+		desc = "DV_UNION_AI_BEHAVIOR_COLLAPSE_DESC"
+	}
+	option = {
+		name = FEDERAL
+		text = "DV_UNION_AI_BEHAVIOR_FEDERAL"
+		desc = "DV_UNION_AI_BEHAVIOR_FEDERAL_DESC"
+	}
+	option = {
+		name = RANDOM
+		text = "RULE_OPTION_RANDOM"
+		desc = "DV_RULE_RANDOM_PICK_DESC"
+	}
+}

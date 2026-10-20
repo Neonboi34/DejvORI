@@ -1,0 +1,71 @@
+# reguły gry AI (gen_ai_rules.py): losowanie opcji RANDOM, raz na grę
+# wołane z on_startup tutaj i z ORI_on_actions.txt (przed ORI_bop.1)
+DV_ai_rules_roll = {
+	if = {
+		limit = { NOT = { has_global_flag = DV_ai_rules_rolled } }
+		set_global_flag = DV_ai_rules_rolled
+		if = {
+			limit = { has_game_rule = { rule = DV_DEJ_ai_behavior option = RANDOM } }
+			random_list = {
+				50 = { set_global_flag = DV_DEJ_ai_behavior_DEJV }
+				50 = { set_global_flag = DV_DEJ_ai_behavior_PRAWDA }
+			}
+		}
+		if = {
+			limit = { has_game_rule = { rule = DV_ORI_ai_behavior option = RANDOM } }
+			random_list = {
+				33 = { set_global_flag = DV_ORI_ai_behavior_ORI }
+				33 = { set_global_flag = DV_ORI_ai_behavior_KOMI }
+				33 = { set_global_flag = DV_ORI_ai_behavior_KULKIEN }
+			}
+		}
+		if = {
+			limit = { has_game_rule = { rule = DV_USA_cw_winner option = RANDOM } }
+			random_list = {
+				10 = { set_global_flag = DV_USA_cw_winner_FED }
+				10 = { set_global_flag = DV_USA_cw_winner_CSA }
+				10 = { set_global_flag = DV_USA_cw_winner_CAL }
+				10 = { set_global_flag = DV_USA_cw_winner_CAS }
+				10 = { set_global_flag = DV_USA_cw_winner_TEX }
+				10 = { set_global_flag = DV_USA_cw_winner_KET }
+				10 = { set_global_flag = DV_USA_cw_winner_LEG }
+				10 = { set_global_flag = DV_USA_cw_winner_WEE }
+				10 = { set_global_flag = DV_USA_cw_winner_DET }
+				10 = { set_global_flag = DV_USA_cw_winner_IRF }
+			}
+		}
+		if = {
+			limit = { has_game_rule = { rule = DV_POL_cw_winner option = RANDOM } }
+			random_list = {
+				20 = { set_global_flag = DV_POL_cw_winner_PLA }
+				20 = { set_global_flag = DV_POL_cw_winner_WSC }
+				20 = { set_global_flag = DV_POL_cw_winner_ZUL }
+				20 = { set_global_flag = DV_POL_cw_winner_PKP }
+				20 = { set_global_flag = DV_POL_cw_winner_BOR }
+			}
+		}
+		if = {
+			limit = { has_game_rule = { rule = DV_YUG_south_winner option = RANDOM } }
+			random_list = {
+				25 = { set_global_flag = DV_YUG_south_winner_ALB }
+				25 = { set_global_flag = DV_YUG_south_winner_MAC }
+				25 = { set_global_flag = DV_YUG_south_winner_BUL }
+				25 = { set_global_flag = DV_YUG_south_winner_TUK }
+			}
+		}
+		if = {
+			limit = { has_game_rule = { rule = DV_YUG_SER_winner option = RANDOM } }
+			random_list = {
+				50 = { set_global_flag = DV_YUG_SER_winner_YUG }
+				50 = { set_global_flag = DV_YUG_SER_winner_SER }
+			}
+		}
+		if = {
+			limit = { has_game_rule = { rule = DV_UNION_ai_behavior option = RANDOM } }
+			random_list = {
+				50 = { set_global_flag = DV_UNION_ai_behavior_COLLAPSE }
+				50 = { set_global_flag = DV_UNION_ai_behavior_FEDERAL }
+			}
+		}
+	}
+}

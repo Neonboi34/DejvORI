@@ -1,0 +1,147 @@
+# Major Nation Buffs w Custom Game Rules (gen_ai_rules.py); nadpisuje 00_difficulty.txt z gry
+difficulty_settings = {
+	difficulty_setting = {
+		key = "custom_diff_strong_dej"
+		modifier = diff_strong_ai_generic
+		countries = { DEJ }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_ori"
+		modifier = diff_strong_ai_generic
+		countries = { ORI }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_ukr"
+		modifier = diff_strong_ai_generic
+		countries = { UKR }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_sov"
+		modifier = diff_strong_ai_generic
+		countries = { SOV }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_tar"
+		modifier = diff_strong_ai_generic
+		countries = { TAR }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_ony"
+		modifier = diff_strong_ai_generic
+		countries = { ONY }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_eur"
+		modifier = diff_strong_ai_generic
+		countries = { EUR }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_chi"
+		modifier = diff_strong_ai_generic
+		countries = { CHI }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_bel"
+		modifier = diff_strong_ai_generic
+		countries = { BEL }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_nsp"
+		modifier = diff_strong_ai_generic
+		countries = { NSP }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_fed"
+		modifier = diff_strong_ai_generic
+		countries = { FED }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_csa"
+		modifier = diff_strong_ai_generic
+		countries = { CSA }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_chl"
+		modifier = diff_strong_ai_generic
+		countries = { CHL }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_cal"
+		modifier = diff_strong_ai_generic
+		countries = { CAL }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_cas"
+		modifier = diff_strong_ai_generic
+		countries = { CAS }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_tex"
+		modifier = diff_strong_ai_generic
+		countries = { TEX }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_ket"
+		modifier = diff_strong_ai_generic
+		countries = { KET }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_leg"
+		modifier = diff_strong_ai_generic
+		countries = { LEG }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_mex"
+		modifier = diff_strong_ai_generic
+		countries = { MEX }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_wee"
+		modifier = diff_strong_ai_generic
+		countries = { WEE }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_det"
+		modifier = diff_strong_ai_generic
+		countries = { DET }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_yug"
+		modifier = diff_strong_ai_generic
+		countries = { YUG }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_ser"
+		modifier = diff_strong_ai_generic
+		countries = { SER }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_irf"
+		modifier = diff_strong_ai_generic
+		countries = { IRF }
+		multiplier = 2.0
+	}
+}

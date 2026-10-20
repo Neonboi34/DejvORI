@@ -1,0 +1,456 @@
+# reguły gry AI (gen_ai_rules.py)
+on_actions = {
+	on_startup = {
+		effect = {
+			DV_ai_rules_roll = yes
+		}
+	}
+	on_weekly_FED = {
+		effect = {
+			# DV_USA_cw_winner
+			if = {
+				limit = {
+					is_ai = yes
+					DV_USA_cw_winner_FED = yes
+					any_enemy_country = { is_USA_civil_war_warlord = yes }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_winner } } add_ideas = DV_ai_fated_winner }
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+					OR = { AND = { DV_USA_cw_winner_CSA = yes country_exists = CSA has_war_with = CSA } AND = { DV_USA_cw_winner_CAL = yes country_exists = CAL has_war_with = CAL } AND = { DV_USA_cw_winner_CAS = yes country_exists = CAS has_war_with = CAS } AND = { DV_USA_cw_winner_TEX = yes country_exists = TEX has_war_with = TEX } AND = { DV_USA_cw_winner_KET = yes country_exists = KET has_war_with = KET } AND = { DV_USA_cw_winner_LEG = yes country_exists = LEG has_war_with = LEG } AND = { DV_USA_cw_winner_WEE = yes country_exists = WEE has_war_with = WEE } AND = { DV_USA_cw_winner_DET = yes country_exists = DET has_war_with = DET } AND = { DV_USA_cw_winner_IRF = yes country_exists = IRF has_war_with = IRF } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_loser } } add_ideas = DV_ai_fated_loser }
+			}
+		}
+	}
+	on_weekly_CSA = {
+		effect = {
+			# DV_USA_cw_winner
+			if = {
+				limit = {
+					is_ai = yes
+					DV_USA_cw_winner_CSA = yes
+					any_enemy_country = { is_USA_civil_war_warlord = yes }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_winner } } add_ideas = DV_ai_fated_winner }
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+					OR = { AND = { DV_USA_cw_winner_FED = yes country_exists = FED has_war_with = FED } AND = { DV_USA_cw_winner_CAL = yes country_exists = CAL has_war_with = CAL } AND = { DV_USA_cw_winner_CAS = yes country_exists = CAS has_war_with = CAS } AND = { DV_USA_cw_winner_TEX = yes country_exists = TEX has_war_with = TEX } AND = { DV_USA_cw_winner_KET = yes country_exists = KET has_war_with = KET } AND = { DV_USA_cw_winner_LEG = yes country_exists = LEG has_war_with = LEG } AND = { DV_USA_cw_winner_WEE = yes country_exists = WEE has_war_with = WEE } AND = { DV_USA_cw_winner_DET = yes country_exists = DET has_war_with = DET } AND = { DV_USA_cw_winner_IRF = yes country_exists = IRF has_war_with = IRF } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_loser } } add_ideas = DV_ai_fated_loser }
+			}
+		}
+	}
+	on_weekly_CAL = {
+		effect = {
+			# DV_USA_cw_winner
+			if = {
+				limit = {
+					is_ai = yes
+					DV_USA_cw_winner_CAL = yes
+					any_enemy_country = { is_USA_civil_war_warlord = yes }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_winner } } add_ideas = DV_ai_fated_winner }
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+					OR = { AND = { DV_USA_cw_winner_FED = yes country_exists = FED has_war_with = FED } AND = { DV_USA_cw_winner_CSA = yes country_exists = CSA has_war_with = CSA } AND = { DV_USA_cw_winner_CAS = yes country_exists = CAS has_war_with = CAS } AND = { DV_USA_cw_winner_TEX = yes country_exists = TEX has_war_with = TEX } AND = { DV_USA_cw_winner_KET = yes country_exists = KET has_war_with = KET } AND = { DV_USA_cw_winner_LEG = yes country_exists = LEG has_war_with = LEG } AND = { DV_USA_cw_winner_WEE = yes country_exists = WEE has_war_with = WEE } AND = { DV_USA_cw_winner_DET = yes country_exists = DET has_war_with = DET } AND = { DV_USA_cw_winner_IRF = yes country_exists = IRF has_war_with = IRF } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_loser } } add_ideas = DV_ai_fated_loser }
+			}
+		}
+	}
+	on_weekly_CAS = {
+		effect = {
+			# DV_USA_cw_winner
+			if = {
+				limit = {
+					is_ai = yes
+					DV_USA_cw_winner_CAS = yes
+					any_enemy_country = { is_USA_civil_war_warlord = yes }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_winner } } add_ideas = DV_ai_fated_winner }
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+					OR = { AND = { DV_USA_cw_winner_FED = yes country_exists = FED has_war_with = FED } AND = { DV_USA_cw_winner_CSA = yes country_exists = CSA has_war_with = CSA } AND = { DV_USA_cw_winner_CAL = yes country_exists = CAL has_war_with = CAL } AND = { DV_USA_cw_winner_TEX = yes country_exists = TEX has_war_with = TEX } AND = { DV_USA_cw_winner_KET = yes country_exists = KET has_war_with = KET } AND = { DV_USA_cw_winner_LEG = yes country_exists = LEG has_war_with = LEG } AND = { DV_USA_cw_winner_WEE = yes country_exists = WEE has_war_with = WEE } AND = { DV_USA_cw_winner_DET = yes country_exists = DET has_war_with = DET } AND = { DV_USA_cw_winner_IRF = yes country_exists = IRF has_war_with = IRF } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_loser } } add_ideas = DV_ai_fated_loser }
+			}
+		}
+	}
+	on_weekly_TEX = {
+		effect = {
+			# DV_USA_cw_winner
+			if = {
+				limit = {
+					is_ai = yes
+					DV_USA_cw_winner_TEX = yes
+					any_enemy_country = { is_USA_civil_war_warlord = yes }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_winner } } add_ideas = DV_ai_fated_winner }
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+					OR = { AND = { DV_USA_cw_winner_FED = yes country_exists = FED has_war_with = FED } AND = { DV_USA_cw_winner_CSA = yes country_exists = CSA has_war_with = CSA } AND = { DV_USA_cw_winner_CAL = yes country_exists = CAL has_war_with = CAL } AND = { DV_USA_cw_winner_CAS = yes country_exists = CAS has_war_with = CAS } AND = { DV_USA_cw_winner_KET = yes country_exists = KET has_war_with = KET } AND = { DV_USA_cw_winner_LEG = yes country_exists = LEG has_war_with = LEG } AND = { DV_USA_cw_winner_WEE = yes country_exists = WEE has_war_with = WEE } AND = { DV_USA_cw_winner_DET = yes country_exists = DET has_war_with = DET } AND = { DV_USA_cw_winner_IRF = yes country_exists = IRF has_war_with = IRF } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_loser } } add_ideas = DV_ai_fated_loser }
+			}
+		}
+	}
+	on_weekly_KET = {
+		effect = {
+			# DV_USA_cw_winner
+			if = {
+				limit = {
+					is_ai = yes
+					DV_USA_cw_winner_KET = yes
+					any_enemy_country = { is_USA_civil_war_warlord = yes }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_winner } } add_ideas = DV_ai_fated_winner }
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+					OR = { AND = { DV_USA_cw_winner_FED = yes country_exists = FED has_war_with = FED } AND = { DV_USA_cw_winner_CSA = yes country_exists = CSA has_war_with = CSA } AND = { DV_USA_cw_winner_CAL = yes country_exists = CAL has_war_with = CAL } AND = { DV_USA_cw_winner_CAS = yes country_exists = CAS has_war_with = CAS } AND = { DV_USA_cw_winner_TEX = yes country_exists = TEX has_war_with = TEX } AND = { DV_USA_cw_winner_LEG = yes country_exists = LEG has_war_with = LEG } AND = { DV_USA_cw_winner_WEE = yes country_exists = WEE has_war_with = WEE } AND = { DV_USA_cw_winner_DET = yes country_exists = DET has_war_with = DET } AND = { DV_USA_cw_winner_IRF = yes country_exists = IRF has_war_with = IRF } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_loser } } add_ideas = DV_ai_fated_loser }
+			}
+		}
+	}
+	on_weekly_LEG = {
+		effect = {
+			# DV_USA_cw_winner
+			if = {
+				limit = {
+					is_ai = yes
+					DV_USA_cw_winner_LEG = yes
+					any_enemy_country = { is_USA_civil_war_warlord = yes }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_winner } } add_ideas = DV_ai_fated_winner }
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+					OR = { AND = { DV_USA_cw_winner_FED = yes country_exists = FED has_war_with = FED } AND = { DV_USA_cw_winner_CSA = yes country_exists = CSA has_war_with = CSA } AND = { DV_USA_cw_winner_CAL = yes country_exists = CAL has_war_with = CAL } AND = { DV_USA_cw_winner_CAS = yes country_exists = CAS has_war_with = CAS } AND = { DV_USA_cw_winner_TEX = yes country_exists = TEX has_war_with = TEX } AND = { DV_USA_cw_winner_KET = yes country_exists = KET has_war_with = KET } AND = { DV_USA_cw_winner_WEE = yes country_exists = WEE has_war_with = WEE } AND = { DV_USA_cw_winner_DET = yes country_exists = DET has_war_with = DET } AND = { DV_USA_cw_winner_IRF = yes country_exists = IRF has_war_with = IRF } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_loser } } add_ideas = DV_ai_fated_loser }
+			}
+		}
+	}
+	on_weekly_WEE = {
+		effect = {
+			# DV_USA_cw_winner
+			if = {
+				limit = {
+					is_ai = yes
+					DV_USA_cw_winner_WEE = yes
+					any_enemy_country = { is_USA_civil_war_warlord = yes }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_winner } } add_ideas = DV_ai_fated_winner }
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+					OR = { AND = { DV_USA_cw_winner_FED = yes country_exists = FED has_war_with = FED } AND = { DV_USA_cw_winner_CSA = yes country_exists = CSA has_war_with = CSA } AND = { DV_USA_cw_winner_CAL = yes country_exists = CAL has_war_with = CAL } AND = { DV_USA_cw_winner_CAS = yes country_exists = CAS has_war_with = CAS } AND = { DV_USA_cw_winner_TEX = yes country_exists = TEX has_war_with = TEX } AND = { DV_USA_cw_winner_KET = yes country_exists = KET has_war_with = KET } AND = { DV_USA_cw_winner_LEG = yes country_exists = LEG has_war_with = LEG } AND = { DV_USA_cw_winner_DET = yes country_exists = DET has_war_with = DET } AND = { DV_USA_cw_winner_IRF = yes country_exists = IRF has_war_with = IRF } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_loser } } add_ideas = DV_ai_fated_loser }
+			}
+		}
+	}
+	on_weekly_DET = {
+		effect = {
+			# DV_USA_cw_winner
+			if = {
+				limit = {
+					is_ai = yes
+					DV_USA_cw_winner_DET = yes
+					any_enemy_country = { is_USA_civil_war_warlord = yes }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_winner } } add_ideas = DV_ai_fated_winner }
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+					OR = { AND = { DV_USA_cw_winner_FED = yes country_exists = FED has_war_with = FED } AND = { DV_USA_cw_winner_CSA = yes country_exists = CSA has_war_with = CSA } AND = { DV_USA_cw_winner_CAL = yes country_exists = CAL has_war_with = CAL } AND = { DV_USA_cw_winner_CAS = yes country_exists = CAS has_war_with = CAS } AND = { DV_USA_cw_winner_TEX = yes country_exists = TEX has_war_with = TEX } AND = { DV_USA_cw_winner_KET = yes country_exists = KET has_war_with = KET } AND = { DV_USA_cw_winner_LEG = yes country_exists = LEG has_war_with = LEG } AND = { DV_USA_cw_winner_WEE = yes country_exists = WEE has_war_with = WEE } AND = { DV_USA_cw_winner_IRF = yes country_exists = IRF has_war_with = IRF } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_loser } } add_ideas = DV_ai_fated_loser }
+			}
+		}
+	}
+	on_weekly_IRF = {
+		effect = {
+			# DV_USA_cw_winner
+			if = {
+				limit = {
+					is_ai = yes
+					DV_USA_cw_winner_IRF = yes
+					any_enemy_country = { is_USA_civil_war_warlord = yes }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_winner } } add_ideas = DV_ai_fated_winner }
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+					OR = { AND = { DV_USA_cw_winner_FED = yes country_exists = FED has_war_with = FED } AND = { DV_USA_cw_winner_CSA = yes country_exists = CSA has_war_with = CSA } AND = { DV_USA_cw_winner_CAL = yes country_exists = CAL has_war_with = CAL } AND = { DV_USA_cw_winner_CAS = yes country_exists = CAS has_war_with = CAS } AND = { DV_USA_cw_winner_TEX = yes country_exists = TEX has_war_with = TEX } AND = { DV_USA_cw_winner_KET = yes country_exists = KET has_war_with = KET } AND = { DV_USA_cw_winner_LEG = yes country_exists = LEG has_war_with = LEG } AND = { DV_USA_cw_winner_WEE = yes country_exists = WEE has_war_with = WEE } AND = { DV_USA_cw_winner_DET = yes country_exists = DET has_war_with = DET } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_loser } } add_ideas = DV_ai_fated_loser }
+			}
+		}
+	}
+	on_weekly_PLA = {
+		effect = {
+			# DV_POL_cw_winner
+			if = {
+				limit = {
+					is_ai = yes
+					DV_POL_cw_winner_PLA = yes
+					any_enemy_country = { is_POL_civil_war_faction = yes }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_winner } } add_ideas = DV_ai_fated_winner }
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+					OR = { AND = { DV_POL_cw_winner_WSC = yes country_exists = WSC has_war_with = WSC } AND = { DV_POL_cw_winner_ZUL = yes country_exists = ZUL has_war_with = ZUL } AND = { DV_POL_cw_winner_PKP = yes country_exists = PKP has_war_with = PKP } AND = { DV_POL_cw_winner_BOR = yes country_exists = BOR has_war_with = BOR } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_loser } } add_ideas = DV_ai_fated_loser }
+			}
+		}
+	}
+	on_weekly_WSC = {
+		effect = {
+			# DV_POL_cw_winner
+			if = {
+				limit = {
+					is_ai = yes
+					DV_POL_cw_winner_WSC = yes
+					any_enemy_country = { is_POL_civil_war_faction = yes }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_winner } } add_ideas = DV_ai_fated_winner }
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+					OR = { AND = { DV_POL_cw_winner_PLA = yes country_exists = PLA has_war_with = PLA } AND = { DV_POL_cw_winner_ZUL = yes country_exists = ZUL has_war_with = ZUL } AND = { DV_POL_cw_winner_PKP = yes country_exists = PKP has_war_with = PKP } AND = { DV_POL_cw_winner_BOR = yes country_exists = BOR has_war_with = BOR } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_loser } } add_ideas = DV_ai_fated_loser }
+			}
+		}
+	}
+	on_weekly_ZUL = {
+		effect = {
+			# DV_POL_cw_winner
+			if = {
+				limit = {
+					is_ai = yes
+					DV_POL_cw_winner_ZUL = yes
+					any_enemy_country = { is_POL_civil_war_faction = yes }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_winner } } add_ideas = DV_ai_fated_winner }
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+					OR = { AND = { DV_POL_cw_winner_PLA = yes country_exists = PLA has_war_with = PLA } AND = { DV_POL_cw_winner_WSC = yes country_exists = WSC has_war_with = WSC } AND = { DV_POL_cw_winner_PKP = yes country_exists = PKP has_war_with = PKP } AND = { DV_POL_cw_winner_BOR = yes country_exists = BOR has_war_with = BOR } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_loser } } add_ideas = DV_ai_fated_loser }
+			}
+		}
+	}
+	on_weekly_PKP = {
+		effect = {
+			# DV_POL_cw_winner
+			if = {
+				limit = {
+					is_ai = yes
+					DV_POL_cw_winner_PKP = yes
+					any_enemy_country = { is_POL_civil_war_faction = yes }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_winner } } add_ideas = DV_ai_fated_winner }
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+					OR = { AND = { DV_POL_cw_winner_PLA = yes country_exists = PLA has_war_with = PLA } AND = { DV_POL_cw_winner_WSC = yes country_exists = WSC has_war_with = WSC } AND = { DV_POL_cw_winner_ZUL = yes country_exists = ZUL has_war_with = ZUL } AND = { DV_POL_cw_winner_BOR = yes country_exists = BOR has_war_with = BOR } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_loser } } add_ideas = DV_ai_fated_loser }
+			}
+		}
+	}
+	on_weekly_BOR = {
+		effect = {
+			# DV_POL_cw_winner
+			if = {
+				limit = {
+					is_ai = yes
+					DV_POL_cw_winner_BOR = yes
+					any_enemy_country = { is_POL_civil_war_faction = yes }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_winner } } add_ideas = DV_ai_fated_winner }
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+					OR = { AND = { DV_POL_cw_winner_PLA = yes country_exists = PLA has_war_with = PLA } AND = { DV_POL_cw_winner_WSC = yes country_exists = WSC has_war_with = WSC } AND = { DV_POL_cw_winner_ZUL = yes country_exists = ZUL has_war_with = ZUL } AND = { DV_POL_cw_winner_PKP = yes country_exists = PKP has_war_with = PKP } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_loser } } add_ideas = DV_ai_fated_loser }
+			}
+		}
+	}
+	on_weekly_ALB = {
+		effect = {
+			# DV_YUG_south_winner
+			if = {
+				limit = {
+					is_ai = yes
+					DV_YUG_south_winner_ALB = yes
+					any_enemy_country = { OR = { original_tag = ALB original_tag = MAC original_tag = BUL original_tag = TUK } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_winner } } add_ideas = DV_ai_fated_winner }
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+					OR = { AND = { DV_YUG_south_winner_MAC = yes country_exists = MAC has_war_with = MAC } AND = { DV_YUG_south_winner_BUL = yes country_exists = BUL has_war_with = BUL } AND = { DV_YUG_south_winner_TUK = yes country_exists = TUK has_war_with = TUK } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_loser } } add_ideas = DV_ai_fated_loser }
+			}
+		}
+	}
+	on_weekly_MAC = {
+		effect = {
+			# DV_YUG_south_winner
+			if = {
+				limit = {
+					is_ai = yes
+					DV_YUG_south_winner_MAC = yes
+					any_enemy_country = { OR = { original_tag = ALB original_tag = MAC original_tag = BUL original_tag = TUK } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_winner } } add_ideas = DV_ai_fated_winner }
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+					OR = { AND = { DV_YUG_south_winner_ALB = yes country_exists = ALB has_war_with = ALB } AND = { DV_YUG_south_winner_BUL = yes country_exists = BUL has_war_with = BUL } AND = { DV_YUG_south_winner_TUK = yes country_exists = TUK has_war_with = TUK } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_loser } } add_ideas = DV_ai_fated_loser }
+			}
+		}
+	}
+	on_weekly_BUL = {
+		effect = {
+			# DV_YUG_south_winner
+			if = {
+				limit = {
+					is_ai = yes
+					DV_YUG_south_winner_BUL = yes
+					any_enemy_country = { OR = { original_tag = ALB original_tag = MAC original_tag = BUL original_tag = TUK } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_winner } } add_ideas = DV_ai_fated_winner }
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+					OR = { AND = { DV_YUG_south_winner_ALB = yes country_exists = ALB has_war_with = ALB } AND = { DV_YUG_south_winner_MAC = yes country_exists = MAC has_war_with = MAC } AND = { DV_YUG_south_winner_TUK = yes country_exists = TUK has_war_with = TUK } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_loser } } add_ideas = DV_ai_fated_loser }
+			}
+		}
+	}
+	on_weekly_TUK = {
+		effect = {
+			# DV_YUG_south_winner
+			if = {
+				limit = {
+					is_ai = yes
+					DV_YUG_south_winner_TUK = yes
+					any_enemy_country = { OR = { original_tag = ALB original_tag = MAC original_tag = BUL original_tag = TUK } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_winner } } add_ideas = DV_ai_fated_winner }
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+					OR = { AND = { DV_YUG_south_winner_ALB = yes country_exists = ALB has_war_with = ALB } AND = { DV_YUG_south_winner_MAC = yes country_exists = MAC has_war_with = MAC } AND = { DV_YUG_south_winner_BUL = yes country_exists = BUL has_war_with = BUL } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_loser } } add_ideas = DV_ai_fated_loser }
+			}
+		}
+	}
+	on_weekly_YUG = {
+		effect = {
+			# DV_YUG_SER_winner
+			if = {
+				limit = {
+					is_ai = yes
+					DV_YUG_SER_winner_YUG = yes
+					any_enemy_country = { OR = { original_tag = YUG original_tag = SER } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_winner } } add_ideas = DV_ai_fated_winner }
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+					OR = { AND = { DV_YUG_SER_winner_SER = yes country_exists = SER has_war_with = SER } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_loser } } add_ideas = DV_ai_fated_loser }
+			}
+		}
+	}
+	on_weekly_SER = {
+		effect = {
+			# DV_YUG_SER_winner
+			if = {
+				limit = {
+					is_ai = yes
+					DV_YUG_SER_winner_SER = yes
+					any_enemy_country = { OR = { original_tag = YUG original_tag = SER } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_winner } } add_ideas = DV_ai_fated_winner }
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+					OR = { AND = { DV_YUG_SER_winner_YUG = yes country_exists = YUG has_war_with = YUG } }
+				}
+				if = { limit = { NOT = { has_idea = DV_ai_fated_loser } } add_ideas = DV_ai_fated_loser }
+			}
+		}
+	}
+	on_weekly_ORI = {
+		effect = {
+			# DV_ORI_ai_behavior: BoP w stronę Ori (-), Komi (+) albo do środka (Kulkien, remis w wyborach)
+			if = {
+				limit = {
+					is_ai = yes
+					has_power_balance = { id = ORI_political_balance }
+					NOT = { has_country_flag = ORI_gov_kul }
+				}
+				if = {
+					limit = { DV_ai_ori_ori = yes power_balance_value = { id = ORI_political_balance value > -0.9 } }
+					add_power_balance_value = { id = ORI_political_balance value = -0.02 tooltip_side = ORI_bop_left_side }
+				}
+				else_if = {
+					limit = { DV_ai_ori_komi = yes power_balance_value = { id = ORI_political_balance value < 0.9 } }
+					add_power_balance_value = { id = ORI_political_balance value = 0.02 tooltip_side = ORI_bop_right_side }
+				}
+				else_if = {
+					limit = { DV_ai_ori_kul = yes power_balance_value = { id = ORI_political_balance value > 0.05 } }
+					add_power_balance_value = { id = ORI_political_balance value = -0.03 tooltip_side = ORI_bop_left_side }
+				}
+				else_if = {
+					limit = { DV_ai_ori_kul = yes power_balance_value = { id = ORI_political_balance value < -0.05 } }
+					add_power_balance_value = { id = ORI_political_balance value = 0.03 tooltip_side = ORI_bop_right_side }
+				}
+			}
+		}
+	}
+}

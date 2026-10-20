@@ -50,6 +50,7 @@ country_event = {
 		custom_effect_tooltip = ORI_kul_momentum_up_tt
 		ai_chance = {
 			base = 10
+			modifier = { factor = 20 DV_ai_ori_kul = yes }
 		}
 	}
 	option = {
@@ -57,6 +58,7 @@ country_event = {
 		add_political_power = 10
 		ai_chance = {
 			base = 90
+			modifier = { factor = 0 DV_ai_ori_kul = yes }
 		}
 	}
 }
@@ -74,6 +76,7 @@ country_event = {
 		add_stability = -0.02
 		ai_chance = {
 			base = 20
+			modifier = { factor = 20 DV_ai_ori_kul = yes }
 		}
 	}
 	option = {
@@ -84,6 +87,7 @@ country_event = {
 		add_war_support = 0.02
 		ai_chance = {
 			base = 80
+			modifier = { factor = 0 DV_ai_ori_kul = yes }
 		}
 	}
 }
@@ -104,6 +108,7 @@ country_event = {
 		ORI_kul_take_power = yes
 		ai_chance = {
 			base = 0
+			modifier = { add = 100 DV_ai_ori_kul = yes }
 		}
 	}
 	option = {
@@ -112,6 +117,7 @@ country_event = {
 		add_stability = 0.02
 		ai_chance = {
 			base = 100
+			modifier = { factor = 0 DV_ai_ori_kul = yes }
 		}
 	}
 }

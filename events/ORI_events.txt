@@ -138,7 +138,10 @@ country_event = {
 		add_political_power = 25
 		complete_national_focus = ORI_focus_1
 		set_country_flag = choosed_ori
-		ai_chance = { base = 80 }
+		ai_chance = {
+			base = 80
+			modifier = { factor = 0 DV_ai_ori_komi = yes } # reguła gry AI ORI
+		}
 	}
 
 	option = {
@@ -148,7 +151,10 @@ country_event = {
 		complete_national_focus = ORI_focus_1
 		set_country_flag = choosed_haj
 		#ai_chance = { base = 20 } # wyłączone: HAJ nie ma jeszcze kontentu, AI zawsze wybiera Ori
-		ai_chance = { base = 0 }
+		ai_chance = {
+			base = 0
+			modifier = { add = 100 DV_ai_ori_komi = yes } # reguła gry AI ORI
+		}
 	}
 }
 
