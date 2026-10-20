@@ -1049,6 +1049,100 @@ news_event = {
 	}
 }
 
+news_event = {
+	id = DV_news.47
+	title = DV_news.47.t
+	desc = DV_news.47.d
+	picture = GFX_news_event_journalists_speech
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.47.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.48
+	title = DV_news.48.t
+	desc = DV_news.48.d
+	picture = GFX_news_event_generic_army
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.48.a
+		trigger = { NOT = { tag = SIL } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.48.b
+		trigger = { tag = SIL }
+		add_war_support = 0.03
+		add_political_power = -10
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.49
+	title = DV_news.49.t
+	desc = DV_news.49.d
+	picture = GFX_news_event_generic_rally
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.49.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.50
+	title = DV_news.50.t
+	desc = DV_news.50.d
+	picture = GFX_news_event_generic_parliament
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.50.a
+		trigger = { NOT = { tag = DNZ } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.50.b
+		trigger = { tag = DNZ }
+		add_stability = 0.03
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.51
+	title = DV_news.51.t
+	desc = DV_news.51.d
+	picture = GFX_news_event_generic_strike
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.51.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
 country_event = {
 	id = BRA_jr.1
 	title = BRA_jr.1.t

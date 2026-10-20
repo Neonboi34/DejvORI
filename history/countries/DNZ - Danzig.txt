@@ -72,5 +72,5 @@ create_country_leader = {
 	}
 }
 
-
-
+# lider z lore autora (2026-10-20)
+recruit_character = DNZ_fafik

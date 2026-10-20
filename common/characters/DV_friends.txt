@@ -1,0 +1,31 @@
+# postacie z lore autora (2026-10-20): Antok (Slask), Fafik (Gdansk); portrety klasyczne z gry, do podmiany
+characters = {
+	SIL_antok = {
+		name = SIL_antok
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Europe/Portrait_Europe_Generic_2.dds"
+			}
+		}
+		country_leader = {
+			desc = SIL_antok_desc
+			ideology = conservatism
+			traits = { }
+			expire = "2150.1.1"
+		}
+	}
+	DNZ_fafik = {
+		name = DNZ_fafik
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Europe/Portrait_Europe_Generic_3.dds"
+			}
+		}
+		country_leader = {
+			desc = DNZ_fafik_desc
+			ideology = liberalism
+			traits = { }
+			expire = "2150.1.1"
+		}
+	}
+}

@@ -39,3 +39,6 @@ set_popularities = {
 	communism = 0
 	neutrality = 1
 }
+
+# lider z lore autora (2026-10-20)
+recruit_character = SIL_antok
