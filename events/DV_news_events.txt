@@ -165,7 +165,6 @@ news_event = {
 	is_triggered_only = yes
 	option = {
 		name = DV_news.8.a
-		trigger = { NOT = { tag = SOV } }
 		ai_chance = {
 			base = 10
 		}

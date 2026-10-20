@@ -2,7 +2,7 @@
 on_actions = {
 	on_startup = {
 		effect = {
-			DV_ai_rules_roll = yes
+			random_country = { DV_ai_rules_roll = yes } # on_startup nie ma scope kraju
 		}
 	}
 	on_weekly_FED = {
