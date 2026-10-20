@@ -400,4 +400,8 @@ spriteTypes = {
 		name = "GFX_news_event_dv_dv_world_7" # DV_world.7
 		texturefile = "gfx/event_pictures/news_event_dv_dv_world_7.dds"
 	}
+	spriteType = {
+		name = "GFX_news_event_dv_dv_news_65" # DV_news.65 (piesmiomiego.png od autora)
+		texturefile = "gfx/event_pictures/news_event_dv_dv_news_65.dds"
+	}
 }

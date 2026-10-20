@@ -680,6 +680,72 @@ DV_news_tick = {
 			set_global_flag = DV_news_61_done
 			news_event = { id = DV_news.61 }
 		}
+		7 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_62_done
+					NOT = { AND = { country_exists = SIL date > 2027.4.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_62_done
+			news_event = { id = DV_news.62 }
+		}
+		6 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_63_done
+					NOT = { AND = { date > 2027.3.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_63_done
+			news_event = { id = DV_news.63 }
+		}
+		6 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_64_done
+					NOT = { AND = { date > 2026.9.1 1084 = { is_owned_by = DEJ } } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_64_done
+			news_event = { id = DV_news.64 }
+		}
+		7 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_65_done
+					NOT = { AND = { date > 2026.11.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_65_done
+			news_event = { id = DV_news.65 }
+		}
+		7 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_66_done
+					NOT = { AND = { date > 2027.5.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_66_done
+			news_event = { id = DV_news.66 }
+		}
+		6 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_67_done
+					NOT = { AND = { date > 2027.1.1 } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_67_done
+			news_event = { id = DV_news.67 }
+		}
 	}
 }
 

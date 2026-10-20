@@ -1349,6 +1349,148 @@ news_event = {
 	}
 }
 
+news_event = {
+	id = DV_news.62
+	title = DV_news.62.t
+	desc = DV_news.62.d
+	picture = GFX_news_event_generic_research_lab
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.62.a
+		trigger = { NOT = { tag = SIL } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.62.b
+		trigger = { tag = SIL }
+		add_stability = 0.02
+		add_political_power = -10
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.63
+	title = DV_news.63.t
+	desc = DV_news.63.d
+	picture = GFX_news_event_generic_rally
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.63.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.64
+	title = DV_news.64.t
+	desc = DV_news.64.d
+	picture = GFX_news_event_generic_rally_3
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.64.a
+		trigger = { NOT = { tag = DEJ tag = UKR } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.64.b
+		trigger = { tag = DEJ }
+		army_experience = 5
+		add_political_power = -10
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.64.c
+		trigger = { tag = UKR }
+		add_war_support = 0.02
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.65
+	title = DV_news.65.t
+	desc = DV_news.65.d
+	picture = GFX_news_event_dv_dv_news_65
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.65.a
+		trigger = { NOT = { tag = KAP } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.65.b
+		trigger = { tag = KAP }
+		add_stability = 0.02
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.66
+	title = DV_news.66.t
+	desc = DV_news.66.d
+	picture = GFX_news_event_generic_rally_3
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.66.a
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.66.b
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_news.67
+	title = DV_news.67.t
+	desc = DV_news.67.d
+	picture = GFX_news_event_journalists_speech
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.67.a
+		trigger = { NOT = { tag = SUW } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.67.b
+		trigger = { tag = SUW }
+		add_political_power = 10
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
 country_event = {
 	id = BRA_jr.1
 	title = BRA_jr.1.t
