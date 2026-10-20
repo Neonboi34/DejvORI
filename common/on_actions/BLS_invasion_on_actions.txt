@@ -1,5 +1,19 @@
 # inwazja SOV na niezaangażowaną Białoruś: koniec przez kapitulację (ROOT = skapitulował, FROM = zwycięzca)
 on_actions = {
+	# dodatkowe zakończenie (autor 2026-10-20): BLS zajmuje Smoleńsk -> wygrywa wojnę (ROOT = nowy kontroler, FROM.FROM = stan)
+	on_state_control_changed = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = BLS_inv_war
+					tag = BLS
+					FROM.FROM = { state = 242 }
+					FROM = { tag = SOV }
+				}
+				SOV = { BLS_inv_bls_takes_smolensk = yes }
+			}
+		}
+	}
 	on_capitulation_immediate = {
 		effect = {
 			if = {

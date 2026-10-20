@@ -48,6 +48,34 @@ BLS_inv_sov_wins = {
 	news_event = { id = BLR_russian_war.4 hours = 6 }
 }
 
+# scope SOV: Białoruś zajęła Smoleńsk, CyberEntropia przegrywa od razu (dodatkowe zakończenie)
+BLS_inv_bls_takes_smolensk = {
+	clr_global_flag = BLS_inv_war
+	set_global_flag = BLS_inv_done
+	set_global_flag = BLS_inv_bls_survived
+	set_global_flag = BLS_inv_smolensk
+	if = {
+		limit = { NOT = { has_global_flag = BLS_independence_secured } }
+		set_global_flag = BLS_independence_secured
+		BLS = { add_ideas = BLS_non_aligned }
+	}
+	add_stability = -0.15
+	add_war_support = -0.15
+	white_peace = { tag = BLS }
+	# Smoleńsk zostaje przy Białorusi
+	if = {
+		limit = { 242 = { is_owned_by = SOV } }
+		BLS = { transfer_state = 242 }
+	}
+	BLS = {
+		add_state_claim = 242
+		add_stability = 0.15
+		add_war_support = 0.1
+		add_political_power = 150
+	}
+	news_event = { id = BLS_inv.8 hours = 6 }
+}
+
 # scope SOV: Białoruś przetrwała (wołać przed white_peace, bo news zależy od okupacji)
 BLS_inv_sov_fails = {
 	clr_global_flag = BLS_inv_war

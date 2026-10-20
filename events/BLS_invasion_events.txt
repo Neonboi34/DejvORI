@@ -237,3 +237,29 @@ country_event = {
 		ai_chance = { base = 30 }
 	}
 }
+
+# news: Białoruś zdobywa Smoleńsk i wygrywa wojnę (BLS_inv_bls_takes_smolensk)
+news_event = {
+	id = BLS_inv.8
+	title = BLS_inv.8.t
+	desc = BLS_inv.8.d
+	picture = GFX_news_event_dv_ukr_sov_10
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = BLS_inv.8.a
+		trigger = { tag = BLS }
+	}
+	option = {
+		name = BLS_inv.8.b
+		trigger = { tag = SOV }
+	}
+	option = {
+		name = BLS_inv.8.c
+		trigger = {
+			NOT = { tag = BLS }
+			NOT = { tag = SOV }
+		}
+	}
+}
