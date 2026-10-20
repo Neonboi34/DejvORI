@@ -29,5 +29,6 @@ is_USA_civil_war_warlord = {
 		original_tag = CST
 		original_tag = HRV
 		original_tag = BBL
+		original_tag = JPL
 	}
 }

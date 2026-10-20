@@ -69,6 +69,7 @@ ideas = {
 				original_tag = CST
 				original_tag = HRV
 				original_tag = BBL
+				original_tag = JPL
 			}
 			modifier = {
 				industry_repair_factor = -0.65
@@ -124,6 +125,7 @@ ideas = {
 				original_tag = CST
 				original_tag = HRV
 				original_tag = BBL
+				original_tag = JPL
 			}
 			modifier = {
 				industry_repair_factor = -0.65

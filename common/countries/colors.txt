@@ -1530,4 +1530,8 @@ BBL = {
 	color = rgb { 90 80 170 }
 	color_ui = rgb { 90 80 170 }
 }
+JPL = {
+	color = rgb { 105 45 35 }
+	color_ui = rgb { 105 45 35 }
+}
 # <<< gen_usa_south.py

@@ -6,9 +6,11 @@ USA_south_release = {
 	1194 = { add_core_of = HRV }
 	363 = { add_core_of = BBL }
 	1195 = { add_core_of = BBL }
+	1196 = { add_core_of = JPL }
 	release = CST
 	release = HRV
 	release = BBL
+	release = JPL
 }
 
 # scope USA (USA_civil_war.101): po wszystkich release, OOB i claimach
@@ -30,6 +32,7 @@ USA_south_setup = {
 				original_tag = CST
 				original_tag = HRV
 				original_tag = BBL
+				original_tag = JPL
 			}
 		}
 		every_state = {
@@ -71,6 +74,22 @@ USA_south_setup = {
 		add_ideas = USA_civil_war_minor
 		set_country_flag = USA_south_fighter
 	}
+	JPL = {
+		load_oob = "JPL_civil_war"
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 1500
+			producer = USA
+		}
+		add_ideas = USA_civil_war_minor
+		set_country_flag = USA_south_fighter
+	}
+	# bagna Florydy: giga debuff walki dla wszystkich (autor 2026-10-21)
+	366 = { add_dynamic_modifier = { modifier = USA_south_florida_swamp } }
+	1193 = { add_dynamic_modifier = { modifier = USA_south_florida_swamp } }
+	1194 = { add_dynamic_modifier = { modifier = USA_south_florida_swamp } }
+	BBL = { add_ideas = BBL_federal_grudge }
+	CSA = { add_timed_idea = { idea = CSA_south_shaky_start days = 120 } }
 	# Bombelska odnoga to nadal Federalni: dostęp wojskowy w obie strony
 	if = {
 		limit = { country_exists = FED }
@@ -150,6 +169,19 @@ USA_south_declare = {
 	}
 	if = {
 		limit = {
+			country_exists = CST
+			country_exists = JPL
+			CST = { NOT = { has_war_with = JPL } }
+		}
+		CST = {
+			declare_war_on = {
+				target = JPL
+				type = annex_everything
+			}
+		}
+	}
+	if = {
+		limit = {
 			country_exists = HRV
 			country_exists = CSA
 			HRV = { NOT = { has_war_with = CSA } }
@@ -202,6 +234,19 @@ USA_south_declare = {
 	}
 	if = {
 		limit = {
+			country_exists = HRV
+			country_exists = JPL
+			HRV = { NOT = { has_war_with = JPL } }
+		}
+		HRV = {
+			declare_war_on = {
+				target = JPL
+				type = annex_everything
+			}
+		}
+	}
+	if = {
+		limit = {
 			country_exists = BBL
 			country_exists = CSA
 			BBL = { NOT = { has_war_with = CSA } }
@@ -233,6 +278,58 @@ USA_south_declare = {
 			BBL = { NOT = { has_war_with = NFR } }
 		}
 		BBL = {
+			declare_war_on = {
+				target = NFR
+				type = annex_everything
+			}
+		}
+	}
+	if = {
+		limit = {
+			country_exists = BBL
+			country_exists = JPL
+			BBL = { NOT = { has_war_with = JPL } }
+		}
+		BBL = {
+			declare_war_on = {
+				target = JPL
+				type = annex_everything
+			}
+		}
+	}
+	if = {
+		limit = {
+			country_exists = JPL
+			country_exists = CSA
+			JPL = { NOT = { has_war_with = CSA } }
+		}
+		JPL = {
+			declare_war_on = {
+				target = CSA
+				type = annex_everything
+			}
+		}
+	}
+	if = {
+		limit = {
+			country_exists = JPL
+			country_exists = FLO
+			JPL = { NOT = { has_war_with = FLO } }
+		}
+		JPL = {
+			declare_war_on = {
+				target = FLO
+				type = annex_everything
+			}
+		}
+	}
+	if = {
+		limit = {
+			country_exists = JPL
+			country_exists = NFR
+			JPL = { NOT = { has_war_with = NFR } }
+		}
+		JPL = {
 			declare_war_on = {
 				target = NFR
 				type = annex_everything

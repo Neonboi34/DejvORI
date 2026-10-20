@@ -5,6 +5,7 @@ is_USA_south_newcomer = {
 		original_tag = CST
 		original_tag = HRV
 		original_tag = BBL
+		original_tag = JPL
 	}
 }
 
@@ -17,6 +18,7 @@ is_USA_south_theater_state = {
 		state = 367
 		state = 370
 		state = 1195
+		state = 1196
 		state = 366
 		state = 1193
 		state = 1194
@@ -36,6 +38,7 @@ USA_south_bbl_won = {
 				original_tag = NFR
 				original_tag = CST
 				original_tag = HRV
+				original_tag = JPL
 			}
 		}
 	}

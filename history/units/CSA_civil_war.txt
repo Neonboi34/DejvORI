@@ -138,7 +138,7 @@ units = {
 			is_name_ordered = yes
 			name_order = 10
 		}
-		location = 11942
+		location = 7422 # Japlennia należy do JPL, było 11942
 		division_template = "Confederate Infantry"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
@@ -149,7 +149,7 @@ units = {
 			is_name_ordered = yes
 			name_order = 11
 		}
-		location = 1433
+		location = 10492 # Japlennia należy do JPL, było 1433
 		division_template = "Confederate Cavalry"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
@@ -270,7 +270,7 @@ units = {
 			is_name_ordered = yes
 			name_order = 22
 		}
-		location = 11942
+		location = 7422 # Japlennia należy do JPL, było 11942
 		division_template = "Confederate Infantry"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9
@@ -281,7 +281,7 @@ units = {
 			is_name_ordered = yes
 			name_order = 23
 		}
-		location = 1433
+		location = 10492 # Japlennia należy do JPL, było 1433
 		division_template = "Confederate Cavalry"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.9

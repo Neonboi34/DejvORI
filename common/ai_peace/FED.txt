@@ -27,6 +27,7 @@ peace_ai_desires = {
 				original_tag = CST
 				original_tag = HRV
 				original_tag = BBL
+				original_tag = JPL
 			}
 		}
 		ai_desire = 3000

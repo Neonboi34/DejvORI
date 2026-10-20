@@ -1,0 +1,37 @@
+# wygenerowane przez gen_usa_south.py (generatory), nie edytuj ręcznie
+ideas = {
+	country = {
+		BBL_federal_grudge = {
+			picture = generic_morale_bonus
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = BBL
+			}
+			targeted_modifier = {
+				tag = CSA
+				attack_bonus_against = 0.25
+				defense_bonus_against = 0.25
+			}
+		}
+
+		CSA_south_shaky_start = {
+			picture = generic_disjointed_gov
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = CSA
+			}
+			modifier = {
+				army_attack_factor = -0.10
+				army_defence_factor = -0.10
+				army_org_factor = -0.10
+				breakthrough_factor = -0.10
+				industrial_capacity_factory = -0.10
+				production_speed_buildings_factor = -0.10
+				research_speed_factor = -0.10
+				stability_factor = -0.10
+				war_support_factor = -0.10
+				conscription_factor = -0.10
+			}
+		}
+	}
+}

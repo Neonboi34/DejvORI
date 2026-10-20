@@ -398,7 +398,7 @@ USA_recruitment_category = {
 			set_country_flag = USA_levied_365
 			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_3_tt
-			add_manpower = 11000
+			add_manpower = 8000
 			USA_levy_template = yes
 			hidden_effect = {
 				# create_unit wymaga zakresu stanu
@@ -482,7 +482,7 @@ USA_recruitment_category = {
 			set_country_flag = USA_levied_367
 			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
 			custom_effect_tooltip = USA_levy_3_tt
-			add_manpower = 10000
+			add_manpower = 7000
 			USA_levy_template = yes
 			hidden_effect = {
 				# create_unit wymaga zakresu stanu
@@ -2688,6 +2688,48 @@ USA_recruitment_category = {
 			}
 		}
 	}
+
+	USA_levy_1196 = {
+		icon = GFX_decision_generic_military
+		highlight_states = {
+			highlight_state_targets = { state = 1196 }
+		}
+		visible = {
+			controls_state = 1196
+			NOT = { has_country_flag = USA_levied_1196 }
+		}
+		available = {
+			controls_state = 1196
+			NOT = { has_country_flag = USA_levy_cooldown }
+		}
+		cost = 10
+		fire_only_once = no
+		complete_effect = {
+			set_country_flag = USA_levied_1196
+			set_country_flag = { flag = USA_levy_cooldown days = 30 value = 1 }
+			custom_effect_tooltip = USA_levy_2_tt
+			add_manpower = 6000
+			USA_levy_template = yes
+			hidden_effect = {
+				# create_unit wymaga zakresu stanu
+				1196 = {
+					create_unit = {
+						division = "name = \"Town Militia\" division_template = \"Regional Levy\" start_experience_factor = 0.15 start_equipment_factor = 0.8"
+						owner = ROOT
+						prioritize_location = 12325
+						count = 2
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = no
+			}
+		}
+	}
 }
 
 USW_category = {
@@ -2978,7 +3020,7 @@ USA_region_war_category = {
 		allowed = {
 			is_USA_civil_war_warlord = yes
 		}
-		targets = { CHG FED CAS CAL SAN LEG ADT MID TEX KET NFR WEE FLO CSA DET ALM NWE NEY VER CHV FRG HRD IRF KAP NRU TFC CST HRV BBL }
+		targets = { CHG FED CAS CAL SAN LEG ADT MID TEX KET NFR WEE FLO CSA DET ALM NWE NEY VER CHV FRG HRD IRF KAP NRU TFC CST HRV BBL JPL }
 		target_root_trigger = {
 			has_global_flag = usa_civil_war_MOD
 			is_USA_civil_war_warlord = yes
@@ -2989,6 +3031,23 @@ USA_region_war_category = {
 				OR = {
 					any_owned_state = { USA_state_in_root_region = yes }
 					USW_texas_unifier = yes
+				}
+			}
+			# Bombelska odnoga i FED się nie biją (gen_usa_south.py)
+			NOT = { AND = { original_tag = FED FROM = { original_tag = BBL } } }
+			NOT = { AND = { original_tag = BBL FROM = { original_tag = FED } } }
+			# CSA najpierw kończy Południe, potem północ (autor 2026-10-21: CSA atakowało CHG na starcie)
+			NOT = {
+				AND = {
+					original_tag = CSA
+					FROM = { is_EUS_north_warlord = yes }
+					any_country = {
+						OR = {
+							original_tag = NFR
+							original_tag = FLO
+							is_USA_south_newcomer = yes
+						}
+					}
 				}
 			}
 		}

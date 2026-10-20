@@ -6,7 +6,6 @@ is_EUS_warlord = {
 		is_EUS_major = yes
 		original_tag = FLO
 		original_tag = NFR
-		is_USA_south_newcomer = yes # CST HRV BBL (gen_usa_south.py)
 	}
 }
 
@@ -72,6 +71,7 @@ is_EUS_south_state = {
 		state = 367
 		state = 370
 		state = 1195 # Pee Dee, wycięte z 364 (BBL)
+		state = 1196 # Japlennia, wycięta z 365 i 367 (JPL)
 	}
 }
 

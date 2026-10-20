@@ -158,6 +158,7 @@ dejvori_usa_fed = {
 		owns_state = 1193
 		owns_state = 1194
 		owns_state = 1195
+		owns_state = 1196
 	}
 }
 
@@ -234,6 +235,7 @@ dejvori_usa_csa = {
 		owns_state = 1193
 		owns_state = 1194
 		owns_state = 1195
+		owns_state = 1196
 	}
 }
 
@@ -310,6 +312,7 @@ dejvori_usa_mid = {
 		owns_state = 1193
 		owns_state = 1194
 		owns_state = 1195
+		owns_state = 1196
 	}
 }
 
@@ -386,6 +389,7 @@ dejvori_usa_cal = {
 		owns_state = 1193
 		owns_state = 1194
 		owns_state = 1195
+		owns_state = 1196
 	}
 }
 
@@ -462,6 +466,7 @@ dejvori_usa_cas = {
 		owns_state = 1193
 		owns_state = 1194
 		owns_state = 1195
+		owns_state = 1196
 	}
 }
 
@@ -538,6 +543,7 @@ dejvori_usa_san = {
 		owns_state = 1193
 		owns_state = 1194
 		owns_state = 1195
+		owns_state = 1196
 	}
 }
 

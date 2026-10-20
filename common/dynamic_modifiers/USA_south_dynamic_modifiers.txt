@@ -1,0 +1,14 @@
+# wygenerowane przez gen_usa_south.py (generatory), nie edytuj ręcznie
+# bagna Florydy (366 1193 1194) od startu wojny domowej
+USA_south_florida_swamp = {
+	enable = { always = yes }
+	icon = GFX_modifiers_generic_supply
+
+	army_speed_factor_for_controller = -0.40
+	enemy_army_speed_factor = -0.40
+	enemy_attrition = 0.30
+	supply_factor = -0.40
+	truck_attrition_factor = 0.50
+	enemy_truck_attrition_factor = 0.50
+	local_supply_impact_factor = 0.50
+}

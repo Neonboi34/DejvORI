@@ -40,4 +40,17 @@ characters = {
 			expire = "2150.1.1"
 		}
 	}
+	JPL_japlem = {
+		name = JPL_japlem
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/USA/Portrait_USA_Generic_land_1.dds"
+			}
+		}
+		country_leader = {
+			ideology = nazism
+			traits = { }
+			expire = "2150.1.1"
+		}
+	}
 }

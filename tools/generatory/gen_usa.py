@@ -260,7 +260,7 @@ loc.add('USW_tt_owns_west', 'Owns every state of the §YWest Coast§!, §YMounta
 # ---------- wojna z neutralnym rywalem z regionu ----------
 # rywal w pokoju potrafi zablokować zjednoczenie regionu (np. SAN przy CAS), więc każdy watażka może go zaatakować
 WARLORDS = ['CHG', 'FED', 'CAS', 'CAL', 'SAN', 'LEG', 'ADT', 'MID', 'TEX', 'KET', 'NFR', 'WEE', 'FLO', 'CSA', 'DET',
-            'ALM', 'NWE', 'NEY', 'VER', 'CHV', 'FRG', 'HRD', 'IRF', 'KAP', 'NRU', 'TFC', 'CST', 'HRV', 'BBL']
+            'ALM', 'NWE', 'NEY', 'VER', 'CHV', 'FRG', 'HRD', 'IRF', 'KAP', 'NRU', 'TFC', 'CST', 'HRV', 'BBL', 'JPL']
 REGION_OF_ROOT = [(f'is_USW_{r}_state', f'is_USW_{r}_warlord = yes') for r in REG] + [
     ('is_EUS_state', 'OR = { is_EUS_warlord = yes has_country_flag = MID_march_east }'),
     ('is_NE_east_state', 'is_NE_east_warlord = yes'),
@@ -287,6 +287,23 @@ target_trigger = {{
 		OR = {{
 			any_owned_state = {{ USA_state_in_root_region = yes }}
 			USW_texas_unifier = yes
+		}}
+	}}
+	# Bombelska odnoga i FED się nie biją (gen_usa_south.py)
+	NOT = {{ AND = {{ original_tag = FED FROM = {{ original_tag = BBL }} }} }}
+	NOT = {{ AND = {{ original_tag = BBL FROM = {{ original_tag = FED }} }} }}
+	# CSA najpierw kończy Południe, potem północ (autor 2026-10-21: CSA atakowało CHG na starcie)
+	NOT = {{
+		AND = {{
+			original_tag = CSA
+			FROM = {{ is_EUS_north_warlord = yes }}
+			any_country = {{
+				OR = {{
+					original_tag = NFR
+					original_tag = FLO
+					is_USA_south_newcomer = yes
+				}}
+			}}
 		}}
 	}}
 }}

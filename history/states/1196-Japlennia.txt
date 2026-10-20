@@ -1,0 +1,27 @@
+# DejvORI: Japlennia, wycięta z 365 i 367 (Republicane Japlema)
+state={
+	id=1196
+	name="STATE_1196"
+	manpower = 1580000
+	
+	state_category = town
+
+	history={
+		owner = USA
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 2
+			air_base = 1
+		}
+		add_core_of = USA
+		victory_points = {
+			12325 3 
+		}
+	}
+
+	provinces={
+		10520 11942 492 860 7640 12498 12325 12470 1433 1480 
+	}
+
+	local_supplies=0.0 
+}

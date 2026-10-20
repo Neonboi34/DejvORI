@@ -457,4 +457,5 @@ DYN = "countries/Dynoxia.txt"
 CST = "countries/ChesterStone.txt"
 HRV = "countries/HarvenFormation.txt"
 BBL = "countries/BombelBranch.txt"
+JPL = "countries/Japlem.txt"
 # <<< gen_usa_south.py

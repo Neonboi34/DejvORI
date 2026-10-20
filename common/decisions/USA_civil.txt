@@ -1257,6 +1257,7 @@ USA_civil = {
 				original_tag = NFR
 				original_tag = CST
 				original_tag = HRV
+				original_tag = JPL
 			}
 			NOT = { has_country_flag = EUS_south_united }
 		}
@@ -1282,6 +1283,7 @@ USA_civil = {
 						is_core_of = NFR
 						is_core_of = CST
 						is_core_of = HRV
+						is_core_of = JPL
 					}
 				}
 				add_claim_by = ROOT
