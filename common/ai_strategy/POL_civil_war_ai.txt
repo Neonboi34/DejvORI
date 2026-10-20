@@ -368,3 +368,95 @@ POL_cw_volunteers_ORI_PKP = {
 		value = 200
 	}
 }
+
+# Doblotyda Uprising (Kutno): poluje na wszystkich, wszyscy polują na nią
+POL_civil_war_hunt_DBL = {
+	enable = {
+		original_tag = DBL
+		has_global_flag = poland_civil_war_weapons_MOD
+	}
+	abort = {
+		NOT = { has_global_flag = poland_civil_war_weapons_MOD }
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "WSC"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "WSC"
+		value = 150
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "PLA"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "PLA"
+		value = 150
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "ZUL"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "ZUL"
+		value = 150
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "PKP"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "PKP"
+		value = 150
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "BOR"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "BOR"
+		value = 150
+	}
+}
+
+POL_civil_war_hunt_target_DBL = {
+	enable = {
+		is_POL_civil_war_faction = yes
+		NOT = { original_tag = DBL }
+		has_global_flag = poland_civil_war_weapons_MOD
+		country_exists = DBL
+	}
+	abort = {
+		OR = {
+			NOT = { has_global_flag = poland_civil_war_weapons_MOD }
+			NOT = { country_exists = DBL }
+		}
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "DBL"
+		value = 200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "DBL"
+		value = 150
+	}
+}

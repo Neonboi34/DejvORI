@@ -37,11 +37,12 @@ DV_ai_rules_roll = {
 		if = {
 			limit = { has_game_rule = { rule = DV_POL_cw_winner option = RANDOM } }
 			random_list = {
-				20 = { set_global_flag = DV_POL_cw_winner_PLA }
-				20 = { set_global_flag = DV_POL_cw_winner_WSC }
-				20 = { set_global_flag = DV_POL_cw_winner_ZUL }
-				20 = { set_global_flag = DV_POL_cw_winner_PKP }
-				20 = { set_global_flag = DV_POL_cw_winner_BOR }
+				16 = { set_global_flag = DV_POL_cw_winner_PLA }
+				16 = { set_global_flag = DV_POL_cw_winner_WSC }
+				16 = { set_global_flag = DV_POL_cw_winner_ZUL }
+				16 = { set_global_flag = DV_POL_cw_winner_PKP }
+				16 = { set_global_flag = DV_POL_cw_winner_BOR }
+				16 = { set_global_flag = DV_POL_cw_winner_DBL }
 			}
 		}
 		if = {

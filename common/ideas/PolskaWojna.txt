@@ -32,6 +32,7 @@ ideas = {
 					original_tag = PKP
 					original_tag = ZUL
 					original_tag = BOR
+					original_tag = DBL
 				}
 			}
 			modifier = {

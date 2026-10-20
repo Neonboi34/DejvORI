@@ -445,3 +445,5 @@ KRO = "countries/CrimeanDistrict.txt"
 MJH = "countries/Mujahideen.txt"
 # Afganistan: sowiecka administracja autostrad (marionetka SOV)
 CHW = "countries/CyberianHighways.txt"
+# polska wojna domowa: powstanie Doblotydy w Kutnie
+DBL = "countries/Doblotyda.txt"

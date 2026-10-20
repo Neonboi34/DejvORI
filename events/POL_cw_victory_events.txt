@@ -45,6 +45,10 @@ country_event = {
 			limit = { original_tag = PKP }
 			news_event = { id = POL_cw_victory.25 hours = 1 }
 		}
+		else_if = {
+			limit = { original_tag = DBL }
+			news_event = { id = POL_cw_victory.26 hours = 1 }
+		}
 		}
 	}
 }
@@ -120,6 +124,21 @@ news_event = {
 
 	option = {
 		name = POL_cw_victory.25.a
+		ai_chance = { base = 100 }
+	}
+}
+
+# DBL wygrywa
+news_event = {
+	id = POL_cw_victory.26
+	title = POL_cw_victory.26.t
+	desc = POL_cw_victory.26.d
+	picture = GFX_news_event_gathering_protest
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = POL_cw_victory.26.a
 		ai_chance = { base = 100 }
 	}
 }

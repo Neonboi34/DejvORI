@@ -68,6 +68,8 @@
  DV_POL_CW_WINNER_PKP_DESC: "PKP Militia is favoured by fate: while it is AI controlled and fighting other factions of the Polish civil war it gets strong bonuses, and AI factions at war with it get weaker."
  DV_POL_CW_WINNER_BOR: "Bobsuki"
  DV_POL_CW_WINNER_BOR_DESC: "Bobsuki is favoured by fate: while it is AI controlled and fighting other factions of the Polish civil war it gets strong bonuses, and AI factions at war with it get weaker."
+ DV_POL_CW_WINNER_DBL: "Doblotyda Uprising"
+ DV_POL_CW_WINNER_DBL_DESC: "Doblotyda Uprising is favoured by fate: while it is AI controlled and fighting other factions of the Polish civil war it gets strong bonuses, and AI factions at war with it get weaker."
  DV_YUG_SOUTH_WINNER: "Balkan Battle Royale Winner"
  DV_YUG_SOUTH_WINNER_ALB: "Albania"
  DV_YUG_SOUTH_WINNER_ALB_DESC: "Albania is favoured by fate in the free-for-all in the south of Balkania: strong bonuses while AI controlled, weaker AI rivals."

@@ -415,6 +415,7 @@ focus_tree = {
 						is_core_of = ZUL
 						is_core_of = PKP
 						is_core_of = BOR
+						is_core_of = DBL
 					}
 				}
 				add_core_of = ROOT

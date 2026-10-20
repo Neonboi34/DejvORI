@@ -30,4 +30,10 @@ on_actions = {
 			POL_cw_tree_flags = yes
 		}
 	}
+	on_weekly_DBL = {
+		effect = {
+			POL_cw_declare_on_leftovers = yes
+			POL_cw_tree_flags = yes
+		}
+	}
 }

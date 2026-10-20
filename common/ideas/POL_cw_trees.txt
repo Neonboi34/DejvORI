@@ -319,5 +319,52 @@ ideas = {
 			}
 		}
 
+		DBL_cw_spirit = {
+			picture = generic_morale_bonus
+			allowed = { original_tag = DBL }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				offence = 0.08
+				defence = 0.05
+				army_org_factor = 0.05
+			}
+		}
+
+		DBL_cw_last_push = {
+			picture = generic_infantry_bonus
+			allowed = { original_tag = DBL }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				offence = 0.12
+				breakthrough_factor = 0.10
+				army_speed_factor = 0.10
+			}
+		}
+
+		DBL_eco_idea = {
+			picture = generic_production_bonus
+			allowed = { original_tag = DBL }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.08
+				production_speed_infrastructure_factor = 0.15
+			}
+		}
+
+		DBL_mil_idea = {
+			picture = generic_infantry_bonus
+			allowed = { original_tag = DBL }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				defence = 0.06
+				army_speed_factor = 0.05
+				supply_consumption_factor = -0.05
+			}
+		}
+
 	}
 }

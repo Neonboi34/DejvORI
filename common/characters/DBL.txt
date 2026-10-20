@@ -1,0 +1,16 @@
+# Doblotyda Uprising (polska wojna domowa); portret klasyczny z gry, do podmiany
+characters = {
+	DBL_doblotyda = {
+		name = DBL_doblotyda
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Europe/portrait_europe_generic_land_13.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "2150.1.1"
+		}
+	}
+}

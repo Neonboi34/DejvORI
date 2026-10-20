@@ -5,6 +5,7 @@ is_POL_civil_war_faction = {
 		original_tag = ZUL
 		original_tag = PKP
 		original_tag = BOR
+		original_tag = DBL # Doblotyda Uprising (Kutno)
 	}
 }
 

@@ -179,6 +179,15 @@ DV_POL_cw_winner_BOR = {
 		}
 	}
 }
+DV_POL_cw_winner_DBL = {
+	OR = {
+		has_game_rule = { rule = DV_POL_cw_winner option = DBL }
+		AND = {
+			has_game_rule = { rule = DV_POL_cw_winner option = RANDOM }
+			has_global_flag = DV_POL_cw_winner_DBL
+		}
+	}
+}
 DV_YUG_south_winner_ALB = {
 	OR = {
 		has_game_rule = { rule = DV_YUG_south_winner option = ALB }

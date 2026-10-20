@@ -1,0 +1,871 @@
+# Doblotyda Uprising (DBL): drzewko frakcji polskiej wojny domowej
+# generowane przez Documents/ibuki modding/generatory/gen_polcw.py (zmiany rób tam)
+# Gałęzie: wojna domowa (x 1-3, flaga POL_cw_fighter), dyplomacja po wygranej (x 8-10),
+# gospodarka (x 13-15) i wojsko (x 17-19) po wygranej (flaga POL_cw_winner)
+focus_tree = {
+	id = DBL_cw_focus_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			original_tag = DBL
+		}
+	}
+
+	default = no
+	continuous_focus_position = { x = 50 y = 1100 }
+
+	focus = {
+		id = DBL_cw_the_kutno_uprising
+		icon = GFX_goal_generic_major_war
+		x = 2
+		y = 0
+		cost = 3
+		available = {
+			POL_cw_fighting = yes
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+		army_experience = 10
+		add_war_support = 0.05
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_cw_station_armoury
+		icon = GFX_goal_generic_small_arms
+		x = 1
+		y = 1
+		cost = 3
+		prerequisite = { focus = DBL_cw_the_kutno_uprising }
+		available = {
+			POL_cw_fighting = yes
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 1000
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_cw_every_train_stops_here
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 3
+		y = 1
+		cost = 3
+		prerequisite = { focus = DBL_cw_the_kutno_uprising }
+		available = {
+			POL_cw_fighting = yes
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+		add_manpower = 15000
+		add_stability = 0.03
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_cw_the_rose_banner
+		icon = GFX_goal_generic_propaganda
+		x = 2
+		y = 2
+		cost = 3
+		prerequisite = { focus = DBL_cw_station_armoury focus = DBL_cw_every_train_stops_here }
+		available = {
+			POL_cw_fighting = yes
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+		add_timed_idea = { idea = DBL_cw_spirit days = 180 }
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_cw_lessons_of_the_bzura
+		icon = GFX_goal_generic_army_doctrines
+		x = 1
+		y = 3
+		cost = 3
+		prerequisite = { focus = DBL_cw_the_rose_banner }
+		available = {
+			POL_cw_fighting = yes
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+		add_tech_bonus = {
+			name = DBL_cw_w5
+			bonus = 0.5
+			uses = 1
+			category = infantry_weapons
+		}
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 500
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_cw_sugar_factory_shells
+		icon = GFX_goal_generic_army_artillery
+		x = 3
+		y = 3
+		cost = 3
+		prerequisite = { focus = DBL_cw_the_rose_banner }
+		available = {
+			POL_cw_fighting = yes
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+		add_equipment_to_stockpile = {
+			type = support_equipment
+			amount = 150
+		}
+		add_equipment_to_stockpile = {
+			type = artillery_equipment
+			amount = 36
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_cw_the_centre_of_poland
+		icon = GFX_focus_generic_combined_arms
+		x = 2
+		y = 4
+		cost = 3
+		prerequisite = { focus = DBL_cw_lessons_of_the_bzura }
+		prerequisite = { focus = DBL_cw_sugar_factory_shells }
+		available = {
+			POL_cw_fighting = yes
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+		add_mastery = {
+			amount = 50
+			folder = land
+		}
+		army_experience = 15
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_cw_volunteers_from_the_villages
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = 1
+		y = 5
+		cost = 3
+		prerequisite = { focus = DBL_cw_the_centre_of_poland }
+		available = {
+			POL_cw_fighting = yes
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+		add_manpower = 20000
+		add_war_support = 0.05
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_cw_junction_logistics
+		icon = GFX_focus_generic_army_attack
+		x = 3
+		y = 5
+		cost = 3
+		prerequisite = { focus = DBL_cw_the_centre_of_poland }
+		available = {
+			POL_cw_fighting = yes
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+		add_tech_bonus = {
+			name = DBL_cw_w9
+			bonus = 0.5
+			uses = 1
+			category = artillery
+			category = support_tech
+		}
+		army_experience = 15
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_cw_bloom
+		icon = GFX_goal_generic_territory_or_war
+		x = 2
+		y = 6
+		cost = 3
+		prerequisite = { focus = DBL_cw_volunteers_from_the_villages focus = DBL_cw_junction_logistics }
+		available = {
+			POL_cw_fighting = yes
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+		add_timed_idea = { idea = DBL_cw_last_push days = 120 }
+		add_war_support = 0.1
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 1000
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_dip_capital_kutno
+		icon = GFX_focus_generic_economic_recovery
+		x = 9
+		y = 0
+		cost = 5
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.05
+		add_political_power = 50
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_dip_new_station
+		icon = GFX_focus_generic_railroad
+		x = 8
+		y = 1
+		cost = 5
+		prerequisite = { focus = DBL_dip_capital_kutno }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_political_power = 25
+		every_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				free_building_slots = {
+					building = infrastructure
+					size > 0
+				}
+			}
+			random_select_amount = 2
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+			}
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_dip_one_junction_one_people
+		icon = GFX_goal_generic_national_unity
+		x = 10
+		y = 1
+		cost = 5
+		prerequisite = { focus = DBL_dip_capital_kutno }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		custom_effect_tooltip = POL_cw_cores_tt
+		hidden_effect = {
+			every_owned_state = {
+				limit = {
+					NOT = { is_core_of = ROOT }
+					OR = {
+						is_core_of = POL
+						is_core_of = WSC
+						is_core_of = PLA
+						is_core_of = ZUL
+						is_core_of = PKP
+						is_core_of = BOR
+						is_core_of = DBL
+					}
+				}
+				add_core_of = ROOT
+			}
+		}
+		add_stability = 0.03
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_dip_rose_festival
+		icon = GFX_goal_generic_propaganda
+		x = 8
+		y = 2
+		cost = 5
+		prerequisite = { focus = DBL_dip_new_station }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.05
+		add_war_support = 0.03
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_dip_amnesty
+		icon = GFX_focus_generic_self_management
+		x = 10
+		y = 2
+		cost = 5
+		prerequisite = { focus = DBL_dip_one_junction_one_people }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.05
+		add_manpower = 10000
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_dip_regional_councils
+		icon = GFX_focus_generic_improve_the_administration
+		x = 8
+		y = 3
+		cost = 5
+		prerequisite = { focus = DBL_dip_rose_festival }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_political_power = 75
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_dip_trade_with_neighbours
+		icon = GFX_goal_generic_trade
+		x = 10
+		y = 3
+		cost = 5
+		prerequisite = { focus = DBL_dip_amnesty }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		every_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+			}
+			random_select_amount = 1
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+		add_political_power = 25
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_dip_the_garden_state
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 8
+		y = 4
+		cost = 5
+		prerequisite = { focus = DBL_dip_regional_councils }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		every_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+			}
+			random_select_amount = 1
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+		add_stability = 0.03
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_dip_national_reconciliation
+		icon = GFX_goal_generic_major_alliance
+		x = 10
+		y = 4
+		cost = 5
+		prerequisite = { focus = DBL_dip_trade_with_neighbours }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.08
+		add_political_power = 50
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_dip_the_rose_republic
+		icon = GFX_goal_generic_national_unity
+		x = 9
+		y = 5
+		cost = 5
+		prerequisite = { focus = DBL_dip_the_garden_state }
+		prerequisite = { focus = DBL_dip_national_reconciliation }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+		add_stability = 0.05
+		add_political_power = 100
+		if = {
+			limit = { has_idea = POL_cw_ruined_politics }
+			remove_ideas = POL_cw_ruined_politics
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_eco_reopen_the_sugar_factory
+		icon = GFX_focus_generic_economic_recovery
+		x = 14
+		y = 0
+		cost = 5
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+		capital_scope = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+		every_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				free_building_slots = {
+					building = infrastructure
+					size > 0
+				}
+			}
+			random_select_amount = 2
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+			}
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_eco_the_junction_economy
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 13
+		y = 1
+		cost = 5
+		prerequisite = { focus = DBL_eco_reopen_the_sugar_factory }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+		every_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+			}
+			random_select_amount = 2
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_eco_arsenal_on_the_bzura
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 15
+		y = 1
+		cost = 5
+		prerequisite = { focus = DBL_eco_reopen_the_sugar_factory }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+		every_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				free_building_slots = {
+					building = arms_factory
+					size > 0
+					include_locked = yes
+				}
+			}
+			random_select_amount = 2
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_eco_railway_engineers
+		icon = GFX_focus_generic_industrial_experts
+		x = 14
+		y = 2
+		cost = 5
+		prerequisite = { focus = DBL_eco_the_junction_economy }
+		prerequisite = { focus = DBL_eco_arsenal_on_the_bzura }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+		add_tech_bonus = {
+			name = DBL_eco_e4
+			bonus = 0.5
+			uses = 2
+			category = industry
+			category = construction_tech
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_eco_the_rose_economy
+		icon = GFX_goal_generic_production
+		x = 14
+		y = 3
+		cost = 5
+		prerequisite = { focus = DBL_eco_railway_engineers }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+		add_ideas = DBL_eco_idea
+		every_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+			}
+			random_select_amount = 1
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+		if = {
+			limit = { has_idea = POL_cw_ruined_economy }
+			remove_ideas = POL_cw_ruined_economy
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_mil_the_railway_army
+		icon = GFX_goal_generic_army_doctrines
+		x = 18
+		y = 0
+		cost = 5
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+		army_experience = 25
+		add_war_support = 0.03
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_mil_station_rifles
+		icon = GFX_goal_generic_small_arms
+		x = 17
+		y = 1
+		cost = 5
+		prerequisite = { focus = DBL_mil_the_railway_army }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+		add_tech_bonus = {
+			name = DBL_mil_m2
+			bonus = 0.5
+			uses = 2
+			category = infantry_weapons
+			category = infantry_tech
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_mil_lessons_of_the_uprising
+		icon = GFX_goal_generic_army_tanks
+		x = 19
+		y = 1
+		cost = 5
+		prerequisite = { focus = DBL_mil_the_railway_army }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+		add_mastery = {
+			amount = 75
+			folder = land
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_mil_armoured_trains
+		icon = GFX_goal_generic_army_tanks
+		x = 18
+		y = 2
+		cost = 5
+		prerequisite = { focus = DBL_mil_station_rifles }
+		prerequisite = { focus = DBL_mil_lessons_of_the_uprising }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+		add_tech_bonus = {
+			name = DBL_mil_m4
+			bonus = 0.5
+			uses = 2
+			category = artillery
+			category = armor
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = DBL_mil_the_junction_defence
+		icon = GFX_goal_generic_defence
+		x = 18
+		y = 3
+		cost = 5
+		prerequisite = { focus = DBL_mil_armoured_trains }
+		available = {
+			POL_cw_winner = yes
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+		add_ideas = DBL_mil_idea
+		army_experience = 20
+		if = {
+			limit = { has_idea = POL_cw_ruined_army }
+			remove_ideas = POL_cw_ruined_army
+		}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+}

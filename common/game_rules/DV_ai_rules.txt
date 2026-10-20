@@ -150,6 +150,11 @@ DV_POL_cw_winner = {
 		desc = "DV_POL_CW_WINNER_BOR_DESC"
 	}
 	option = {
+		name = DBL
+		text = "DV_POL_CW_WINNER_DBL"
+		desc = "DV_POL_CW_WINNER_DBL_DESC"
+	}
+	option = {
 		name = RANDOM
 		text = "RULE_OPTION_RANDOM"
 		desc = "DV_RULE_RANDOM_PICK_DESC"

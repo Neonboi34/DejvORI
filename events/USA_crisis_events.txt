@@ -1495,6 +1495,38 @@ country_event = {
 	}
 	option = {
 		name = USA_cr.70.e
+		set_country_flag = USA_cw_pick_CAS
+		custom_effect_tooltip = USA_cr_pick_CAS_tt
+		ai_chance = {
+			base = 0
+		}
+	}
+	option = {
+		name = USA_cr.70.f
+		set_country_flag = USA_cw_pick_MID
+		custom_effect_tooltip = USA_cr_pick_MID_tt
+		ai_chance = {
+			base = 0
+		}
+	}
+	option = {
+		name = USA_cr.70.g
+		set_country_flag = USA_cw_pick_SAN
+		custom_effect_tooltip = USA_cr_pick_SAN_tt
+		ai_chance = {
+			base = 0
+		}
+	}
+	option = {
+		name = USA_cr.70.h
+		set_country_flag = USA_cw_pick_IRF
+		custom_effect_tooltip = USA_cr_pick_IRF_tt
+		ai_chance = {
+			base = 0
+		}
+	}
+	option = {
+		name = USA_cr.70.i
 		set_country_flag = USA_cw_pick_none
 		custom_effect_tooltip = USA_cr_pick_none_tt
 		ai_chance = {
