@@ -133,7 +133,7 @@ news_event = {
 	id = POL_cw_victory.26
 	title = POL_cw_victory.26.t
 	desc = POL_cw_victory.26.d
-	picture = GFX_news_event_gathering_protest
+	picture = GFX_news_event_dv_pol_cw_victory_26
 	major = yes
 	is_triggered_only = yes
 

@@ -100,7 +100,7 @@ news_event = {
 	id = UKR.11
 	title = UKR.11.t
 	desc = UKR.11.d
-	picture = GFX_news_event_canadian_tank
+	picture = GFX_news_event_dv_ukr_11
 	major = yes
 	is_triggered_only = yes
 

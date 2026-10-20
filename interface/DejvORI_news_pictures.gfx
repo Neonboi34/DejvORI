@@ -272,4 +272,132 @@ spriteTypes = {
 		name = "GFX_news_event_dv_dv_news_27" # DV_news.27
 		texturefile = "gfx/event_pictures/news_event_dv_dv_news_27.dds"
 	}
+	spriteType = {
+		name = "GFX_news_event_dv_eur_cw_1" # EUR_cw.1
+		texturefile = "gfx/event_pictures/news_event_dv_eur_cw_1.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_eur_cw_10" # EUR_cw.10
+		texturefile = "gfx/event_pictures/news_event_dv_eur_cw_10.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_eur_cw_11" # EUR_cw.11
+		texturefile = "gfx/event_pictures/news_event_dv_eur_cw_11.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_eur_cw_12" # EUR_cw.12
+		texturefile = "gfx/event_pictures/news_event_dv_eur_cw_12.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_eur_cw_13" # EUR_cw.13
+		texturefile = "gfx/event_pictures/news_event_dv_eur_cw_13.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_eur_cw_14" # EUR_cw.14
+		texturefile = "gfx/event_pictures/news_event_dv_eur_cw_14.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_eur_cw_15" # EUR_cw.15
+		texturefile = "gfx/event_pictures/news_event_dv_eur_cw_15.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_eur_cw_16" # EUR_cw.16
+		texturefile = "gfx/event_pictures/news_event_dv_eur_cw_16.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_eur_krolis_6" # EUR_krolis.6
+		texturefile = "gfx/event_pictures/news_event_dv_eur_krolis_6.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_yug_civil_war_news_20" # YUG_civil_war_news.20
+		texturefile = "gfx/event_pictures/news_event_dv_yug_civil_war_news_20.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_cbe_afg_1" # CBE_afg.1
+		texturefile = "gfx/event_pictures/news_event_dv_cbe_afg_1.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_cbe_afg_3" # CBE_afg.3
+		texturefile = "gfx/event_pictures/news_event_dv_cbe_afg_3.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_cbe_afg_20" # CBE_afg.20
+		texturefile = "gfx/event_pictures/news_event_dv_cbe_afg_20.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_ukr_11" # UKR.11
+		texturefile = "gfx/event_pictures/news_event_dv_ukr_11.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_dv_news_28" # DV_news.28
+		texturefile = "gfx/event_pictures/news_event_dv_dv_news_28.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_dej_miasto_3" # DEJ_miasto.3
+		texturefile = "gfx/event_pictures/news_event_dv_dej_miasto_3.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_dej_miasto_4" # DEJ_miasto.4
+		texturefile = "gfx/event_pictures/news_event_dv_dej_miasto_4.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_dej_miasto_5" # DEJ_miasto.5
+		texturefile = "gfx/event_pictures/news_event_dv_dej_miasto_5.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_dej_miasto_6" # DEJ_miasto.6
+		texturefile = "gfx/event_pictures/news_event_dv_dej_miasto_6.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_ori_miasto_5" # ORI_miasto.5
+		texturefile = "gfx/event_pictures/news_event_dv_ori_miasto_5.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_ori_miasto_6" # ORI_miasto.6
+		texturefile = "gfx/event_pictures/news_event_dv_ori_miasto_6.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_ori_miasto_7" # ORI_miasto.7
+		texturefile = "gfx/event_pictures/news_event_dv_ori_miasto_7.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_ori_miasto_8" # ORI_miasto.8
+		texturefile = "gfx/event_pictures/news_event_dv_ori_miasto_8.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_pol_cw_victory_26" # POL_cw_victory.26
+		texturefile = "gfx/event_pictures/news_event_dv_pol_cw_victory_26.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_dv_world_2" # DV_world.2
+		texturefile = "gfx/event_pictures/news_event_dv_dv_world_2.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_dv_world_6" # DV_world.6
+		texturefile = "gfx/event_pictures/news_event_dv_dv_world_6.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_dv_world_8" # DV_world.8
+		texturefile = "gfx/event_pictures/news_event_dv_dv_world_8.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_dv_world_10" # DV_world.10
+		texturefile = "gfx/event_pictures/news_event_dv_dv_world_10.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_dv_world_12" # DV_world.12
+		texturefile = "gfx/event_pictures/news_event_dv_dv_world_12.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_usa_cr_60" # USA_cr.60
+		texturefile = "gfx/event_pictures/news_event_dv_usa_cr_60.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_usa_cr_61" # USA_cr.61
+		texturefile = "gfx/event_pictures/news_event_dv_usa_cr_61.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_dv_world_7" # DV_world.7
+		texturefile = "gfx/event_pictures/news_event_dv_dv_world_7.dds"
+	}
 }

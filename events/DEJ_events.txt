@@ -283,7 +283,7 @@ news_event = {
 	id = DEJ_miasto.3
 	title = DEJ_miasto.3.t
 	desc = DEJ_miasto.3.d
-	picture = GFX_news_event_generic_ruins
+	picture = GFX_news_event_dv_dej_miasto_3
 	major = yes
 	is_triggered_only = yes
 
@@ -297,7 +297,7 @@ news_event = {
 	id = DEJ_miasto.4
 	title = DEJ_miasto.4.t
 	desc = DEJ_miasto.4.d
-	picture = GFX_news_event_soldiers_marching
+	picture = GFX_news_event_dv_dej_miasto_4
 	major = yes
 	is_triggered_only = yes
 
@@ -311,7 +311,7 @@ news_event = {
 	id = DEJ_miasto.5
 	title = DEJ_miasto.5.t
 	desc = DEJ_miasto.5.d
-	picture = GFX_news_event_generic_fall_of_budapest
+	picture = GFX_news_event_dv_dej_miasto_5
 	major = yes
 	is_triggered_only = yes
 
@@ -325,7 +325,7 @@ news_event = {
 	id = DEJ_miasto.6
 	title = DEJ_miasto.6.t
 	desc = DEJ_miasto.6.d
-	picture = GFX_news_event_german_reichstag_ruins
+	picture = GFX_news_event_dv_dej_miasto_6
 	major = yes
 	is_triggered_only = yes
 
