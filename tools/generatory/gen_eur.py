@@ -50,6 +50,11 @@ def ai_anti(b):
     return J(f'base = {b}', 'modifier = { factor = 0 DV_ai_eur_krolis = yes }', 'modifier = { factor = 2 DV_ai_eur_no_krolis = yes }')
 
 
+# fokusy Królisia: lekko mniej niż wcześniej, żeby AI robiło też gałąź ekonomiczną EUR_focus_3 (autor 2026-10-20)
+def kr_ai(a):
+    return J(a, 'modifier = { factor = 0.7 }')
+
+
 def ai_pro(b):
     return J(f'base = {b}', 'modifier = { factor = 40 DV_ai_eur_krolis = yes }', 'modifier = { factor = 0 DV_ai_eur_no_krolis = yes }')
 
@@ -77,45 +82,45 @@ FO.f('EUR_kr_who_is_krolis', 'GFX_focus_generic_coffee', 37, 1, cost=5,
      reward=J('set_country_flag = EUR_krolis_revealed', 'add_political_power = 50',
               'hidden_effect = {\n\tset_global_flag = DV_news_5_done\n\tnews_event = { id = DV_news.5 days = 2 } # major = yes: raz dla świata (every_country dawał kopię na każdy kraj)\n}',
               TT('EUR_kr_reveal_tt', 'Reveals §YKrolis\'s Grip§! on Aurelistan and unlocks §YThe Krolis Question§! decisions.')),
-     ai=ai(60), name='Who Is Krolis?',
+     ai=kr_ai(ai(60)), name='Who Is Krolis?',
      desc='The intelligence report is three pages long. Page one: a photo of a small rabbit with a very serious face. Page two: the same photo, zoomed in. Page three: "he is behind everything". The cabinet laughs. The head of intelligence does not.')
 FO.f('EUR_kr_garden_patrols', 'GFX_goal_fortify_the_westwall', 35, 2, pre=[['EUR_kr_who_is_krolis']], cost=5,
      reward=J(K(-10), 'add_ideas = EUR_kr_patrols_idea'),
-     ai=ai_anti(50), name='Garden Patrols',
+     ai=kr_ai(ai_anti(50)), name='Garden Patrols',
      desc='Every allotment garden in Krotoszyn gets a night watchman. The watchmen get torches, thermoses and a laminated photo of the suspect. Most of them have never seen a rabbit this angry.')
 FO.f('EUR_kr_thix_theven', 'GFX_focus_JAP_propaganda', 39, 2, pre=[['EUR_kr_who_is_krolis']], cost=5,
      reward=J(K(-5), 'add_tech_bonus = { name = EUR_kr_thix_studies bonus = 0.5 uses = 1 category = electronics }'),
-     ai=ai(40), name='What Does "Thix Theven" Mean?',
+     ai=kr_ai(ai(40)), name='What Does "Thix Theven" Mean?',
      desc='Linguists, cryptographers and one very tired professor from Poznan try to decode the phrase that appears on every wall: THIX THEVEN. Theory one: a threat. Theory two: a lisp. Theory three: both.')
 FO.f('EUR_kr_falconers', 'GFX_goal_generic_secret_weapon', 33, 3, pre=[['EUR_kr_garden_patrols']], cost=5,
      reward=J('set_country_flag = EUR_kr_falconers_open', TT('EUR_kr_falconers_tt', 'Unlocks the decision §YHire Falconers§!.')),
-     ai=ai_anti(40), name='The Falconry Programme',
+     ai=kr_ai(ai_anti(40)), name='The Falconry Programme',
      desc='The Ministry of Defence orders twelve falcons, two eagles and one owl that was on sale. The birds are very professional. The rabbit is not impressed.')
 FO.f('EUR_kr_rabbit_proof', 'GFX_focus_generic_improve_the_administration', 35, 3, pre=[['EUR_kr_garden_patrols']], mx=['EUR_kr_appease'], cost=7,
      reward=J(K(-10), 'add_stability = 0.05', 'add_ideas = EUR_kr_rabbit_proof_idea'),
-     ai=ai_anti(60), name='A Rabbit-Proof Constitution',
+     ai=kr_ai(ai_anti(60)), name='A Rabbit-Proof Constitution',
      desc='Article 1: Aurelistan is a democracy. Article 2: no lagomorph may hold public office. Article 3: this means you, Krolis. Constitutional lawyers call it the most specific amendment in European history.')
 FO.f('EUR_kr_burrows', 'GFX_focus_generic_forest_brothers', 39, 3, pre=[['EUR_kr_thix_theven']], cost=5,
      reward=J(K(-10), 'add_political_power = 50'),
-     ai=ai_anti(40), name='Map the Burrows',
+     ai=kr_ai(ai_anti(40)), name='Map the Burrows',
      desc='The burrows under Krotoszyn go deeper than anyone thought. One of them ends in the basement of the Ministry of Finance. Another one ends in the Ministry of Agriculture, next to the carrot reserve.')
 FO.f('EUR_kr_appease', 'GFX_goal_generic_political_pressure', 37, 3, pre=[['EUR_kr_thix_theven']], mx=['EUR_kr_rabbit_proof'], cost=5,
      reward=J(K(15), 'add_political_power = 150', 'add_stability = 0.05', 'set_country_flag = EUR_kr_appeased',
               TT('EUR_kr_appease_tt', '§RKrolis will remember this. A coup against an appeasing government cannot be stopped.§!')),
-     ai=ai_pro(5), name='Thix Theven, Fine',
+     ai=kr_ai(ai_pro(5)), name='Thix Theven, Fine',
      desc='The government decides to compromise. Krolis gets a seat on the agricultural committee, an office with a view of the park and unlimited lettuce. In return he promises to stop. He does not say what he promises to stop.')
 FO.f('EUR_kr_national_guard', 'GFX_goal_generic_army_doctrines', 34, 4, pre=[['EUR_kr_falconers'], ['EUR_kr_rabbit_proof']], cost=7, filt='FOCUS_FILTER_ARMY_XP',
      reward=J('set_country_flag = EUR_kr_coup_proof', 'army_experience = 20',
               TT('EUR_kr_coup_proof_tt', 'If §YKrolis§! attempts a coup, the §YNational Guard§! will stop it.')),
-     ai=ai_anti(60), name='The National Guard Stands Ready',
+     ai=kr_ai(ai_anti(60)), name='The National Guard Stands Ready',
      desc='The National Guard trains for one scenario only: a coup led by a small, fluffy, extremely determined rabbit. The training ground has a lot of lettuce on it. Nobody asks why.')
 FO.f('EUR_kr_cracks', 'GFX_focus_generic_self_management', 37, 4, pre=[['EUR_kr_appease']], cost=5,
      reward=J(K(10), 'add_political_power = 100', 'add_war_support = 0.05'),
-     ai=ai_pro(5), name='Cracks in Krotoszyn',
+     ai=kr_ai(ai_pro(5)), name='Cracks in Krotoszyn',
      desc='The ministries stop talking to each other. Krolis\'s people are in every building, wearing small ears on their hats. The newspapers call it "a period of cooperation". The newspapers are owned by Krolis now.')
 FO.f('EUR_kr_end_of_the_burrows', 'GFX_goal_generic_national_unity', 38, 6, pre=[['EUR_kr_national_guard'], ['EUR_kr_burrows']], cost=10,
      reward=J(K(-25), 'remove_ideas = EUR_kr_unrest', 'add_stability = 0.05', 'add_ideas = EUR_kr_free_idea'),
-     ai=ai_anti(100), name='The End of the Burrows',
+     ai=kr_ai(ai_anti(100)), name='The End of the Burrows',
      desc='The last burrow under Krotoszyn is filled with concrete. Krolis is still out there, somewhere, but Aurelistan is standing. For now. The rabbit has been seen near the border, writing something on a wall. Two words.')
 
 # =====================================================================

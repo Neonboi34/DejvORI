@@ -36,7 +36,7 @@ focus_tree = {
 	}
 
 		ai_will_do = {
-			base = 1
+			base = 60 # było 1: AI ignorowało gałąź ekonomiczną (autor 2026-10-20)
 		}
 	}
 
@@ -132,7 +132,7 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 60 # było 1: AI ignorowało gałąź ekonomiczną (autor 2026-10-20)
 		}
 	}
 
@@ -183,7 +183,7 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 60 # było 1: AI ignorowało gałąź ekonomiczną (autor 2026-10-20)
 		}
 	}
 
@@ -219,7 +219,7 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 60 # było 1: AI ignorowało gałąź ekonomiczną (autor 2026-10-20)
 		}
 	}
 
@@ -253,7 +253,7 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 60 # było 1: AI ignorowało gałąź ekonomiczną (autor 2026-10-20)
 		}
 	}
 
@@ -328,7 +328,7 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 60 # było 1: AI ignorowało gałąź ekonomiczną (autor 2026-10-20)
 		}
 	}
 
@@ -362,7 +362,7 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 60 # było 1: AI ignorowało gałąź ekonomiczną (autor 2026-10-20)
 		}
 	}
 
@@ -398,7 +398,7 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 60 # było 1: AI ignorowało gałąź ekonomiczną (autor 2026-10-20)
 		}
 	}
 
@@ -958,7 +958,7 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 60 # było 1: AI ignorowało gałąź ekonomiczną (autor 2026-10-20)
 		}
 	}
 
@@ -991,7 +991,7 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 60 # było 1: AI ignorowało gałąź ekonomiczną (autor 2026-10-20)
 		}
 	}
 
@@ -1074,7 +1074,7 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 60 # było 1: AI ignorowało gałąź ekonomiczną (autor 2026-10-20)
 		}
 	}
 
@@ -1098,7 +1098,7 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 60 # było 1: AI ignorowało gałąź ekonomiczną (autor 2026-10-20)
 		}
 	}
 
@@ -1121,7 +1121,7 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 60 # było 1: AI ignorowało gałąź ekonomiczną (autor 2026-10-20)
 		}
 	}
 
@@ -1155,7 +1155,7 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 60 # było 1: AI ignorowało gałąź ekonomiczną (autor 2026-10-20)
 		}
 	}
 
@@ -1178,7 +1178,7 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 60 # było 1: AI ignorowało gałąź ekonomiczną (autor 2026-10-20)
 		}
 	}
 
@@ -1201,7 +1201,7 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 60 # było 1: AI ignorowało gałąź ekonomiczną (autor 2026-10-20)
 		}
 	}
 
@@ -1236,7 +1236,7 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 60 # było 1: AI ignorowało gałąź ekonomiczną (autor 2026-10-20)
 		}
 	}
 
@@ -1274,7 +1274,7 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 60 # było 1: AI ignorowało gałąź ekonomiczną (autor 2026-10-20)
 		}
 	}
 
@@ -1299,7 +1299,7 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 60 # było 1: AI ignorowało gałąź ekonomiczną (autor 2026-10-20)
 		}
 	}
 
@@ -1333,7 +1333,7 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 60 # było 1: AI ignorowało gałąź ekonomiczną (autor 2026-10-20)
 		}
 	}
 
@@ -1352,7 +1352,7 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 60 # było 1: AI ignorowało gałąź ekonomiczną (autor 2026-10-20)
 		}
 	}
 
@@ -1375,6 +1375,7 @@ focus_tree = {
 		}
 		ai_will_do = {
 			base = 60
+			modifier = { factor = 0.7 }
 		}
 	}
 
@@ -1398,6 +1399,7 @@ focus_tree = {
 			base = 50
 			modifier = { factor = 0 DV_ai_eur_krolis = yes }
 			modifier = { factor = 2 DV_ai_eur_no_krolis = yes }
+			modifier = { factor = 0.7 }
 		}
 	}
 
@@ -1419,6 +1421,7 @@ focus_tree = {
 		}
 		ai_will_do = {
 			base = 40
+			modifier = { factor = 0.7 }
 		}
 	}
 
@@ -1438,6 +1441,7 @@ focus_tree = {
 			base = 40
 			modifier = { factor = 0 DV_ai_eur_krolis = yes }
 			modifier = { factor = 2 DV_ai_eur_no_krolis = yes }
+			modifier = { factor = 0.7 }
 		}
 	}
 
@@ -1463,6 +1467,7 @@ focus_tree = {
 			base = 60
 			modifier = { factor = 0 DV_ai_eur_krolis = yes }
 			modifier = { factor = 2 DV_ai_eur_no_krolis = yes }
+			modifier = { factor = 0.7 }
 		}
 	}
 
@@ -1486,6 +1491,7 @@ focus_tree = {
 			base = 40
 			modifier = { factor = 0 DV_ai_eur_krolis = yes }
 			modifier = { factor = 2 DV_ai_eur_no_krolis = yes }
+			modifier = { factor = 0.7 }
 		}
 	}
 
@@ -1513,6 +1519,7 @@ focus_tree = {
 			base = 5
 			modifier = { factor = 40 DV_ai_eur_krolis = yes }
 			modifier = { factor = 0 DV_ai_eur_no_krolis = yes }
+			modifier = { factor = 0.7 }
 		}
 	}
 
@@ -1534,6 +1541,7 @@ focus_tree = {
 			base = 60
 			modifier = { factor = 0 DV_ai_eur_krolis = yes }
 			modifier = { factor = 2 DV_ai_eur_no_krolis = yes }
+			modifier = { factor = 0.7 }
 		}
 	}
 
@@ -1558,6 +1566,7 @@ focus_tree = {
 			base = 5
 			modifier = { factor = 40 DV_ai_eur_krolis = yes }
 			modifier = { factor = 0 DV_ai_eur_no_krolis = yes }
+			modifier = { factor = 0.7 }
 		}
 	}
 
@@ -1584,6 +1593,7 @@ focus_tree = {
 			base = 100
 			modifier = { factor = 0 DV_ai_eur_krolis = yes }
 			modifier = { factor = 2 DV_ai_eur_no_krolis = yes }
+			modifier = { factor = 0.7 }
 		}
 	}
 	# <<< gen_eur.py
