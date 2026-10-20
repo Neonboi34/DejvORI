@@ -71,6 +71,17 @@ ORI_controls_choroszcz = {
 	}
 }
 
+# wojna z Dejvonią nad Rospudą wisi w powietrzu (warianty eventów wyborczych)
+ORI_dej_war_looming = {
+	OR = {
+		date > 2030.6.1
+		AND = {
+			country_exists = DEJ
+			DEJ = { has_completed_focus = DEJ_focus_75 }
+		}
+	}
+}
+
 # walka o Białoruś jeszcze trwa
 BLS_struggle_open = {
 	NOT = { has_global_flag = BLS_independence_secured }

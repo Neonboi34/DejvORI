@@ -184,12 +184,37 @@ country_event = {
 country_event = {
 	id = ORI_elections.1
 	title = ORI_elections.1.t
-	desc = ORI_elections.1.d
+	#desc = ORI_elections.1.d # zastąpione wariantami niżej (2026 / pierwsza wygrana później / reelekcja)
+	# pierwsza wygrana Ori w pierwszej kadencji (2026-2028, powtórki po remisie też)
+	desc = {
+		text = ORI_elections.1.d
+		trigger = { ORI = { check_variable = { ORI_ori_wins < 1 } } NOT = { date > 2029.1.1 } }
+	}
+	# pierwsza wygrana Ori, ale w późniejszej kampanii (wcześniej rządziła Komi albo gracz zmienił stronę)
+	desc = {
+		text = ORI_elections.1.d_first_late
+		trigger = { ORI = { check_variable = { ORI_ori_wins < 1 } } date > 2029.1.1 NOT = { ORI_dej_war_looming = yes } }
+	}
+	desc = {
+		text = ORI_elections.1.d_first_late_war
+		trigger = { ORI = { check_variable = { ORI_ori_wins < 1 } } date > 2029.1.1 ORI_dej_war_looming = yes }
+	}
+	# reelekcja Ori
+	desc = {
+		text = ORI_elections.1.d_again
+		trigger = { ORI = { check_variable = { ORI_ori_wins > 0 } } NOT = { ORI_dej_war_looming = yes } }
+	}
+	desc = {
+		text = ORI_elections.1.d_again_war
+		trigger = { ORI = { check_variable = { ORI_ori_wins > 0 } } ORI_dej_war_looming = yes }
+	}
 	picture = GFX_report_event_election_vote
 	is_triggered_only = yes
 
 	option = {
 		name = ORI_elections.1.a
+		# licznik wygranych Ori (news .3 i warianty opisu)
+		add_to_variable = { ORI_ori_wins = 1 }
 		every_country = {
 			news_event = { id = ORI_elections.3 hours = 12 }
 		}
@@ -217,7 +242,30 @@ country_event = {
 news_event = {
 	id = ORI_elections.3
 	title = ORI_elections.3.t
-	desc = ORI_elections.3.d
+	#desc = ORI_elections.3.d # zastąpione wariantami niżej, licznik ORI_ori_wins jest już zwiększony
+	# pierwsza wygrana Ori w pierwszej kadencji (2026-2028, powtórki po remisie też)
+	desc = {
+		text = ORI_elections.3.d
+		trigger = { ORI = { check_variable = { ORI_ori_wins < 2 } } NOT = { date > 2029.1.1 } }
+	}
+	# pierwsza wygrana Ori, ale w późniejszej kampanii (wcześniej rządziła Komi albo gracz zmienił stronę)
+	desc = {
+		text = ORI_elections.3.d_first_late
+		trigger = { ORI = { check_variable = { ORI_ori_wins < 2 } } date > 2029.1.1 NOT = { ORI_dej_war_looming = yes } }
+	}
+	desc = {
+		text = ORI_elections.3.d_first_late_war
+		trigger = { ORI = { check_variable = { ORI_ori_wins < 2 } } date > 2029.1.1 ORI_dej_war_looming = yes }
+	}
+	# reelekcja Ori
+	desc = {
+		text = ORI_elections.3.d_again
+		trigger = { ORI = { check_variable = { ORI_ori_wins > 1 } } NOT = { ORI_dej_war_looming = yes } }
+	}
+	desc = {
+		text = ORI_elections.3.d_again_war
+		trigger = { ORI = { check_variable = { ORI_ori_wins > 1 } } ORI_dej_war_looming = yes }
+	}
 	picture = GFX_news_event_ori_win
 	is_triggered_only = yes
 
