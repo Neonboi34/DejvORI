@@ -1,11 +1,298 @@
+# wygenerowane przez gen_achievements.py (generatory), nie edytuj recznie
 unique_id = dejvori
 
-# Testowy achievement: przetrwaj pierwszy tydzien, bez ironmana
 dejvori_test_still_breathing = {
 	possible = {
 		has_start_date < 2026.1.2
 	}
 	happened = {
 		date > 2026.1.8
+	}
+}
+
+dejvori_ori_beats_dej = {
+	possible = {
+		has_start_date < 2026.1.2
+		tag = ORI
+	}
+	happened = {
+		tag = ORI
+		NOT = { has_country_flag = ORI_gov_haj }
+		NOT = { has_country_flag = ORI_gov_kul }
+		OR = {
+			has_country_flag = ORI_won_rospuda_war
+			DEJ = { is_subject_of = ROOT }
+			AND = { NOT = { country_exists = DEJ } controls_state = 1083 }
+		}
+	}
+}
+
+dejvori_komi_beats_dej = {
+	possible = {
+		has_start_date < 2026.1.2
+		tag = ORI
+	}
+	happened = {
+		tag = ORI
+		has_country_flag = ORI_gov_haj
+		OR = {
+			has_country_flag = ORI_won_rospuda_war
+			DEJ = { is_subject_of = ROOT }
+			AND = { NOT = { country_exists = DEJ } controls_state = 1083 }
+		}
+	}
+}
+
+dejvori_kulkien_beats_dej = {
+	possible = {
+		has_start_date < 2026.1.2
+		tag = ORI
+	}
+	happened = {
+		tag = ORI
+		has_country_flag = ORI_gov_kul
+		OR = {
+			has_country_flag = ORI_won_rospuda_war
+			DEJ = { is_subject_of = ROOT }
+			AND = { NOT = { country_exists = DEJ } controls_state = 1083 }
+		}
+	}
+}
+
+dejvori_dej_beats_ori = {
+	possible = {
+		has_start_date < 2026.1.2
+		tag = DEJ
+	}
+	happened = {
+		tag = DEJ
+		OR = {
+			has_country_flag = DEJ_won_rospuda_war
+			ORI = { is_subject_of = ROOT }
+			AND = { NOT = { country_exists = ORI } controls_state = 97 }
+		}
+	}
+}
+
+dejvori_prawda_takeover = {
+	possible = {
+		has_start_date < 2026.1.2
+		tag = DEJ
+	}
+	happened = {
+		tag = DEJ
+		has_country_flag = DEJ_prawda_rules
+	}
+}
+
+dejvori_usa_fed = {
+	possible = {
+		has_start_date < 2026.1.2
+	}
+	happened = {
+		original_tag = FED
+		has_global_flag = usa_civil_war_MOD
+		all_state = {
+			OR = {
+				NOT = { is_core_of = USA }
+				is_owned_by = ROOT
+			}
+		}
+	}
+}
+
+dejvori_usa_csa = {
+	possible = {
+		has_start_date < 2026.1.2
+	}
+	happened = {
+		original_tag = CSA
+		has_global_flag = usa_civil_war_MOD
+		all_state = {
+			OR = {
+				NOT = { is_core_of = USA }
+				is_owned_by = ROOT
+			}
+		}
+	}
+}
+
+dejvori_usa_mid = {
+	possible = {
+		has_start_date < 2026.1.2
+	}
+	happened = {
+		original_tag = MID
+		has_global_flag = usa_civil_war_MOD
+		all_state = {
+			OR = {
+				NOT = { is_core_of = USA }
+				is_owned_by = ROOT
+			}
+		}
+	}
+}
+
+dejvori_usa_cal = {
+	possible = {
+		has_start_date < 2026.1.2
+	}
+	happened = {
+		original_tag = CAL
+		has_global_flag = usa_civil_war_MOD
+		all_state = {
+			OR = {
+				NOT = { is_core_of = USA }
+				is_owned_by = ROOT
+			}
+		}
+	}
+}
+
+dejvori_usa_cas = {
+	possible = {
+		has_start_date < 2026.1.2
+	}
+	happened = {
+		original_tag = CAS
+		has_global_flag = usa_civil_war_MOD
+		all_state = {
+			OR = {
+				NOT = { is_core_of = USA }
+				is_owned_by = ROOT
+			}
+		}
+	}
+}
+
+dejvori_usa_san = {
+	possible = {
+		has_start_date < 2026.1.2
+	}
+	happened = {
+		original_tag = SAN
+		has_global_flag = usa_civil_war_MOD
+		all_state = {
+			OR = {
+				NOT = { is_core_of = USA }
+				is_owned_by = ROOT
+			}
+		}
+	}
+}
+
+dejvori_new_england = {
+	possible = {
+		has_start_date < 2026.1.2
+	}
+	happened = {
+		OR = { original_tag = IRF original_tag = NRU original_tag = KAP original_tag = NWE original_tag = VER original_tag = HRD original_tag = NEY original_tag = ALM original_tag = FRG original_tag = CHV }
+		has_country_flag = NE_united
+	}
+}
+
+dejvori_chi_pacific = {
+	possible = {
+		has_start_date < 2026.1.2
+		tag = CHI
+	}
+	happened = {
+		tag = CHI
+		OR = {
+			has_global_flag = ASIA_chi_won_pacific_war
+			AND = {
+				has_global_flag = ASIA_pacific_war_started
+				JAP = { OR = { exists = no is_subject_of = ROOT has_capitulated = yes } }
+				MON = { OR = { exists = no is_subject_of = ROOT has_capitulated = yes } }
+				RAJ = { OR = { exists = no is_subject_of = ROOT has_capitulated = yes } }
+			}
+		}
+	}
+}
+
+dejvori_sov_total = {
+	possible = {
+		has_start_date < 2026.1.2
+		tag = SOV
+	}
+	happened = {
+		tag = SOV
+		OR = {
+			UKS = { is_subject_of = ROOT }
+			AND = { NOT = { country_exists = UKS } controls_state = 202 }
+		}
+		OR = {
+			BLS = { is_subject_of = ROOT }
+			AND = { NOT = { country_exists = BLS } controls_state = 206 }
+		}
+		OR = {
+			UKR = { is_subject_of = ROOT }
+			UKR = { has_capitulated = yes has_war_with = ROOT }
+			NOT = { country_exists = UKR }
+		}
+		OR = {
+			ORI = { is_subject_of = ROOT }
+			ORI = { has_capitulated = yes has_war_with = ROOT }
+			AND = { NOT = { country_exists = ORI } controls_state = 97 }
+		}
+		OR = {
+			DEJ = { is_subject_of = ROOT }
+			DEJ = { has_capitulated = yes has_war_with = ROOT }
+			AND = { NOT = { country_exists = DEJ } controls_state = 1083 }
+		}
+		controls_state = 89
+	}
+}
+
+dejvori_dej_lost_nsp = {
+	possible = {
+		has_start_date < 2026.1.2
+		tag = DEJ
+	}
+	happened = {
+		tag = DEJ
+		has_country_flag = DEJ_lost_nsp_war
+	}
+}
+
+dejvori_dej_exorcism = {
+	possible = {
+		has_start_date < 2026.1.2
+		tag = DEJ
+	}
+	happened = {
+		tag = DEJ
+		has_country_flag = DEJ_evil_dejv_defeated
+	}
+}
+
+dejvori_union_exit = {
+	possible = {
+		has_start_date < 2026.1.2
+	}
+	happened = {
+		has_country_flag = UNION_left
+	}
+}
+
+dejvori_ukr_total = {
+	possible = {
+		has_start_date < 2026.1.2
+		tag = UKR
+	}
+	happened = {
+		tag = UKR
+		has_global_flag = UKR_total_victory
+	}
+}
+
+dejvori_bls_neutral = {
+	possible = {
+		has_start_date < 2026.1.2
+		tag = BLS
+	}
+	happened = {
+		tag = BLS
+		has_global_flag = BLS_independence_secured
 	}
 }
