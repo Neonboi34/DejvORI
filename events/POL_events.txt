@@ -77,7 +77,8 @@ country_event = {
 	option = {
 		name = POL_civil_war.1.a
 		set_global_flag  = poland_civil_war_MOD
-		news_event = { id = DV_world.7 hours = 6 } # news: upadek Polski (major = yes, raz)
+		# news z WSC, nie z POL: POL oddaje wszystkie stany i znika, więc opóźniony news z jej zakresu przepadał
+		#news_event = { id = DV_world.7 hours = 6 } # news: upadek Polski (major = yes, raz)
 		add_named_threat = { threat = 6 name = POL_civil_war_threat } # napięcie światowe +6
 		10 = {
 		add_core_of = WSC
@@ -177,6 +178,10 @@ country_event = {
 		}
 		# wypowiedzenie wojen 25 dni później (wcześniej planowane w on_startup, gdy WSC jeszcze nie istniał)
 		WSC = { country_event = { id = POL_civil_war.2 days = 25 } }
+		if = {
+			limit = { country_exists = WSC }
+			WSC = { news_event = { id = DV_world.7 hours = 6 } } # news: upadek Polski (major = yes, raz)
+		}
 
 		ai_chance = { base = 100 }
     }
