@@ -374,8 +374,8 @@ ideas = {
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
 			modifier = {
-				consumer_goods_factor = -0.05
-				stability_factor = 0.05
+				consumer_goods_factor = -0.08 # było -0.05 (buff Komi 2026-10-20)
+				stability_factor = 0.10 # było 0.05
 			}
 		}
 		ORI_haj_tweet_governance = {
@@ -384,8 +384,8 @@ ideas = {
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
 			modifier = {
-				political_power_factor = 0.10
-				stability_factor = -0.03
+				political_power_factor = 0.20 # było 0.10 (buff Komi 2026-10-20)
+				#stability_factor = -0.03 # usunięte (buff Komi)
 			}
 		}
 		ORI_rad_admin_override_idea = {

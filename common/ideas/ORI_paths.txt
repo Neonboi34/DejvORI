@@ -257,8 +257,9 @@ ideas = {
 			picture = generic_research_bonus
 			allowed_civil_war = { always = yes }
 			modifier = {
-				stability_factor = 0.03
-				war_support_factor = 0.02
+				stability_factor = 0.06
+				war_support_factor = 0.05
+				political_power_factor = 0.05
 			}
 		}
 
@@ -266,10 +267,11 @@ ideas = {
 			picture = SOV_soviet_railways
 			allowed_civil_war = { always = yes }
 			modifier = {
-				production_speed_railway_factor = 0.25
-				production_speed_infrastructure_factor = 0.15
-				supply_consumption_factor = -0.05
-				army_speed_factor = 0.05
+				production_speed_railway_factor = 0.50
+				production_speed_infrastructure_factor = 0.30
+				supply_consumption_factor = -0.15
+				army_speed_factor = 0.10
+				industrial_capacity_factory = 0.05
 			}
 		}
 
@@ -277,9 +279,10 @@ ideas = {
 			picture = PRC_publicity_department_of_central_committee
 			allowed_civil_war = { always = yes }
 			modifier = {
-				research_speed_factor = 0.05
-				stability_factor = 0.03
-				consumer_goods_factor = -0.03
+				research_speed_factor = 0.10
+				stability_factor = 0.05
+				consumer_goods_factor = -0.05
+				industrial_capacity_factory = 0.05
 			}
 		}
 
@@ -287,10 +290,12 @@ ideas = {
 			picture = generic_railroads
 			allowed_civil_war = { always = yes }
 			modifier = {
-				production_speed_infrastructure_factor = 0.15
-				stability_factor = 0.05
-				war_support_factor = 0.05
-				political_power_factor = 0.10
+				production_speed_infrastructure_factor = 0.25
+				stability_factor = 0.10
+				war_support_factor = 0.10
+				political_power_factor = 0.20
+				industrial_capacity_factory = 0.10
+				army_org_factor = 0.05
 			}
 		}
 
@@ -298,8 +303,8 @@ ideas = {
 			picture = generic_radio_concern
 			allowed_civil_war = { always = yes }
 			modifier = {
-				war_support_factor = 0.05
-				political_power_factor = 0.05
+				war_support_factor = 0.08
+				political_power_factor = 0.10
 			}
 		}
 
@@ -307,7 +312,7 @@ ideas = {
 			picture = ARG_anti_american_propaganda
 			allowed_civil_war = { always = yes }
 			modifier = {
-				political_power_factor = -0.10
+				political_power_factor = -0.05
 			}
 		}
 
@@ -315,9 +320,8 @@ ideas = {
 			picture = POL_sanation_right_opposition_1
 			allowed_civil_war = { always = yes }
 			modifier = {
-				stability_factor = -0.10
-				political_power_factor = -0.05
-				war_support_factor = 0.05
+				stability_factor = -0.05
+				war_support_factor = 0.10
 			}
 		}
 
@@ -325,8 +329,9 @@ ideas = {
 			picture = POL_sanation_right_opposition_2
 			allowed_civil_war = { always = yes }
 			modifier = {
-				stability_factor = -0.03
-				war_support_factor = 0.05
+				stability_factor = 0.03
+				war_support_factor = 0.10
+				political_power_factor = 0.10
 			}
 		}
 
@@ -334,8 +339,8 @@ ideas = {
 			picture = ARG_growing_nationalism_modifier
 			allowed_civil_war = { always = yes }
 			modifier = {
-				war_support_factor = 0.03
-				stability_factor = 0.02
+				war_support_factor = 0.06
+				stability_factor = 0.05
 			}
 		}
 
@@ -343,9 +348,9 @@ ideas = {
 			picture = ARG_growing_nationalism_modifier
 			allowed_civil_war = { always = yes }
 			modifier = {
-				war_support_factor = 0.06
-				stability_factor = 0.04
-				recruitable_population_factor = 0.03
+				war_support_factor = 0.10
+				stability_factor = 0.08
+				recruitable_population_factor = 0.05
 			}
 		}
 
@@ -353,10 +358,11 @@ ideas = {
 			picture = ARG_argentine_nationalism
 			allowed_civil_war = { always = yes }
 			modifier = {
-				war_support_factor = 0.08
-				stability_factor = 0.06
-				recruitable_population_factor = 0.05
-				army_core_defence_factor = 0.05
+				war_support_factor = 0.15
+				stability_factor = 0.10
+				recruitable_population_factor = 0.08
+				army_core_defence_factor = 0.10
+				army_defence_factor = 0.05
 			}
 		}
 
@@ -364,8 +370,9 @@ ideas = {
 			picture = BALTIC_forest_brothers
 			allowed_civil_war = { always = yes }
 			modifier = {
-				army_defence_factor = 0.05
-				special_forces_cap = 0.02
+				army_defence_factor = 0.10
+				special_forces_cap = 0.05
+				attrition = -0.10
 			}
 		}
 
@@ -373,9 +380,10 @@ ideas = {
 			picture = generic_fortify_the_borders
 			allowed_civil_war = { always = yes }
 			modifier = {
-				war_support_factor = 0.10
-				army_core_defence_factor = 0.10
-				recruitable_population_factor = 0.05
+				war_support_factor = 0.15
+				army_core_defence_factor = 0.20
+				recruitable_population_factor = 0.08
+				army_attack_factor = 0.05
 			}
 		}
 
@@ -383,8 +391,9 @@ ideas = {
 			picture = ARG_argentine_nationalism
 			allowed_civil_war = { always = yes }
 			modifier = {
-				stability_factor = 0.10
-				political_power_factor = 0.10
+				stability_factor = 0.15
+				political_power_factor = 0.20
+				war_support_factor = 0.10
 			}
 		}
 

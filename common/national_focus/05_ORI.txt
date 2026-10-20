@@ -3753,6 +3753,8 @@ focus_tree = {
 			add_political_power = 50
 			add_stability = 0.03
 			custom_effect_tooltip = ORI_komi_cabinet_tt
+			add_political_power = 100
+			add_stability = 0.05
 		}
 		ai_will_do = {
 			base = 100
@@ -3779,6 +3781,13 @@ focus_tree = {
 				if = {
 					limit = { is_controlled_by = ROOT }
 					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			97 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				}
 			}
 		}
@@ -3815,6 +3824,13 @@ focus_tree = {
 			set_country_flag = ORI_komi_timetable_open
 			custom_effect_tooltip = ORI_komi_lines_tt
 			build_railway = { level = 1 build_only_on_allied = yes fallback = yes start_state = 97 target_state = 1101 }
+			1101 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
 		}
 		ai_will_do = {
 			base = 50
@@ -3832,6 +3848,8 @@ focus_tree = {
 		completion_reward = {
 			set_technology = { railway_gun = 1 }
 			add_equipment_to_stockpile = { type = railway_gun_equipment amount = 2 producer = ORI }
+			add_equipment_to_stockpile = { type = railway_gun_equipment amount = 2 producer = ORI }
+			army_experience = 15
 		}
 		ai_will_do = {
 			base = 30
@@ -3852,6 +3870,13 @@ focus_tree = {
 				limit = { country_exists = SUW }
 				SUW = { add_opinion_modifier = { target = ORI modifier = small_increase } }
 			}
+			97 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
 		}
 		ai_will_do = {
 			base = 30
@@ -3869,6 +3894,13 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			add_ideas = ORI_komi_timetable_state_idea
+			97 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
 		}
 		ai_will_do = {
 			base = 50
@@ -3904,6 +3936,7 @@ focus_tree = {
 			ORI_create_front = yes
 			ORI_unlock_front_tree = yes
 			custom_effect_tooltip = ORI_front_invite_by_decision_tt
+			add_political_power = 75
 		}
 		ai_will_do = {
 			base = 80
@@ -4042,6 +4075,7 @@ focus_tree = {
 				add_political_power = 100
 			}
 			add_war_support = 0.03
+			add_stability = 0.05
 		}
 		ai_will_do = {
 			base = 50
@@ -4127,6 +4161,10 @@ focus_tree = {
 				limit = { country_exists = HUN }
 				HUN = { add_opinion_modifier = { target = ORI modifier = medium_increase } }
 			}
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
 		}
 		ai_will_do = {
 			base = 40
@@ -4150,6 +4188,7 @@ focus_tree = {
 					add_extra_state_shared_building_slots = 2
 				}
 			}
+			add_tech_bonus = { name = ORI_komi_night_city bonus = 1 uses = 2 category = industry }
 		}
 		ai_will_do = {
 			base = 40
@@ -4174,6 +4213,7 @@ focus_tree = {
 			add_ideas = ORI_komi_night_city_idea
 			add_research_slot = 1
 			country_event = { id = ORI_komi.6 days = 7 }
+			add_tech_bonus = { name = ORI_komi_wake_up_samurai bonus = 1 uses = 2 category = electronics }
 		}
 		ai_will_do = {
 			base = 60
@@ -4193,6 +4233,12 @@ focus_tree = {
 			add_ideas = ORI_komi_doctrine_idea
 			add_to_variable = { ORI_war_decision_level = 1 }
 			custom_effect_tooltip = ORI_war_level_up_tt
+			capital_scope = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			}
+			army_experience = 50
+			add_political_power = 150
 		}
 		ai_will_do = {
 			base = 300
@@ -4372,6 +4418,7 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 75
 			add_power_balance_value = { id = ORI_kul_balance value = 0.05 tooltip_side = ORI_kul_podlasie_side }
+			add_stability = 0.05
 		}
 		ai_will_do = {
 			base = 50
@@ -4436,6 +4483,7 @@ focus_tree = {
 			add_power_balance_modifier = { id = ORI_kul_balance modifier = ORI_kul_opposition_weakened }
 			swap_ideas = { remove_idea = ORI_kul_caretaker_regime add_idea = ORI_kul_unity_regime }
 			add_power_balance_value = { id = ORI_kul_balance value = 0.05 tooltip_side = ORI_kul_podlasie_side }
+			add_political_power = 100
 		}
 		ai_will_do = {
 			base = 60
@@ -4454,6 +4502,8 @@ focus_tree = {
 			add_stability = 0.03
 			add_power_balance_value = { id = ORI_kul_balance value = 0.05 tooltip_side = ORI_kul_podlasie_side }
 			custom_effect_tooltip = ORI_kul_kartacze_tt
+			add_stability = 0.05
+			add_manpower = 15000
 		}
 		ai_will_do = {
 			base = 50
@@ -4471,6 +4521,7 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = ORI_kul_identity_1
 			add_power_balance_value = { id = ORI_kul_balance value = 0.05 tooltip_side = ORI_kul_podlasie_side }
+			add_political_power = 50
 		}
 		ai_will_do = {
 			base = 60
@@ -4506,6 +4557,7 @@ focus_tree = {
 			add_war_support = 0.05
 			army_experience = 10
 			add_power_balance_value = { id = ORI_kul_balance value = 0.03 tooltip_side = ORI_kul_podlasie_side }
+			army_experience = 25
 		}
 		ai_will_do = {
 			base = 40
@@ -4524,6 +4576,7 @@ focus_tree = {
 			add_stability = 0.03
 			add_manpower = 1500
 			add_power_balance_value = { id = ORI_kul_balance value = 0.03 tooltip_side = ORI_kul_podlasie_side }
+			add_manpower = 20000
 		}
 		ai_will_do = {
 			base = 40
@@ -4541,6 +4594,7 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 50
 			add_power_balance_value = { id = ORI_kul_balance value = 0.05 tooltip_side = ORI_kul_podlasie_side }
+			add_tech_bonus = { name = ORI_kul_dialect bonus = 1 uses = 1 category = land_doctrine }
 		}
 		ai_will_do = {
 			base = 40
@@ -4567,6 +4621,8 @@ focus_tree = {
 				SUW = { country_event = { id = ORI_kul.7 days = 2 } }
 			}
 			add_power_balance_value = { id = ORI_kul_balance value = 0.05 tooltip_side = ORI_kul_podlasie_side }
+			add_war_support = 0.05
+			army_experience = 25
 		}
 		ai_will_do = {
 			base = 40
@@ -4606,6 +4662,7 @@ focus_tree = {
 				}
 			}
 			add_power_balance_value = { id = ORI_kul_balance value = 0.03 tooltip_side = ORI_kul_podlasie_side }
+			army_experience = 15
 		}
 		ai_will_do = {
 			base = 60
@@ -4622,6 +4679,11 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			add_ideas = ORI_kul_forest_brothers_idea
+			capital_scope = {
+				create_unit = {
+					division = "name = \"Straz Podlasia\" division_template = \"Straz Podlasia\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = ROOT count = 2
+				}
+			}
 		}
 		ai_will_do = {
 			base = 50
@@ -4650,6 +4712,12 @@ focus_tree = {
 				}
 			}
 			add_war_support = 0.03
+			97 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
+			}
 		}
 		ai_will_do = {
 			base = 50
@@ -4669,6 +4737,11 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = ORI_kul_alone_idea
 			add_power_balance_value = { id = ORI_kul_balance value = 0.05 tooltip_side = ORI_kul_podlasie_side }
+			capital_scope = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			army_experience = 50
 		}
 		ai_will_do = {
 			base = 80
@@ -4689,6 +4762,7 @@ focus_tree = {
 			ORI_unlock_front_tree = yes
 			custom_effect_tooltip = ORI_front_invite_by_decision_tt
 			add_power_balance_value = { id = ORI_kul_balance value = 0.03 tooltip_side = ORI_kul_podlasie_side }
+			add_political_power = 100
 		}
 		ai_will_do = {
 			base = 40
@@ -4708,6 +4782,14 @@ focus_tree = {
 		completion_reward = {
 			swap_ideas = { remove_idea = ORI_kul_identity_2 add_idea = ORI_kul_identity_3 }
 			add_power_balance_value = { id = ORI_kul_balance value = 0.1 tooltip_side = ORI_kul_podlasie_side }
+			97 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			add_stability = 0.05
 		}
 		ai_will_do = {
 			base = 100
