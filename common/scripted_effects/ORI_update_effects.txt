@@ -215,6 +215,7 @@ ORI_apply_election_result = {
 	}
 	# polska wojna domowa: Ori wspiera WSC, Komi PKP
 	ORI_pol_cw_realign = yes
+	ORI_apply_gov_identity = yes # nazwa, kolor i nazwa frakcji (gen_ori.py)
 
 	# czy wygrał nasz kandydat (system jak w The Fire Rises)
 	if = {

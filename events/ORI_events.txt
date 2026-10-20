@@ -449,6 +449,7 @@ country_event = {
 			target = BLR
 			transfer_troops = yes
 		}
+		ORI_blr_annex_panic = yes # cooldown na aneksję BLS i utrata wpływów
 		ai_chance = { base = 50 }
 	}
 }

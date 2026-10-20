@@ -20,6 +20,7 @@ ORI_BELARUS_INFLUENCE_CATEGORY = {
 		# otherwise it would drop below 0% (and the gainer would exceed 100%).
 		available = {
 			BLS_struggle_open = yes # po niepodległości Mińska walka zamknięta
+			ORI_not_kul = yes # Kulkien antagonizuje Białoruś
 			custom_trigger_tooltip = {
 				tooltip = BLS_INF_REQ_BLS_TT
 				check_variable = { global.bls_belarus_influence > 4 }
@@ -45,6 +46,7 @@ ORI_BELARUS_INFLUENCE_CATEGORY = {
 
 		ai_will_do = {
 			factor = 100
+			modifier = { factor = 3 has_country_flag = ORI_gov_haj } # Komi: Białoruś to priorytet
 		}
 	}
 
@@ -65,6 +67,7 @@ ORI_BELARUS_INFLUENCE_CATEGORY = {
 		# otherwise it would drop below 0% (and the gainer would exceed 100%).
 		available = {
 			BLS_struggle_open = yes # po niepodległości Mińska walka zamknięta
+			ORI_not_kul = yes # Kulkien antagonizuje Białoruś
 			custom_trigger_tooltip = {
 				tooltip = BLS_INF_REQ_SOV_small_TT
 				check_variable = { global.sov_belarus_influence > 4 }
@@ -94,6 +97,7 @@ ORI_BELARUS_INFLUENCE_CATEGORY = {
 				factor = 50
 				check_variable = { global.sov_belarus_influence > 24 }
 			}
+			modifier = { factor = 3 has_country_flag = ORI_gov_haj } # Komi: Białoruś to priorytet
 		}
 	}
 
@@ -113,6 +117,7 @@ ORI_BELARUS_INFLUENCE_CATEGORY = {
 		# otherwise it would drop below 0% (and the gainer would exceed 100%).
 		available = {
 			BLS_struggle_open = yes # po niepodległości Mińska walka zamknięta
+			ORI_not_kul = yes # Kulkien antagonizuje Białoruś
 			custom_trigger_tooltip = {
 				tooltip = BLS_INF_REQ_SOV_big_TT
 				check_variable = { global.sov_belarus_influence > 9 }
@@ -142,6 +147,7 @@ ORI_BELARUS_INFLUENCE_CATEGORY = {
 				factor = 100
 				check_variable = { global.sov_belarus_influence > 24 }
 			}
+			modifier = { factor = 3 has_country_flag = ORI_gov_haj } # Komi: Białoruś to priorytet
 		}
 	}
 

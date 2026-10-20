@@ -215,6 +215,76 @@ ORI_komi_timetable = {
 		}
 		ai_will_do = { base = 20 }
 	}
+
+	ORI_komi_south_podlasie = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = ORI }
+		visible = { country_exists = BLR }
+		available = {
+			country_exists = BLR
+			custom_trigger_tooltip = {
+				tooltip = bls_iflu_ORI_SOJ_25
+				check_variable = { global.ori_belarus_influence > 24 }
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_state_claim = 1088
+			add_state_claim = 1093
+			add_state_claim = 1094
+			add_state_claim = 1092
+			set_country_flag = ORI_komi_south_claimed
+			custom_effect_tooltip = ORI_bel_plus_5_bls_tt
+			hidden_effect = {
+				set_temp_variable = { ori_bi = 5 }
+				ORI_belarus_take_bls = yes
+			}
+			BLR = { add_opinion_modifier = { target = ORI modifier = small_decrease } }
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	ORI_komi_hajnowka_home = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = ORI }
+		visible = { has_country_flag = ORI_komi_south_claimed country_exists = BLR }
+		available = {
+			country_exists = BLR
+			NOT = { has_war_with = BLR }
+			custom_trigger_tooltip = {
+				tooltip = ORI_komi_inf_35_tt
+				check_variable = { global.ori_belarus_influence > 34 }
+			}
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			if = {
+				limit = { 1088 = { is_owned_by = BLR } }
+				transfer_state = 1088
+				add_state_core = 1088
+			}
+			if = {
+				limit = { 1093 = { is_owned_by = BLR } }
+				transfer_state = 1093
+				add_state_core = 1093
+			}
+			if = {
+				limit = { 1094 = { is_owned_by = BLR } }
+				transfer_state = 1094
+				add_state_core = 1094
+			}
+			if = {
+				limit = { 1092 = { is_owned_by = BLR } }
+				transfer_state = 1092
+				add_state_core = 1092
+			}
+			BLR = { add_opinion_modifier = { target = ORI modifier = large_decrease } }
+			add_stability = 0.05
+		}
+		ai_will_do = { base = 200 }
+	}
 }
 
 ORI_kul_cat = {
@@ -267,6 +337,86 @@ ORI_kul_cat = {
 			add_stability = -0.03
 		}
 		ai_will_do = { base = 20 }
+	}
+
+	ORI_kul_not_belarus = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = ORI }
+		visible = { has_country_flag = ORI_gov_kul country_exists = BLS }
+		available = { country_exists = BLS }
+		cost = 30
+		days_re_enable = 120
+		complete_effect = {
+			add_power_balance_value = { id = ORI_kul_balance value = 0.05 tooltip_side = ORI_kul_podlasie_side }
+			custom_effect_tooltip = ORI_kul_bls_to_sov_tt
+			hidden_effect = {
+				set_temp_variable = { ori_bx = 5 }
+				ORI_bel_shift_bls_to_sov = yes
+			}
+			BLS = {
+				add_opinion_modifier = { target = ORI modifier = medium_decrease }
+				add_stability = -0.02
+				if = { limit = { has_idea = ORI_bel_corridor } remove_ideas = ORI_bel_corridor }
+			}
+			if = {
+				limit = { country_exists = BLR }
+				BLR = { if = { limit = { has_idea = ORI_bel_corridor } remove_ideas = ORI_bel_corridor } }
+			}
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	ORI_kul_cbe_deal = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = ORI }
+		visible = { has_country_flag = ORI_gov_kul country_exists = SOV }
+		available = {
+			country_exists = SOV
+			NOT = { has_war_with = SOV }
+			BLS_struggle_open = yes
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = ORI_kul_ori_to_sov_tt
+			hidden_effect = {
+				set_temp_variable = { ori_bx = 10 }
+				ORI_bel_shift_ori_to_sov = yes
+			}
+			add_political_power = 100
+			SOV = { add_opinion_modifier = { target = ORI modifier = large_increase } }
+			add_opinion_modifier = { target = SOV modifier = medium_increase }
+			if = {
+				limit = { country_exists = SUW }
+				SUW = { add_opinion_modifier = { target = ORI modifier = medium_decrease } }
+			}
+		}
+		ai_will_do = { base = 40 }
+	}
+
+	ORI_kul_march_east = {
+		icon = GFX_decision_generic_military
+		allowed = { original_tag = ORI }
+		visible = { has_country_flag = ORI_gov_kul country_exists = BLS }
+		available = {
+			country_exists = BLS
+			BLS = { is_subject = no }
+			NOT = { has_war_with = BLS }
+			NOT = { has_war_with = DEJ }
+			has_completed_focus = ORI_kul_greater_podlasie
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			declare_war_on = { target = BLS type = annex_everything }
+			add_war_support = 0.05
+			add_power_balance_value = { id = ORI_kul_balance value = 0.05 tooltip_side = ORI_kul_podlasie_side }
+		}
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 10 country_exists = SOV SOV = { has_war_with = BLS } }
+			modifier = { factor = 4 BLS = { surrender_progress > 0.2 } }
+		}
 	}
 }
 

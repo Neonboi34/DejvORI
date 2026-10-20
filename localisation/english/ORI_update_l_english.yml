@@ -277,7 +277,7 @@
  ORI_server_room_desc: "Ori's mood shapes the nation.\nCurrent mood: §Y[?ORI_mood|0]§! (below §Y-40§!: Serious Mode, above §Y40§!: Going Crazy)."
  ORI_starobojary: "Starobojary"
  ORI_starobojary_desc: "Greenhouses, herbs and the best tomatoes in Podlasie.\nGreenhouses: §Y[?ORI_greenhouses|0]§!/3"
- ORI_front: "Anti-Dejvonian Front"
+ ORI_front: "[ORI_front_name]"
  ORI_front_desc: "Keep the Front together. Keep Oritopka alive. Keep Astra in it."
  SUW_projects: "The Project Board"
  SUW_projects_desc: "Maksymilian's projects. Open right now: §Y[?SUW_open_projects|0]§!. Finished so far: §Y[?SUW_finished_projects|0]§!."

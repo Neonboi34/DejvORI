@@ -33,6 +33,7 @@ ORI_pink_unlocked = {
 			has_completed_focus = ORI_focus_51
 			has_completed_focus = ORI_komi_doctrine
 			has_completed_focus = ORI_kul_alone
+			has_completed_focus = ORI_kul_league
 			has_war_with = DEJ
 		}
 	}

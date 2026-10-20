@@ -15,6 +15,22 @@ CHI_CHONGQING = {
 	color_ui = rgb { 40 40 140 }
 }
 
+# Oritopia zależnie od rządu (ORI_apply_gov_identity w gen_ori.py)
+# Komigrad: jasny brąz
+ORI_KOMI = {
+	color = rgb { 196 156 108 }
+	color_ui = rgb { 214 176 128 }
+}
+# Podlasie: podlaski żółty
+ORI_KUL = {
+	color = rgb { 240 200 40 }
+	color_ui = rgb { 250 215 70 }
+}
+ORI_KUL_FREE = {
+	color = rgb { 240 200 40 }
+	color_ui = rgb { 250 215 70 }
+}
+
 # UNION GEN START: kolory z vanilli po wyjściu z Unii (gen_union.py)
 
 SIL_UNION_EXIT = {

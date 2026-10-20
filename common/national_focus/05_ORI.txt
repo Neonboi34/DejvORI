@@ -240,11 +240,8 @@ focus_tree = {
 				}
 			}
 
-			# sojusz: kiedyś robił go fokus haj1, teraz soj (pod decyzję ORI_invoke_the_alliance_of_oritopia)
-			if = {
-				limit = { is_in_faction = no }
-				create_faction = Anti_Dejvonia_front
-			}
+			# sojusz: kiedyś robił go fokus haj1, teraz soj; zaprasza decyzja ORI_invoke_the_alliance_of_oritopia
+			ORI_create_front = yes
 			ORI_unlock_front_tree = yes
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -1016,6 +1013,27 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_political_power = 150
+			# Białoruś: +5% wpływów i wspólna idea gospodarcza z BLS i BLR (autor 2026-10-20)
+			if = {
+				limit = { country_exists = BLS }
+				custom_effect_tooltip = ORI_bel_plus_5_bls_tt
+				hidden_effect = {
+					set_temp_variable = { ori_bi = 5 }
+					ORI_belarus_take_bls = yes
+				}
+			}
+			add_ideas = ORI_bel_corridor
+			custom_effect_tooltip = ORI_bel_corridor_tt
+			hidden_effect = {
+				if = {
+					limit = { country_exists = BLS }
+					BLS = { add_ideas = ORI_bel_corridor }
+				}
+				if = {
+					limit = { country_exists = BLR }
+					BLR = { add_ideas = ORI_bel_corridor }
+				}
+			}
 		}
 
 		ai_will_do = {
@@ -3880,19 +3898,9 @@ focus_tree = {
 		prerequisite = { focus = ORI_komi_soyuz }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			if = {
-				limit = { is_in_faction = no }
-				create_faction = Anti_Dejvonia_front
-			}
+			ORI_create_front = yes
 			ORI_unlock_front_tree = yes
-			if = {
-				limit = { country_exists = SUW SUW = { is_in_faction = no } }
-				SUW = { country_event = { id = ORI_front.1 days = 1 } }
-			}
-			if = {
-				limit = { country_exists = RYP RYP = { is_in_faction = no } }
-				RYP = { country_event = { id = ORI_front.1 days = 1 } }
-			}
+			custom_effect_tooltip = ORI_front_invite_by_decision_tt
 		}
 		ai_will_do = {
 			base = 80
@@ -4194,9 +4202,6 @@ focus_tree = {
 		x = 72
 		y = 1
 		cost = 3
-		allow_branch = {
-			has_country_flag = ORI_kul_revealed
-		}
 		available = {
 			ORI_kul_in_charge = yes
 		}
@@ -4513,6 +4518,7 @@ focus_tree = {
 		cost = 7
 		prerequisite = { focus = ORI_kul_forest_brothers }
 		prerequisite = { focus = ORI_kul_fortress }
+		mutually_exclusive = { focus = ORI_kul_league }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_ideas = ORI_kul_alone_idea
@@ -4524,6 +4530,26 @@ focus_tree = {
 	}
 
 	focus = {
+		id = ORI_kul_league
+		icon = GFX_goal_generic_major_alliance
+		x = 81
+		y = 4
+		cost = 7
+		prerequisite = { focus = ORI_kul_fortress }
+		mutually_exclusive = { focus = ORI_kul_alone }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			ORI_create_front = yes
+			ORI_unlock_front_tree = yes
+			custom_effect_tooltip = ORI_front_invite_by_decision_tt
+			add_power_balance_value = { id = ORI_kul_balance value = 0.03 tooltip_side = ORI_kul_podlasie_side }
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
 		id = ORI_kul_assembly
 		icon = GFX_focus_generic_the_council_of_europe
 		x = 72
@@ -4531,7 +4557,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = ORI_kul_greater_podlasie }
 		prerequisite = { focus = ORI_kul_kartacze }
-		prerequisite = { focus = ORI_kul_alone }
+		prerequisite = { focus = ORI_kul_alone focus = ORI_kul_league }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			swap_ideas = { remove_idea = ORI_kul_identity_2 add_idea = ORI_kul_identity_3 }

@@ -31,6 +31,7 @@ ORI_kul_take_power = {
 	mark_focus_tree_layout_dirty = yes
 	# neutralność w polskiej wojnie domowej (POL_civil_war_effects.txt)
 	ORI_pol_cw_realign = yes
+	ORI_apply_gov_identity = yes
 	every_country = { news_event = { id = ORI_kul.4 hours = 12 } }
 	country_event = { id = ORI_kul.5 days = 3 }
 	country_event = { id = ORI_kul.6 days = 20 }
@@ -57,5 +58,94 @@ ORI_kul_leave_power = {
 	drop_cosmetic_tag = yes
 	mark_focus_tree_layout_dirty = yes
 	ORI_pol_cw_realign = yes
+	ORI_apply_gov_identity = yes
 	country_event = { id = ORI_campaign.1 days = 14 }
+}
+
+# nazwa, kolor i nazwa frakcji zależnie od rządu (wołane przy każdej zmianie rządu)
+ORI_apply_gov_identity = {
+	if = {
+		limit = { has_country_flag = ORI_gov_kul }
+		if = {
+			limit = { has_idea = ORI_kul_forever_idea }
+			set_cosmetic_tag = ORI_KUL_FREE
+		}
+		else = {
+			set_cosmetic_tag = ORI_KUL
+		}
+		if = {
+			limit = { is_faction_leader = yes }
+			set_faction_name = ORI_faction_kul
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = ORI_gov_haj }
+		set_cosmetic_tag = ORI_KOMI
+		if = {
+			limit = { is_faction_leader = yes }
+			set_faction_name = ORI_faction_komi
+		}
+	}
+	else = {
+		drop_cosmetic_tag = yes
+		if = {
+			limit = { is_faction_leader = yes }
+			set_faction_name = Anti_Dejvonia_front
+		}
+	}
+}
+
+# frakcję tworzą tylko fokusy (ORI_focus_soj, ORI_komi_soyuz_summit, ORI_kul_league), nazwa zależy od rządu
+ORI_create_front = {
+	if = {
+		limit = { is_in_faction = no }
+		if = {
+			limit = { has_country_flag = ORI_gov_kul }
+			create_faction = ORI_faction_kul
+		}
+		else_if = {
+			limit = { has_country_flag = ORI_gov_haj }
+			create_faction = ORI_faction_komi
+		}
+		else = {
+			create_faction = Anti_Dejvonia_front
+		}
+	}
+}
+
+# Białoruś: przesunięcie wpływów (temp ori_bx = ile, z jednej strony do drugiej, nie więcej, niż strona ma)
+ORI_bel_shift_bls_to_sov = {
+	clamp_temp_variable = { var = ori_bx min = 0 max = global.bls_belarus_influence }
+	subtract_from_variable = { global.bls_belarus_influence = ori_bx }
+	add_to_variable = { global.sov_belarus_influence = ori_bx }
+	BLS_repair_belarus_influence = yes
+}
+ORI_bel_shift_ori_to_sov = {
+	clamp_temp_variable = { var = ori_bx min = 0 max = global.ori_belarus_influence }
+	subtract_from_variable = { global.ori_belarus_influence = ori_bx }
+	add_to_variable = { global.sov_belarus_influence = ori_bx }
+	BLS_repair_belarus_influence = yes
+}
+
+# aneksja Zachodniej Białorusi (ORI_belarus.1): panika na wschodzie, ORI traci wpływy na rzecz Mińska i CyberEntropii
+ORI_blr_annex_panic = {
+	set_country_flag = { flag = ORI_blr_annex_cooldown days = 180 value = 1 }
+	custom_effect_tooltip = ORI_blr_annex_cooldown_set_tt
+	hidden_effect = {
+		set_temp_variable = { ori_bx = 10 }
+		clamp_temp_variable = { var = ori_bx min = 0 max = global.ori_belarus_influence }
+		subtract_from_variable = { global.ori_belarus_influence = ori_bx }
+		divide_temp_variable = { ori_bx = 2 }
+		add_to_variable = { global.bls_belarus_influence = ori_bx }
+		add_to_variable = { global.sov_belarus_influence = ori_bx }
+		BLS_repair_belarus_influence = yes
+		if = {
+			limit = { country_exists = BLS }
+			BLS = { country_event = { id = ORI_blp.1 days = 2 } }
+		}
+		if = {
+			limit = { country_exists = SOV }
+			SOV = { country_event = { id = ORI_blp.2 days = 2 } }
+		}
+	}
 }

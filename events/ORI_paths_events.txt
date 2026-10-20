@@ -2,6 +2,40 @@
 add_namespace = ORI_kul
 add_namespace = ORI_komi
 add_namespace = ORI_ori
+add_namespace = ORI_blp
+
+country_event = {
+	id = ORI_blp.1
+	title = ORI_blp.1.t
+	desc = ORI_blp.1.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	option = {
+		name = ORI_blp.1.a
+		custom_effect_tooltip = ORI_blp_bls_gain_tt
+		add_stability = 0.02
+		add_war_support = 0.03
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+country_event = {
+	id = ORI_blp.2
+	title = ORI_blp.2.t
+	desc = ORI_blp.2.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = ORI_blp.2.a
+		custom_effect_tooltip = ORI_blp_bls_gain_tt
+		add_political_power = 25
+		ai_chance = {
+			base = 100
+		}
+	}
+}
 
 country_event = {
 	id = ORI_ori.1
@@ -276,7 +310,7 @@ country_event = {
 		name = ORI_kul.31.a
 		remove_all_power_balance_modifiers = { id = ORI_kul_balance }
 		add_ideas = ORI_kul_forever_idea
-		set_cosmetic_tag = ORI_KUL
+		set_cosmetic_tag = ORI_KUL_FREE
 		add_power_balance_value = { id = ORI_kul_balance value = 0.3 tooltip_side = ORI_kul_podlasie_side }
 		ai_chance = {
 			base = 100

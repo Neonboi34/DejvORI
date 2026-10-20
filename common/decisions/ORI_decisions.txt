@@ -17,88 +17,90 @@ ORI_war = {
 
 ORI_soj = {
 
-	ORI_invoke_the_alliance_of_oritopia = {
+	# wyłączone (autor 2026-10-20): frakcję tworzą fokusy, a SUW i RYP zaprasza się decyzjami z kategorii ORI_front
+#	ORI_invoke_the_alliance_of_oritopia = {
 
-		icon = GFX_decision_SWI_dismiss_council
+#		icon = GFX_decision_SWI_dismiss_council
 
-		allowed = {
-			tag = ORI
-		}
+#		allowed = {
+#			tag = ORI
+#		}
 
-		available = {
-			has_government = democratic
-			has_completed_focus = ORI_focus_soj
-			is_faction_leader = yes
-			# wystarczy jedno z miast wolne (drugie mogło już wejść do frontu z własnego drzewka)
-			OR = {
-				SUW = {
-					is_in_faction = no
-					OR = {
-						has_government = democratic
-						has_government = neutrality
-					}
-				}
-				RYP = {
-					is_in_faction = no
-					OR = {
-						has_government = democratic
-						has_government = neutrality
-					}
-				}
-			}
-		}
+#		# frakcję tworzą fokusy (ORI_create_front), decyzja tylko zaprasza SUW i RYP
+#		available = {
+#			#has_government = democratic # Kulkien rządzi jako neutralny
+#			#has_completed_focus = ORI_focus_soj # frakcja z fokusu Ori, Komi albo Kulkiena
+#			is_faction_leader = yes
+#			# wystarczy jedno z miast wolne (drugie mogło już wejść do frontu z własnego drzewka)
+#			OR = {
+#				SUW = {
+#					is_in_faction = no
+#					OR = {
+#						has_government = democratic
+#						has_government = neutrality
+#					}
+#				}
+#				RYP = {
+#					is_in_faction = no
+#					OR = {
+#						has_government = democratic
+#						has_government = neutrality
+#					}
+#				}
+#			}
+#		}
 
-		cost = 5
+#		cost = 5
 
-		fire_only_once = yes
+#		fire_only_once = yes
 
-		visible = {
-			has_war = no
-			NOT = { has_war_with = SUW }
-			NOT = { has_war_with = RYP }
-			OR = {
-				SUW = { is_in_faction = no }
-				RYP = { is_in_faction = no }
-			}
-		}
+#		visible = {
+#			has_war = no
+#			NOT = { has_war_with = SUW }
+#			NOT = { has_war_with = RYP }
+#			OR = {
+#				SUW = { is_in_faction = no }
+#				RYP = { is_in_faction = no }
+#			}
+#		}
 
-		complete_effect = {
-			ORI = {
-				hidden_effect = {
-					save_event_target_as = alliance_inviter
-				}
-			}
-			# generic.5 dodaje do frakcji przez faction_leader, bez frakcji ORI sypie błędem
-			if = {
-				limit = { is_in_faction = no }
-				create_faction = Anti_Dejvonia_front
-			}
+#		complete_effect = {
+#			ORI = {
+#				hidden_effect = {
+#					save_event_target_as = alliance_inviter
+#				}
+#			}
+#			# wyłączone: decyzja nie tworzy już frakcji (available wymaga is_faction_leader)
+#			#if = {
+#			#	limit = { is_in_faction = no }
+#			#	create_faction = Anti_Dejvonia_front
+#			#}
 
-			if = {
-				limit = { SUW = { is_in_faction = no } }
-				SUW = {
-					country_event = {
-						id = generic.5
-						hours = 6
-					}
-				}
-			}
+#			if = {
+#				limit = { SUW = { is_in_faction = no } }
+#				SUW = {
+#					country_event = {
+#						id = generic.5
+#						hours = 6
+#					}
+#				}
+#			}
 
-			if = {
-				limit = { RYP = { is_in_faction = no } }
-				RYP = {
-					country_event = {
-						id = generic.5
-						hours = 6
-					}
-				}
-			}
-		}
+#			if = {
+#				limit = { RYP = { is_in_faction = no } }
+#				RYP = {
+#					country_event = {
+#						id = generic.5
+#						hours = 6
+#					}
+#				}
+#			}
+#		}
 
-		ai_will_do = {
-			base = 100
-		}
-	}
+#		ai_will_do = {
+#			base = 100
+#		}
+#	}
 
 	ORI_annex_BLS = {
 
@@ -116,7 +118,16 @@ ORI_soj = {
 				}
 			}
 			has_government = democratic
-			has_completed_focus = ORI_focus_soj
+			OR = {
+				has_completed_focus = ORI_focus_soj
+				has_completed_focus = ORI_komi_bridge_to_minsk # Komi: własna droga na Białoruś
+			}
+			ORI_not_kul = yes
+			# po aneksji Zachodniej Białorusi (ORI_blr_annex_panic)
+			custom_trigger_tooltip = {
+				tooltip = ORI_blr_annex_cooldown_tt
+				NOT = { has_country_flag = ORI_blr_annex_cooldown }
+			}
 			BLS_struggle_open = yes
 
 			OR = {

@@ -1,0 +1,15 @@
+# nazwa kategorii decyzji ORI_front zależnie od rządu (jak nazwa frakcji z ORI_apply_gov_identity)
+defined_text = {
+	name = ORI_front_name
+	text = {
+		trigger = { has_country_flag = ORI_gov_haj }
+		localization_key = ORI_faction_komi
+	}
+	text = {
+		trigger = { has_country_flag = ORI_gov_kul }
+		localization_key = ORI_faction_kul
+	}
+	text = {
+		localization_key = Anti_Dejvonia_front
+	}
+}
