@@ -37,7 +37,7 @@ guiTypes = {
 				name = "Title"
 				position = { x = 23 y = 70 }
 				font = "Electro_20"
-				borderSize = {x = 0 y = 0}
+				borderSize = {x = 1 y = 1}
 				text = "Title text here!"	
 				maxWidth = 551
 				maxHeight = 32
