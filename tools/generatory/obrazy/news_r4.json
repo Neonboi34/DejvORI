@@ -1,0 +1,226 @@
+[
+ {
+  "id": "YUG_civil_war_news.20",
+  "file": "Balkan_civil_wars_events.txt",
+  "title": "Romania Falls Apart",
+  "desc": "Romania no longer exists in any meaningful sense. Transylvania and Moldova left first, and now the rest has shattered into Bucovina, Eastern Hungary, a Roma kingdom and, for reasons nobody can explain, a petrol station chain with its own army.\\n\\nBucharest still has a government. It governs Bucharest. Analysts say the Balkan fire has jumped the Danube, and the Orlen stations are already selling flags.",
+  "pic": "GFX_news_event_romania_parliament"
+ },
+ {
+  "id": "CBE_afg.20",
+  "file": "CBE_afg_events.txt",
+  "title": "The Highways Change Hands",
+  "desc": "CyberEntropia has packed its routers and left Afghanistan. The Cyberian Highway Administration, which had a toll booth on every road and a vignette for every goat, was dissolved by email this morning. The southern and western roads go to Kabul, the northern and eastern ones to the Mujahideen. The toll booths stay. Both sides already argue about who keeps the money in them.",
+  "pic": "GFX_news_event_generic_rally"
+ },
+ {
+  "id": "CBE_afg.1",
+  "file": "CBE_afg_events.txt",
+  "title": "The Steam Rolls South",
+  "desc": "CyberEntropia has invaded Afghanistan. Columns of steam trucks are climbing the Salang Pass, drones with white trails are circling the caves, and the Kabul government found out about the war from a push notification.\\n\\nAnalysts all over the world agree that this will end like every other invasion of Afghanistan. CyberEntropia agrees too, but says it has a better wifi plan.",
+  "pic": "GFX_news_event_soldiers_marching"
+ },
+ {
+  "id": "CBE_afg.3",
+  "file": "CBE_afg_events.txt",
+  "title": "The Afghan Steam Republic",
+  "desc": "Afghanistan has a new government, and for the first time in decades it controls every valley, every pass and every highway. The Afghan Steam Republic was proclaimed in Kabul from the roof of a steam locomotive, with free Wi-Fi for everyone who attended.\\n\\nThe Cyberian Highway Administration has been dissolved into the new state. Its toll booths stay. Analysts are already calling it the first empire to leave the graveyard alive. CyberEntropia calls it 'a successful deployment'.",
+  "pic": "GFX_news_event_soldiers_marching"
+ },
+ {
+  "id": "DEJ_miasto.3",
+  "file": "DEJ_events.txt",
+  "title": "Choroszcz Falls",
+  "desc": "The Dejvonian army has entered Choroszcz, the heart of the Ori side. The defenders held the grounds of the famous hospital for three days. On the fourth day the Legio Devonica tried to sort the prisoners and found out that half of them were patients and the other half were Oritopian politicians, and nobody could tell which was which.\\n\\nKing Dejv visited the town in the evening, walked through the hospital park, knocked on a tree, said \"good wood\" and ordered the hospital to stay open. Officially for humanitarian reasons. His generals suspect he wants a place ready for himself after the war.",
+  "pic": "GFX_news_event_generic_ruins"
+ },
+ {
+  "id": "DEJ_miasto.4",
+  "file": "DEJ_events.txt",
+  "title": "Rypin Taken",
+  "desc": "After a short campaign through the fields of Dobrzyn Land, Dejvonian troops entered Rypin. Astra was not in the city. According to her last message, she has left everyone, the government and the whole country, and nobody knows where she went.\\n\\nThe occupation authorities expect her to come back in less than a day, as if nothing happened. They have already prepared a chair for her in the town hall. The railway station was captured intact, which the Rypin exile press calls the greatest loss of the war.",
+  "pic": "GFX_news_event_soldiers_marching"
+ },
+ {
+  "id": "DEJ_miasto.5",
+  "file": "DEJ_events.txt",
+  "title": "Krotoszyn Falls",
+  "desc": "The capital of Aurelistan has fallen. The Dejvonian army entered Krotoszyn after a short siege, during which the defenders spent more time filling in EU forms than digging trenches. On the way they also took Poznan, where the goats on the town hall tower still butt heads at noon, but now they do it for King Dejv.\\n\\nBrussels has expressed deep concern and announced a working group, which will meet next month if the meeting room is free. The Dejvonian soldiers have already found the Saint Martin croissants and declared them war trophies.",
+  "pic": "GFX_news_event_generic_fall_of_budapest"
+ },
+ {
+  "id": "DEJ_miasto.6",
+  "file": "DEJ_events.txt",
+  "title": "Warsaw Taken",
+  "desc": "For the first time in history, the old capital of Poland is in the hands of King Dejv. The Legio Devonica marched down Marszalkowska Street, the Palace of Culture got a new flag on its spire, and somebody has already painted a crooked red eye on the Sigismund Column, Paint style.\\n\\nKing Dejv gave a speech from the balcony of the Royal Castle. It lasted forty minutes, was mostly about chess and his dog, and ended with the words \"Gloria Dejvoniae\". Historians still argue whether it was a speech or a rap verse.",
+  "pic": "GFX_news_event_german_reichstag_ruins"
+ },
+ {
+  "id": "DV_news.28",
+  "file": "DV_news_events.txt",
+  "title": "The Prime Minister Takes the Bus",
+  "desc": "Komi, head of the Komigrad government, has ridden every single bus line in Bialystok in one day and documented the whole trip on Twitter. Her security detail had to buy 47 tickets. The thread has 214 posts, three timetable corrections and one photo of a bus driver who did not want to be photographed. By the evening all three timetables were fixed by decree. The opposition calls it a publicity stunt. The bus drivers call it a threat. Political analysts note that this is the first government in Podlasie that knows where line 100 actually goes.",
+  "pic": "GFX_news_event_generic_rally_3"
+ },
+ {
+  "id": "DV_world.2",
+  "file": "DV_world_events.txt",
+  "title": "Washington Tariffs the Wood",
+  "desc": "In a short address from the Oval Office, President Biden announced new tariffs on the Kingdom of Dejvonia. Wood, furniture, chairs, garden benches and 'anything made in Olecko' will now cost 350 percent more in the United States. The speech was perfectly smooth, perfectly calm and lasted exactly four minutes. Some journalists say it was the real Biden. Some say it was the AI one. The White House said 'yes'.\\n\\nAsked why Dejvonia, a country most Americans cannot find on a map, a spokesman explained that 'the President has concerns about Masurian pine'. In Olecko, the Prawda furniture company reported that its American exports have fallen from two chairs a year to zero chairs a year.",
+  "pic": "GFX_news_event_generic_read_write"
+ },
+ {
+  "id": "DV_world.6",
+  "file": "DV_world_events.txt",
+  "title": "The Olecko-Mar-a-Lago Beef",
+  "desc": "King Dejv of Dejvonia has answered Donald Trump with a diss track. 'Tariff Freestyle' is two minutes and forty seconds of street rap about the hard life in Olecko over a Malik phonk beat. The flow is rough, the rhymes are rougher and one verse is just Dejv shouting 'WOOD IS FOREVER', but critics agree it comes from the heart.\\n\\nTrump replied within an hour: 'Heard the song. Not bad, actually. I have better songs. Many people say my songs are the best.' Dejv shared the post with three fire emojis. Analysts in Washington and Olecko are still trying to work out whether the beef is over, or whether it ever started.",
+  "pic": "GFX_news_event_journalists_speech"
+ },
+ {
+  "id": "DV_world.7",
+  "file": "DV_world_events.txt",
+  "title": "The Fall of Poland",
+  "desc": "Poland is gone. Not conquered, not occupied, simply gone, like a Discord server after the owner leaves. Warsaw stopped answering, the government vanished into a bunker nobody knew about, and by the evening six different governments were claiming to be the real Poland.\\n\\nWar Slop City, the PKP Militia, Bobsuki, the Zule, Plantas and Doblotyda have already started painting their own flags on the bus stops. Bialystok, Olecko and Torun watch from across the border with fear, with popcorn and, in some cases, with a warehouse full of rifles. The map makers of Europe have stopped answering their phones too.",
+  "pic": "GFX_news_event_battle_for_the_bosporus"
+ },
+ {
+  "id": "DV_world.8",
+  "file": "DV_world_events.txt",
+  "title": "Shots Fired Near Olecko",
+  "desc": "The first shots of the Dejvonian-Oritopian conflict have been fired near Olecko. According to Bialystok, a Dejvonian patrol crossed the border looking for a lost dog. According to Olecko, an Oritopian patrol crossed the border looking for a kebab place. Both patrols were lost. Both patrols opened fire.\\n\\nNobody was killed. Three trees were badly hurt, one of them was going to be a Prawda wardrobe. King Dejv called it 'an act of war against furniture'. Ori called it 'a regrettable incident' and then quietly put the army on alert. The whole of Masuria is holding its breath.",
+  "pic": "GFX_news_event_soldiers_marching"
+ },
+ {
+  "id": "DV_world.10",
+  "file": "DV_world_events.txt",
+  "title": "Moldova Joins the Romanian Civil War",
+  "desc": "Two months into the Romanian Civil War, Moldova has decided that it wants a piece too. The Moldovan army crossed the Prut this morning with four tanks, a lot of enthusiasm and a supply train made mostly of wine.\\n\\nEvery faction in Romania has received the same declaration of war. Bucharest calls it 'a stab in the back'. Chisinau calls it 'a family reunion'. The rest of the Balkans has stopped pretending to be surprised by anything.",
+  "pic": "GFX_news_event_soldiers_marching"
+ },
+ {
+  "id": "DV_world.12",
+  "file": "DV_world_events.txt",
+  "title": "The Purple Leader",
+  "desc": "Journalists in Brussels have tried for years to work out who Bartek Lin really is. They found out that he loves the colour purple, that he digs tunnels under the Berlaymont at the weekends and that he keeps a picture of an anime astronaut with a goatee on his desk. He has never played the game the astronaut is from. He says he does not need to: 'that guy is just me'.\\n\\nHe hates meeting new people, so every summit is a small nightmare. He would rather sit with his own crew and his best friend Essu. When he speaks to the press he says things like 'the stars do not ask the sky for permission', and twenty translators quietly panic. But everyone who knows him says the same thing: Bartek is a good guy.",
+  "pic": "GFX_news_event_journalists_speech"
+ },
+ {
+  "id": "EUR_cw.1",
+  "file": "EUR_cw_events.txt",
+  "title": "Aurelistan Explodes",
+  "desc": "The Carrot Coup did not end with a new government. It ended with seven. Krolis holds the north from Torun, Aurelia holds Poznan and Krotoszyn, Silesia and Gdansk have walked out of the Union and want everything, Pandom rules Szczecin, a militia from Nowosolna took Wartheland and Dynoxia declared itself in Lusatia.\\n\\nEvery faction has claimed every inch of Aurelistan. For now everyone is only digging trenches and painting new flags, but the shooting starts in a week. Brussels has asked everyone to calm down. Nobody is listening, and the walls in every town say the same two words: THIX THEVEN.",
+  "pic": "GFX_news_event_spr_spanish_civil_war3"
+ },
+ {
+  "id": "EUR_cw.10",
+  "file": "EUR_cw_events.txt",
+  "title": "Thix Theven, Forever",
+  "desc": "The last town hall in Aurelistan has surrendered. Krolis rules everything from Szczecin to Klodzko, and his first decree was printed on every lettuce leaf in the country: THIX THEVEN.\\n\\nNobody knows what it means. Everybody knows it is the law now. The rabbit was seen on the balcony of the Krotoszyn chancellery, eating the national budget.",
+  "pic": "GFX_news_event_gathering_protest"
+ },
+ {
+  "id": "EUR_cw.11",
+  "file": "EUR_cw_events.txt",
+  "title": "Aurelia Stands",
+  "desc": "The civil war is over and Aurelia won it. The flags of six other governments are folded and stored in a ministry basement, next to a very large confiscated carrot.\\n\\nKrolis vanished during the final battle. Some say he dug a burrow all the way to Germany. Some say he is still here. The walls have been painted over. The paint is already peeling.",
+  "pic": "GFX_news_event_spr_spanish_civil_war3"
+ },
+ {
+  "id": "EUR_cw.12",
+  "file": "EUR_cw_events.txt",
+  "title": "The Eastern Governorate",
+  "desc": "Silesia won the Aurelistani Civil War. Wroclaw keeps Lusatia and everything that was ever Silesian, and the rest of Aurelistan becomes the Eastern Governorate: a puppet administration run from Katowice by people who say 'we' and mean only Silesia.\\n\\nThe Union is asking whether Silesia is coming back. Silesia says it is thinking about it. Over a beer. A very long beer.",
+  "pic": "GFX_news_event_spr_spanish_civil_war3"
+ },
+ {
+  "id": "EUR_cw.13",
+  "file": "EUR_cw_events.txt",
+  "title": "The Port Republic",
+  "desc": "Gdansk won. The smallest member of the war, with two states and a harbour, now owns everything between the Baltic and the Sudetes. The new state is called the Port Republic, and its constitution is mostly about tariffs.\\n\\nBrussels has sent an invitation to come back to the Union. The Port Republic has not opened it yet. It is still counting the ships.",
+  "pic": "GFX_news_event_spr_spanish_civil_war3"
+ },
+ {
+  "id": "EUR_cw.14",
+  "file": "EUR_cw_events.txt",
+  "title": "The Pyrkon Civilisation",
+  "desc": "Pandom won the Aurelistani Civil War, and the country has been renamed the Pyrkon Civilisation. The new capital looks a lot like a convention centre, the army wears costumes on weekends and the ministry of culture is a cosplay contest.\\n\\nAnalysts call it the strangest victory of the decade. Pandom calls it 'the biggest con ever'. Nobody is sure which meaning was intended.",
+  "pic": "GFX_news_event_spr_spanish_civil_war3"
+ },
+ {
+  "id": "EUR_cw.15",
+  "file": "EUR_cw_events.txt",
+  "title": "Nowosolna Takes It All",
+  "desc": "Nobody had heard of Nowosolna before the war. It is a small place near Lodz with a church, a bus stop and, apparently, a militia that can beat six armies in a row.\\n\\nThe Nowosolna Militia now rules all of Aurelistan. The commandant gave a speech from the bus stop. It was short. The bus was late.",
+  "pic": "GFX_news_event_spr_spanish_civil_war3"
+ },
+ {
+  "id": "EUR_cw.16",
+  "file": "EUR_cw_events.txt",
+  "title": "Dynoxia Wins",
+  "desc": "Dynoxia, born in Lusatia a few months ago, now rules all of Aurelistan. The new government is small, polite and very interested in Austria for reasons nobody in the cabinet wants to explain.\\n\\nVienna has sent flowers. Aurelistan has never been sent flowers before.",
+  "pic": "GFX_news_event_spr_spanish_civil_war3"
+ },
+ {
+  "id": "EUR_krolis.6",
+  "file": "EUR_krolis_events.txt",
+  "title": "Krolis Takes Aurelistan",
+  "desc": "The government of Aurelistan has fallen. A small rabbit with a very serious face now rules the country, and his first decree was a single phrase that every ministry has to print on its letterhead: THIX THEVEN.\\n\\nBrussels has called an emergency summit. Bartek Lin was seen leaving it early, carrying a carrot and muttering something about the end of Europe.",
+  "pic": "GFX_news_event_gathering_protest"
+ },
+ {
+  "id": "ORI_miasto.5",
+  "file": "ORI_events.txt",
+  "title": "Minsk Under Dejvonian Flag",
+  "desc": "Nobody in Bialystok believed that the Dejvonian army would go that far east, including the Dejvonian army. After a long march through the Belarusian forests, the Legio Devonica entered Minsk, a city so big that half of the soldiers got lost in the first hour and the other half went looking for them.\\n\\nThe Dejvonian flag now hangs over Independence Square. King Dejv announced the capture in an Instagram story with phonk in the background. The Oritopian volunteers who fought for the city are retreating west through the same forests, now with less hope and more mosquitoes.",
+  "pic": "GFX_news_event_the_megali_idea_fails"
+ },
+ {
+  "id": "ORI_miasto.6",
+  "file": "ORI_events.txt",
+  "title": "Oritopia Takes Elk",
+  "desc": "The Oritopian counteroffensive has reached Elk. The city, which Dejvonian propaganda called \"the impregnable gate of Masuria\", fell in one afternoon, mostly because the garrison was at the lake. The Oritopian second army raised its flag over the old water tower and liberated the local kebab places, which are now open for everyone.\\n\\nIn Olecko, King Dejv reportedly said \"O kurwa, Elk\" and went to play Minecraft for the rest of the evening.",
+  "pic": "GFX_news_event_chinese_soldiers_march"
+ },
+ {
+  "id": "ORI_miasto.7",
+  "file": "ORI_events.txt",
+  "title": "Gizycko Liberated",
+  "desc": "Oritopian troops have entered Gizycko and taken the Boyen Fortress, which survived the Prussians, the Russians and two world wars, but not the Anti-Dejvonian Front. The famous swing bridge was captured in the open position, so half of the Oritopian army is now waiting on the wrong side of the canal.\\n\\nThe Officina tractandi Gizyckoensis was found empty. The negotiating tables were made by Prawda, so the soldiers took them home.",
+  "pic": "GFX_news_event_soviet_soldiers_ruins"
+ },
+ {
+  "id": "ORI_miasto.8",
+  "file": "ORI_events.txt",
+  "title": "Bialystok Is Free Again",
+  "desc": "The Dejvonian garrison has left Bialystok. Not in a heroic retreat, but in a long column of city buses, which Komi fans immediately photographed and posted with the caption \"line 100, last course\". The Oritopian army entered the city to flares, music and crowds in the streets of Starobojary.\\n\\nOri returned to her office and found that the Dejvonian administration had left everything as it was, except the cacti. The cacti were watered. Every single day. Nobody knows who did it.",
+  "pic": "GFX_news_event_french_parade"
+ },
+ {
+  "id": "POL_cw_victory.26",
+  "file": "POL_cw_victory_events.txt",
+  "title": "The Roses of Kutno",
+  "desc": "Nobody took the uprising in Kutno seriously. It was the smallest faction, it had one town, one railway junction and a rose festival. Now [DBL.GetName] controls all of Poland, and the analysts who called it a footnote are quietly deleting their threads.\\n\\nThe new capital is Kutno. Every train in the country already goes through it anyway.",
+  "pic": "GFX_news_event_gathering_protest"
+ },
+ {
+  "id": "UKR.11",
+  "file": "UKR_events.txt",
+  "title": "Ukraine Marches on Kyiv",
+  "desc": "This morning Ukrainian troops crossed the line into the Ukrainian Cyber Republic. The official reason is 'liberation of the East'. The unofficial reason is that Kyiv has not answered a single phone call since Cyberentropia installed its update, and somebody has to go and check.\\n\\nThe puppet government in Kyiv called the attack an unprovoked act of aggression, then asked Moscow for help, then asked it again because the first request got stuck in the steam pipes. Cyberentropia says it is 'monitoring the situation'. Its boilers are already warming up.",
+  "pic": "GFX_news_event_canadian_tank"
+ },
+ {
+  "id": "USA_cr.60",
+  "file": "USA_crisis_events.txt",
+  "title": "America Misses a Payment",
+  "desc": "For the first time in history the United States did not pay its bondholders on time. The dollar fell, gold rose, and an Oritopian investor who bought one treasury bond in 2019 is now on the news crying in a Bialystok cafe.\\n\\nAnalysts say the US will pay next week. Analysts also said a lot of things in 2019.",
+  "pic": "GFX_news_event_generic_usa_treaty"
+ },
+ {
+  "id": "USA_cr.61",
+  "file": "USA_crisis_events.txt",
+  "title": "Texas Votes to Leave",
+  "desc": "By 51 to 49 percent Texas has voted to leave the United States. The vote is non binding. Texas has decided it is binding anyway.\\n\\nFireworks over Austin, silence in Washington. In Olecko, an old man at the bus station said 'it begins' and went back to his crossword.",
+  "pic": "GFX_news_event_INS_declaration_of_independence"
+ }
+]
