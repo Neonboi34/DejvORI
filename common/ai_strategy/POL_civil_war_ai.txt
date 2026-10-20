@@ -382,56 +382,113 @@ POL_civil_war_hunt_DBL = {
 	ai_strategy = {
 		type = conquer
 		id = "WSC"
-		value = 200
+		value = 20 # było 200 (autor: Kutno ma się bronić)
 	}
 	ai_strategy = {
 		type = antagonize
 		id = "WSC"
-		value = 150
+		value = 10 # było 150
 	}
 
 	ai_strategy = {
 		type = conquer
 		id = "PLA"
-		value = 200
+		value = 20 # było 200 (autor: Kutno ma się bronić)
 	}
 	ai_strategy = {
 		type = antagonize
 		id = "PLA"
-		value = 150
+		value = 10 # było 150
 	}
 
 	ai_strategy = {
 		type = conquer
 		id = "ZUL"
-		value = 200
+		value = 20 # było 200 (autor: Kutno ma się bronić)
 	}
 	ai_strategy = {
 		type = antagonize
 		id = "ZUL"
-		value = 150
+		value = 10 # było 150
 	}
 
 	ai_strategy = {
 		type = conquer
 		id = "PKP"
-		value = 200
+		value = 20 # było 200 (autor: Kutno ma się bronić)
 	}
 	ai_strategy = {
 		type = antagonize
 		id = "PKP"
-		value = 150
+		value = 10 # było 150
 	}
 
 	ai_strategy = {
 		type = conquer
 		id = "BOR"
-		value = 200
+		value = 20 # było 200 (autor: Kutno ma się bronić)
 	}
 	ai_strategy = {
 		type = antagonize
 		id = "BOR"
-		value = 150
+		value = 10 # było 150
+	}
+}
+
+# Kutno (DBL) się broni: trzyma front i nie atakuje (autor 2026-10-20, ginęło w ofensywach)
+POL_civil_war_DBL_defend = {
+	enable = {
+		original_tag = DBL
+		has_global_flag = poland_civil_war_weapons_MOD
+	}
+	abort = {
+		NOT = { has_global_flag = poland_civil_war_weapons_MOD }
+	}
+
+	ai_strategy = {
+		type = front_control
+		tag = WSC
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+	ai_strategy = {
+		type = front_control
+		tag = PLA
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+	ai_strategy = {
+		type = front_control
+		tag = ZUL
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+	ai_strategy = {
+		type = front_control
+		tag = PKP
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+	ai_strategy = {
+		type = front_control
+		tag = BOR
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
 	}
 }
 
