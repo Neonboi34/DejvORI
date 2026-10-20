@@ -12,6 +12,45 @@ ideas = {
 			}
 		}
 
+		EUR_cw_war = {
+			picture = generic_morale_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				surrender_limit = 1
+				max_surrender_limit_offset = 0.15
+				ai_focus_aggressive_factor = 0.8
+				offence = 0.10
+			}
+		}
+
+		EUR_cw_overstretched = {
+			picture = generic_disjointed_gov
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_attack_factor = -0.30
+				army_defence_factor = -0.20
+				army_org_factor = -0.15
+				production_factory_max_efficiency_factor = -0.15
+			}
+		}
+
+		PLA_eur_collapse = {
+			picture = generic_disjointed_gov
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = PLA
+			}
+			modifier = {
+				army_attack_factor = -0.35
+				army_defence_factor = -0.30
+				stability_factor = -0.25
+				war_support_factor = -0.20
+				production_factory_max_efficiency_factor = -0.30
+				conscription_factor = -0.30
+				supply_consumption_factor = 0.25
+			}
+		}
+
 		KRS_carrot_logistics_idea = {
 			picture = generic_supply_lines
 			allowed_civil_war = { always = yes }

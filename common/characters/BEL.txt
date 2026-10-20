@@ -9,8 +9,14 @@ characters = {
         }
 
         country_leader = {
+            desc = BEL_bartek_desc # lore autora 2026-10-20 (gen_world.py)
             ideology = socialism
             traits = {
+                BEL_luminary_of_the_stars
+                BEL_born_to_dig
+                BEL_riddle_speaker
+                BEL_own_crew
+                BEL_not_that_serious
             }
             expire = "2150.1.1"
         }

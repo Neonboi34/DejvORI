@@ -661,6 +661,7 @@ country_event = {
 	option = {
 		name = BRA_jr.10.a
 		set_global_flag = BRA_jr_collapsed
+		add_named_threat = { threat = 5 name = DV_wt_bra }
 		news_event = { id = BRA_jr.11 days = 1 }
 		start_civil_war = {
 			ideology = fascism

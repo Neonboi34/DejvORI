@@ -1,0 +1,45 @@
+# wygenerowane przez gen_world.py (generatory), nie edytuj ręcznie
+
+BEL_bartek_cat = {
+	BEL_bartek_dig = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = BEL }
+		available = { has_country_leader = { character = BEL_Bartek ruling_only = yes } }
+		visible = {
+			check_variable = { BEL_bartek_digs < 5 }
+		}
+		cost = 25
+		days_re_enable = 90
+		complete_effect = {
+			add_to_variable = { BEL_bartek_digs = 1 }
+			capital_scope = { add_resource = { type = steel amount = 3 } }
+			add_stability = 0.01
+		}
+		ai_will_do = { base = 30 }
+	}
+
+	BEL_bartek_essu = {
+		icon = GFX_decision_generic_civil_support
+		allowed = { original_tag = BEL }
+		available = { has_country_leader = { character = BEL_Bartek ruling_only = yes } }
+		cost = 15
+		days_re_enable = 120
+		complete_effect = {
+			add_stability = 0.03
+			add_political_power = 30
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	BEL_bartek_album = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = BEL }
+		available = { has_country_leader = { character = BEL_Bartek ruling_only = yes } }
+		cost = 20
+		days_re_enable = 180
+		complete_effect = {
+			country_event = { id = DV_world.11 }
+		}
+		ai_will_do = { base = 5 }
+	}
+}

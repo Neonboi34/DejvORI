@@ -2,6 +2,7 @@
 # scope EUR: start wojny domowej (zamiast EUR_krolis_takeover)
 EUR_cw_start = {
 	set_global_flag = EUR_civil_war
+	add_named_threat = { threat = 5 name = EUR_cw_threat } # napięcie światowe +5
 	set_country_flag = EUR_krolis_cw # wpływ Królisia nie rośnie w trakcie wojny
 	# Śląsk i Gdańsk wychodzą z Unii, Aurelistan opuszcza frakcję Unii (Unia nie bierze udziału)
 	if = {
@@ -66,6 +67,7 @@ EUR_cw_start = {
 		}
 		set_country_flag = EUR_cw_fighter
 		add_ideas = EUR_cw_chaos
+		add_ideas = EUR_cw_war
 		every_state = {
 			limit = {
 				OR = {
@@ -79,7 +81,19 @@ EUR_cw_start = {
 		}
 	}
 	custom_effect_tooltip = EUR_cw_fighter_tt
-	# każdy z każdym
+	add_ideas = EUR_cw_overstretched
+	if = {
+		limit = { country_exists = PLA }
+		PLA = { country_event = { id = EUR_cw.4 days = 2 } }
+	}
+	# wojny dopiero po tygodniu, jak w innych wojnach domowych moda
+	country_event = { id = EUR_cw.3 days = 7 }
+	every_country = { news_event = { id = EUR_cw.1 hours = 6 } }
+}
+
+# scope EUR (EUR_cw.3): każdy z każdym
+EUR_cw_declare = {
+	set_global_flag = EUR_cw_shooting
 	if = {
 		limit = { country_exists = KRS country_exists = EUR NOT = { KRS = { has_war_with = EUR } } }
 		KRS = { declare_war_on = { target = EUR type = annex_everything } }
@@ -164,7 +178,6 @@ EUR_cw_start = {
 		limit = { country_exists = NSM country_exists = DYN NOT = { NSM = { has_war_with = DYN } } }
 		NSM = { declare_war_on = { target = DYN type = annex_everything } }
 	}
-	every_country = { news_event = { id = EUR_cw.1 hours = 6 } }
 }
 
 # scope zwycięzca: koniec wojny domowej
@@ -173,6 +186,14 @@ EUR_cw_victory = {
 	clr_global_flag = EUR_civil_war
 	set_country_flag = EUR_cw_winner
 	remove_ideas = EUR_cw_chaos
+	remove_ideas = EUR_cw_war
+	if = {
+		limit = { country_exists = EUR }
+		EUR = {
+			remove_ideas = EUR_cw_overstretched
+			remove_ideas = EUR_cw_war
+		}
+	}
 	if = {
 		limit = { tag = KRS }
 		every_country = { news_event = { id = EUR_cw.10 hours = 6 } }

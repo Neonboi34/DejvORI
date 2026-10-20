@@ -1,0 +1,6 @@
+# wygenerowane przez gen_world.py (generatory), nie edytuj ręcznie
+BEL_bartek_cat = {
+	allowed = { original_tag = BEL }
+	visible = { has_country_leader = { character = BEL_Bartek ruling_only = yes } }
+	priority = 20
+}

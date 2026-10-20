@@ -1,0 +1,64 @@
+# wygenerowane przez gen_cbe_afg.py (generatory), nie edytuj ręcznie
+# scope SOV: CHW znika, stany dzielą AFG i MJH (wycofanie z Afganistanu)
+CBE_afg_split_chw = {
+	if = {
+		limit = { country_exists = CHW }
+		if = {
+			limit = { 1145 = { is_owned_by = CHW } country_exists = MJH }
+			MJH = { transfer_state = 1145 }
+		}
+		else_if = {
+			limit = { 1145 = { is_owned_by = CHW } country_exists = AFG }
+			AFG = { transfer_state = 1145 }
+		}
+		if = {
+			limit = { 1146 = { is_owned_by = CHW } country_exists = MJH }
+			MJH = { transfer_state = 1146 }
+		}
+		else_if = {
+			limit = { 1146 = { is_owned_by = CHW } country_exists = AFG }
+			AFG = { transfer_state = 1146 }
+		}
+		if = {
+			limit = { 1147 = { is_owned_by = CHW } country_exists = MJH }
+			MJH = { transfer_state = 1147 }
+		}
+		else_if = {
+			limit = { 1147 = { is_owned_by = CHW } country_exists = AFG }
+			AFG = { transfer_state = 1147 }
+		}
+		if = {
+			limit = { 1148 = { is_owned_by = CHW } country_exists = AFG }
+			AFG = { transfer_state = 1148 }
+		}
+		else_if = {
+			limit = { 1148 = { is_owned_by = CHW } country_exists = MJH }
+			MJH = { transfer_state = 1148 }
+		}
+		if = {
+			limit = { 1149 = { is_owned_by = CHW } country_exists = AFG }
+			AFG = { transfer_state = 1149 }
+		}
+		else_if = {
+			limit = { 1149 = { is_owned_by = CHW } country_exists = MJH }
+			MJH = { transfer_state = 1149 }
+		}
+		if = {
+			limit = { 1150 = { is_owned_by = CHW } country_exists = AFG }
+			AFG = { transfer_state = 1150 }
+		}
+		else_if = {
+			limit = { 1150 = { is_owned_by = CHW } country_exists = MJH }
+			MJH = { transfer_state = 1150 }
+		}
+		if = {
+			limit = { 1151 = { is_owned_by = CHW } country_exists = AFG }
+			AFG = { transfer_state = 1151 }
+		}
+		else_if = {
+			limit = { 1151 = { is_owned_by = CHW } country_exists = MJH }
+			MJH = { transfer_state = 1151 }
+		}
+		every_country = { news_event = { id = CBE_afg.20 hours = 6 } }
+	}
+}

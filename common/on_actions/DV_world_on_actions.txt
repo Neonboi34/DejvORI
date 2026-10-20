@@ -1,0 +1,110 @@
+# wygenerowane przez gen_world.py (generatory), nie edytuj ręcznie
+on_actions = {
+	on_startup = {
+		effect = {
+			USA = {
+				# AI Biden jest prezydentem (autor 2026-10-20), FDR z vanilli odchodzi
+				recruit_character = USA_joe_biden
+				promote_character = USA_joe_biden
+				country_event = { id = DV_world.1 days = 50 } # cła na Dejvonię, ok. 20 lutego 2026
+				country_event = { id = DV_world.4 days = 130 } # beef Dejva z Trumpem, ok. 10 maja 2026
+			}
+			BEL = { news_event = { id = DV_world.12 days = 20 } } # kim jest Bartek Lin
+		}
+	}
+	# ROOT = atakujący, FROM = obrońca
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = SOV
+					FROM = { OR = { original_tag = AFG original_tag = MJH } }
+					NOT = { has_global_flag = DV_wt_sov_afg }
+				}
+				set_global_flag = DV_wt_sov_afg
+				add_named_threat = { threat = 3 name = DV_wt_sov_afg }
+			}
+			if = {
+				limit = {
+					original_tag = SOV
+					FROM = { OR = { original_tag = BLR original_tag = BLS } }
+					NOT = { has_global_flag = DV_wt_sov_blr }
+				}
+				set_global_flag = DV_wt_sov_blr
+				add_named_threat = { threat = 5 name = DV_wt_sov_blr }
+			}
+			if = {
+				limit = {
+					original_tag = ORI
+					has_country_flag = ORI_gov_kul
+					FROM = { OR = { original_tag = BLR original_tag = BLS } }
+					NOT = { has_global_flag = DV_wt_kul_blr }
+				}
+				set_global_flag = DV_wt_kul_blr
+				add_named_threat = { threat = 5 name = DV_wt_kul_blr }
+			}
+			if = {
+				limit = {
+					original_tag = UKR
+					FROM = { original_tag = UKS }
+					NOT = { has_global_flag = DV_wt_ukr_uks }
+				}
+				set_global_flag = DV_wt_ukr_uks
+				add_named_threat = { threat = 5 name = DV_wt_ukr_uks }
+			}
+			if = {
+				limit = {
+					original_tag = UKR
+					FROM = { original_tag = SOV }
+					NOT = {
+						AND = {
+							country_exists = UKS
+							has_war_with = UKS
+						}
+					}
+					NOT = { has_global_flag = DV_wt_ukr_sov }
+				}
+				set_global_flag = DV_wt_ukr_sov
+				add_named_threat = { threat = 15 name = DV_wt_ukr_sov }
+			}
+			if = {
+				limit = {
+					has_global_flag = ASIA_pacific_war_started
+					OR = {
+						original_tag = JAP
+						original_tag = MON
+						original_tag = RAJ
+					}
+					FROM = { original_tag = CHI }
+					NOT = { has_global_flag = DV_wt_pacific }
+				}
+				set_global_flag = DV_wt_pacific
+				add_named_threat = { threat = 15 name = DV_wt_pacific }
+			}
+			if = {
+				limit = {
+					original_tag = DEJ
+					FROM = { OR = { original_tag = LIT original_tag = LAT original_tag = EST } }
+					NOT = { has_global_flag = DV_wt_dej_baltic }
+				}
+				set_global_flag = DV_wt_dej_baltic
+				add_named_threat = { threat = 5 name = DV_wt_dej_baltic }
+			}
+		}
+	}
+	# cła znikają razem z USA
+	on_monthly = {
+		effect = {
+			if = {
+				limit = {
+					has_idea = DEJ_us_tariffs
+					OR = {
+						has_global_flag = usa_civil_war_MOD
+						NOT = { country_exists = USA }
+					}
+				}
+				remove_ideas = DEJ_us_tariffs
+			}
+		}
+	}
+}

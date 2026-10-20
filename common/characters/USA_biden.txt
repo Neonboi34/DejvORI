@@ -1,0 +1,19 @@
+# wygenerowane przez gen_world.py (generatory), nie edytuj ręcznie
+characters = {
+	USA_joe_biden = {
+		name = USA_joe_biden
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/USA/Portrait_USA_Generic_1.dds"
+			}
+		}
+		country_leader = {
+			desc = USA_joe_biden_desc
+			ideology = liberalism
+			traits = {
+				USA_ai_or_not
+			}
+			expire = "2150.1.1"
+		}
+	}
+}

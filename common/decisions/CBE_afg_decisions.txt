@@ -18,6 +18,8 @@ CBE_AFG_CATEGORY = {
 				limit = { country_exists = AFG AFG = { has_idea = AFG_soviet_advisors } }
 				AFG = { remove_ideas = AFG_soviet_advisors }
 			}
+			hidden_effect = { CBE_afg_split_chw = yes }
+			custom_effect_tooltip = CBE_afg_split_tt
 			custom_effect_tooltip = CBE_afg_withdraw_tt
 		}
 		ai_will_do = {

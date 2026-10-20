@@ -406,5 +406,15 @@ ideas = {
 				production_factory_efficiency_gain_factor = 0.03
 			}
 		}
+
+		ORI_kul_swoi_offensive = {
+			picture = generic_morale_bonus
+			allowed_civil_war = { always = yes }
+			targeted_modifier = {
+				tag = BLR
+				attack_bonus_against = 0.30
+				defense_bonus_against = 0.15
+			}
+		}
 	}
 }

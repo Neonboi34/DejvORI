@@ -32,6 +32,15 @@ ORI_kul_take_power = {
 	# neutralność w polskiej wojnie domowej (POL_civil_war_effects.txt)
 	ORI_pol_cw_realign = yes
 	ORI_apply_gov_identity = yes
+	# Kulkien nie broni Suwałk ani Rypina (autor 2026-10-20)
+	if = {
+		limit = { country_exists = SUW has_guaranteed = SUW }
+		diplomatic_relation = { country = SUW relation = guarantee active = no }
+	}
+	if = {
+		limit = { country_exists = RYP has_guaranteed = RYP }
+		diplomatic_relation = { country = RYP relation = guarantee active = no }
+	}
 	every_country = { news_event = { id = ORI_kul.4 hours = 12 } }
 	country_event = { id = ORI_kul.5 days = 3 }
 	country_event = { id = ORI_kul.6 days = 20 }

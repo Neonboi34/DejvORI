@@ -768,7 +768,7 @@ country_event = {
 
 	immediate = {
 		set_global_flag  = usa_civil_war_MOD
-		add_named_threat = { threat = 25 name = USA_civil_war_threat } # napięcie światowe +25 (łącznie)
+		add_named_threat = { threat = 20 name = USA_civil_war_threat } # napięcie światowe +20 (autor 2026-10-20, było 25)
 		357 = {
 		add_core_of = NWE
 		}

@@ -253,7 +253,7 @@ country_event = {
     trigger_for = controller
 			}
 		}
-	add_threat = 0.025
+	#add_threat = 0.025 # zastąpione: named threat 5 w YUG_civil_war.3 (autor 2026-10-20)
 
 		ai_chance = { base = 100 }
 }
@@ -274,6 +274,7 @@ country_event = {
 		add_ideas = SER_war
 		}
 		set_global_flag  = yugo_breakup_WAR_MOD
+		add_named_threat = { threat = 5 name = DV_wt_yug } # napięcie światowe +5
 		ALB = {
 		declare_war_on = {
 		target = MAC
@@ -592,7 +593,13 @@ country_event = {
 		type = annex_everything
 		}
 	}
-	add_threat = 0.03
+	#add_threat = 0.03 # zastąpione: named threat 5 niżej (autor 2026-10-20)
+	add_named_threat = { threat = 5 name = DV_wt_rom } # napięcie światowe +5
+	# Mołdawia może dołączyć po ok. 60 dniach (DV_world.9)
+	if = {
+		limit = { country_exists = MOL }
+		MOL = { country_event = { id = DV_world.9 days = 60 random_days = 5 } }
+	}
 		ai_chance = { base = 100 }
 }
 	}

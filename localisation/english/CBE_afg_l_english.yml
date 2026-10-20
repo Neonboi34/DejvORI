@@ -1,6 +1,10 @@
 ﻿l_english:
  CBE_AFG_CATEGORY: "The Afghan Question"
  CBE_AFG_CATEGORY_desc: "CyberEntropia has advisors in Kabul, trucks on every highway and a very bad feeling about all of it. The Democratic Republic is losing the mountains to a group chat, and Moscow has to decide: pack the routers and go home, or stay and take the whole thing."
+ CBE_afg_split_tt: "The §YCyberian Highways§! are dissolved. §YAfghanistan§! and the §YMujahideen§! split the roads between them."
+ CBE_afg.20.t: "The Highways Change Hands"
+ CBE_afg.20.d: "CyberEntropia has packed its routers and left Afghanistan. The Cyberian Highway Administration, which had a toll booth on every road and a vignette for every goat, was dissolved by email this morning. The southern and western roads go to Kabul, the northern and eastern ones to the Mujahideen. The toll booths stay. Both sides already argue about who keeps the money in them."
+ CBE_afg.20.a: "free roads, finally"
  CBE_afg_withdraw_tt: "Our advisors leave Kabul. §RCyberEntropia will not be able to take control of Afghanistan.§!"
  CBE_afg_withdraw: "Pack the Routers"
  CBE_afg_withdraw_desc: "The advisors fly home, the highway tolls stay, and Kabul gets a very polite email about 'a change in strategic priorities'. The mountains can sort themselves out."

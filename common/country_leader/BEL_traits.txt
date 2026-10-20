@@ -1,0 +1,43 @@
+# wygenerowane przez gen_world.py (generatory), nie edytuj ręcznie
+leader_traits = {
+	BEL_luminary_of_the_stars = {
+		random = no
+		research_speed_factor = 0.03
+		army_morale_factor = 0.05
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	BEL_born_to_dig = {
+		random = no
+		local_resources_factor = 0.10
+		production_speed_bunker_factor = 0.10
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	BEL_riddle_speaker = {
+		random = no
+		political_power_factor = 0.05
+		improve_relations_maintain_cost_factor = 0.10
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	BEL_own_crew = {
+		random = no
+		stability_factor = 0.05
+		trade_opinion_factor = -0.10
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	BEL_not_that_serious = {
+		random = no
+		war_support_factor = -0.05
+		stability_factor = 0.03
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

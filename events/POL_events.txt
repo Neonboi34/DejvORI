@@ -77,6 +77,7 @@ country_event = {
 	option = {
 		name = POL_civil_war.1.a
 		set_global_flag  = poland_civil_war_MOD
+		news_event = { id = DV_world.7 hours = 6 } # news: upadek Polski (major = yes, raz)
 		add_named_threat = { threat = 6 name = POL_civil_war_threat } # napięcie światowe +6
 		10 = {
 		add_core_of = WSC

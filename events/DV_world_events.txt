@@ -1,0 +1,255 @@
+# wygenerowane przez gen_world.py (generatory), nie edytuj ręcznie
+add_namespace = DV_world
+
+country_event = {
+	id = DV_world.1
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { country_exists = DEJ }
+			news_event = { id = DV_world.2 hours = 6 }
+			DEJ = { country_event = { id = DV_world.3 days = 1 } }
+		}
+	}
+}
+
+news_event = {
+	id = DV_world.2
+	title = DV_world.2.t
+	desc = DV_world.2.d
+	picture = GFX_news_event_generic_read_write
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_world.2.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DV_world.3
+	title = DV_world.3.t
+	desc = DV_world.3.d
+	picture = GFX_report_event_generic_stock_traders
+	is_triggered_only = yes
+	option = {
+		name = DV_world.3.a
+		add_ideas = DEJ_us_tariffs
+		add_political_power = 25
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = DV_world.3.b
+		add_ideas = DEJ_us_tariffs
+		add_war_support = 0.03
+		add_stability = 0.02
+		add_political_power = -10
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+country_event = {
+	id = DV_world.4
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { country_exists = DEJ }
+			DEJ = { country_event = { id = DV_world.5 } }
+		}
+	}
+}
+
+country_event = {
+	id = DV_world.5
+	title = DV_world.5.t
+	desc = DV_world.5.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	option = {
+		name = DV_world.5.a
+		add_war_support = 0.05
+		add_political_power = 20
+		news_event = { id = DV_world.6 hours = 12 }
+		ai_chance = {
+			base = 70
+		}
+	}
+	option = {
+		name = DV_world.5.b
+		add_stability = 0.03
+		add_political_power = 40
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+news_event = {
+	id = DV_world.6
+	title = DV_world.6.t
+	desc = DV_world.6.d
+	picture = GFX_news_event_journalists_speech
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_world.6.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_world.7
+	title = DV_world.7.t
+	desc = DV_world.7.d
+	picture = GFX_news_event_battle_for_the_bosporus
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_world.7.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+news_event = {
+	id = DV_world.8
+	title = DV_world.8.t
+	desc = DV_world.8.d
+	picture = GFX_news_event_soldiers_marching
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_world.8.a
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_world.8.b
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DV_world.9
+	title = DV_world.9.t
+	desc = DV_world.9.d
+	picture = GFX_report_event_soldiers_marching
+	is_triggered_only = yes
+	trigger = {
+		country_exists = MOL
+		any_country = {
+			is_ROM_cw_faction = yes
+			NOT = { tag = MOL }
+			ROM_cw_at_war = yes
+		}
+	}
+	option = {
+		name = DV_world.9.a
+		every_country = {
+			limit = {
+				is_ROM_cw_faction = yes
+				NOT = { tag = ROOT }
+				ROM_cw_at_war = yes
+				NOT = { has_war_with = ROOT }
+			}
+			ROOT = { declare_war_on = { target = PREV type = annex_everything } }
+		}
+		add_war_support = 0.10
+		news_event = { id = DV_world.10 hours = 6 }
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = DV_world.9.b
+		add_stability = 0.05
+		add_political_power = 25
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+news_event = {
+	id = DV_world.10
+	title = DV_world.10.t
+	desc = DV_world.10.d
+	picture = GFX_news_event_soldiers_marching
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_world.10.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = DV_world.11
+	title = DV_world.11.t
+	desc = DV_world.11.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = DV_world.11.a
+		random_list = {
+			30 = {
+				if = {
+					limit = { NOT = { has_idea = BEL_purple_starlight } }
+					add_ideas = BEL_purple_starlight
+				}
+				add_political_power = 50
+			}
+			70 = {
+				add_political_power = 10
+				add_stability = -0.01
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = DV_world.11.b
+		add_political_power = 15
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+news_event = {
+	id = DV_world.12
+	title = DV_world.12.t
+	desc = DV_world.12.d
+	picture = GFX_news_event_journalists_speech
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_world.12.a
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_world.12.b
+		ai_chance = {
+			base = 10
+		}
+	}
+}

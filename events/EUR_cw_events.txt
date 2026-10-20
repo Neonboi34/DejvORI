@@ -41,6 +41,30 @@ country_event = {
 	}
 }
 
+country_event = {
+	id = EUR_cw.3
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		EUR_cw_declare = yes
+	}
+}
+
+country_event = {
+	id = EUR_cw.4
+	title = EUR_cw.4.t
+	desc = EUR_cw.4.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = EUR_cw.4.a
+		add_timed_idea = { idea = PLA_eur_collapse days = 365 }
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
 news_event = {
 	id = EUR_cw.10
 	title = EUR_cw.10.t

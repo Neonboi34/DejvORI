@@ -1,6 +1,20 @@
 # wygenerowane przez gen_cbe_afg.py (generatory), nie edytuj ręcznie
 add_namespace = CBE_afg
 
+news_event = {
+	id = CBE_afg.20
+	title = CBE_afg.20.t
+	desc = CBE_afg.20.d
+	picture = GFX_news_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = CBE_afg.20.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
 country_event = {
 	id = CBE_afg.2
 	hidden = yes

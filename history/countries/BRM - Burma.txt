@@ -44,3 +44,6 @@ recruit_character = BRM_min_aung_hlaing
 declare_war_on = { target = NUG type = annex_everything }
 declare_war_on = { target = ARK type = annex_everything }
 declare_war_on = { target = NAL type = annex_everything }
+
+# napięcie na start (autor 2026-10-20): wojna domowa w Birmie trwa od startu
+add_named_threat = { threat = 2.5 name = DV_wt_start_brm }

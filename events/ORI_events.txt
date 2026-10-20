@@ -212,6 +212,7 @@ country_event = {
 			}
 		}
 		set_country_flag = skirmish_dejvonia
+		news_event = { id = DV_world.8 hours = 6 } # news: potyczka o Olecko (major = yes, raz)
 		ai_chance = { base = 100 }
 	}
 }
