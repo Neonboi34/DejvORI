@@ -18126,27 +18126,28 @@ SOV_panslavic_nationalism = {
 	}
 }
 
-SOV_rebel = {
-	SOV_rebel_1 = {
-		icon = generic_form_nation
-
-		available = {
-		date > 2028.03.21
-		}
-
-		fire_only_once = yes
-		ai_will_do = {
-			base = 50
-		}
-
-		complete_effect = {
-				country_event = {
-					id = soviet.DEJ.1
-					random_hours = 4
-			}
-		}
-	}
-}
+# usunięte na prośbę autora (2026-10-20): prototyp SOV_rebel
+#SOV_rebel = {
+#	SOV_rebel_1 = {
+#		icon = generic_form_nation
+#
+#		available = {
+#		date > 2028.03.21
+#		}
+#
+#		fire_only_once = yes
+#		ai_will_do = {
+#			base = 50
+#		}
+#
+#		complete_effect = {
+#				country_event = {
+#					id = soviet.DEJ.1
+#					random_hours = 4
+#			}
+#		}
+#	}
+#}
 
 
 

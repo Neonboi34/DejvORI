@@ -433,12 +433,13 @@ SOV_polish_territory = {
 	}
 }
 
-SOV_rebel = {
-	priority = 100
-
-	icon = generic_formable_nations
-
-	allowed = {
-		original_tag = SOV
-		}
-	}
+# usunięte na prośbę autora (2026-10-20): prototyp SOV_rebel
+#SOV_rebel = {
+#	priority = 100
+#
+#	icon = generic_formable_nations
+#
+#	allowed = {
+#		original_tag = SOV
+#		}
+#	}
