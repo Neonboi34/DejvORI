@@ -166,3 +166,25 @@ UKR_rebuild_category = {
 		ai_will_do = { base = 60 }
 	}
 }
+
+# Ukraina: stolica wraca do Kijowa, gdy UKR trzyma stan 202 (autor 2026-10-20)
+UKR_kyiv_category = {
+	UKR_move_capital_kyiv = {
+		icon = GFX_decision_generic_form_nation
+		allowed = { original_tag = UKR }
+		available = {
+			owns_state = 202
+			controls_state = 202
+			NOT = { capital_scope = { state = 202 } }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_capital = { state = 202 }
+			add_stability = 0.10
+			add_war_support = 0.10
+			set_country_flag = UKR_capital_in_kyiv
+		}
+		ai_will_do = { base = 100 }
+	}
+}

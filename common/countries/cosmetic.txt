@@ -143,3 +143,8 @@ GRE_UNION_EXIT = {
 }
 
 # UNION GEN END
+# Bialorusinka: Białoruś wyzwolona przez Ukrainę (UKR_liberate_belarus), kolor podobny do UKR
+BLS_UKR = {
+	color = rgb { 222 210 72 }
+	color_ui = rgb { 235 225 95 }
+}

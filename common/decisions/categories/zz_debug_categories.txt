@@ -20,6 +20,27 @@ BALKAN_debug_category = {
 	visible = { is_ai = no }
 }
 
+# wojna SOV z Białorusią i wyzwolenie przez UKR
+BLS_debug_category = {
+	icon = GFX_decision_category_military_operation
+	allowed = { tag = BHU }
+	visible = { is_ai = no }
+}
+
+# wojna domowa USA: start, Teksas, Nowa Anglia
+USA_debug_category = {
+	icon = GFX_decision_category_military_operation
+	allowed = { tag = BHU }
+	visible = { is_ai = no }
+}
+
+# reszta świata: Aurelistan, Bałkany, Bobsuki, newsy
+DV_debug_category = {
+	icon = GFX_decision_category_generic_political_actions
+	allowed = { tag = BHU }
+	visible = { is_ai = no }
+}
+
 # mechaniki ORI (przeniesione z ORI_decisions.txt); gracz ORI widzi je tylko z -debug
 ORI_debug_category = {
 	icon = GFX_decision_category_generic_political_actions

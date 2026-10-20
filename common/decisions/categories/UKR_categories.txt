@@ -10,6 +10,16 @@ UKR_liberation_category = {
 	}
 }
 
+# Ukraina: powrót stolicy do Kijowa (widoczne od startu)
+UKR_kyiv_category = {
+	icon = GFX_decision_category_generic_political_actions
+	priority = 110
+	allowed = { original_tag = UKR }
+	visible = {
+		NOT = { has_country_flag = UKR_capital_in_kyiv }
+	}
+}
+
 # Ukraina: odbudowa wschodu (z drzewka Rebuild the East)
 UKR_rebuild_category = {
 	icon = GFX_decision_category_generic_industry

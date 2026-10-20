@@ -1,0 +1,187 @@
+# debug (gracz BHU): mechaniki z 2026-10-20
+
+BLS_debug_category = {
+	# start inwazji jest w ORI_debug_bls_invasion
+	BLS_debug_sov_wins = {
+		icon = GFX_decision_generic_military
+		available = {
+			has_global_flag = BLS_inv_war
+			country_exists = SOV
+		}
+		complete_effect = {
+			SOV = { BLS_inv_sov_wins = yes }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	BLS_debug_bls_survives = {
+		icon = GFX_decision_generic_military
+		available = {
+			has_global_flag = BLS_inv_war
+			country_exists = SOV
+		}
+		complete_effect = {
+			SOV = {
+				BLS_inv_sov_fails = yes
+				white_peace = { tag = BLS }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	BLS_debug_smolensk = {
+		icon = GFX_decision_generic_military
+		available = {
+			has_global_flag = BLS_inv_war
+			country_exists = SOV
+			country_exists = BLS
+		}
+		complete_effect = {
+			SOV = { BLS_inv_bls_takes_smolensk = yes }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	BLS_debug_mid_war = {
+		icon = GFX_decision_generic_military
+		available = {
+			has_global_flag = BLS_inv_war
+			country_exists = SOV
+		}
+		complete_effect = {
+			SOV = { country_event = { id = BLS_inv.6 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	BLS_debug_ukr_liberates = {
+		icon = GFX_decision_border_war
+		available = {
+			country_exists = UKR
+			country_exists = SOV
+			any_state = {
+				is_core_of = BLS
+				OWNER = {
+					OR = {
+						tag = SOV
+						is_subject_of = SOV
+					}
+				}
+			}
+		}
+		complete_effect = {
+			UKR = { UKR_liberate_belarus = yes }
+		}
+		ai_will_do = { base = 0 }
+	}
+}
+
+USA_debug_category = {
+	USA_debug_civil_war = {
+		icon = GFX_decision_generic_prepare_civil_war
+		available = {
+			country_exists = USA
+			NOT = { has_global_flag = usa_civil_war_MOD }
+		}
+		fire_only_once = yes
+		complete_effect = {
+			USA = { country_event = { id = USA_civil_war.1 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	USA_debug_texas_to_TEX = {
+		icon = GFX_decision_generic_form_nation
+		available = { country_exists = TEX }
+		complete_effect = {
+			every_state = {
+				limit = { is_USW_texas_state = yes }
+				TEX = { transfer_state = PREV }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	USA_debug_texas_to_KET = {
+		icon = GFX_decision_generic_form_nation
+		available = { country_exists = KET }
+		complete_effect = {
+			every_state = {
+				limit = { is_USW_texas_state = yes }
+				KET = { transfer_state = PREV }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	USA_debug_ne_to_irf = {
+		icon = GFX_decision_generic_form_nation
+		available = { country_exists = IRF }
+		complete_effect = {
+			every_state = {
+				limit = {
+					is_NE_state = yes
+					NOT = { is_owned_by = FED }
+				}
+				IRF = { transfer_state = PREV }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+}
+
+DV_debug_category = {
+	DV_debug_eur_cw = {
+		icon = GFX_decision_generic_prepare_civil_war
+		available = {
+			country_exists = EUR
+			NOT = { has_global_flag = EUR_civil_war }
+			NOT = { has_global_flag = EUR_cw_over }
+		}
+		fire_only_once = yes
+		complete_effect = {
+			EUR = { EUR_cw_start = yes }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	DV_debug_balkan_late = {
+		icon = GFX_decision_generic_military
+		available = {
+			any_country = { has_idea = BALKAN_war }
+		}
+		complete_effect = {
+			every_country = {
+				limit = { has_idea = BALKAN_war }
+				swap_ideas = {
+					remove_idea = BALKAN_war
+					add_idea = BALKAN_war_late
+				}
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	DV_debug_ony_beat_tar = {
+		icon = GFX_decision_generic_military
+		available = {
+			country_exists = BOR
+			NOT = { has_global_flag = ONY_beat_TAR }
+		}
+		fire_only_once = yes
+		complete_effect = {
+			BOR_ony_unlock = yes
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	DV_debug_news_now = {
+		icon = GFX_decision_generic_political_discourse
+		complete_effect = {
+			clr_global_flag = DV_news_lock
+			set_global_flag = { flag = DV_news_lock value = 1 days = 26 }
+			DV_news_tick = yes
+		}
+		ai_will_do = { base = 0 }
+	}
+}

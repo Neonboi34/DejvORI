@@ -62,13 +62,27 @@ BLS_inv_bls_takes_smolensk = {
 	add_stability = -0.15
 	add_war_support = -0.15
 	white_peace = { tag = BLS }
-	# Smoleńsk zostaje przy Białorusi
-	if = {
-		limit = { 242 = { is_owned_by = SOV } }
-		BLS = { transfer_state = 242 }
+	# Smoleńsk (242) z Homlem (241) i Rosławiem (243) zostaje przy Białorusi (autor 2026-10-20)
+	every_state = {
+		limit = {
+			OR = {
+				state = 241
+				state = 242
+				state = 243
+			}
+			OWNER = {
+				OR = {
+					tag = SOV
+					is_subject_of = SOV
+				}
+			}
+		}
+		BLS = { transfer_state = PREV }
 	}
 	BLS = {
+		add_state_claim = 241
 		add_state_claim = 242
+		add_state_claim = 243
 		add_stability = 0.15
 		add_war_support = 0.1
 		add_political_power = 150

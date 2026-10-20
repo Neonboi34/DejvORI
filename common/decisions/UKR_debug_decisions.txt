@@ -38,4 +38,17 @@ UKR_debug_category = {
 		}
 		ai_will_do = { base = 0 }
 	}
+
+	# Kijów (202) dla UKR, żeby sprawdzić decyzję UKR_move_capital_kyiv
+	UKR_debug_give_kyiv = {
+		icon = GFX_decision_generic_form_nation
+		available = {
+			country_exists = UKR
+			NOT = { 202 = { is_owned_by = UKR } }
+		}
+		complete_effect = {
+			UKR = { transfer_state = 202 }
+		}
+		ai_will_do = { base = 0 }
+	}
 }

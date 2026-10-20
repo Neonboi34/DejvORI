@@ -99,6 +99,8 @@ UKR_liberate_belarus = {
 		white_peace = { tag = BLS }
 	}
 	UKR = { puppet = BLS }
+	# nazwa i kolor jak pod Ukrainą (autor 2026-10-20)
+	BLS = { set_cosmetic_tag = BLS_UKR }
 	set_global_flag = UKR_liberated_belarus
 	news_event = { id = UKR_sov.14 hours = 12 }
 }
