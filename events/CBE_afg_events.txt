@@ -39,14 +39,16 @@ news_event = {
 	is_triggered_only = yes
 	option = {
 		name = CBE_afg.3.a
+		trigger = { NOT = { tag = SOV } }
 		ai_chance = {
-			NOT = { tag = SOV }
+			base = 10
 		}
 	}
 	option = {
 		name = CBE_afg.3.b
+		trigger = { tag = SOV }
 		ai_chance = {
-			tag = SOV
+			base = 10
 		}
 	}
 }

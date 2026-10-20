@@ -116,7 +116,7 @@ ORI_server_room = {
 	}
 	priority = 80
 	visible = {
-		always = yes
+		ORI_ori_in_charge = yes # nastrój Ori tylko, gdy Ori rządzi
 	}
 }
 

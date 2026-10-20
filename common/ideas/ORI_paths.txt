@@ -1,6 +1,67 @@
 # wygenerowane przez gen_ori.py (generatory), nie edytuj ręcznie
 ideas = {
 	country = {
+		ORI_komi_pkp_advisors = {
+			picture = MAN_south_manchuria_railway_company
+			allowed_civil_war = { always = yes }
+			modifier = {
+				supply_consumption_factor = -0.15
+				army_speed_factor = 0.10
+				land_reinforce_rate = 0.03
+				army_org_regain = 0.10
+			}
+		}
+
+		ORI_komi_iron_brotherhood = {
+			picture = ARG_invest_in_railways
+			allowed_civil_war = { always = yes }
+			modifier = {
+				production_speed_infrastructure_factor = 0.25
+				production_speed_rail_way_factor = 0.50
+				stability_factor = 0.05
+			}
+		}
+
+		ORI_komi_mega_mandate = {
+			picture = generic_train_tracks
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = ORI
+			}
+			modifier = {
+				stability_factor = 0.15
+				political_power_gain = 0.75
+				industrial_capacity_factory = 0.15
+				industrial_capacity_dockyard = 0.10
+				production_speed_buildings_factor = 0.20
+				research_speed_factor = 0.10
+				army_speed_factor = 0.10
+				supply_consumption_factor = -0.15
+				conscription_factor = 0.10
+				army_org_factor = 0.10
+			}
+		}
+
+		ORI_kul_mega_will = {
+			picture = generic_fascism_drift_2
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = ORI
+			}
+			modifier = {
+				stability_factor = 0.10
+				war_support_factor = 0.20
+				political_power_gain = 0.50
+				army_defence_factor = 0.20
+				army_core_defence_factor = 0.25
+				army_attack_factor = 0.10
+				conscription_factor = 0.25
+				max_dig_in_factor = 0.30
+				industrial_capacity_factory = 0.10
+				production_speed_bunker_factor = 0.30
+			}
+		}
+
 		ORI_red_tram_promise_idea = {
 			picture = generic_train_tracks
 			allowed_civil_war = { always = yes }

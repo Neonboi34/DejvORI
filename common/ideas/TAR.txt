@@ -35,7 +35,7 @@ ideas = {
 				original_tag = TAR
 			}
 			modifier = {
-				political_power_factor = 0.15
+				political_power_factor = 0.25 # było 0.15 (buff TAR 2026-10-20)
 				stability_factor = 0.05
 				war_support_factor = 0.10
 			}
@@ -47,7 +47,7 @@ ideas = {
 				original_tag = TAR
 			}
 			modifier = {
-				research_speed_factor = 0.07
+				research_speed_factor = 0.10 # było 0.07 (buff TAR 2026-10-20)
 			}
 		}
 
@@ -58,7 +58,7 @@ ideas = {
 				original_tag = TAR
 			}
 			modifier = {
-				research_speed_factor = 0.10
+				research_speed_factor = 0.15 # było 0.10 (buff TAR 2026-10-20)
 			}
 		}
 
@@ -69,7 +69,7 @@ ideas = {
 			}
 			modifier = {
 				consumer_goods_factor = -0.05
-				production_speed_buildings_factor = 0.10
+				production_speed_buildings_factor = 0.20 # było 0.10 (buff TAR 2026-10-20)
 			}
 		}
 
@@ -91,9 +91,9 @@ ideas = {
 				original_tag = TAR
 			}
 			modifier = {
-				army_org_factor = 0.10
-				army_defence_factor = 0.10
-				conscription = 0.015
+				army_org_factor = 0.15 # było 0.10 (buff TAR 2026-10-20)
+				army_defence_factor = 0.20 # było 0.10 (buff TAR 2026-10-20)
+				conscription = 0.025 # było 0.015 (buff TAR 2026-10-20)
 			}
 		}
 
@@ -104,7 +104,7 @@ ideas = {
 			}
 			modifier = {
 				war_support_factor = 0.10
-				army_defence_factor = 0.05
+				army_defence_factor = 0.15 # było 0.05 (buff TAR 2026-10-20)
 				production_speed_bunker_factor = 0.25
 			}
 		}
@@ -116,7 +116,7 @@ ideas = {
 				original_tag = TAR
 			}
 			modifier = {
-				army_defence_factor = 0.05
+				army_defence_factor = 0.10 # było 0.05 (buff TAR 2026-10-20)
 				max_dig_in = 2
 			}
 		}
@@ -127,7 +127,7 @@ ideas = {
 				original_tag = TAR
 			}
 			modifier = {
-				army_defence_factor = 0.10
+				army_defence_factor = 0.20 # było 0.10 (buff TAR 2026-10-20)
 				max_dig_in = 4
 				production_speed_bunker_factor = 0.15
 			}
@@ -140,8 +140,8 @@ ideas = {
 				original_tag = TAR
 			}
 			modifier = {
-				army_attack_factor = 0.10
-				army_morale_factor = 0.10
+				army_attack_factor = 0.20 # było 0.10 (buff TAR 2026-10-20)
+				army_morale_factor = 0.15 # było 0.10 (buff TAR 2026-10-20)
 			}
 		}
 
@@ -151,8 +151,8 @@ ideas = {
 				original_tag = TAR
 			}
 			modifier = {
-				army_attack_factor = 0.15
-				breakthrough_factor = 0.10
+				army_attack_factor = 0.25 # było 0.15 (buff TAR 2026-10-20)
+				breakthrough_factor = 0.20 # było 0.10 (buff TAR 2026-10-20)
 			}
 		}
 

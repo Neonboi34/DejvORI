@@ -3513,7 +3513,10 @@ focus_tree = {
 					add_opinion_modifier = { target = ORI modifier = medium_increase }
 				}
 			}
-			country_event = { id = ORI_lore.1 days = 3 }
+			if = {
+				limit = { ORI_ori_in_charge = yes } # rozmowa Ori z Baku: tylko za Ori
+				country_event = { id = ORI_lore.1 days = 3 }
+			}
 		}
 		ai_will_do = {
 			base = 30
@@ -4193,6 +4196,149 @@ focus_tree = {
 		}
 		ai_will_do = {
 			base = 300
+		}
+	}
+
+	focus = {
+		id = ORI_komi_pkp_brothers
+		icon = GFX_focus_CHL_connect_the_northern_railways
+		x = 56
+		y = 2
+		cost = 3
+		prerequisite = { focus = ORI_komi_cabinet }
+		available = {
+			country_exists = PKP
+			PKP = { POL_cw_fighting = yes }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 25
+			PKP = { add_opinion_modifier = { target = ORI modifier = large_increase } add_political_power = 50 }
+			if = {
+				limit = { NOT = { has_idea = POL_cw_volunteers } }
+				add_ideas = POL_cw_volunteers
+			}
+		}
+		ai_will_do = {
+			base = 80
+		}
+	}
+
+	focus = {
+		id = ORI_komi_pkp_rolling_stock
+		icon = GFX_focus_generic_railroad
+		x = 55
+		y = 3
+		cost = 5
+		prerequisite = { focus = ORI_komi_pkp_brothers }
+		available = {
+			country_exists = PKP
+			PKP = { POL_cw_fighting = yes }
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			PKP = {
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = ORI }
+				add_equipment_to_stockpile = { type = support_equipment amount = 300 producer = ORI }
+				add_equipment_to_stockpile = { type = train_equipment amount = 10 producer = ORI }
+			}
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = ORI_komi_pkp_conductors
+		icon = GFX_focus_generic_truck
+		x = 57
+		y = 3
+		cost = 5
+		prerequisite = { focus = ORI_komi_pkp_brothers }
+		available = {
+			country_exists = PKP
+			PKP = { POL_cw_fighting = yes }
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			PKP = {
+				add_manpower = 25000
+				army_experience = 25
+			}
+			add_war_support = 0.03
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = ORI_komi_pkp_timetable_war
+		icon = GFX_focus_SOV_south_manchuria_railway
+		x = 55
+		y = 4
+		cost = 5
+		prerequisite = { focus = ORI_komi_pkp_rolling_stock }
+		available = {
+			country_exists = PKP
+			PKP = { POL_cw_fighting = yes }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			PKP = { add_ideas = ORI_komi_pkp_advisors }
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = ORI_komi_pkp_armoured_trains
+		icon = GFX_focus_generic_railway_gun
+		x = 57
+		y = 4
+		cost = 7
+		prerequisite = { focus = ORI_komi_pkp_conductors }
+		available = {
+			country_exists = PKP
+			PKP = { POL_cw_fighting = yes }
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			PKP = {
+				set_technology = { railway_gun = 1 }
+				add_equipment_to_stockpile = { type = railway_gun_equipment amount = 2 producer = ORI }
+				add_equipment_to_stockpile = { type = artillery_equipment amount = 150 producer = ORI }
+			}
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = ORI_komi_pkp_iron_brotherhood
+		icon = GFX_goal_generic_major_alliance
+		x = 56
+		y = 5
+		cost = 7
+		prerequisite = { focus = ORI_komi_pkp_timetable_war }
+		prerequisite = { focus = ORI_komi_pkp_armoured_trains }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ORI_komi_iron_brotherhood
+			if = {
+				limit = { country_exists = PKP }
+				PKP = {
+					add_stability = 0.10
+					add_war_support = 0.10
+					add_opinion_modifier = { target = ORI modifier = large_increase }
+				}
+			}
+			custom_effect_tooltip = ORI_komi_pkp_final_tt
+		}
+		ai_will_do = {
+			base = 60
 		}
 	}
 

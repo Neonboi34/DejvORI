@@ -736,7 +736,7 @@ ORI_front = {
 		ai_will_do = { base = 60 }
 	}
 
-	# za rządów Komi zamiast WarSlopCity (wojna domowa nie przeszkadza)
+	# za rządów Komi zamiast WarSlopCity (tylko po wygranej PKP i w pokoju)
 	ORI_front_invite_pkp = {
 		icon = generic_political_discourse
 		allowed = { original_tag = ORI }
@@ -747,6 +747,11 @@ ORI_front = {
 		available = {
 			PKP = { is_in_faction = no }
 			NOT = { has_war_with = PKP }
+			# tylko gdy PKP wygrało polską wojnę domową i jest w pokoju
+			PKP = {
+				has_country_flag = POL_cw_winner
+				has_war = no
+			}
 		}
 		cost = 40
 		days_re_enable = 90

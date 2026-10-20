@@ -1,7 +1,7 @@
 ﻿l_english:
  # tymczasowa lokalizacja decyzji ORI (common/decisions/ORI_decisions.txt)
 
- ORI_war: "Oritopian War Effort"
+ ORI_war: "[ORI_gov_adj] War Effort"
  ORI_war_desc: "The war ministry of Bialystok is open for business. Mostly.\n\nCities defended: [ORI_cities_defended_count]\n\nSuwalki - [ORI_city_status_suwalki]\nRypin - [ORI_city_status_rypin]\nAugustow - [ORI_city_status_augustow]\nBialystok - [ORI_city_status_bialystok]\nLomza - [ORI_city_status_lomza]\nChoroszcz - [ORI_city_status_choroszcz]\nMinsk - [ORI_city_status_minsk]"
  ORI_city_defended: "§GDefended§!"
  ORI_city_lost: "§RLost§!"
@@ -16,8 +16,8 @@
  ORI_war_decision_1: "War Decision (WIP)"
  ORI_war_decision_1_desc: "Placeholder. Somebody in the ministry will figure out what this does."
 
- ORI_soj: "Alliance of Oritopia"
- ORI_soj_desc: "Oritopia gathers the free nations of the region before Dejvonia or CyberEntropia gathers them first."
+ ORI_soj: "Alliance of [ORI_gov_land]"
+ ORI_soj_desc: "[ORI_gov_land] gathers the free nations of the region before Dejvonia or CyberEntropia gathers them first."
  ORI_invoke_the_alliance_of_oritopia: "Invoke the Alliance of Oritopia"
  ORI_invoke_the_alliance_of_oritopia_desc: "Invite Suwalki and Rypin to our faction. Democracy is better in a group."
  ORI_annex_BLS: "Bring Belarus Home"
@@ -34,8 +34,8 @@
  ORI_support_left_side_unlock1: "Mobilise Ori's Base"
  ORI_support_left_side_unlock1_desc: "Ori's supporters are ready to hit the streets. Moves the balance towards Ori."
 
- ORI_shop: "Oritopian Industry"
- ORI_shop_desc: "Orizianka opened the shop. Now we just need something to sell."
+ ORI_shop: "[ORI_gov_adj] Industry"
+ ORI_shop_desc: "[ORI_shop_text]"
  ORI_shop_build: "Build an Arms Factory"
  ORI_shop_build_desc: "Build one military factory in one of our core states."
  ORI_shop_build1: "Expand Industrial Zones"
@@ -44,3 +44,12 @@
  ORI_shop_build2_desc: "Everyone in Bialystok is suddenly a construction worker. Faster building for 90 days."
  ORI_shop_build3: "Industrial Push"
  ORI_shop_build3_desc: "Fewer consumer goods, more factory output. Lasts 60 days."
+ ORI_gov_adj_ori: "Oritopian"
+ ORI_gov_adj_komi: "Komigrad"
+ ORI_gov_adj_kul: "Podlasian"
+ ORI_gov_land_ori: "Oritopia"
+ ORI_gov_land_komi: "Komigrad"
+ ORI_gov_land_kul: "Podlasie"
+ ORI_shop_text_ori: "Orizianka opened the shop. Now we just need something to sell."
+ ORI_shop_text_komi: "Komi took over the shop and turned it into a ticket office. Every product now comes with a timetable, and the timetable is always late."
+ ORI_shop_text_kul: "Kulkien kept the shop open. He does not trust the customers, the suppliers or the cash register, but the shelves are full of Podlasian cheese."

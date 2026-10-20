@@ -602,6 +602,31 @@ news_event = {
 	}
 }
 
+news_event = {
+	id = DV_news.28
+	title = DV_news.28.t
+	desc = DV_news.28.d
+	picture = GFX_news_event_generic_rally_3
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = DV_news.28.a
+		trigger = { NOT = { tag = ORI } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = DV_news.28.b
+		trigger = { tag = ORI }
+		add_political_power = 15
+		add_stability = 0.02
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
 country_event = {
 	id = BRA_jr.1
 	title = BRA_jr.1.t

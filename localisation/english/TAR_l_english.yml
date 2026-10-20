@@ -155,3 +155,6 @@
  TAR_tunnel_network_desc: "Cellars, tunnels and the badger. Everything connected, everything camouflaged."
  TAR_tunnel_network_2: "The Dunajec Line"
  TAR_tunnel_network_2_desc: "Tunnels, rivers and trenches. The Legion will need a very good map, and Tarnow has the only good one."
+ TAR_badger_guard: "The Badger Guard"
+ TAR_badger_guard_desc: "The best painters of Tarnow are also, it turns out, the best shots. Two divisions of hand-picked veterans, each with its own artillery and a mascot badger. They paint their helmets themselves. Nobody laughs at the helmets twice."
+ TAR_badger_guard_tt: "Two veteran §YBadger Guard§! divisions (6 infantry, 2 artillery, engineers, recon and support artillery) appear in the capital."

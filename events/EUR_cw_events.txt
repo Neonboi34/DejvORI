@@ -9,14 +9,16 @@ news_event = {
 	is_triggered_only = yes
 	option = {
 		name = EUR_cw.1.a
+		trigger = { NOT = { has_country_flag = EUR_cw_fighter } }
 		ai_chance = {
-			NOT = { has_country_flag = EUR_cw_fighter }
+			base = 10
 		}
 	}
 	option = {
 		name = EUR_cw.1.b
+		trigger = { has_country_flag = EUR_cw_fighter }
 		ai_chance = {
-			has_country_flag = EUR_cw_fighter
+			base = 10
 		}
 	}
 }
@@ -47,14 +49,16 @@ news_event = {
 	is_triggered_only = yes
 	option = {
 		name = EUR_cw.10.a
+		trigger = { NOT = { tag = KRS } }
 		ai_chance = {
-			NOT = { tag = KRS }
+			base = 10
 		}
 	}
 	option = {
 		name = EUR_cw.10.b
+		trigger = { tag = KRS }
 		ai_chance = {
-			tag = KRS
+			base = 10
 		}
 	}
 }
@@ -67,14 +71,16 @@ news_event = {
 	is_triggered_only = yes
 	option = {
 		name = EUR_cw.11.a
+		trigger = { NOT = { tag = EUR } }
 		ai_chance = {
-			NOT = { tag = EUR }
+			base = 10
 		}
 	}
 	option = {
 		name = EUR_cw.11.b
+		trigger = { tag = EUR }
 		ai_chance = {
-			tag = EUR
+			base = 10
 		}
 	}
 }
@@ -87,14 +93,16 @@ news_event = {
 	is_triggered_only = yes
 	option = {
 		name = EUR_cw.12.a
+		trigger = { NOT = { tag = SIL } }
 		ai_chance = {
-			NOT = { tag = SIL }
+			base = 10
 		}
 	}
 	option = {
 		name = EUR_cw.12.b
+		trigger = { tag = SIL }
 		ai_chance = {
-			tag = SIL
+			base = 10
 		}
 	}
 }
@@ -107,14 +115,16 @@ news_event = {
 	is_triggered_only = yes
 	option = {
 		name = EUR_cw.13.a
+		trigger = { NOT = { tag = DNZ } }
 		ai_chance = {
-			NOT = { tag = DNZ }
+			base = 10
 		}
 	}
 	option = {
 		name = EUR_cw.13.b
+		trigger = { tag = DNZ }
 		ai_chance = {
-			tag = DNZ
+			base = 10
 		}
 	}
 }
@@ -127,14 +137,16 @@ news_event = {
 	is_triggered_only = yes
 	option = {
 		name = EUR_cw.14.a
+		trigger = { NOT = { tag = PND } }
 		ai_chance = {
-			NOT = { tag = PND }
+			base = 10
 		}
 	}
 	option = {
 		name = EUR_cw.14.b
+		trigger = { tag = PND }
 		ai_chance = {
-			tag = PND
+			base = 10
 		}
 	}
 }
@@ -147,14 +159,16 @@ news_event = {
 	is_triggered_only = yes
 	option = {
 		name = EUR_cw.15.a
+		trigger = { NOT = { tag = NSM } }
 		ai_chance = {
-			NOT = { tag = NSM }
+			base = 10
 		}
 	}
 	option = {
 		name = EUR_cw.15.b
+		trigger = { tag = NSM }
 		ai_chance = {
-			tag = NSM
+			base = 10
 		}
 	}
 }
@@ -167,14 +181,16 @@ news_event = {
 	is_triggered_only = yes
 	option = {
 		name = EUR_cw.16.a
+		trigger = { NOT = { tag = DYN } }
 		ai_chance = {
-			NOT = { tag = DYN }
+			base = 10
 		}
 	}
 	option = {
 		name = EUR_cw.16.b
+		trigger = { tag = DYN }
 		ai_chance = {
-			tag = DYN
+			base = 10
 		}
 	}
 }

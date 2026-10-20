@@ -1,0 +1,42 @@
+# wygenerowane przez gen_ser.py (generatory), nie edytuj ręcznie
+ideas = {
+	country = {
+		SER_at_everyone = {
+			picture = generic_manpower_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				conscription_factor = 0.15
+				weekly_manpower = 400
+			}
+		}
+
+		SER_pinned_border = {
+			picture = generic_fortify_the_borders
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_core_defence_factor = 0.15
+				max_dig_in_factor = 0.20
+			}
+		}
+
+		SER_thumbs_up = {
+			picture = generic_morale_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_attack_factor = 0.15
+				breakthrough_factor = 0.15
+				army_speed_factor = 0.10
+			}
+		}
+
+		SER_voice_channel = {
+			picture = generic_intel_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_org_factor = 0.10
+				land_reinforce_rate = 0.03
+				planning_speed = 0.25
+			}
+		}
+	}
+}

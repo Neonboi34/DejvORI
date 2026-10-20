@@ -254,7 +254,13 @@ ORI_apply_election_result = {
 # ===== nastrój Ori (-100 zbyt poważna, +100 palma) =====
 ORI_update_mood = {
 	clamp_variable = { var = ORI_mood min = -100 max = 100 }
+	# nastrój to cecha Ori: bez niej u władzy żadnych idei nastroju
 	if = {
+		limit = { NOT = { ORI_ori_in_charge = yes } }
+		if = { limit = { has_idea = ORI_mood_serious } remove_ideas = ORI_mood_serious }
+		if = { limit = { has_idea = ORI_mood_palm } remove_ideas = ORI_mood_palm }
+	}
+	else_if = {
 		limit = { check_variable = { ORI_mood < -40 } }
 		if = {
 			limit = { NOT = { has_idea = ORI_mood_serious } }
@@ -266,7 +272,7 @@ ORI_update_mood = {
 		remove_ideas = ORI_mood_serious
 	}
 	if = {
-		limit = { check_variable = { ORI_mood > 40 } }
+		limit = { ORI_ori_in_charge = yes check_variable = { ORI_mood > 40 } }
 		if = {
 			limit = { NOT = { has_idea = ORI_mood_palm } }
 			add_ideas = ORI_mood_palm
@@ -453,7 +459,9 @@ ORI_monthly_random_events = {
 			65 = { }
 		}
 	}
-	# nastrój Ori: ok. 1 event na 8 miesięcy
+	# nastrój Ori: ok. 1 event na 8 miesięcy (tylko, gdy Ori rządzi)
+	if = {
+	limit = { ORI_ori_in_charge = yes }
 	random_list = {
 		12 = {
 			random_list = {
@@ -468,6 +476,7 @@ ORI_monthly_random_events = {
 			}
 		}
 		88 = { }
+	}
 	}
 	# Białoruś: zdarzenia po stronie Oritopii (odpowiednik CBE_bel po stronie SOV)
 	if = {

@@ -40,7 +40,7 @@ DV_news_tick = {
 				factor = 0
 				OR = {
 					has_global_flag = DV_news_4_done
-					NOT = { AND = { country_exists = ORI date > 2026.3.1 } } # NOT z kilkoma warunkami = zaden z nich
+					NOT = { AND = { country_exists = ORI date > 2026.3.1 ORI = { NOT = { has_country_flag = ORI_gov_haj } NOT = { has_country_flag = ORI_gov_kul } } } } # NOT z kilkoma warunkami = zaden z nich
 				}
 			}
 			set_global_flag = DV_news_4_done
@@ -261,7 +261,7 @@ DV_news_tick = {
 				factor = 0
 				OR = {
 					has_global_flag = DV_news_24_done
-					NOT = { AND = { country_exists = ORI date > 2026.5.1 } } # NOT z kilkoma warunkami = zaden z nich
+					NOT = { AND = { country_exists = ORI date > 2026.5.1 ORI = { NOT = { has_country_flag = ORI_gov_haj } NOT = { has_country_flag = ORI_gov_kul } } } } # NOT z kilkoma warunkami = zaden z nich
 				}
 			}
 			set_global_flag = DV_news_24_done
@@ -272,7 +272,7 @@ DV_news_tick = {
 				factor = 0
 				OR = {
 					has_global_flag = DV_news_25_done
-					NOT = { AND = { country_exists = ORI date > 2026.8.1 } } # NOT z kilkoma warunkami = zaden z nich
+					NOT = { AND = { country_exists = ORI date > 2026.8.1 NOT = { ORI = { has_country_flag = ORI_gov_haj } } } } # NOT z kilkoma warunkami = zaden z nich
 				}
 			}
 			set_global_flag = DV_news_25_done
@@ -299,6 +299,17 @@ DV_news_tick = {
 			}
 			set_global_flag = DV_news_27_done
 			news_event = { id = DV_news.27 }
+		}
+		7 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_global_flag = DV_news_28_done
+					NOT = { AND = { country_exists = ORI date > 2026.8.1 ORI = { has_country_flag = ORI_gov_haj } } } # NOT z kilkoma warunkami = zaden z nich
+				}
+			}
+			set_global_flag = DV_news_28_done
+			news_event = { id = DV_news.28 }
 		}
 	}
 }

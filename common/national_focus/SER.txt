@@ -1,0 +1,228 @@
+# wygenerowane przez gen_ser.py (generatory), nie edytuj ręcznie
+focus_tree = {
+	id = SER_focus_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 30
+			original_tag = SER
+		}
+	}
+	default = no
+	continuous_focus_position = { x = 50 y = 800 }
+
+	focus = {
+		id = SER_logged_in
+		icon = GFX_goal_generic_national_unity
+		x = 5
+		y = 0
+		cost = 3
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+			add_war_support = 0.10
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	focus = {
+		id = SER_ping_everyone
+		icon = GFX_focus_generic_manpower
+		x = 3
+		y = 1
+		cost = 5
+		prerequisite = { focus = SER_logged_in }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_manpower = 40000
+			add_ideas = SER_at_everyone
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = SER_mod_the_generals
+		icon = GFX_goal_generic_army_doctrines
+		x = 7
+		y = 1
+		cost = 5
+		prerequisite = { focus = SER_logged_in }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 30
+			add_command_power = 30
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = SER_bot_battalions
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 1
+		y = 2
+		cost = 5
+		prerequisite = { focus = SER_ping_everyone }
+		available = {
+			country_exists = YUG
+			has_war_with = YUG
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = SER_bot_battalions_tt
+			hidden_effect = {
+				division_template = {
+					name = "Bot Battalion"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+					}
+					support = {
+						artillery = { x = 0 y = 0 }
+						engineer = { x = 0 y = 1 }
+					}
+				}
+				capital_scope = {
+					create_unit = {
+						division = "division_template = \"Bot Battalion\" start_experience_factor = 0.5"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "division_template = \"Bot Battalion\" start_experience_factor = 0.5"
+						owner = ROOT
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			base = 70
+		}
+	}
+
+	focus = {
+		id = SER_server_boost
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 3
+		y = 2
+		cost = 5
+		prerequisite = { focus = SER_ping_everyone }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = SER_rifles_from_the_attic
+		icon = GFX_goal_generic_small_arms
+		x = 6
+		y = 2
+		cost = 5
+		prerequisite = { focus = SER_mod_the_generals }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = SER }
+			add_equipment_to_stockpile = { type = support_equipment amount = 200 producer = SER }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 100 producer = SER }
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = SER_hold_the_border
+		icon = GFX_goal_fortify_the_westwall
+		x = 8
+		y = 2
+		cost = 5
+		prerequisite = { focus = SER_mod_the_generals }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = SER_pinned_border
+			every_owned_state = {
+				limit = { any_neighbor_state = { is_owned_by = YUG } }
+				add_building_construction = { type = bunker level = 2 province = { all_provinces = yes limit_to_border = yes } instant_build = yes }
+			}
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = SER_thumbs_up_offensive
+		icon = GFX_focus_generic_army_attack
+		x = 2
+		y = 3
+		cost = 7
+		prerequisite = { focus = SER_bot_battalions }
+		prerequisite = { focus = SER_server_boost }
+		available = {
+			country_exists = YUG
+			has_war_with = YUG
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_timed_idea = { idea = SER_thumbs_up days = 180 }
+		}
+		ai_will_do = {
+			base = 70
+		}
+	}
+
+	focus = {
+		id = SER_voice_channel_hq
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 7
+		y = 3
+		cost = 7
+		prerequisite = { focus = SER_rifles_from_the_attic }
+		prerequisite = { focus = SER_hold_the_border }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = SER_voice_channel
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = SER_road_to_belgrade
+		icon = GFX_goal_generic_demand_territory
+		x = 5
+		y = 4
+		cost = 10
+		prerequisite = { focus = SER_thumbs_up_offensive }
+		prerequisite = { focus = SER_voice_channel_hq }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			every_state = {
+				limit = { is_owned_by = YUG is_core_of = YUG }
+				add_claim_by = ROOT
+			}
+			army_experience = 25
+			add_war_support = 0.10
+			custom_effect_tooltip = SER_belgrade_tt
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+}

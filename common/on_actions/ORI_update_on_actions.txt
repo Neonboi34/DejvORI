@@ -33,11 +33,14 @@ on_actions = {
 
 	on_monthly_ORI = {
 		effect = {
-			# nastrój Ori dryfuje sam z siebie
-			random_list = {
-				25 = { add_to_variable = { ORI_mood = -10 } }
-				25 = { add_to_variable = { ORI_mood = 10 } }
-				50 = { }
+			# nastrój Ori dryfuje sam z siebie (tylko, gdy Ori rządzi)
+			if = {
+				limit = { ORI_ori_in_charge = yes }
+				random_list = {
+					25 = { add_to_variable = { ORI_mood = -10 } }
+					25 = { add_to_variable = { ORI_mood = 10 } }
+					50 = { }
+				}
 			}
 			ORI_update_mood = yes
 

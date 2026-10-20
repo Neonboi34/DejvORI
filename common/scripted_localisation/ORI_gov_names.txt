@@ -1,0 +1,45 @@
+# nazwy kategorii decyzji ORI zależnie od rządu (Ori / Komi / Kulkien)
+defined_text = {
+	name = ORI_gov_adj
+	text = {
+		trigger = { ORI = { has_country_flag = ORI_gov_haj } }
+		localization_key = ORI_gov_adj_komi
+	}
+	text = {
+		trigger = { ORI = { has_country_flag = ORI_gov_kul } }
+		localization_key = ORI_gov_adj_kul
+	}
+	text = {
+		localization_key = ORI_gov_adj_ori
+	}
+}
+
+defined_text = {
+	name = ORI_gov_land
+	text = {
+		trigger = { ORI = { has_country_flag = ORI_gov_haj } }
+		localization_key = ORI_gov_land_komi
+	}
+	text = {
+		trigger = { ORI = { has_country_flag = ORI_gov_kul } }
+		localization_key = ORI_gov_land_kul
+	}
+	text = {
+		localization_key = ORI_gov_land_ori
+	}
+}
+
+defined_text = {
+	name = ORI_shop_text
+	text = {
+		trigger = { ORI = { has_country_flag = ORI_gov_haj } }
+		localization_key = ORI_shop_text_komi
+	}
+	text = {
+		trigger = { ORI = { has_country_flag = ORI_gov_kul } }
+		localization_key = ORI_shop_text_kul
+	}
+	text = {
+		localization_key = ORI_shop_text_ori
+	}
+}

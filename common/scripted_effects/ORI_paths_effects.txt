@@ -64,6 +64,11 @@ ORI_kul_leave_power = {
 
 # nazwa, kolor i nazwa frakcji zależnie od rządu (wołane przy każdej zmianie rządu)
 ORI_apply_gov_identity = {
+	# MEGA BUFF: duch rządu Komi albo Kulkiena (zdejmowany przy zmianie władzy)
+	if = { limit = { has_idea = ORI_komi_mega_mandate NOT = { has_country_flag = ORI_gov_haj } } remove_ideas = ORI_komi_mega_mandate }
+	if = { limit = { has_idea = ORI_kul_mega_will NOT = { has_country_flag = ORI_gov_kul } } remove_ideas = ORI_kul_mega_will }
+	if = { limit = { has_country_flag = ORI_gov_haj NOT = { has_idea = ORI_komi_mega_mandate } } add_ideas = ORI_komi_mega_mandate }
+	if = { limit = { has_country_flag = ORI_gov_kul NOT = { has_idea = ORI_kul_mega_will } } add_ideas = ORI_kul_mega_will }
 	if = {
 		limit = { has_country_flag = ORI_gov_kul }
 		if = {

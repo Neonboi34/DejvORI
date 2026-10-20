@@ -1,0 +1,12 @@
+# UKS: AI ma budować armię (wcześniej stała na 3 dywizjach milicji)
+UKS_build_army = {
+	enable = {
+		original_tag = UKS
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_build_armies
+		value = 100
+	}
+}

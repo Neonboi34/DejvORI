@@ -48,6 +48,20 @@ add_ideas = {
 DEJ_neg3
 }
 
+# UKS nie budowało dywizji (autor 2026-10-20): pobór, linia produkcji karabinów i zapas sprzętu na start
+add_ideas = limited_conscription
+add_equipment_production = {
+	equipment = {
+		type = infantry_equipment_1
+		creator = "UKS"
+	}
+	requested_factories = 2
+	progress = 0.5
+	efficiency = 100
+}
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3000 producer = UKS }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 300 producer = UKS }
+
 give_military_access = SOV
 	SOV = {
 give_military_access = UKS

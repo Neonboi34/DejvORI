@@ -488,6 +488,56 @@ focus_tree = {
 		}
 	}
 
+	# buff TAR (2026-10-20, autor): dwie mocne dywizje Gwardii Borsuka
+	focus = {
+		id = TAR_badger_guard
+		icon = GFX_focus_generic_army_attack
+		x = 11
+		y = 3
+		cost = 7
+		prerequisite = { focus = TAR_badger_burrows }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			army_experience = 25
+			custom_effect_tooltip = TAR_badger_guard_tt
+			hidden_effect = {
+				division_template = {
+					name = "Badger Guard"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						artillery_brigade = { x = 2 y = 0 }
+						artillery_brigade = { x = 2 y = 1 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						recon = { x = 0 y = 1 }
+						artillery = { x = 0 y = 2 }
+					}
+				}
+				capital_scope = {
+					create_unit = {
+						division = "name = \"1st Badger Guard\" division_template = \"Badger Guard\" start_experience_factor = 0.8"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"2nd Badger Guard\" division_template = \"Badger Guard\" start_experience_factor = 0.8"
+						owner = ROOT
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 30
+		}
+	}
+
 	# ===== Przygotowanie do wojny z Onyxem =====
 	focus = {
 		id = TAR_watch_the_onyx
