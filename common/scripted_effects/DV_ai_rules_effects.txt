@@ -71,44 +71,170 @@ DV_ai_rules_roll = {
 }
 
 # wybory ORI (AI): wynik losowany przy wyborze kandydata (ORI_bop.1, ORI_campaign.1)
-# Default: 34% Ori, 33% Komi, 33% remis -> Kulkien (bez Kulkiena, gdy już rządził: pół na pół)
+# Default, pierwsze wybory: 34% Ori, 33% Komi, 33% remis -> Kulkien (po upadku Kulkiena pół na pół)
+# Default, kolejne: rząd zwykle zostaje (80%, przy stabilności > 60% 90%, przy kryzysie albo przegrywanej wojnie 65%)
 DV_ai_ori_roll_election = {
 	if = {
 		limit = { is_ai = yes }
-		clr_country_flag = DV_ori_elect_ORI
-		clr_country_flag = DV_ori_elect_KOMI
-		clr_country_flag = DV_ori_elect_TIE
 		if = {
 			limit = { DV_ai_ori_ori = yes }
+			clr_country_flag = DV_ori_elect_KOMI
+			clr_country_flag = DV_ori_elect_TIE
 			set_country_flag = DV_ori_elect_ORI
 		}
 		else_if = {
 			limit = { DV_ai_ori_komi = yes }
+			clr_country_flag = DV_ori_elect_ORI
+			clr_country_flag = DV_ori_elect_TIE
 			set_country_flag = DV_ori_elect_KOMI
 		}
 		else_if = {
-			limit = {
-				DV_ai_ori_kul = yes
-				NOT = { has_country_flag = ORI_kul_fallen }
-			}
-			set_country_flag = DV_ori_elect_TIE
-		}
-		else_if = {
 			limit = { DV_ai_ori_kul = yes }
-			set_country_flag = DV_ori_elect_ORI
-		}
-		else_if = {
-			limit = { has_country_flag = ORI_kul_fallen }
-			random_list = {
-				50 = { set_country_flag = DV_ori_elect_ORI }
-				50 = { set_country_flag = DV_ori_elect_KOMI }
+			clr_country_flag = DV_ori_elect_ORI
+			clr_country_flag = DV_ori_elect_KOMI
+			clr_country_flag = DV_ori_elect_TIE
+			if = {
+				limit = { has_country_flag = ORI_kul_fallen }
+				set_country_flag = DV_ori_elect_ORI
+			}
+			else = {
+				set_country_flag = DV_ori_elect_TIE
 			}
 		}
+		else_if = {
+			limit = { has_country_flag = DV_ori_elect_ORI }
+			if = {
+				limit = { has_stability > 0.6 }
+				random_list = {
+					90 = { }
+					10 = {
+						clr_country_flag = DV_ori_elect_ORI
+						if = {
+							limit = { has_country_flag = ORI_kul_fallen }
+							set_country_flag = DV_ori_elect_KOMI
+						}
+						else = {
+							random_list = {
+								50 = { set_country_flag = DV_ori_elect_KOMI }
+								50 = { set_country_flag = DV_ori_elect_TIE }
+							}
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { OR = { has_stability < 0.4 surrender_progress > 0.3 } }
+				random_list = {
+					65 = { }
+					35 = {
+						clr_country_flag = DV_ori_elect_ORI
+						if = {
+							limit = { has_country_flag = ORI_kul_fallen }
+							set_country_flag = DV_ori_elect_KOMI
+						}
+						else = {
+							random_list = {
+								50 = { set_country_flag = DV_ori_elect_KOMI }
+								50 = { set_country_flag = DV_ori_elect_TIE }
+							}
+						}
+					}
+				}
+			}
+			else = {
+				random_list = {
+					80 = { }
+					20 = {
+						clr_country_flag = DV_ori_elect_ORI
+						if = {
+							limit = { has_country_flag = ORI_kul_fallen }
+							set_country_flag = DV_ori_elect_KOMI
+						}
+						else = {
+							random_list = {
+								50 = { set_country_flag = DV_ori_elect_KOMI }
+								50 = { set_country_flag = DV_ori_elect_TIE }
+							}
+						}
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { has_country_flag = DV_ori_elect_KOMI }
+			if = {
+				limit = { has_stability > 0.6 }
+				random_list = {
+					90 = { }
+					10 = {
+						clr_country_flag = DV_ori_elect_KOMI
+						if = {
+							limit = { has_country_flag = ORI_kul_fallen }
+							set_country_flag = DV_ori_elect_ORI
+						}
+						else = {
+							random_list = {
+								50 = { set_country_flag = DV_ori_elect_ORI }
+								50 = { set_country_flag = DV_ori_elect_TIE }
+							}
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { OR = { has_stability < 0.4 surrender_progress > 0.3 } }
+				random_list = {
+					65 = { }
+					35 = {
+						clr_country_flag = DV_ori_elect_KOMI
+						if = {
+							limit = { has_country_flag = ORI_kul_fallen }
+							set_country_flag = DV_ori_elect_ORI
+						}
+						else = {
+							random_list = {
+								50 = { set_country_flag = DV_ori_elect_ORI }
+								50 = { set_country_flag = DV_ori_elect_TIE }
+							}
+						}
+					}
+				}
+			}
+			else = {
+				random_list = {
+					80 = { }
+					20 = {
+						clr_country_flag = DV_ori_elect_KOMI
+						if = {
+							limit = { has_country_flag = ORI_kul_fallen }
+							set_country_flag = DV_ori_elect_ORI
+						}
+						else = {
+							random_list = {
+								50 = { set_country_flag = DV_ori_elect_ORI }
+								50 = { set_country_flag = DV_ori_elect_TIE }
+							}
+						}
+					}
+				}
+			}
+		}
+		# pierwsze wybory albo po remisie/Kulkienie: losowanie od zera
 		else = {
-			random_list = {
-				34 = { set_country_flag = DV_ori_elect_ORI }
-				33 = { set_country_flag = DV_ori_elect_KOMI }
-				33 = { set_country_flag = DV_ori_elect_TIE }
+			clr_country_flag = DV_ori_elect_TIE
+			if = {
+				limit = { has_country_flag = ORI_kul_fallen }
+				random_list = {
+					50 = { set_country_flag = DV_ori_elect_ORI }
+					50 = { set_country_flag = DV_ori_elect_KOMI }
+				}
+			}
+			else = {
+				random_list = {
+					34 = { set_country_flag = DV_ori_elect_ORI }
+					33 = { set_country_flag = DV_ori_elect_KOMI }
+					33 = { set_country_flag = DV_ori_elect_TIE }
+				}
 			}
 		}
 	}
