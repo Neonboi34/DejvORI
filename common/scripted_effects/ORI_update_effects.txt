@@ -93,6 +93,7 @@ ORI_start_campaign = {
 # poza -0.75/0.75 = wyraźna wygrana, 0.25-0.75 = wygrana o włos, Porozumienie Centrum (-0.25..0.25) = remis
 # stara wersja (środek = wąska wygrana bliższej strony) zakomentowana niżej
 ORI_resolve_elections = {
+	DV_ai_ori_force_result = yes # AI: wylosowany wynik (gen_ai_rules.py)
 	clr_country_flag = ORI_campaign_active
 	set_country_flag = ORI_elections_done
 	clr_country_flag = ORI_res_ori

@@ -133,6 +133,8 @@ country_event = {
 		NOT = { has_country_flag = choosed_haj }
 	}
 
+	immediate = { DV_ai_ori_roll_election = yes } # AI: wynik pierwszych wyborów
+
 	option = {
 		name = ORI_bop.1.a
 		add_political_power = 25
@@ -140,7 +142,7 @@ country_event = {
 		set_country_flag = choosed_ori
 		ai_chance = {
 			base = 80
-			modifier = { factor = 0 DV_ai_ori_komi = yes } # reguła gry AI ORI
+			modifier = { factor = 0 has_country_flag = DV_ori_elect_KOMI } # wylosowany wynik wyborów AI (DV_ai_ori_roll_election)
 		}
 	}
 
@@ -153,7 +155,7 @@ country_event = {
 		#ai_chance = { base = 20 } # wyłączone: HAJ nie ma jeszcze kontentu, AI zawsze wybiera Ori
 		ai_chance = {
 			base = 0
-			modifier = { add = 100 DV_ai_ori_komi = yes } # reguła gry AI ORI
+			modifier = { add = 100 has_country_flag = DV_ori_elect_KOMI } # wylosowany wynik wyborów AI (DV_ai_ori_roll_election)
 		}
 	}
 }

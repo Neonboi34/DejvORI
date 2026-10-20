@@ -28,6 +28,14 @@ country_event = {
 		NOT = { has_country_flag = ORI_gov_kul } # Kulkien zawiesił wybory
 	}
 
+	# AI: wynik kolejnych wyborów (pierwsze losuje ORI_bop.1)
+	immediate = {
+		if = {
+			limit = { check_variable = { ORI_campaigns > 0 } }
+			DV_ai_ori_roll_election = yes
+		}
+	}
+
 	# pierwsza kampania: kandydat wybrany w ORI_bop.1
 	option = {
 		name = ORI_campaign.1.a
@@ -47,7 +55,7 @@ country_event = {
 		ai_chance = {
 			base = 60
 			modifier = { factor = 2 has_country_flag = choosed_ori }
-			modifier = { factor = 0 DV_ai_ori_komi = yes } # reguła gry AI ORI
+			modifier = { factor = 0 has_country_flag = DV_ori_elect_KOMI } # wylosowany wynik wyborów AI (DV_ai_ori_roll_election)
 		}
 	}
 	option = {
@@ -64,7 +72,7 @@ country_event = {
 		#}
 		ai_chance = {
 			base = 0
-			modifier = { add = 100 DV_ai_ori_komi = yes } # reguła gry AI ORI
+			modifier = { add = 100 has_country_flag = DV_ori_elect_KOMI } # wylosowany wynik wyborów AI (DV_ai_ori_roll_election)
 		}
 	}
 }

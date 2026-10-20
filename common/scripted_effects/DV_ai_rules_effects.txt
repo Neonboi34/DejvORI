@@ -69,3 +69,78 @@ DV_ai_rules_roll = {
 		}
 	}
 }
+
+# wybory ORI (AI): wynik losowany przy wyborze kandydata (ORI_bop.1, ORI_campaign.1)
+# Default: 34% Ori, 33% Komi, 33% remis -> Kulkien (bez Kulkiena, gdy już rządził: pół na pół)
+DV_ai_ori_roll_election = {
+	if = {
+		limit = { is_ai = yes }
+		clr_country_flag = DV_ori_elect_ORI
+		clr_country_flag = DV_ori_elect_KOMI
+		clr_country_flag = DV_ori_elect_TIE
+		if = {
+			limit = { DV_ai_ori_ori = yes }
+			set_country_flag = DV_ori_elect_ORI
+		}
+		else_if = {
+			limit = { DV_ai_ori_komi = yes }
+			set_country_flag = DV_ori_elect_KOMI
+		}
+		else_if = {
+			limit = {
+				DV_ai_ori_kul = yes
+				NOT = { has_country_flag = ORI_kul_fallen }
+			}
+			set_country_flag = DV_ori_elect_TIE
+		}
+		else_if = {
+			limit = { DV_ai_ori_kul = yes }
+			set_country_flag = DV_ori_elect_ORI
+		}
+		else_if = {
+			limit = { has_country_flag = ORI_kul_fallen }
+			random_list = {
+				50 = { set_country_flag = DV_ori_elect_ORI }
+				50 = { set_country_flag = DV_ori_elect_KOMI }
+			}
+		}
+		else = {
+			random_list = {
+				34 = { set_country_flag = DV_ori_elect_ORI }
+				33 = { set_country_flag = DV_ori_elect_KOMI }
+				33 = { set_country_flag = DV_ori_elect_TIE }
+			}
+		}
+	}
+}
+
+# wybory ORI (AI): przed liczeniem głosów BoP trafia w strefę wylosowanego wyniku (ORI_resolve_elections)
+DV_ai_ori_force_result = {
+	if = {
+		limit = {
+			is_ai = yes
+			has_country_flag = DV_ori_elect_ORI
+			power_balance_value = { id = ORI_political_balance value > -0.3 }
+		}
+		set_power_balance = { id = ORI_political_balance left_side = ORI_bop_left_side right_side = ORI_bop_right_side set_value = -0.5 }
+	}
+	else_if = {
+		limit = {
+			is_ai = yes
+			has_country_flag = DV_ori_elect_KOMI
+			power_balance_value = { id = ORI_political_balance value < 0.3 }
+		}
+		set_power_balance = { id = ORI_political_balance left_side = ORI_bop_left_side right_side = ORI_bop_right_side set_value = 0.5 }
+	}
+	else_if = {
+		limit = {
+			is_ai = yes
+			has_country_flag = DV_ori_elect_TIE
+			OR = {
+				power_balance_value = { id = ORI_political_balance value < -0.2 }
+				power_balance_value = { id = ORI_political_balance value > 0.2 }
+			}
+		}
+		set_power_balance = { id = ORI_political_balance left_side = ORI_bop_left_side right_side = ORI_bop_right_side set_value = 0 }
+	}
+}
