@@ -1474,7 +1474,7 @@ focus_tree = {
 	focus = {
 		id = EUR_kr_appease
 		icon = GFX_goal_generic_political_pressure
-		x = 49
+		x = 45
 		y = 3
 		cost = 5
 		prerequisite = { focus = EUR_kr_thix_theven }
@@ -1518,7 +1518,7 @@ focus_tree = {
 	focus = {
 		id = EUR_kr_cracks
 		icon = GFX_focus_generic_self_management
-		x = 49
+		x = 45
 		y = 4
 		cost = 5
 		prerequisite = { focus = EUR_kr_appease }
@@ -1540,8 +1540,8 @@ focus_tree = {
 	focus = {
 		id = EUR_kr_end_of_the_burrows
 		icon = GFX_goal_generic_national_unity
-		x = 45
-		y = 5
+		x = 46
+		y = 6
 		cost = 10
 		prerequisite = { focus = EUR_kr_national_guard }
 		prerequisite = { focus = EUR_kr_burrows }
