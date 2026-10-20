@@ -4,15 +4,22 @@ on_actions = {
         POL = {
             country_event = {
                 id = POL_civil_war.1
-                days = 200
+                days = 260 # 2 miesiace pozniej niz wczesniej (bylo 200)
                 }
             }
-        WSC = {
+        POL = {
             country_event = {
-                id = POL_civil_war.2
-                days = 25
+                id = POL_civil_war.0
+                days = 230 # miesiac przed rozpadem: wybor frakcji
                 }
             }
+        # przeniesione do POL_civil_war.1 (WSC nie istnieje na starcie)
+        #WSC = {
+        #    country_event = {
+        #        id = POL_civil_war.2
+        #        days = 25
+        #        }
+        #    }
         }
     }
 }

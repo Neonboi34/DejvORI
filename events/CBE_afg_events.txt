@@ -1,6 +1,22 @@
 # wygenerowane przez gen_cbe_afg.py (generatory), nie edytuj ręcznie
 add_namespace = CBE_afg
 
+country_event = {
+	id = CBE_afg.2
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		every_country = { news_event = { id = DV_news.8 } }
+		if = {
+			limit = {
+				NOT = { has_country_flag = CBE_afg_withdrawn }
+				NOT = { has_country_flag = CBE_afg_stayed }
+			}
+			add_ideas = CBE_afg_quagmire
+		}
+	}
+}
+
 news_event = {
 	id = CBE_afg.1
 	title = CBE_afg.1.t
@@ -11,6 +27,26 @@ news_event = {
 		name = CBE_afg.1.a
 		ai_chance = {
 			base = 100
+		}
+	}
+}
+
+news_event = {
+	id = CBE_afg.3
+	title = CBE_afg.3.t
+	desc = CBE_afg.3.d
+	picture = GFX_news_event_soldiers_marching
+	is_triggered_only = yes
+	option = {
+		name = CBE_afg.3.a
+		ai_chance = {
+			NOT = { tag = SOV }
+		}
+	}
+	option = {
+		name = CBE_afg.3.b
+		ai_chance = {
+			tag = SOV
 		}
 	}
 }

@@ -296,3 +296,14 @@ dejvori_bls_neutral = {
 		has_global_flag = BLS_independence_secured
 	}
 }
+
+dejvori_sov_afghanistan = {
+	possible = {
+		has_start_date < 2026.1.2
+		tag = SOV
+	}
+	happened = {
+		tag = SOV
+		has_country_flag = CBE_afg_won
+	}
+}

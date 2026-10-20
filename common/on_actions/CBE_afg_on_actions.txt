@@ -1,0 +1,22 @@
+# wygenerowane przez gen_cbe_afg.py (generatory), nie edytuj ręcznie
+on_actions = {
+	on_startup = {
+		effect = {
+			# 15 marca 2026 (start 1 stycznia + 73 dni)
+			SOV = { country_event = { id = CBE_afg.2 days = 73 } }
+		}
+	}
+	# ROOT = kapitulujący, FROM = zwycięzca
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = {
+					OR = { tag = AFG tag = MJH }
+					country_exists = SOV
+					SOV = { has_country_flag = CBE_afg_invaded has_war_with = ROOT }
+				}
+				SOV = { annex_country = { target = ROOT transfer_troops = no } }
+			}
+		}
+	}
+}
