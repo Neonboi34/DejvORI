@@ -373,7 +373,8 @@ POL_cw_volunteers_ORI_PKP = {
 POL_civil_war_hunt_DBL = {
 	enable = {
 		original_tag = DBL
-		has_global_flag = poland_civil_war_weapons_MOD
+		# ofensywa jak inni watażkowie dopiero po pół roku wojny (wcześniej POL_civil_war_DBL_defend)
+		has_global_flag = { flag = poland_civil_war_weapons_MOD days > 182 }
 	}
 	abort = {
 		NOT = { has_global_flag = poland_civil_war_weapons_MOD }
@@ -382,67 +383,71 @@ POL_civil_war_hunt_DBL = {
 	ai_strategy = {
 		type = conquer
 		id = "WSC"
-		value = 20 # było 200 (autor: Kutno ma się bronić)
+		value = 200
 	}
 	ai_strategy = {
 		type = antagonize
 		id = "WSC"
-		value = 10 # było 150
+		value = 150
 	}
 
 	ai_strategy = {
 		type = conquer
 		id = "PLA"
-		value = 20 # było 200 (autor: Kutno ma się bronić)
+		value = 200
 	}
 	ai_strategy = {
 		type = antagonize
 		id = "PLA"
-		value = 10 # było 150
+		value = 150
 	}
 
 	ai_strategy = {
 		type = conquer
 		id = "ZUL"
-		value = 20 # było 200 (autor: Kutno ma się bronić)
+		value = 200
 	}
 	ai_strategy = {
 		type = antagonize
 		id = "ZUL"
-		value = 10 # było 150
+		value = 150
 	}
 
 	ai_strategy = {
 		type = conquer
 		id = "PKP"
-		value = 20 # było 200 (autor: Kutno ma się bronić)
+		value = 200
 	}
 	ai_strategy = {
 		type = antagonize
 		id = "PKP"
-		value = 10 # było 150
+		value = 150
 	}
 
 	ai_strategy = {
 		type = conquer
 		id = "BOR"
-		value = 20 # było 200 (autor: Kutno ma się bronić)
+		value = 200
 	}
 	ai_strategy = {
 		type = antagonize
 		id = "BOR"
-		value = 10 # było 150
+		value = 150
 	}
 }
 
-# Kutno (DBL) się broni: trzyma front i nie atakuje (autor 2026-10-20, ginęło w ofensywach)
+# Kutno (DBL): pierwsze pół roku wojny tylko obrona, potem ofensywa jak inni (autor 2026-10-20, ginęło w ofensywach)
 POL_civil_war_DBL_defend = {
 	enable = {
 		original_tag = DBL
 		has_global_flag = poland_civil_war_weapons_MOD
+		NOT = { has_global_flag = { flag = poland_civil_war_weapons_MOD days > 182 } }
 	}
 	abort = {
-		NOT = { has_global_flag = poland_civil_war_weapons_MOD }
+		OR = {
+			NOT = { has_global_flag = poland_civil_war_weapons_MOD }
+			has_global_flag = { flag = poland_civil_war_weapons_MOD days > 182 }
+		}
 	}
 
 	ai_strategy = {
