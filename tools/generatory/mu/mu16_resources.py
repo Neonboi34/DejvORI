@@ -8,7 +8,7 @@ APPLY = 'apply' in sys.argv
 rng = np.random.default_rng(16)
 img, ids, defs = load_map()
 st = load_states()
-mu_states = sorted(s for s, d in st.items() if d['owner'] == 'MUU')
+mu_states = sorted(s for s, d in st.items() if d['owner'] in MU_TAGS)
 size = dict(zip(*np.unique(ids, return_counts=True)))
 # waga terenu na piksel
 TW = {

@@ -2,7 +2,7 @@
 import os, re
 from common import *
 st = load_states()
-mu_states = {s for s, d in st.items() if d['owner'] == 'MUU'}
+mu_states = {s for s, d in st.items() if d['owner'] in MU_TAGS}
 mu = {p for s in mu_states for p in st[s]['prov']}
 mod_hist = {f.split(' ')[0] for f in os.listdir(os.path.join(MOD, 'history', 'countries'))}
 FALL = {'USA': (1562, 378)}   # San Diego (prowincja z portem), Kalifornia (stan)

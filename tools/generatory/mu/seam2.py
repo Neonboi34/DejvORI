@@ -5,7 +5,7 @@ from bmpraw import Bmp
 from nd import dilate
 pb = Bmp(os.path.join(MOD, 'map', 'provinces.bmp')); pix = pb.pixels()
 img, ids, defs = load_map(); H, W = ids.shape
-st = load_states(); mu = {p for s, d in st.items() if d['owner'] == 'MUU' for p in d['prov']}
+st = load_states(); mu = {p for s, d in st.items() if d['owner'] in MU_TAGS for p in d['prov']}
 L = set(np.unique(ids[:, :60]).tolist()); R = set(np.unique(ids[:, -60:]).tolist())
 cross = sorted((L & R) & mu)
 print('przez szew:', cross)

@@ -1,2 +1,11 @@
 # Mu (kontynent mityczny, panstwo testowe)
 MUU = "countries/Mu.txt"
+# >>> gen_mu_split.py: państwa Mu
+PIG = "countries/PiggianSailors.txt"
+SUC = "countries/NewJaroslaw.txt"
+INM = "countries/InneMediums.txt"
+PLF = "countries/PlanetaFaktow.txt"
+MRK = "countries/Markonia.txt"
+NRW = "countries/NerwicaState.txt"
+CLW = "countries/ClownRepublic.txt"
+# <<< gen_mu_split.py

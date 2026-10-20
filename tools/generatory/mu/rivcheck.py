@@ -13,7 +13,7 @@ r = Bmp(M('map', 'rivers.bmp')).pixels()[Y0:Y0 + h][:, XS]
 win = ids[Y0:Y0 + h][:, XS]
 water = np.isin(win, [p for p in defs if defs[p][4] in ('sea', 'lake')])
 RV = r <= 11
-st = load_states(); mu = {p for s, d in st.items() if d['owner'] == 'MUU' for p in d['prov']}
+st = load_states(); mu = {p for s, d in st.items() if d['owner'] in MU_TAGS for p in d['prov']}
 MU = np.isin(win, list(mu))
 def n4(m):
     c = np.zeros(m.shape, int)

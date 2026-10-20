@@ -1535,3 +1535,33 @@ JPL = {
 	color_ui = rgb { 105 45 35 }
 }
 # <<< gen_usa_south.py
+# >>> gen_mu_split.py: państwa Mu
+PIG = {
+	color = rgb { 240 150 175 }
+	color_ui = rgb { 240 150 175 }
+}
+SUC = {
+	color = rgb { 205 95 35 }
+	color_ui = rgb { 205 95 35 }
+}
+INM = {
+	color = rgb { 120 60 150 }
+	color_ui = rgb { 120 60 150 }
+}
+PLF = {
+	color = rgb { 245 205 40 }
+	color_ui = rgb { 245 205 40 }
+}
+MRK = {
+	color = rgb { 40 140 90 }
+	color_ui = rgb { 40 140 90 }
+}
+NRW = {
+	color = rgb { 100 110 145 }
+	color_ui = rgb { 100 110 145 }
+}
+CLW = {
+	color = rgb { 215 40 60 }
+	color_ui = rgb { 215 40 60 }
+}
+# <<< gen_mu_split.py

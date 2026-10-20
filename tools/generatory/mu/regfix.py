@@ -9,7 +9,7 @@ for f, b in raw.items():
     for q in re.search(r'provinces\s*=\s*\{([^}]*)\}', nocom(b.decode('utf-8-sig'))).group(1).split(): reg[int(q)] = f
 move = {}
 for s, d in st.items():
-    if d['owner'] != 'MUU': continue
+    if d['owner'] not in MU_TAGS: continue
     c = Counter(reg[p] for p in d['prov'])
     if len(c) > 1:
         tgt = c.most_common(1)[0][0]

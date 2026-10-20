@@ -1,0 +1,95 @@
+# wygenerowane przez gen_mu_split.py (generatory), nie edytuj ręcznie
+# przywódcy państw Mu; portrety klasyczne z gry, do podmiany
+characters = {
+	PIG_piggy = {
+		name = PIG_piggy
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Asia/Portrait_Asia_Generic_navy_1.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = { }
+			expire = "2150.1.1"
+		}
+	}
+	SUC_suchar = {
+		name = SUC_suchar
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Asia/Portrait_Asia_Generic_1.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "2150.1.1"
+		}
+	}
+	INM_editor = {
+		name = INM_editor
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Asia/Portrait_Asia_Generic_2.dds"
+			}
+		}
+		country_leader = {
+			ideology = moderatism
+			traits = { }
+			expire = "2150.1.1"
+		}
+	}
+	PLF_narrator = {
+		name = PLF_narrator
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Asia/Portrait_Asia_Generic_3.dds"
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+			traits = { }
+			expire = "2150.1.1"
+		}
+	}
+	MRK_markon = {
+		name = MRK_markon
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Asia/Portrait_Asia_Generic_land_1.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "2150.1.1"
+		}
+	}
+	NRW_overthinker = {
+		name = NRW_overthinker
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Asia/Portrait_Asia_Generic_land_2.dds"
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+			traits = { }
+			expire = "2150.1.1"
+		}
+	}
+	CLW_ringmaster = {
+		name = CLW_ringmaster
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/Asia/Portrait_Asia_Generic_land_3.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = { }
+			expire = "2150.1.1"
+		}
+	}
+}

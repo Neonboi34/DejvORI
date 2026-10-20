@@ -1,0 +1,5 @@
+# wygenerowane przez gen_mu_split.py (generatory), nie edytuj ręcznie
+graphical_culture = asian_gfx
+graphical_culture_2d = asian_2d
+
+color = { 205 95 35 }

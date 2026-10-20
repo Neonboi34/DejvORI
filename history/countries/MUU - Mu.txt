@@ -1,6 +1,6 @@
-# Mu: panstwo testowe na kontynencie Mu, pozniej podzial na kraje
+# Mu: panstwo testowe na kontynencie Mu; od 2026-10-21 bez ziemi, Mu podzielone na panstwa (gen_mu_split.py)
 capital = 1155
-oob = "MUU_2026"
+# oob = "MUU_2026" # wyłączone: Mu podzielone na państwa (gen_mu_split.py)
 set_research_slots = 3
 set_stability = 0.6
 set_war_support = 0.2

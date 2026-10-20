@@ -12,7 +12,7 @@ W, H = 5632, 2048
 rng = np.random.default_rng(650)
 img, ids, defs = load_map()
 st = load_states()
-mu_states = sorted(s for s, d in st.items() if d['owner'] == 'MUU')
+mu_states = sorted(s for s, d in st.items() if d['owner'] in MU_TAGS)
 j1 = json.load(open('mu1.json'))
 ABS = [s for s in j1['ABS'] if s in mu_states]
 NEW_STATES = sorted(s for s in mu_states if s not in ABS)

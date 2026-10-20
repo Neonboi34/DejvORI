@@ -7,7 +7,7 @@ from nd import flood
 M = lambda *p: os.path.join(MOD, *p)
 img, ids, defs = load_map(); H, W = ids.shape
 st = load_states()
-mu_states = [s for s, d in st.items() if d['owner'] == 'MUU']
+mu_states = [s for s, d in st.items() if d['owner'] in MU_TAGS]
 mu = {p for s in mu_states for p in st[s]['prov']}
 err = []
 def E(*a): err.append(' '.join(map(str, a)))

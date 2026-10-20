@@ -1,0 +1,94 @@
+# wygenerowane przez gen_mu_split.py (generatory), nie edytuj ręcznie
+ideas = {
+	country = {
+		PIG_spirit = {
+			picture = generic_navy_bonus
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = PIG
+			}
+			modifier = {
+				navy_max_range_factor = 0.15
+				naval_speed_factor = 0.10
+				supply_consumption_factor = 0.05
+			}
+		}
+
+		SUC_spirit = {
+			picture = generic_morale_bonus
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = SUC
+			}
+			modifier = {
+				political_power_factor = 0.10
+				stability_factor = -0.05
+				research_speed_factor = 0.05
+			}
+		}
+
+		INM_spirit = {
+			picture = generic_radio_concern
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = INM
+			}
+			modifier = {
+				stability_factor = 0.05
+				enemy_justify_war_goal_time = 0.15
+				research_speed_factor = -0.05
+			}
+		}
+
+		PLF_spirit = {
+			picture = generic_research_bonus
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = PLF
+			}
+			modifier = {
+				political_power_factor = 0.15
+				war_support_factor = 0.05
+				stability_factor = -0.05
+			}
+		}
+
+		MRK_spirit = {
+			picture = generic_production_bonus
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = MRK
+			}
+			modifier = {
+				industrial_capacity_factory = 0.05
+				conscription_factor = 0.05
+			}
+		}
+
+		NRW_spirit = {
+			picture = generic_disjointed_gov
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = NRW
+			}
+			modifier = {
+				army_defence_factor = 0.10
+				stability_factor = -0.05
+				planning_speed = 0.10
+			}
+		}
+
+		CLW_spirit = {
+			picture = generic_morale_bonus
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = CLW
+			}
+			modifier = {
+				war_support_factor = 0.10
+				political_power_factor = -0.05
+				army_morale_factor = 0.05
+			}
+		}
+	}
+}

@@ -16,7 +16,7 @@ img, ids, defs = load_map(); H, W = ids.shape
 X0, Y0, w, h = 4900, 650, 2450, 1250
 XS = (X0 + np.arange(w)) % W
 win = ids[Y0:Y0 + h][:, XS]
-st = load_states(); mu = {p for s, d in st.items() if d['owner'] == 'MUU' for p in d['prov']}
+st = load_states(); mu = {p for s, d in st.items() if d['owner'] in MU_TAGS for p in d['prov']}
 LAND = np.isin(win, list(mu))
 SEA = np.isin(win, [p for p in defs if defs[p][4] in ('sea', 'lake')])
 hb = Bmp(M('map', 'heightmap.bmp')); hm_all = hb.pixels(); hm = hm_all[Y0:Y0 + h][:, XS].astype(float)

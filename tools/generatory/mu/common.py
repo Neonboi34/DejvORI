@@ -3,6 +3,8 @@ from PIL import Image
 Image.MAX_IMAGE_PIXELS=None
 MOD=os.environ.get("VMOD", r"C:/Users/MSI/Documents/ibuki modding/DejvORI-dev")
 GAME=r"C:/Program Files (x86)/Steam/steamapps/common/Hearts of Iron IV"
+# właściciele stanów Mu (od 2026-10-21 Mu podzielone na państwa, gen_mu_split.py)
+MU_TAGS={'MUU','PIG','SUC','INM','PLF','MRK','NRW','CLW'}
 def nocom(t): return re.sub(r'#[^\n]*','',t)
 def load_states():
     files={}

@@ -10,7 +10,7 @@ APPLY = 'apply' in sys.argv
 rng = np.random.default_rng(14)
 img, ids, defs = load_map(); H, W = ids.shape
 st = load_states()
-mu_states = sorted(s for s, d in st.items() if d['owner'] == 'MUU')
+mu_states = sorted(s for s, d in st.items() if d['owner'] in MU_TAGS)
 ABS = [s for s in mu_states if s < 1152]; NEW = [s for s in mu_states if s >= 1152]
 mu = sorted({p for s in mu_states for p in st[s]['prov']})
 cap = int(re.search(r'capital\s*=\s*(\d+)', open(M('history', 'countries', 'MUU - Mu.txt'), encoding='utf-8').read()).group(1))

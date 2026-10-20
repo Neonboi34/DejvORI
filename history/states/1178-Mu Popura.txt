@@ -14,8 +14,8 @@ state={
 		victory_points = {
 			13680 1 
 		}
-		owner = MUU
-		add_core_of = MUU
+		owner = MRK
+		add_core_of = MRK
 		buildings = {
 			infrastructure = 3
 			industrial_complex = 1

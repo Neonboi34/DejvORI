@@ -12,7 +12,7 @@ W, H = 5632, 2048
 rng = np.random.default_rng(2026)
 img, ids, defs = load_map()
 st = load_states()
-mu_states = [s for s, d in st.items() if d['owner'] == 'MUU']
+mu_states = [s for s, d in st.items() if d['owner'] in MU_TAGS]
 muprov = {p for s in mu_states for p in st[s]['prov']}
 X0, Y0, w, h = 4900, 650, 2450, 1250
 XS = (X0 + np.arange(w)) % W

@@ -21,7 +21,7 @@ for i, ln in enumerate(lines):
 u, inv = np.unique(packed, return_inverse=True)
 ids = np.array([c2id[int(v)] for v in u])[inv].reshape(packed.shape)
 st = load_states()
-mu_states = [s for s, d in st.items() if d['owner'] == 'MUU']
+mu_states = [s for s, d in st.items() if d['owner'] in MU_TAGS]
 p2s = {p: s for s in mu_states for p in st[s]['prov']}
 muprov = set(p2s)
 # okno rolowane

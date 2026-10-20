@@ -3,7 +3,7 @@ from common import *
 from bmpraw import Bmp
 pb = Bmp(os.path.join(MOD, 'map', 'provinces.bmp')); pix = pb.pixels()
 img, ids, defs = load_map(); H, W = ids.shape
-st = load_states(); mu = {p for s, d in st.items() if d['owner'] == 'MUU' for p in d['prov']}
+st = load_states(); mu = {p for s, d in st.items() if d['owner'] in MU_TAGS for p in d['prov']}
 col = {p: tuple(int(v) for v in defs[p][1:4]) for p in defs}
 for it in range(10):
     s = np.stack([ids[:, -1], ids[:, 0]], 1)

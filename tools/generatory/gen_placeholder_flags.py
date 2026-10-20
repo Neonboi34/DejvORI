@@ -42,8 +42,10 @@ def draw(col):
     return im
 
 
-tags = re.findall(r'(?m)^([A-Z][A-Z0-9]{2})\s*=\s*"([^"]+)"',
-                  open(os.path.join(MOD, 'common', 'country_tags', '00_countries.txt'), encoding='utf-8-sig').read())
+# wszystkie pliki tagów (było tylko 00_countries.txt, przez co tagi Mu i Afryki nie dostawały flag)
+_td = os.path.join(MOD, 'common', 'country_tags')
+tags = [t for fn in sorted(os.listdir(_td)) if fn.endswith('.txt') and not fn.startswith('zz_dynamic')
+        for t in re.findall(r'(?m)^([A-Z][A-Z0-9]{2})\s*=\s*"([^"]+)"', open(os.path.join(_td, fn), encoding='utf-8-sig').read())]
 made = []
 for tag, file in tags:
     if has_flag(tag):
