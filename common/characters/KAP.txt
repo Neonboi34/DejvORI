@@ -1,0 +1,84 @@
+# wygenerowane przez gen_kap.py (generatory), nie edytuj ręcznie
+characters = {
+	KAP_kapitan = {
+		name = KAP_kapitan
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/USA/Portrait_USA_Generic_1.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "2150.1.1"
+		}
+	}
+	KAP_miomi = {
+		name = KAP_miomi
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/USA/Portrait_USA_Generic_2.dds"
+				small = "gfx/leaders/USA/Portrait_USA_Generic_2.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = KAP_miomi_advisor
+			allowed = { original_tag = KAP }
+			traits = { smooth_talking_charmer }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	KAP_kauczuk = {
+		name = KAP_kauczuk
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/USA/Portrait_USA_Generic_3.dds"
+				small = "gfx/leaders/USA/Portrait_USA_Generic_3.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = KAP_kauczuk_advisor
+			allowed = { original_tag = KAP }
+			traits = { armaments_organizer }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	KAP_nikitil = {
+		name = KAP_nikitil
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/USA/Portrait_USA_Generic_land_2.dds"
+				small = "gfx/leaders/USA/Portrait_USA_Generic_land_2.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = KAP_nikitil_advisor
+			allowed = { original_tag = KAP }
+			traits = { silent_workhorse }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	KAP_multi = {
+		name = KAP_multi
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/USA/Portrait_USA_Generic_land_3.dds"
+				small = "gfx/leaders/USA/Portrait_USA_Generic_land_3.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = KAP_multi_advisor
+			allowed = { original_tag = KAP }
+			traits = { compassionate_gentleman }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+}

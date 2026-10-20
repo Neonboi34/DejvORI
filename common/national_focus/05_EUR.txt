@@ -1349,4 +1349,216 @@ focus_tree = {
 			base = 1
 		}
 	}
+
+	# >>> gen_eur.py (nie edytuj ręcznie)
+	focus = {
+		id = EUR_kr_who_is_krolis
+		icon = GFX_focus_generic_coffee
+		x = 45
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_country_flag = EUR_krolis_revealed
+			add_political_power = 50
+			custom_effect_tooltip = EUR_kr_reveal_tt
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = EUR_kr_garden_patrols
+		icon = GFX_goal_fortify_the_westwall
+		x = 43
+		y = 2
+		cost = 5
+		prerequisite = { focus = EUR_kr_who_is_krolis }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = EUR_kr_minus_10_tt
+			hidden_effect = {
+				add_to_variable = { EUR_krolis = -10 }
+				clamp_variable = { var = EUR_krolis min = 0 max = 100 }
+			}
+			add_ideas = EUR_kr_patrols_idea
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = EUR_kr_thix_theven
+		icon = GFX_focus_JAP_propaganda
+		x = 47
+		y = 2
+		cost = 5
+		prerequisite = { focus = EUR_kr_who_is_krolis }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = EUR_kr_minus_5_tt
+			hidden_effect = {
+				add_to_variable = { EUR_krolis = -5 }
+				clamp_variable = { var = EUR_krolis min = 0 max = 100 }
+			}
+			add_tech_bonus = { name = EUR_kr_thix_studies bonus = 0.5 uses = 1 category = electronics }
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = EUR_kr_falconers
+		icon = GFX_goal_generic_secret_weapon
+		x = 41
+		y = 3
+		cost = 5
+		prerequisite = { focus = EUR_kr_garden_patrols }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_country_flag = EUR_kr_falconers_open
+			custom_effect_tooltip = EUR_kr_falconers_tt
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = EUR_kr_rabbit_proof
+		icon = GFX_focus_generic_improve_the_administration
+		x = 43
+		y = 3
+		cost = 7
+		prerequisite = { focus = EUR_kr_garden_patrols }
+		mutually_exclusive = { focus = EUR_kr_appease }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = EUR_kr_minus_10_tt
+			hidden_effect = {
+				add_to_variable = { EUR_krolis = -10 }
+				clamp_variable = { var = EUR_krolis min = 0 max = 100 }
+			}
+			add_stability = 0.05
+			add_ideas = EUR_kr_rabbit_proof_idea
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = EUR_kr_burrows
+		icon = GFX_focus_generic_forest_brothers
+		x = 47
+		y = 3
+		cost = 5
+		prerequisite = { focus = EUR_kr_thix_theven }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = EUR_kr_minus_10_tt
+			hidden_effect = {
+				add_to_variable = { EUR_krolis = -10 }
+				clamp_variable = { var = EUR_krolis min = 0 max = 100 }
+			}
+			add_political_power = 50
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = EUR_kr_appease
+		icon = GFX_goal_generic_political_pressure
+		x = 49
+		y = 3
+		cost = 5
+		prerequisite = { focus = EUR_kr_thix_theven }
+		mutually_exclusive = { focus = EUR_kr_rabbit_proof }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = EUR_kr_plus_15_tt
+			hidden_effect = {
+				add_to_variable = { EUR_krolis = 15 }
+				clamp_variable = { var = EUR_krolis min = 0 max = 100 }
+			}
+			add_political_power = 150
+			add_stability = 0.05
+			set_country_flag = EUR_kr_appeased
+			custom_effect_tooltip = EUR_kr_appease_tt
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+
+	focus = {
+		id = EUR_kr_national_guard
+		icon = GFX_goal_generic_army_doctrines
+		x = 42
+		y = 4
+		cost = 7
+		prerequisite = { focus = EUR_kr_falconers }
+		prerequisite = { focus = EUR_kr_rabbit_proof }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			set_country_flag = EUR_kr_coup_proof
+			army_experience = 20
+			custom_effect_tooltip = EUR_kr_coup_proof_tt
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = EUR_kr_cracks
+		icon = GFX_focus_generic_self_management
+		x = 49
+		y = 4
+		cost = 5
+		prerequisite = { focus = EUR_kr_appease }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = EUR_kr_plus_10_tt
+			hidden_effect = {
+				add_to_variable = { EUR_krolis = 10 }
+				clamp_variable = { var = EUR_krolis min = 0 max = 100 }
+			}
+			add_political_power = 100
+			add_war_support = 0.05
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+
+	focus = {
+		id = EUR_kr_end_of_the_burrows
+		icon = GFX_goal_generic_national_unity
+		x = 45
+		y = 5
+		cost = 10
+		prerequisite = { focus = EUR_kr_national_guard }
+		prerequisite = { focus = EUR_kr_burrows }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = EUR_kr_minus_25_tt
+			hidden_effect = {
+				add_to_variable = { EUR_krolis = -25 }
+				clamp_variable = { var = EUR_krolis min = 0 max = 100 }
+			}
+			remove_ideas = EUR_kr_unrest
+			add_stability = 0.05
+			add_ideas = EUR_kr_free_idea
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+	# <<< gen_eur.py
 }

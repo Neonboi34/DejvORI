@@ -40,3 +40,6 @@ set_popularities = {
 	communism = 5
 	neutrality = 60
 }
+
+# przywódca (gen_kap.py)
+recruit_character = KAP_kapitan

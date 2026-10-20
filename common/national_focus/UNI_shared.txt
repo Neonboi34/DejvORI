@@ -322,3 +322,204 @@ shared_focus = {
 		modifier = { factor = 0 DV_ai_union_federal = yes }
 	}
 }
+
+shared_focus = {
+	id = UNI_common_grid
+	icon = GFX_focus_generic_industrial_experts
+	relative_position_id = UNI_root
+	x = -2
+	y = 5
+	cost = 5
+	prerequisite = { focus = UNI_army_pledge focus = UNI_open_borders }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		add_offsite_building = { type = industrial_complex level = 1 }
+		custom_effect_tooltip = UNION_cohesion_plus_3_tt
+		hidden_effect = {
+			add_to_variable = { global.union_cohesion = 3 }
+			clamp_variable = { var = global.union_cohesion min = 0 max = 100 }
+		}
+	}
+	ai_will_do = {
+		base = 20
+		modifier = { factor = 0 DV_ai_union_collapse = yes }
+		modifier = { factor = 5 DV_ai_union_federal = yes }
+	}
+}
+
+shared_focus = {
+	id = UNI_eurovision
+	icon = GFX_goal_generic_propaganda
+	relative_position_id = UNI_root
+	x = 0
+	y = 5
+	cost = 5
+	prerequisite = { focus = UNI_army_pledge }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		add_stability = 0.03
+		custom_effect_tooltip = UNION_cohesion_plus_2_tt
+		hidden_effect = {
+			add_to_variable = { global.union_cohesion = 2 }
+			clamp_variable = { var = global.union_cohesion min = 0 max = 100 }
+		}
+	}
+	ai_will_do = {
+		base = 20
+		modifier = { factor = 0 DV_ai_union_collapse = yes }
+		modifier = { factor = 5 DV_ai_union_federal = yes }
+	}
+}
+
+shared_focus = {
+	id = UNI_euro_exercise
+	icon = GFX_focus_generic_military_mission
+	relative_position_id = UNI_root
+	x = 2
+	y = 5
+	cost = 5
+	prerequisite = { focus = UNI_missions }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		army_experience = 20
+		add_ideas = UNI_euro_exercise_idea
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
+shared_focus = {
+	id = UNI_own_currency
+	icon = GFX_goal_generic_trade
+	relative_position_id = UNI_root
+	x = 4
+	y = 5
+	cost = 5
+	prerequisite = { focus = UNI_own_way }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		add_political_power = 75
+		add_stability = 0.03
+		custom_effect_tooltip = UNION_cohesion_minus_4_tt
+		hidden_effect = {
+			add_to_variable = { global.union_cohesion = -4 }
+			clamp_variable = { var = global.union_cohesion min = 0 max = 100 }
+		}
+	}
+	ai_will_do = {
+		base = 8
+		modifier = { factor = 10 DV_ai_union_collapse = yes }
+		modifier = { factor = 0 DV_ai_union_federal = yes }
+	}
+}
+
+shared_focus = {
+	id = UNI_brussels_bunker
+	icon = GFX_goal_fortify_the_westwall
+	relative_position_id = UNI_root
+	x = -1
+	y = 6
+	cost = 5
+	prerequisite = { focus = UNI_common_grid }
+	prerequisite = { focus = UNI_eurovision }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		custom_effect_tooltip = UNION_cohesion_plus_5_tt
+		hidden_effect = {
+			add_to_variable = { global.union_cohesion = 5 }
+			clamp_variable = { var = global.union_cohesion min = 0 max = 100 }
+		}
+		custom_effect_tooltip = UNION_stab_plus_10_tt
+		hidden_effect = {
+			add_to_variable = { union_stability = 10 }
+			clamp_variable = { var = union_stability min = 0 max = 100 }
+		}
+	}
+	ai_will_do = {
+		base = 20
+		modifier = { factor = 0 DV_ai_union_collapse = yes }
+		modifier = { factor = 5 DV_ai_union_federal = yes }
+	}
+}
+
+shared_focus = {
+	id = UNI_border_referendum
+	icon = GFX_focus_generic_self_management
+	relative_position_id = UNI_root
+	x = 4
+	y = 6
+	cost = 5
+	prerequisite = { focus = UNI_own_currency }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		add_war_support = 0.05
+		custom_effect_tooltip = UNION_stab_minus_20_tt
+		hidden_effect = {
+			add_to_variable = { union_stability = -20 }
+			clamp_variable = { var = union_stability min = 0 max = 100 }
+		}
+	}
+	ai_will_do = {
+		base = 8
+		modifier = { factor = 10 DV_ai_union_collapse = yes }
+		modifier = { factor = 0 DV_ai_union_federal = yes }
+	}
+}
+
+shared_focus = {
+	id = UNI_federation_draft
+	icon = GFX_goal_generic_major_alliance
+	relative_position_id = UNI_root
+	x = 0
+	y = 7
+	cost = 5
+	prerequisite = { focus = UNI_brussels_bunker }
+	prerequisite = { focus = UNI_euro_exercise }
+	mutually_exclusive = { focus = UNI_last_one_out }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		custom_effect_tooltip = UNION_cohesion_plus_10_tt
+		hidden_effect = {
+			add_to_variable = { global.union_cohesion = 10 }
+			clamp_variable = { var = global.union_cohesion min = 0 max = 100 }
+		}
+		custom_effect_tooltip = UNION_stab_plus_15_tt
+		hidden_effect = {
+			add_to_variable = { union_stability = 15 }
+			clamp_variable = { var = union_stability min = 0 max = 100 }
+		}
+		add_ideas = UNI_federal_spirit
+	}
+	ai_will_do = {
+		base = 20
+		modifier = { factor = 0 DV_ai_union_collapse = yes }
+		modifier = { factor = 5 DV_ai_union_federal = yes }
+	}
+}
+
+shared_focus = {
+	id = UNI_last_one_out
+	icon = GFX_focus_generic_coffee
+	relative_position_id = UNI_root
+	x = 4
+	y = 7
+	cost = 5
+	prerequisite = { focus = UNI_border_referendum }
+	mutually_exclusive = { focus = UNI_federation_draft }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		set_country_flag = UNION_exit_drafted
+		add_ideas = UNI_plan_b
+		custom_effect_tooltip = UNION_stab_minus_30_tt
+		hidden_effect = {
+			add_to_variable = { union_stability = -30 }
+			clamp_variable = { var = union_stability min = 0 max = 100 }
+		}
+	}
+	ai_will_do = {
+		base = 8
+		modifier = { factor = 10 DV_ai_union_collapse = yes }
+		modifier = { factor = 0 DV_ai_union_federal = yes }
+	}
+}

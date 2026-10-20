@@ -1,0 +1,52 @@
+# wygenerowane przez gen_eur.py (generatory), nie edytuj ręcznie
+ideas = {
+	country = {
+		EUR_kr_patrols_idea = {
+			picture = generic_fortify_the_borders
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.03
+				consumer_goods_factor = 0.01
+			}
+		}
+
+		EUR_kr_rabbit_proof_idea = {
+			picture = generic_research_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.05
+				political_power_factor = 0.05
+			}
+		}
+
+		EUR_kr_free_idea = {
+			picture = generic_morale_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.05
+				war_support_factor = 0.03
+				production_speed_buildings_factor = 0.05
+			}
+		}
+
+		EUR_kr_unrest = {
+			picture = generic_disjointed_gov
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = -0.08
+				political_power_factor = -0.10
+			}
+		}
+
+		EUR_kr_regime = {
+			picture = generic_disjointed_gov
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = -0.15
+				political_power_factor = -0.10
+				war_support_factor = 0.10
+				conscription_factor = 0.05
+			}
+		}
+	}
+}

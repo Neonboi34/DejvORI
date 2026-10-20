@@ -1,0 +1,7 @@
+# wygenerowane przez gen_eur.py (generatory), nie edytuj ręcznie
+EUR_krolis_cat = {
+	icon = GFX_decision_category_power_struggle
+	allowed = { original_tag = EUR }
+	visible = { has_country_flag = EUR_krolis_revealed NOT = { has_country_flag = EUR_krolis_rules } }
+	visible_when_empty = yes
+}

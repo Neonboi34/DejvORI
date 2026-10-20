@@ -1,0 +1,217 @@
+# wygenerowane przez gen_kap.py (generatory), nie edytuj ręcznie
+focus_tree = {
+	id = KAP_focus_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 30
+			original_tag = KAP
+		}
+	}
+	default = no
+	continuous_focus_position = { x = 50 y = 800 }
+
+	focus = {
+		id = KAP_wake_the_kapitan
+		icon = GFX_focus_generic_coffee
+		x = 6
+		y = 0
+		cost = 3
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	focus = {
+		id = KAP_call_miomi
+		icon = GFX_goal_generic_trade
+		x = 2
+		y = 1
+		cost = 5
+		prerequisite = { focus = KAP_wake_the_kapitan }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_country_flag = KAP_miomi_recruited } }
+				set_country_flag = KAP_miomi_recruited
+				recruit_character = KAP_miomi
+			}
+			custom_effect_tooltip = KAP_miomi_joins_tt
+			add_political_power = 25
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = KAP_call_kauczuk
+		icon = GFX_goal_generic_small_arms
+		x = 4
+		y = 1
+		cost = 5
+		prerequisite = { focus = KAP_wake_the_kapitan }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_country_flag = KAP_kauczuk_recruited } }
+				set_country_flag = KAP_kauczuk_recruited
+				recruit_character = KAP_kauczuk
+			}
+			custom_effect_tooltip = KAP_kauczuk_joins_tt
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 500 producer = KAP }
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = KAP_call_nikitil
+		icon = GFX_focus_generic_industrial_experts
+		x = 8
+		y = 1
+		cost = 5
+		prerequisite = { focus = KAP_wake_the_kapitan }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_country_flag = KAP_nikitil_recruited } }
+				set_country_flag = KAP_nikitil_recruited
+				recruit_character = KAP_nikitil
+			}
+			custom_effect_tooltip = KAP_nikitil_joins_tt
+			add_political_power = 25
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = KAP_call_multi
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 10
+		y = 1
+		cost = 5
+		prerequisite = { focus = KAP_wake_the_kapitan }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_country_flag = KAP_multi_recruited } }
+				set_country_flag = KAP_multi_recruited
+				recruit_character = KAP_multi
+			}
+			custom_effect_tooltip = KAP_multi_joins_tt
+			add_manpower = 3000
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = KAP_krysztalki
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 2
+		y = 2
+		cost = 5
+		prerequisite = { focus = KAP_call_miomi }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = KAP_krysztalki_idea
+			add_political_power = 50
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = KAP_the_army
+		icon = GFX_goal_generic_army_doctrines
+		x = 6
+		y = 2
+		cost = 7
+		prerequisite = { focus = KAP_call_kauczuk }
+		prerequisite = { focus = KAP_call_nikitil }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 25
+			add_ideas = KAP_army_idea
+		}
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	focus = {
+		id = KAP_fortress_connecticut
+		icon = GFX_goal_fortify_the_westwall
+		x = 10
+		y = 2
+		cost = 5
+		prerequisite = { focus = KAP_call_multi }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			1143 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = bunker level = 2 instant_build = yes }
+				}
+			}
+			1143 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = anti_air_building level = 1 instant_build = yes }
+				}
+			}
+		}
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	focus = {
+		id = KAP_turnpike
+		icon = GFX_focus_generic_army_attack
+		x = 8
+		y = 3
+		cost = 7
+		prerequisite = { focus = KAP_the_army }
+		prerequisite = { focus = KAP_fortress_connecticut }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_war_support = 0.05
+			army_experience = 15
+			add_political_power = 50
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	focus = {
+		id = KAP_the_crew
+		icon = GFX_goal_generic_major_alliance
+		x = 5
+		y = 4
+		cost = 7
+		prerequisite = { focus = KAP_krysztalki }
+		prerequisite = { focus = KAP_the_army }
+		prerequisite = { focus = KAP_call_multi }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = KAP_crew_idea
+			add_stability = 0.05
+		}
+		ai_will_do = {
+			base = 80
+		}
+	}
+}

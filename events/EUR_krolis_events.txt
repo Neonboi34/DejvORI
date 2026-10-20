@@ -1,0 +1,223 @@
+# wygenerowane przez gen_eur.py (generatory), nie edytuj ręcznie
+add_namespace = EUR_krolis
+
+country_event = {
+	id = EUR_krolis.1
+	title = EUR_krolis.1.t
+	desc = EUR_krolis.1.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	option = {
+		name = EUR_krolis.1.a
+		custom_effect_tooltip = EUR_kr_minus_3_tt
+		hidden_effect = {
+			add_to_variable = { EUR_krolis = -3 }
+			clamp_variable = { var = EUR_krolis min = 0 max = 100 }
+		}
+		add_political_power = -25
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = EUR_krolis.1.b
+		custom_effect_tooltip = EUR_kr_plus_5_tt
+		hidden_effect = {
+			add_to_variable = { EUR_krolis = 5 }
+			clamp_variable = { var = EUR_krolis min = 0 max = 100 }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+country_event = {
+	id = EUR_krolis.2
+	title = EUR_krolis.2.t
+	desc = EUR_krolis.2.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = EUR_krolis.2.a
+		custom_effect_tooltip = EUR_kr_plus_10_tt
+		hidden_effect = {
+			add_to_variable = { EUR_krolis = 10 }
+			clamp_variable = { var = EUR_krolis min = 0 max = 100 }
+		}
+		add_stability = 0.03
+		ai_chance = {
+			base = 20
+		}
+	}
+	option = {
+		name = EUR_krolis.2.b
+		custom_effect_tooltip = EUR_kr_minus_5_tt
+		hidden_effect = {
+			add_to_variable = { EUR_krolis = -5 }
+			clamp_variable = { var = EUR_krolis min = 0 max = 100 }
+		}
+		add_stability = -0.05
+		ai_chance = {
+			base = 80
+		}
+	}
+}
+
+country_event = {
+	id = EUR_krolis.3
+	title = EUR_krolis.3.t
+	desc = EUR_krolis.3.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = EUR_krolis.3.a
+		add_ideas = EUR_kr_unrest
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+country_event = {
+	id = EUR_krolis.4
+	title = EUR_krolis.4.t
+	desc = EUR_krolis.4.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = EUR_krolis.4.a
+		set_variable = { EUR_krolis = 40 }
+		custom_effect_tooltip = EUR_kr_set_40_tt
+		remove_ideas = EUR_kr_unrest
+		add_stability = 0.05
+		add_war_support = 0.05
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+country_event = {
+	id = EUR_krolis.5
+	title = EUR_krolis.5.t
+	desc = EUR_krolis.5.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = EUR_krolis.5.a
+		EUR_krolis_takeover = yes
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+news_event = {
+	id = EUR_krolis.6
+	title = EUR_krolis.6.t
+	desc = EUR_krolis.6.d
+	picture = GFX_news_event_gathering_protest
+	is_triggered_only = yes
+	option = {
+		name = EUR_krolis.6.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = EUR_krolis.10
+	title = EUR_krolis.10.t
+	desc = EUR_krolis.10.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	option = {
+		name = EUR_krolis.10.a
+		custom_effect_tooltip = EUR_kr_plus_5_tt
+		hidden_effect = {
+			add_to_variable = { EUR_krolis = 5 }
+			clamp_variable = { var = EUR_krolis min = 0 max = 100 }
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+country_event = {
+	id = EUR_krolis.11
+	title = EUR_krolis.11.t
+	desc = EUR_krolis.11.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	option = {
+		name = EUR_krolis.11.a
+		custom_effect_tooltip = EUR_kr_plus_4_tt
+		hidden_effect = {
+			add_to_variable = { EUR_krolis = 4 }
+			clamp_variable = { var = EUR_krolis min = 0 max = 100 }
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+country_event = {
+	id = EUR_krolis.12
+	title = EUR_krolis.12.t
+	desc = EUR_krolis.12.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	option = {
+		name = EUR_krolis.12.a
+		custom_effect_tooltip = EUR_kr_plus_3_tt
+		hidden_effect = {
+			add_to_variable = { EUR_krolis = 3 }
+			clamp_variable = { var = EUR_krolis min = 0 max = 100 }
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+country_event = {
+	id = EUR_krolis.13
+	title = EUR_krolis.13.t
+	desc = EUR_krolis.13.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	option = {
+		name = EUR_krolis.13.a
+		custom_effect_tooltip = EUR_kr_plus_4_tt
+		hidden_effect = {
+			add_to_variable = { EUR_krolis = 4 }
+			clamp_variable = { var = EUR_krolis min = 0 max = 100 }
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+country_event = {
+	id = EUR_krolis.14
+	title = EUR_krolis.14.t
+	desc = EUR_krolis.14.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	option = {
+		name = EUR_krolis.14.a
+		custom_effect_tooltip = EUR_kr_minus_6_tt
+		hidden_effect = {
+			add_to_variable = { EUR_krolis = -6 }
+			clamp_variable = { var = EUR_krolis min = 0 max = 100 }
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+}

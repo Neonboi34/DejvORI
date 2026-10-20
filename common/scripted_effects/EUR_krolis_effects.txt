@@ -1,0 +1,83 @@
+# wygenerowane przez gen_eur.py (generatory), nie edytuj ręcznie
+# Króliś przejmuje Aurelistan (EUR_krolis.5): początek upadku, dalszy ciąg w przyszłym kontencie
+EUR_krolis_takeover = {
+	set_country_flag = EUR_krolis_rules
+	clr_country_flag = EUR_krolis_revealed
+	if = {
+		limit = { NOT = { has_country_flag = EUR_krolis_recruited } }
+		set_country_flag = EUR_krolis_recruited
+		recruit_character = EUR_krolis
+	}
+	set_politics = { ruling_party = fascism elections_allowed = no }
+	add_popularity = { ideology = fascism popularity = 0.5 }
+	promote_character = EUR_krolis
+	remove_ideas = EUR_kr_unrest
+	add_ideas = EUR_kr_regime
+	# Unia traci Aurelistan (gen_union.py)
+	if = {
+		limit = { has_idea = Europa_union }
+		UNION_leave_effect = yes
+		UNION_announce_exit = yes
+	}
+	every_country = { news_event = { id = EUR_krolis.6 hours = 12 } }
+}
+
+# co miesiąc (scope EUR): wzrost wpływu Królisia i progi
+EUR_krolis_monthly = {
+	if = {
+		limit = { NOT = { has_country_flag = EUR_krolis_rules } }
+		add_to_variable = { EUR_krolis = 1 }
+		if = { limit = { check_variable = { global.union_cohesion < 50 } } add_to_variable = { EUR_krolis = 1 } }
+		if = { limit = { has_stability < 0.5 } add_to_variable = { EUR_krolis = 1 } }
+		if = { limit = { has_global_flag = EUR_crisis_happend } add_to_variable = { EUR_krolis = 1 } }
+		if = { limit = { has_country_flag = EUR_kr_appeased } add_to_variable = { EUR_krolis = 1 } }
+		if = { limit = { has_idea = EUR_kr_patrols_idea } add_to_variable = { EUR_krolis = -1 } }
+		if = { limit = { has_idea = EUR_kr_free_idea } add_to_variable = { EUR_krolis = -2 } }
+		clamp_variable = { var = EUR_krolis min = 0 max = 100 }
+		# drobne wieści co jakiś czas
+		if = {
+			limit = { NOT = { has_country_flag = EUR_krolis_news_cd } }
+			random_list = {
+				75 = { }
+				5 = { country_event = { id = EUR_krolis.10 days = 3 } set_country_flag = { flag = EUR_krolis_news_cd days = 90 value = 1 } }
+				5 = { country_event = { id = EUR_krolis.11 days = 3 } set_country_flag = { flag = EUR_krolis_news_cd days = 90 value = 1 } }
+				5 = { country_event = { id = EUR_krolis.12 days = 3 } set_country_flag = { flag = EUR_krolis_news_cd days = 90 value = 1 } }
+				5 = { country_event = { id = EUR_krolis.13 days = 3 } set_country_flag = { flag = EUR_krolis_news_cd days = 90 value = 1 } }
+				5 = { country_event = { id = EUR_krolis.14 days = 3 } set_country_flag = { flag = EUR_krolis_news_cd days = 90 value = 1 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { EUR_krolis > 24 } NOT = { has_country_flag = EUR_krolis_t25 } }
+			set_country_flag = EUR_krolis_t25
+			country_event = { id = EUR_krolis.1 days = 1 }
+		}
+		if = {
+			limit = { check_variable = { EUR_krolis > 49 } NOT = { has_country_flag = EUR_krolis_t50 } }
+			set_country_flag = EUR_krolis_t50
+			country_event = { id = EUR_krolis.2 days = 2 }
+		}
+		if = {
+			limit = { check_variable = { EUR_krolis > 74 } NOT = { has_country_flag = EUR_krolis_t75 } }
+			set_country_flag = EUR_krolis_t75
+			country_event = { id = EUR_krolis.3 days = 2 }
+		}
+		# zamach: Gwardia albo stabilność > 55% go zatrzyma, chyba że rząd poszedł na ustępstwa
+		if = {
+			limit = { check_variable = { EUR_krolis > 99 } NOT = { has_country_flag = EUR_krolis_coup_cd } }
+			set_country_flag = { flag = EUR_krolis_coup_cd days = 60 value = 1 }
+			if = {
+				limit = {
+					NOT = { has_country_flag = EUR_kr_appeased }
+					OR = {
+						has_country_flag = EUR_kr_coup_proof
+						has_stability > 0.55
+					}
+				}
+				country_event = { id = EUR_krolis.4 days = 3 }
+			}
+			else = {
+				country_event = { id = EUR_krolis.5 days = 3 }
+			}
+		}
+	}
+}

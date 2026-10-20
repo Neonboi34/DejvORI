@@ -1,0 +1,13 @@
+# wygenerowane przez gen_eur.py (generatory), nie edytuj ręcznie
+on_actions = {
+	on_startup = {
+		effect = {
+			EUR = { set_variable = { EUR_krolis = 10 } }
+		}
+	}
+	on_monthly_EUR = {
+		effect = {
+			EUR_krolis_monthly = yes
+		}
+	}
+}

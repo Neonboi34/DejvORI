@@ -1,0 +1,16 @@
+# wygenerowane przez gen_eur.py (generatory), nie edytuj ręcznie
+characters = {
+	EUR_krolis = {
+		name = EUR_krolis
+		portraits = {
+			civilian = {
+				large = GFX_portrait_EUR_krolis
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			traits = { }
+			expire = "2150.1.1"
+		}
+	}
+}

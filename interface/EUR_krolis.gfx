@@ -1,0 +1,7 @@
+spriteTypes = {
+	# Króliś: zdjęcie od autora (gen_eur.py)
+	spriteType = {
+		name = "GFX_portrait_EUR_krolis"
+		texturefile = "gfx/leaders/EUR/GFX_portrait_EUR_krolis.tga"
+	}
+}
