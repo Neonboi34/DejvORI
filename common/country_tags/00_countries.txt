@@ -453,3 +453,8 @@ PND = "countries/Pandom.txt"
 NSM = "countries/NowosolnaMilicja.txt"
 DYN = "countries/Dynoxia.txt"
 # <<< gen_eur_cw.py
+# >>> gen_usa_south.py: teatr CSA
+CST = "countries/ChesterStone.txt"
+HRV = "countries/HarvenFormation.txt"
+BBL = "countries/BombelBranch.txt"
+# <<< gen_usa_south.py

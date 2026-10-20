@@ -1,0 +1,243 @@
+# wygenerowane przez gen_usa_south.py (generatory), nie edytuj ręcznie
+
+# scope USA (USA_civil_war.101): przed resztą release, żeby CSA nie zabrało 363, a FLO Tampy i Miami
+USA_south_release = {
+	1193 = { add_core_of = CST }
+	1194 = { add_core_of = HRV }
+	363 = { add_core_of = BBL }
+	1195 = { add_core_of = BBL }
+	release = CST
+	release = HRV
+	release = BBL
+}
+
+# scope USA (USA_civil_war.101): po wszystkich release, OOB i claimach
+USA_south_setup = {
+	# Chester Stone i Harven: core na całą Florydę od startu
+	366 = { add_core_of = CST }
+	1193 = { add_core_of = CST }
+	1194 = { add_core_of = CST }
+	366 = { add_core_of = HRV }
+	1193 = { add_core_of = HRV }
+	1194 = { add_core_of = HRV }
+	# każdy z teatru CSA ma claim na cały region
+	every_country = {
+		limit = {
+			OR = {
+				original_tag = CSA
+				original_tag = FLO
+				original_tag = NFR
+				original_tag = CST
+				original_tag = HRV
+				original_tag = BBL
+			}
+		}
+		every_state = {
+			limit = {
+				is_USA_south_theater_state = yes
+				NOT = { is_owned_by = PREV }
+				NOT = { is_core_of = PREV }
+			}
+			add_claim_by = PREV
+		}
+	}
+	CST = {
+		load_oob = "CST_civil_war"
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 1000
+			producer = USA
+		}
+		add_ideas = USA_civil_war_minor
+		set_country_flag = USA_south_fighter
+	}
+	HRV = {
+		load_oob = "HRV_civil_war"
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 1000
+			producer = USA
+		}
+		add_ideas = USA_civil_war_minor
+		set_country_flag = USA_south_fighter
+	}
+	BBL = {
+		load_oob = "BBL_civil_war"
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 1500
+			producer = USA
+		}
+		add_ideas = USA_civil_war_minor
+		set_country_flag = USA_south_fighter
+	}
+	# Bombelska odnoga to nadal Federalni: dostęp wojskowy w obie strony
+	if = {
+		limit = { country_exists = FED }
+		BBL = {
+			give_military_access = FED
+			FED = { give_military_access = BBL }
+		}
+	}
+}
+
+# scope CSA (USA_civil_war.104): nowe państwa wchodzą do wojny o Południe
+USA_south_declare = {
+	if = {
+		limit = {
+			country_exists = CST
+			country_exists = CSA
+			CST = { NOT = { has_war_with = CSA } }
+		}
+		CST = {
+			declare_war_on = {
+				target = CSA
+				type = annex_everything
+			}
+		}
+	}
+	if = {
+		limit = {
+			country_exists = CST
+			country_exists = FLO
+			CST = { NOT = { has_war_with = FLO } }
+		}
+		CST = {
+			declare_war_on = {
+				target = FLO
+				type = annex_everything
+			}
+		}
+	}
+	if = {
+		limit = {
+			country_exists = CST
+			country_exists = NFR
+			CST = { NOT = { has_war_with = NFR } }
+		}
+		CST = {
+			declare_war_on = {
+				target = NFR
+				type = annex_everything
+			}
+		}
+	}
+	if = {
+		limit = {
+			country_exists = CST
+			country_exists = HRV
+			CST = { NOT = { has_war_with = HRV } }
+		}
+		CST = {
+			declare_war_on = {
+				target = HRV
+				type = annex_everything
+			}
+		}
+	}
+	if = {
+		limit = {
+			country_exists = CST
+			country_exists = BBL
+			CST = { NOT = { has_war_with = BBL } }
+		}
+		CST = {
+			declare_war_on = {
+				target = BBL
+				type = annex_everything
+			}
+		}
+	}
+	if = {
+		limit = {
+			country_exists = HRV
+			country_exists = CSA
+			HRV = { NOT = { has_war_with = CSA } }
+		}
+		HRV = {
+			declare_war_on = {
+				target = CSA
+				type = annex_everything
+			}
+		}
+	}
+	if = {
+		limit = {
+			country_exists = HRV
+			country_exists = FLO
+			HRV = { NOT = { has_war_with = FLO } }
+		}
+		HRV = {
+			declare_war_on = {
+				target = FLO
+				type = annex_everything
+			}
+		}
+	}
+	if = {
+		limit = {
+			country_exists = HRV
+			country_exists = NFR
+			HRV = { NOT = { has_war_with = NFR } }
+		}
+		HRV = {
+			declare_war_on = {
+				target = NFR
+				type = annex_everything
+			}
+		}
+	}
+	if = {
+		limit = {
+			country_exists = HRV
+			country_exists = BBL
+			HRV = { NOT = { has_war_with = BBL } }
+		}
+		HRV = {
+			declare_war_on = {
+				target = BBL
+				type = annex_everything
+			}
+		}
+	}
+	if = {
+		limit = {
+			country_exists = BBL
+			country_exists = CSA
+			BBL = { NOT = { has_war_with = CSA } }
+		}
+		BBL = {
+			declare_war_on = {
+				target = CSA
+				type = annex_everything
+			}
+		}
+	}
+	if = {
+		limit = {
+			country_exists = BBL
+			country_exists = FLO
+			BBL = { NOT = { has_war_with = FLO } }
+		}
+		BBL = {
+			declare_war_on = {
+				target = FLO
+				type = annex_everything
+			}
+		}
+	}
+	if = {
+		limit = {
+			country_exists = BBL
+			country_exists = NFR
+			BBL = { NOT = { has_war_with = NFR } }
+		}
+		BBL = {
+			declare_war_on = {
+				target = NFR
+				type = annex_everything
+			}
+		}
+	}
+	news_event = { id = USA_south.1 hours = 6 } # major: raz, gra sama pokazuje wszystkim
+}

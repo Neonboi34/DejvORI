@@ -4296,3 +4296,44 @@ ZUL = {  # jak NSP
 	}
 	surnames = { "Kowalczyk" "Wojcik" "Wozniak" "Mazur" "Krawczyk" "Kaczmarek" }
 }
+# >>> gen_usa_south.py: teatr CSA
+CST = {  # jak USA
+	male = {
+		names = { James John Robert Michael William David Richard Joseph Thomas Charles Daniel Matthew Anthony Mark
+			Steven Paul Andrew Joshua Kevin Brian George Edward Ronald Timothy Jason Jeffrey Ryan Jacob Gary Nicholas
+		}
+	}
+	female = {
+		names = { Mary Patricia Jennifer Linda Elizabeth Barbara Susan Jessica Sarah Karen Nancy Lisa Betty Ashley }
+	}
+	surnames = { Smith Johnson Williams Brown Jones Garcia Miller Davis Rodriguez Martinez Hernandez Lopez Wilson
+		Anderson Thomas Taylor Moore Jackson Martin Lee Thompson White Harris Clark Lewis Walker Hall Young King
+	}
+}
+HRV = {  # jak USA
+	male = {
+		names = { James John Robert Michael William David Richard Joseph Thomas Charles Daniel Matthew Anthony Mark
+			Steven Paul Andrew Joshua Kevin Brian George Edward Ronald Timothy Jason Jeffrey Ryan Jacob Gary Nicholas
+		}
+	}
+	female = {
+		names = { Mary Patricia Jennifer Linda Elizabeth Barbara Susan Jessica Sarah Karen Nancy Lisa Betty Ashley }
+	}
+	surnames = { Smith Johnson Williams Brown Jones Garcia Miller Davis Rodriguez Martinez Hernandez Lopez Wilson
+		Anderson Thomas Taylor Moore Jackson Martin Lee Thompson White Harris Clark Lewis Walker Hall Young King
+	}
+}
+BBL = {  # jak USA
+	male = {
+		names = { James John Robert Michael William David Richard Joseph Thomas Charles Daniel Matthew Anthony Mark
+			Steven Paul Andrew Joshua Kevin Brian George Edward Ronald Timothy Jason Jeffrey Ryan Jacob Gary Nicholas
+		}
+	}
+	female = {
+		names = { Mary Patricia Jennifer Linda Elizabeth Barbara Susan Jessica Sarah Karen Nancy Lisa Betty Ashley }
+	}
+	surnames = { Smith Johnson Williams Brown Jones Garcia Miller Davis Rodriguez Martinez Hernandez Lopez Wilson
+		Anderson Thomas Taylor Moore Jackson Martin Lee Thompson White Harris Clark Lewis Walker Hall Young King
+	}
+}
+# <<< gen_usa_south.py

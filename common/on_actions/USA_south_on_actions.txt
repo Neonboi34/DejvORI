@@ -1,0 +1,18 @@
+# wygenerowane przez gen_usa_south.py (generatory), nie edytuj ręcznie
+# Bombelska odnoga wygrywa teatr CSA i wraca do Federalnych
+on_actions = {
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = BBL
+					has_global_flag = usa_civil_war_MOD
+					NOT = { has_global_flag = USA_south_bbl_victory }
+					USA_south_bbl_won = yes
+				}
+				set_global_flag = USA_south_bbl_victory
+				country_event = { id = USA_south.2 }
+			}
+		}
+	}
+}

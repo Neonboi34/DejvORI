@@ -961,6 +961,8 @@ country_event = {
 		1144 = {
 		add_core_of = NRU
 		}
+		# teatr CSA: CST HRV BBL przed resztą (gen_usa_south.py)
+		USA_south_release = yes
 		release = HRD
 		release = KAP
 		release = NRU
@@ -1487,6 +1489,8 @@ country_event = {
 		#}
 		NFR = { add_ideas = USA_civil_war_southern_holdouts }
 		FLO = { add_ideas = USA_civil_war_southern_holdouts }
+		# teatr CSA: OOB, core na Florydę, claimy (gen_usa_south.py)
+		USA_south_setup = yes
 	}
 }
 
@@ -1533,6 +1537,8 @@ country_event = {
 				type = annex_everything
 			}
 		}
+		# CST HRV BBL wchodzą do wojny o Południe (gen_usa_south.py)
+		USA_south_declare = yes
 	}
 }
 

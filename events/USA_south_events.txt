@@ -1,0 +1,83 @@
+# wygenerowane przez gen_usa_south.py (generatory), nie edytuj ręcznie
+add_namespace = USA_south
+
+news_event = {
+	id = USA_south.1
+	title = USA_south.1.t
+	desc = USA_south.1.d
+	picture = GFX_news_event_generic_rally_3
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = USA_south.1.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = USA_south.2
+	title = USA_south.2.t
+	desc = USA_south.2.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = USA_south.2.a
+		trigger = { country_exists = FED }
+		# gracz przechodzi na FED, jeśli to FED jest AI
+		if = {
+			limit = {
+				is_ai = no
+				FED = { is_ai = yes }
+			}
+			FED = { change_tag_from = ROOT }
+		}
+		every_owned_state = { add_core_of = FED }
+		FED = {
+			# news od FED, bo BBL zaraz znika
+			news_event = { id = USA_south.3 hours = 6 }
+			annex_country = {
+				target = ROOT
+				transfer_troops = yes
+			}
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+	option = {
+		name = USA_south.2.b
+		trigger = { NOT = { country_exists = FED } }
+		every_state = {
+			limit = {
+				is_core_of = FED
+				NOT = { is_owned_by = ROOT }
+			}
+			add_claim_by = ROOT
+		}
+		every_owned_state = {
+			limit = { is_USA_south_theater_state = yes }
+			add_core_of = ROOT
+		}
+		add_war_support = 0.1
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+news_event = {
+	id = USA_south.3
+	title = USA_south.3.t
+	desc = USA_south.3.d
+	picture = GFX_news_event_generic_parliament
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = USA_south.3.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}

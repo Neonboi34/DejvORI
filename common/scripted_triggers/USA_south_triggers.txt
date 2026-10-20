@@ -1,0 +1,42 @@
+# wygenerowane przez gen_usa_south.py (generatory), nie edytuj ręcznie
+# nowe państwa teatru CSA (gen_usa_south.py)
+is_USA_south_newcomer = {
+	OR = {
+		original_tag = CST
+		original_tag = HRV
+		original_tag = BBL
+	}
+}
+
+# zakres stanu: cały teatr CSA (CSA, FLO, NFR i nowe stany)
+is_USA_south_theater_state = {
+	OR = {
+		state = 363
+		state = 364
+		state = 365
+		state = 367
+		state = 370
+		state = 1195
+		state = 366
+		state = 1193
+		state = 1194
+		state = 371
+		state = 372
+	}
+}
+
+# zakres kraju: w teatrze CSA nie ma już nikogo poza nami (i FED)
+USA_south_bbl_won = {
+	NOT = {
+		any_country = {
+			NOT = { tag = PREV }
+			OR = {
+				original_tag = CSA
+				original_tag = FLO
+				original_tag = NFR
+				original_tag = CST
+				original_tag = HRV
+			}
+		}
+	}
+}

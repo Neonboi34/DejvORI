@@ -1,0 +1,31 @@
+state={
+	id=1194
+	name="STATE_1194"
+	manpower = 420000
+	
+	state_category = city
+
+	history={
+		owner = USA
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+			air_base = 2
+			1843 = {
+				naval_base = 5
+			}
+		}
+		add_core_of = USA
+		victory_points = {
+			1843 5 
+		}
+
+	}
+
+	provinces={
+		1843 1913 9834 
+	}
+	
+
+	local_supplies=0.0 
+}

@@ -6,6 +6,7 @@ is_EUS_warlord = {
 		is_EUS_major = yes
 		original_tag = FLO
 		original_tag = NFR
+		is_USA_south_newcomer = yes # CST HRV BBL (gen_usa_south.py)
 	}
 }
 
@@ -51,6 +52,9 @@ is_EUS_state = {
 		state = 1133
 		# FLO
 		state = 366
+		# CST, HRV (Tampa, Miami)
+		state = 1193
+		state = 1194
 		# NFR
 		state = 371
 		state = 372
@@ -67,6 +71,7 @@ is_EUS_south_state = {
 		state = 365
 		state = 367
 		state = 370
+		state = 1195 # Pee Dee, wycięte z 364 (BBL)
 	}
 }
 

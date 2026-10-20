@@ -1,0 +1,34 @@
+state={
+	id=366
+	name="STATE_366"
+	manpower = 718210
+	
+	state_category = town
+
+	history={
+		owner = USA
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+			air_base = 4
+			1572 = {
+				naval_base = 2
+			}
+			10352 = {
+				naval_base = 1
+			}
+		}
+		add_core_of = USA
+		victory_points = {
+			1572 1 
+		}
+
+	}
+
+	provinces={
+		866 1556 1572 1584 10352 10380 10407 10489 12353 12381 12439 
+	}
+	
+
+	local_supplies=10.0 
+}

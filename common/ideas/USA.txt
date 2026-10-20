@@ -66,6 +66,9 @@ ideas = {
 				original_tag = KAP
 				original_tag = NRU
 				original_tag = TFC
+				original_tag = CST
+				original_tag = HRV
+				original_tag = BBL
 			}
 			modifier = {
 				industry_repair_factor = -0.65
@@ -118,6 +121,9 @@ ideas = {
 				original_tag = KAP
 				original_tag = NRU
 				original_tag = TFC
+				original_tag = CST
+				original_tag = HRV
+				original_tag = BBL
 			}
 			modifier = {
 				industry_repair_factor = -0.65

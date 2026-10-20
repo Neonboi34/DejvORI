@@ -260,7 +260,7 @@ loc.add('USW_tt_owns_west', 'Owns every state of the §YWest Coast§!, §YMounta
 # ---------- wojna z neutralnym rywalem z regionu ----------
 # rywal w pokoju potrafi zablokować zjednoczenie regionu (np. SAN przy CAS), więc każdy watażka może go zaatakować
 WARLORDS = ['CHG', 'FED', 'CAS', 'CAL', 'SAN', 'LEG', 'ADT', 'MID', 'TEX', 'KET', 'NFR', 'WEE', 'FLO', 'CSA', 'DET',
-            'ALM', 'NWE', 'NEY', 'VER', 'CHV', 'FRG', 'HRD', 'IRF', 'KAP', 'NRU', 'TFC']
+            'ALM', 'NWE', 'NEY', 'VER', 'CHV', 'FRG', 'HRD', 'IRF', 'KAP', 'NRU', 'TFC', 'CST', 'HRV', 'BBL']
 REGION_OF_ROOT = [(f'is_USW_{r}_state', f'is_USW_{r}_warlord = yes') for r in REG] + [
     ('is_EUS_state', 'OR = { is_EUS_warlord = yes has_country_flag = MID_march_east }'),
     ('is_NE_east_state', 'is_NE_east_warlord = yes'),

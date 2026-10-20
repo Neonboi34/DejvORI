@@ -1,0 +1,43 @@
+# wygenerowane przez gen_usa_south.py (generatory), nie edytuj ręcznie
+# przywódcy teatru CSA; portrety klasyczne z gry, do podmiany
+characters = {
+	CST_chester_stone = {
+		name = CST_chester_stone
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/USA/Portrait_USA_Generic_1.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "2150.1.1"
+		}
+	}
+	HRV_harven = {
+		name = HRV_harven
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/USA/Portrait_USA_Generic_2.dds"
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+			traits = { }
+			expire = "2150.1.1"
+		}
+	}
+	BBL_bombel = {
+		name = BBL_bombel
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/USA/Portrait_USA_Generic_3.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { }
+			expire = "2150.1.1"
+		}
+	}
+}

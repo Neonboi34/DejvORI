@@ -13,6 +13,8 @@ USA_civil = {
 			country_exists = NFR
 			country_exists = FLO
 				}
+			# teatr CSA: najpierw nowe państwa Południa (gen_usa_south.py)
+			NOT = { any_country = { is_USA_south_newcomer = yes } }
 			has_war = no
 			country_exists = CSA
 			country_exists = FED
@@ -66,6 +68,8 @@ USA_civil = {
 				country_exists = NFR
 				country_exists = FLO
 			}
+			# teatr CSA: najpierw nowe państwa Południa (gen_usa_south.py)
+			NOT = { any_country = { is_USA_south_newcomer = yes } }
 			has_war = no
 			any_neighbor_country = { original_tag = WEE }
 		}
@@ -110,6 +114,8 @@ USA_civil = {
 				country_exists = NFR
 				country_exists = FLO
 			}
+			# teatr CSA: najpierw nowe państwa Południa (gen_usa_south.py)
+			NOT = { any_country = { is_USA_south_newcomer = yes } }
 			has_war = no
 			any_neighbor_country = { original_tag = DET }
 		}
@@ -1149,6 +1155,7 @@ USA_civil = {
 				any_country = {
 					is_USA_civil_war_warlord = yes
 					NOT = { tag = ROOT }
+					NOT = { AND = { ROOT = { original_tag = FED } original_tag = BBL } } # Bombel to odnoga FED
 					any_owned_state = { is_EUS_state = yes }
 				}
 			}
@@ -1175,6 +1182,7 @@ USA_civil = {
 						is_USA_civil_war_warlord = yes
 						NOT = { tag = ROOT }
 						NOT = { has_war_with = ROOT }
+						NOT = { AND = { ROOT = { original_tag = FED } original_tag = BBL } } # Bombel to odnoga FED
 						any_owned_state = { is_EUS_state = yes }
 					}
 					ROOT = {
@@ -1247,6 +1255,8 @@ USA_civil = {
 			OR = {
 				original_tag = FLO
 				original_tag = NFR
+				original_tag = CST
+				original_tag = HRV
 			}
 			NOT = { has_country_flag = EUS_south_united }
 		}
@@ -1270,6 +1280,8 @@ USA_civil = {
 					OR = {
 						is_core_of = FLO
 						is_core_of = NFR
+						is_core_of = CST
+						is_core_of = HRV
 					}
 				}
 				add_claim_by = ROOT

@@ -42,7 +42,7 @@ units = {
 			is_name_ordered = yes
 			name_order = 1
 		}
-		location = 9834
+		location = 1556 # Miami należy do HRV, było 9834
 		division_template = "Militia Division"
 		start_experience_factor = 0
 		start_equipment_factor = 0.7
@@ -53,7 +53,7 @@ units = {
 			is_name_ordered = yes
 			name_order = 2
 		}
-		location = 1913
+		location = 1572 # Miami należy do HRV, było 1913
 		division_template = "Reinforced Militia Division"
 		start_experience_factor = 0
 		start_equipment_factor = 0.7
@@ -64,7 +64,7 @@ units = {
 			is_name_ordered = yes
 			name_order = 3
 		}
-		location = 1843
+		location = 866 # Miami należy do HRV, było 1843
 		division_template = "Heavy Militia Division"
 		start_experience_factor = 0
 		start_equipment_factor = 0.7
@@ -174,7 +174,7 @@ units = {
 			is_name_ordered = yes
 			name_order = 13
 		}
-		location = 9834
+		location = 1556 # Miami należy do HRV, było 9834
 		division_template = "Militia Division"
 		start_experience_factor = 0
 		start_equipment_factor = 0.7
@@ -185,7 +185,7 @@ units = {
 			is_name_ordered = yes
 			name_order = 14
 		}
-		location = 1913
+		location = 1572 # Miami należy do HRV, było 1913
 		division_template = "Reinforced Militia Division"
 		start_experience_factor = 0
 		start_equipment_factor = 0.7
@@ -196,7 +196,7 @@ units = {
 			is_name_ordered = yes
 			name_order = 15
 		}
-		location = 1843
+		location = 866 # Miami należy do HRV, było 1843
 		division_template = "Heavy Militia Division"
 		start_experience_factor = 0
 		start_equipment_factor = 0.7
@@ -306,7 +306,7 @@ units = {
 			is_name_ordered = yes
 			name_order = 25
 		}
-		location = 9834
+		location = 1556 # Miami należy do HRV, było 9834
 		division_template = "Militia Division"
 		start_experience_factor = 0
 		start_equipment_factor = 0.7
