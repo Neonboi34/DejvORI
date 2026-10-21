@@ -357,9 +357,9 @@ set_popularities = {
 		neutrality = 50
 	}
 
-	recruit_character = ARG_roberto_maria_ortiz
+	#recruit_character = ARG_roberto_maria_ortiz # już zrekrutowany wyżej
 	promote_character = ARG_roberto_maria_ortiz
-	retire_character = ARG_agustín_pedro_justo
+	retire_character = ARG_agustin_pedro_justo # błąd z gry: było agustín
 }
 
 

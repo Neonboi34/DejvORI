@@ -65,10 +65,11 @@ IF = {
 	set_variable = { CHL_mapuche_nationalism_army_morale_factor = 0.0 }
 
 	### Activate Missions ###
-	country_event = {
-		id = CHL_political_events.95
-		days = 7
-	}
+	# event z gry wycięty przez replace_path na events
+	#country_event = {
+	#	id = CHL_political_events.95
+	#	days = 7
+	#}
 
 	### Set Country Flags ###
 	set_country_flag = CHL_no_fascist_focuses_done 

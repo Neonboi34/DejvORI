@@ -342,7 +342,7 @@ set_popularities = {
 	}
 
 	promote_character = SIA_plaek_phibunsongkhram
-	retire_character = SIA_nangklao_suriyawongse
+	#retire_character = SIA_nangklao_suriyawongse # błąd z gry: brak takiej postaci
 }
 
 ### VARIANTS ###

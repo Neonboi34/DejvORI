@@ -64,8 +64,9 @@ set_variable = { var = quorum_high value = 58 }
 USA_recalc_congress_icon_frames = yes
 
 USA = {
-	country_event = { id = usa.50 days = 2 }
-	country_event = { id = usa.51 days = 2 }
+	# eventy z gry wycięte przez replace_path na events
+	#country_event = { id = usa.50 days = 2 }
+	#country_event = { id = usa.51 days = 2 }
 }
 
 # Starting tech

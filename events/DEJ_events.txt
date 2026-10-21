@@ -114,11 +114,21 @@ country_event = {
 		ai_chance = { base = 100 }
 		add_political_power = -10
 		add_war_support = 0.02
-		1082 = {
-			create_unit = {
-			division = "name = \"Dejvo\" division_template = \"Dejvoniec\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = ROOT  count = 1
+		if = { # 1082 może być w rękach wroga
+			limit = { 1082 = { is_controlled_by = ROOT } }
+			1082 = {
+				create_unit = {
+				division = "name = \"Dejvo\" division_template = \"Dejvoniec\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = ROOT  count = 1
+				}
 			}
-					}
+		}
+		else = {
+			capital_scope = {
+				create_unit = {
+				division = "name = \"Dejvo\" division_template = \"Dejvoniec\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = ROOT  count = 1
+				}
+			}
+		}
 						add_equipment_to_stockpile = {
 						type = infantry_equipment
 						amount = 100

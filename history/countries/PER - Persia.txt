@@ -252,23 +252,26 @@ IF = {
 		complete_national_focus = PER_open_abadan
 		complete_national_focus = PER_military_high_schools
 
-		diplomatic_relation = {
-			country = TUR
-			relation = non_aggression_pact
-			active = yes
-		}
+		# pakt już ustawiony w historii drugiego kraju (Saadabad)
+#		diplomatic_relation = {
+#			country = TUR
+#			relation = non_aggression_pact
+#			active = yes
+#		}
 
-		diplomatic_relation = {
-			country = IRQ
-			relation = non_aggression_pact
-			active = yes
-		}
+		# pakt już ustawiony w historii drugiego kraju (Saadabad)
+#		diplomatic_relation = {
+#			country = IRQ
+#			relation = non_aggression_pact
+#			active = yes
+#		}
 
-		diplomatic_relation = {
-			country = AFG
-			relation = non_aggression_pact
-			active = yes
-		}
+		# pakt już ustawiony w historii drugiego kraju (Saadabad)
+#		diplomatic_relation = {
+#			country = AFG
+#			relation = non_aggression_pact
+#			active = yes
+#		}
 
 		add_dynamic_modifier = { modifier = SSB_saadabad_pact }
 

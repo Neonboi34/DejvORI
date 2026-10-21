@@ -336,11 +336,12 @@ IF = {
 		complete_national_focus = AFG_introduce_national_service
 		complete_national_focus = AFG_asymmetric_warfare
 
-		diplomatic_relation = {
-			country = TUR
-			relation = non_aggression_pact
-			active = yes
-		}
+		# pakt już ustawiony w historii drugiego kraju (Saadabad)
+#		diplomatic_relation = {
+#			country = TUR
+#			relation = non_aggression_pact
+#			active = yes
+#		}
 
 		diplomatic_relation = {
 			country = PER

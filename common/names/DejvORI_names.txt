@@ -4311,7 +4311,7 @@ CHW = {  # jak SOV (Cyberian Highway Administration nie miała imion: error.log 
 		Orlov Pavlov Petrov Popov Semyonov Smirnov Sokolov Solovyov Fyodorov Egorov Yakovlev
 	}
 	callsigns = { Router Toll Vignette Boiler Asphalt Exit Ramp Pothole }
-	car_names = { }
+	#car_names = { } # wyłączone: gra nie zna tego pola w names
 	war_ship_names = { }
 }
 # >>> gen_usa_south.py: teatr CSA

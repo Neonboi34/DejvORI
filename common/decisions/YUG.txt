@@ -21,10 +21,13 @@ YUG_war = {
 
 		remove_effect = {
 
-    declare_war_on = {
-        target = SER
-        type = annex_everything
+		if = { # SER mogło już zniknąć
+			limit = { country_exists = SER }
+			declare_war_on = {
+				target = SER
+				type = annex_everything
 			}
+		}
 		}
 
 		ai_will_do = {

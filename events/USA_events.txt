@@ -1551,10 +1551,13 @@ country_event = {
 
 	immediate = {
 
-		TEX = {
-			declare_war_on = {
-				target = KET
-				type = annex_everything
+		if = { # KET mogło już zniknąć
+			limit = { country_exists = KET country_exists = TEX }
+			TEX = {
+				declare_war_on = {
+					target = KET
+					type = annex_everything
+				}
 			}
 		}
 	}

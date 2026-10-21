@@ -278,11 +278,12 @@ IF = {
 		complete_national_focus = IRQ_found_southern_steel_plants
 		complete_national_focus = IRQ_modernization
 
-		diplomatic_relation = {
-			country = TUR
-			relation = non_aggression_pact
-			active = yes
-		}
+		# pakt już ustawiony w historii drugiego kraju (Saadabad)
+#		diplomatic_relation = {
+#			country = TUR
+#			relation = non_aggression_pact
+#			active = yes
+#		}
 
 		diplomatic_relation = {
 			country = PER
@@ -290,16 +291,17 @@ IF = {
 			active = yes
 		}
 
-		diplomatic_relation = {
-			country = AFG
-			relation = non_aggression_pact
-			active = yes
-		}
+		# pakt już ustawiony w historii drugiego kraju (Saadabad)
+#		diplomatic_relation = {
+#			country = AFG
+#			relation = non_aggression_pact
+#			active = yes
+#		}
 
 		add_dynamic_modifier = { modifier = SSB_saadabad_pact }
 
 		remove_ideas = {
-			IRQ_bakr_sidqi
+			#IRQ_bakr_sidqi # błąd z gry: to postać, nie idea
 			IRQ_ghazi_i
 		}
 		retire_character = IRQ_ghazi_i
