@@ -1,4 +1,5 @@
 ﻿l_english:
+ DV_AFG_leader: "Hibatullah Akhundzada"
  DV_AST_leader: "Anthony Albanese"
  DV_AUS_leader: "Friedrich Merz"
  DV_BLR_leader: "Alexander Lukashenko"
@@ -58,3 +59,5 @@
  DV_SYR_leader: "Ahmed al-Sharaa"
  DV_TUR_leader: "Recep Tayyip Erdogan"
  DV_URG_leader: "Yamandu Orsi"
+ DV_SLO_leader: "Robert Fico"
+ DV_MJH_leader: "Osama bin Laden"

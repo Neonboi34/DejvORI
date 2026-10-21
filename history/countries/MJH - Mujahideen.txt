@@ -31,3 +31,8 @@ add_ideas = { MJH_graveyard_of_empires }
 
 # napięcie na start (autor 2026-10-20): wojna w Afganistanie trwa od startu
 add_named_threat = { threat = 2.5 name = DV_wt_start_afg }
+# obecny przywodca (gen_world_leaders.py)
+2026.1.1 = {
+	recruit_character = DV_MJH_leader
+	promote_character = DV_MJH_leader
+}

@@ -1,5 +1,17 @@
 # wygenerowane przez gen_world_leaders.py (generatory), nie edytuj ręcznie
 characters = {
+	DV_AFG_leader = {
+		name = DV_AFG_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_AFG_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
 	DV_AST_leader = {
 		name = DV_AST_leader
 		portraits = {
@@ -705,6 +717,30 @@ characters = {
 		}
 		country_leader = {
 			ideology = socialism
+			expire = "2150.1.1"
+		}
+	}
+	DV_SLO_leader = {
+		name = DV_SLO_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_SLO_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			expire = "2150.1.1"
+		}
+	}
+	DV_MJH_leader = {
+		name = DV_MJH_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_MJH_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
 			expire = "2150.1.1"
 		}
 	}

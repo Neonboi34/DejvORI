@@ -436,3 +436,8 @@ IF = {
 # AFG atakuje, nie MJH, zeby SOV (i jego marionetki, np. UKS) nie zostaly wciagniete do wojny.
 add_ideas = { AFG_soviet_advisors }
 declare_war_on = { target = MJH type = annex_everything }
+# obecny przywodca (gen_world_leaders.py)
+2026.1.1 = {
+	recruit_character = DV_AFG_leader
+	promote_character = DV_AFG_leader
+}

@@ -89,6 +89,8 @@ NEW = {
     'SYR': ('Ahmed al-Sharaa', 'despotism', 'Ahmed al-Sharaa'),
     'TUR': ('Recep Tayyip Erdogan', 'despotism', 'Recep Tayyip Erdoğan'),
     'URG': ('Yamandu Orsi', 'socialism', 'Yamandú Orsi'),
+    'SLO': ('Robert Fico', 'socialism', 'Robert Fico'),  # istnieje przez blok 1939 w stanach z gry
+    'MJH': ('Osama bin Laden', 'despotism', 'Osama bin Laden'),  # autor 2026-10-21; Shura z group chatu zostaje w historii
 }
 PARTY = {'conservatism': 'democratic', 'liberalism': 'democratic', 'socialism': 'democratic', 'despotism': 'neutrality',
          'leninism': 'communism', 'marxism': 'communism', 'fascism_ideology': 'fascism'}
