@@ -852,8 +852,8 @@ PixelShader =
 		float4 vGBDist = gradient_border_multisample_alpha( tex2D( gbTex, uv ), gbTex, uv );
 		// DejvORI: pastelowe kolory krajow
 		float vGBLum = dot( vGBDist.rgb, LUMINANCE_VECTOR );
-		vGBDist.rgb = lerp( float3( vGBLum, vGBLum, vGBLum ), vGBDist.rgb, 0.78f );
-		vGBDist.rgb = lerp( vGBDist.rgb, float3( 1.00f, 0.98f, 0.94f ), 0.30f );
+		vGBDist.rgb = saturate( lerp( float3( vGBLum, vGBLum, vGBLum ), vGBDist.rgb, 1.08f ) );
+		vGBDist.rgb = lerp( vGBDist.rgb, float3( 1.00f, 0.98f, 0.94f ), 0.10f );
 
 		float Alpha = vGBDist.a;
 
@@ -882,7 +882,7 @@ PixelShader =
 		vCh = lerp( vCh, vGBDist.rgb, max( vMaxGradient, vThick )* vStrength);
 
 		// Make the outline edge darker
-		vCh = lerp( vCh, vCh * 0.70, vThick ); // DejvORI: miekka krawedz
+		vCh = lerp( vCh, vCh * 0.60, vThick ); // DejvORI: miekka krawedz
 
 		return max( vMaxGradient, vThick ) * FX_Alpha.g;
 	}
@@ -940,8 +940,8 @@ PixelShader =
 		float4 vGBDist = gradient_border_multisample_alpha( tex2D( gbTex, uv ), gbTex, uv );
 		// DejvORI: pastelowe kolory krajow
 		float vGBLum = dot( vGBDist.rgb, LUMINANCE_VECTOR );
-		vGBDist.rgb = lerp( float3( vGBLum, vGBLum, vGBLum ), vGBDist.rgb, 0.78f );
-		vGBDist.rgb = lerp( vGBDist.rgb, float3( 1.00f, 0.98f, 0.94f ), 0.30f );
+		vGBDist.rgb = saturate( lerp( float3( vGBLum, vGBLum, vGBLum ), vGBDist.rgb, 1.08f ) );
+		vGBDist.rgb = lerp( vGBDist.rgb, float3( 1.00f, 0.98f, 0.94f ), 0.10f );
 		// Check how much color and how much outline there is
 		float vColorOpacity = Levels( vGBDist.a, 0.0f, vOutlineCutoff );
 		float vOutline = 1.0f - Levels( vGBDist.a, vOutlineCutoff, 1.0f );
@@ -964,7 +964,7 @@ PixelShader =
 		//vThick *= floor(vOldOutline);
 		float vMaxGradient = max( vColorOpacity, vOutline );
 		vCh = lerp( vCh, vGBDist.rgb,vMaxGradient* vStrength);
-		vCh = lerp( vCh, vCh * 0.70, vThick ); // DejvORI: miekka krawedz
+		vCh = lerp( vCh, vCh * 0.60, vThick ); // DejvORI: miekka krawedz
 	
 		return max( vMaxGradient * 0.5, vThick );
 	}

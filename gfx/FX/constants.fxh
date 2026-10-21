@@ -88,7 +88,7 @@ static const float 	SNOW_FROST_MIN_EFFECT  		= 0.4f;
 static const float3 ICE_COLOR 					= float3( 0.5f, 0.6f, 0.9f );
 static const float 	ICE_NOISE_TILING  			= 0.1f; //0.068f;
 
-static const float WATER_COLOR_LIGHTNESS = 0.9;
+static const float WATER_COLOR_LIGHTNESS = 0.75;
 static const float WATER_RIPPLE_EFFECT = 0.0025;
 
 static const float COLORMAP_OVERLAY_STRENGTH 	= 0.75f;
@@ -150,10 +150,10 @@ static const float  WATER_HEIGHT_RECP_SQUARED = WATER_HEIGHT_RECP * WATER_HEIGHT
 // ------------------    FOG            -------------------------
 // --------------------------------------------------------------
 
-static const float3 FOG_COLOR 					= float3( 0.55, 0.72, 0.88 );
+static const float3 FOG_COLOR 					= float3( 0.35, 0.58, 0.85 );
 static const float 	FOG_BEGIN					= 1.0f;
 static const float 	FOG_END 					= 150.0f;
-static const float 	FOG_MAX 					= 0.25f; 
+static const float 	FOG_MAX 					= 0.2f; 
 
 //static const float 	FOG_MAX 					= 1000.7f;
 

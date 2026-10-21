@@ -9,10 +9,10 @@ GAME = "C:/Program Files (x86)/Steam/steamapps/common/Hearts of Iron IV"
 MOD = sys.argv[1]
 
 # --- strojenie (najważniejsze gałki) ---
-PASTEL_SATURATION = 0.78   # nasycenie kolorów krajów (1 = jak w grze)
-PASTEL_LIGHTEN = 0.30      # ile koloru kraju idzie w stronę kremowej bieli
+PASTEL_SATURATION = 1.08   # nasycenie kolorów krajów (1 = jak w grze)
+PASTEL_LIGHTEN = 0.10      # ile koloru kraju idzie w stronę kremowej bieli
 PASTEL_TINT = (1.0, 0.98, 0.94)
-OUTLINE_DARKEN = 0.70      # krawędź kraju (gra: 0.5, ciemniejsza)
+OUTLINE_DARKEN = 0.60      # krawędź kraju (gra: 0.5, ciemniejsza)
 
 CONSTANTS = {
     # jak w TotA: pełne wypełnienie krajów, ostre granice
@@ -20,8 +20,8 @@ CONSTANTS = {
     'GB_OPACITY_NEAR': '0.99f', 'GB_OPACITY_FAR': '1.00f',
     'BORDER_LIGHT_REMOVAL_FACTOR': '0.99f', 'GB_STRENGTH_CH2': '0.4', 'GB_FIRST_LAYER_PRIORITY': '0.5',
     # pastel: jaśniejsza woda, lżejsza mgła i fog of war, mniej szarej nocy
-    'WATER_COLOR_LIGHTNESS': '0.9',
-    'FOG_COLOR': 'float3( 0.55, 0.72, 0.88 )', 'FOG_MAX': '0.25f',
+    'WATER_COLOR_LIGHTNESS': '0.75',
+    'FOG_COLOR': 'float3( 0.35, 0.58, 0.85 )', 'FOG_MAX': '0.2f',
     'FOW_MAX': '0.4f',
     'BORDER_NIGHT_DESATURATION_MAX': '0.1f',
     'SNOW_COLOR': 'float3( 0.78, 0.82, 0.92 )',
@@ -54,7 +54,7 @@ def border_shader():
     new = old + (
         '\n\t\t// DejvORI: pastelowe kolory krajow'
         '\n\t\tfloat vGBLum = dot( vGBDist.rgb, LUMINANCE_VECTOR );'
-        '\n\t\tvGBDist.rgb = lerp( float3( vGBLum, vGBLum, vGBLum ), vGBDist.rgb, %.2ff );'
+        '\n\t\tvGBDist.rgb = saturate( lerp( float3( vGBLum, vGBLum, vGBLum ), vGBDist.rgb, %.2ff ) );'
         '\n\t\tvGBDist.rgb = lerp( vGBDist.rgb, float3( %.2ff, %.2ff, %.2ff ), %.2ff );'
         % ((PASTEL_SATURATION,) + PASTEL_TINT + (PASTEL_LIGHTEN,)))
     # dwie wersje gradient_border_process_channel, obie dostają poprawkę
@@ -73,14 +73,14 @@ def lum(c):
 def water(c):
     # jasny akwamaryn jak mapy z ~2009, głębia zostaje
     l = lum(c)
-    out = np.array([0.60, 0.84, 0.95]) * (0.55 + 0.85 * l)
-    return np.clip(out * 0.8 + c * 0.2, 0, 1)
+    out = np.array([0.30, 0.68, 0.92]) * (0.55 + 0.95 * l)
+    return np.clip(out * 0.75 + c * 0.25, 0, 1)
 
 
 def land(c):
     l = lum(c)
-    c = l + (c - l) * 0.85
-    c = c * 0.84 + 0.16
+    c = l + (c - l) * 1.10
+    c = c * 0.93 + 0.06
     return np.clip(c * [1.0, 0.99, 0.95], 0, 1)
 
 
