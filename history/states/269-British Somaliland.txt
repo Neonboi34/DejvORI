@@ -13,7 +13,8 @@ state=
 		victory_points = { 
 			5068 1
 		}
-		owner = SOM
+		owner = KEN
+		add_core_of = KEN
 		add_core_of = SOM
 		buildings = {
 			infrastructure = 2

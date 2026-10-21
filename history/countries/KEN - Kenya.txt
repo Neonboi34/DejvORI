@@ -1,3 +1,4 @@
+# East Africa Federation (gen_africa_fed.py): UGA, TZN, RWA, BRD, SSD, SOM
 # Afryka 2026 (gen_africa.py): uśpione państwo, bez armii i treści
 capital = 547
 set_research_slots = 1

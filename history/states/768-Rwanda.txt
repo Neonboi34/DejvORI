@@ -11,7 +11,8 @@ state = {
 
 	history = {
 
-		owner = RWA
+		owner = KEN
+		add_core_of = KEN
 
 		add_core_of = RWA
 

@@ -9,7 +9,8 @@ state = {
 
 	history = {
 
-		owner = CHA
+		owner = MLI
+		add_core_of = MLI
 		add_core_of = CHA
 
 		buildings = {

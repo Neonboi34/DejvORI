@@ -470,8 +470,8 @@ MZB = {
 	color_ui = rgb { 112 62 90 }
 }
 KEN = {
-	color = rgb { 145 103 14 }
-	color_ui = rgb { 145 103 14 }
+	color = rgb { 38 122 128 }
+	color_ui = rgb { 38 122 128 }
 }
 ZIM = {
 	color = rgb { 7 7 239 }

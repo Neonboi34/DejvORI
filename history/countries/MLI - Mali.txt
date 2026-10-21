@@ -1,3 +1,4 @@
+# Sahel Republic (gen_africa_fed.py): VOL, NGR, CHA
 # Afryka 2026 (gen_africa.py): uśpione państwo, bez armii i treści
 capital = 556
 set_research_slots = 1
