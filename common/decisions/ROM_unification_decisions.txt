@@ -1,0 +1,38 @@
+# Zjednoczenie Rumunii: 60 dni na sprawę Bukaresztu; w tym czasie ROM 3 razy prosi Bartka (BEL) o wsparcie
+ROM_unif_category = {
+
+	ROM_unif_bucharest_question = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			is_ROM_cw_warlord = yes
+		}
+		visible = {
+			has_country_flag = ROM_unif_winner
+			country_exists = ROM
+		}
+		available = {
+			has_war = no
+		}
+		cost = 25
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = {
+			set_global_flag = ROM_unif_ultimatum
+			set_variable = { global.ROM_union_support = 0 }
+			custom_effect_tooltip = ROM_unif_bucharest_question_tt
+			hidden_effect = {
+				ROM = {
+					country_event = { id = ROM_unif.10 days = 3 }
+					country_event = { id = ROM_unif.11 days = 22 }
+					country_event = { id = ROM_unif.12 days = 41 }
+				}
+			}
+		}
+		remove_effect = {
+			ROM_unif_resolve = yes
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+}

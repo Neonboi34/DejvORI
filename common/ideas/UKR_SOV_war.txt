@@ -15,6 +15,17 @@ ideas = {
 			}
 		}
 
+		# SOV po pokonaniu UKR (UKR_SOV_war_on_actions, autor 2026-10-21)
+		SOV_ukraine_crushed = {
+			picture = generic_pp_unity_bonus
+			allowed = {
+				original_tag = SOV
+			}
+			modifier = {
+				political_power_gain = 0.5
+			}
+		}
+
 		# UKR od startu: lekki bonus do gospodarki (~5%)
 		UKR_unbreakable_economy = {
 			picture = generic_production_bonus

@@ -34,6 +34,10 @@ EUR_krolis_monthly = {
 			NOT = { has_completed_focus = EUR_kr_who_is_krolis }
 		}
 		complete_national_focus = EUR_kr_who_is_krolis
+		# kara za przespanie sprawy: tymczasowy debuff polityczny i mocniejszy Króliś na start
+		add_timed_idea = { idea = EUR_kr_caught_off_guard days = 180 }
+		add_to_variable = { EUR_krolis = 15 }
+		clamp_variable = { var = EUR_krolis min = 0 max = 100 }
 	}
 	if = {
 		limit = {

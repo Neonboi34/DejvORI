@@ -13,16 +13,14 @@ YUG_annex_serbia = {
 YUG_serbia_wins = {
 	set_global_flag = YUG_serbia_won
 	every_owned_state = {
+		# autor 2026-10-21: północny zachód idzie do AUS nawet okupowany przez SER (wcześniej OR z is_controlled_by = SER oddawał SER Słowenię i Zadar)
 		limit = {
-			OR = {
-				is_controlled_by = SER
-				NOT = {
-					state = 102
-					state = 853
-					state = 852
-					state = 736
-					state = 163
-				}
+			NOT = {
+				state = 102
+				state = 853
+				state = 852
+				state = 736
+				state = 163
 			}
 		}
 		SER = { transfer_state = PREV }

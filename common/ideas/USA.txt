@@ -73,7 +73,7 @@ ideas = {
 			}
 			modifier = {
 				industry_repair_factor = -0.65
-			    surrender_limit = 1
+			    surrender_limit = 0.8 # autor 2026-10-21: było 1 (+100%)
 			    equipment_capture = 0.5
 			    ai_focus_aggressive_factor = 0.5
 			    conscription = 0.05

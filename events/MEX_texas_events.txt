@@ -1,0 +1,29 @@
+add_namespace = MEX_texas
+
+# news: Meksyk wkracza do Teksasu (decyzja MEX_invade_texas, ROOT = MEX)
+news_event = {
+	id = MEX_texas.1
+	title = MEX_texas.1.t
+	desc = MEX_texas.1.d
+	picture = GFX_news_event_generic_rally_3
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = MEX_texas.1.a
+	}
+}
+
+# news: Meksyk przegrywa i wycofuje się z Teksasu (MEX_texas_on_actions.txt)
+news_event = {
+	id = MEX_texas.2
+	title = MEX_texas.2.t
+	desc = MEX_texas.2.d
+	picture = GFX_news_event_generic_rally_3
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = MEX_texas.2.a
+	}
+}

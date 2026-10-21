@@ -1,0 +1,85 @@
+# Zjednoczenie Rumunii (autor 2026-10-21)
+# Po 60 dniach decyzji ROM_unif_bucharest_question: bez pełnego wsparcia Unii (3 x pełne) watażka anektuje ROM,
+# z pełnym wsparciem ROM wychodzi spod BEL i broni Bukaresztu sam (Unia nie walczy).
+# scope: zwycięski watażka
+ROM_unif_resolve = {
+	if = {
+		limit = {
+			country_exists = ROM
+			check_variable = { global.ROM_union_support > 2 }
+		}
+		set_global_flag = ROM_unif_war
+		ROM = {
+			# Unia nie może się włączyć: ROM przestaje być marionetką i wychodzi z frakcji
+			if = {
+				limit = { is_subject = yes }
+				OVERLORD = {
+					set_autonomy = {
+						target = ROM
+						autonomy_state = autonomy_free
+					}
+				}
+			}
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			add_ideas = ROM_union_aid
+		}
+		declare_war_on = {
+			target = ROM
+			type = annex_everything
+		}
+		news_event = { id = ROM_unif.2 hours = 6 }
+	}
+	else_if = {
+		limit = { country_exists = ROM }
+		annex_country = {
+			target = ROM
+			transfer_troops = yes
+		}
+		news_event = { id = ROM_unif.3 hours = 6 }
+	}
+}
+
+# scope: kraj, który skapitulował (ROOT), FROM = zwycięzca; wołane w BALKAN_civil_war_on_actions przed aneksją przegranego
+ROM_unif_on_capitulation = {
+	if = {
+		limit = {
+			has_global_flag = ROM_unif_war
+			NOT = { has_global_flag = ROM_unif_war_over }
+		}
+		# watażka zdobył Bukareszt
+		if = {
+			limit = {
+				original_tag = ROM
+				FROM = { is_ROM_cw_warlord = yes }
+			}
+			set_global_flag = ROM_unif_war_over
+			FROM = { add_timed_idea = { idea = ROM_unif_rebuild days = 730 } }
+			news_event = { id = ROM_unif.4 hours = 6 }
+		}
+		# Bukareszt zjednoczył Rumunię na nowo: wygrana Unii
+		else_if = {
+			limit = {
+				is_ROM_cw_warlord = yes
+				FROM = { original_tag = ROM }
+			}
+			set_global_flag = ROM_unif_war_over
+			FROM = {
+				remove_ideas = ROM_union_aid
+				add_timed_idea = { idea = ROM_reunited days = 365 }
+			}
+			add_to_variable = { global.union_cohesion = 10 }
+			clamp_variable = { var = global.union_cohesion min = 0 max = 100 }
+			if = {
+				limit = { country_exists = BEL }
+				BEL = {
+					add_political_power = 100
+					puppet = FROM # Rumunia wraca pod skrzydła Unii
+				}
+			}
+			news_event = { id = ROM_unif.5 hours = 6 }
+		}
+	}
+}

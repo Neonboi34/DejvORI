@@ -1,0 +1,18 @@
+# Zjednoczenie Rumunii: ostatni watażka ROM_civil_war dostaje news i decyzję w sprawie Bukaresztu
+on_actions = {
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = rom_breakup_WAR_MOD
+					NOT = { has_global_flag = ROM_unif_done }
+					ROM_unif_has_unified = yes
+				}
+				set_global_flag = ROM_unif_done
+				set_country_flag = ROM_unif_winner
+				set_variable = { global.ROM_union_support = 0 }
+				news_event = { id = ROM_unif.1 hours = 6 } # major: raz, gra sama pokazuje wszystkim
+			}
+		}
+	}
+}

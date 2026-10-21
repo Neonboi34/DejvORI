@@ -9,6 +9,7 @@ on_actions = {
 					has_global_flag = usa_civil_war_MOD
 					NOT = { has_global_flag = USA_south_bbl_victory }
 					USA_south_bbl_won = yes
+					NOT = { country_exists = FED }
 				}
 				set_global_flag = USA_south_bbl_victory
 				country_event = { id = USA_south.2 }

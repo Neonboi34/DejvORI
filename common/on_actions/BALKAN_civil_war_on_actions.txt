@@ -3,6 +3,8 @@ on_actions = {
 	# ROOT = skapitulował, FROM = zwycięzca
 	on_capitulation_immediate = {
 		effect = {
+			# zjednoczenie Rumunii: nagrody za wojnę watażki z Bukaresztem (przed aneksją przegranego)
+			ROM_unif_on_capitulation = yes
 			# Rumunia: przegrany jest anektowany w całości, żeby nie zostawały resztki bez claimów (np. TRA w 154)
 			if = {
 				limit = {

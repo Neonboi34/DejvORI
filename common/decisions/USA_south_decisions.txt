@@ -1,0 +1,96 @@
+# wygenerowane przez gen_usa_south.py (generatory), nie edytuj ręcznie
+# w kategorii USA_civil (USA_civil_categories.txt), obok IRF_join_FED
+USA_civil = {
+
+	# Bombelska odnoga wygrała Południe (albo trzyma je razem z FED) i wraca do Federacji
+	BBL_join_FED = {
+		icon = GFX_decision_generic_independence
+		highlight_states = {
+			highlight_states_trigger = { is_USA_south_theater_state = yes }
+		}
+		visible = {
+			has_global_flag = usa_civil_war_MOD
+			original_tag = BBL
+			country_exists = FED
+		}
+		available = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = BBL_tt_south_won
+					USA_south_bbl_won = yes
+				}
+				custom_trigger_tooltip = {
+					tooltip = BBL_tt_south_held_with_fed
+					USA_south_held_by_bbl_and_fed = yes
+				}
+			}
+			NOT = { has_war_with = FED }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = BBL_join_FED_tt
+			hidden_effect = {
+				set_global_flag = USA_south_bbl_victory
+				country_event = { id = USA_south.2 }
+			}
+		}
+		ai_will_do = { base = 50 }
+	}
+
+	# FED: dostawy sprzętu dla Bombelskiej odnogi (z własnego zapasu)
+	FED_supply_BBL = {
+		icon = GFX_decision_generic_factory
+		visible = {
+			has_global_flag = usa_civil_war_MOD
+			original_tag = FED
+			country_exists = BBL
+		}
+		available = {
+			NOT = { has_war_with = BBL }
+			stockpile_ratio = { archetype = infantry_equipment ratio > 0.2 }
+		}
+		cost = 25
+		days_re_enable = 60
+		complete_effect = {
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 1500
+				target = BBL
+			}
+			send_equipment = {
+				equipment = support_equipment
+				amount = 150
+				target = BBL
+			}
+			BBL = { add_opinion_modifier = { target = ROOT modifier = medium_increase } }
+		}
+		ai_will_do = {
+			base = 40
+			modifier = { factor = 2 BBL = { has_war = yes } }
+		}
+	}
+
+	# FED: oficerowie i doradcy dla BBL
+	FED_advisors_BBL = {
+		icon = GFX_decision_generic_military
+		visible = {
+			has_global_flag = usa_civil_war_MOD
+			original_tag = FED
+			country_exists = BBL
+		}
+		available = {
+			NOT = { has_war_with = BBL }
+		}
+		cost = 50
+		days_re_enable = 180
+		complete_effect = {
+			BBL = { add_timed_idea = { idea = BBL_federal_advisors days = 180 } }
+			army_experience = -5
+		}
+		ai_will_do = {
+			base = 30
+			modifier = { factor = 2 BBL = { has_war = yes } }
+		}
+	}
+}

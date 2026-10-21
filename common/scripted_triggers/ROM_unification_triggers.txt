@@ -1,0 +1,17 @@
+# Zjednoczenie Rumunii przez watażkę ROM_civil_war (autor 2026-10-21)
+# walczący watażkowie (ROM w Bukareszcie, BUC i MOL nie biorą udziału w wyścigu)
+is_ROM_cw_warlord = {
+	OR = {
+		original_tag = TRA
+		original_tag = CIG
+		original_tag = ORL
+		original_tag = EHU
+	}
+}
+
+# scope kraj: ostatni watażka, nie walczy już z nikim z wojny domowej
+ROM_unif_has_unified = {
+	is_ROM_cw_warlord = yes
+	NOT = { any_other_country = { is_ROM_cw_warlord = yes } }
+	NOT = { ROM_cw_at_war = yes }
+}

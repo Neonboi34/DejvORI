@@ -33,5 +33,32 @@ ideas = {
 				conscription_factor = -0.10
 			}
 		}
+
+		HRV_paper_formation = {
+			picture = generic_disjointed_gov
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = HRV
+			}
+			modifier = {
+				army_attack_factor = -0.15
+				army_defence_factor = -0.10
+				army_org_factor = -0.10
+				industrial_capacity_factory = -0.10
+			}
+		}
+
+		BBL_federal_advisors = {
+			picture = generic_morale_bonus
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = BBL
+			}
+			modifier = {
+				army_org_factor = 0.10
+				army_defence_factor = 0.10
+				planning_speed = 0.20
+			}
+		}
 	}
 }

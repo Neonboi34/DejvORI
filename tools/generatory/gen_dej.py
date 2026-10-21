@@ -425,7 +425,8 @@ f('DEJ_nost_mario', 'GFX_focus_generic_world_peace', 46, 12, pre=[['DEJ_nost_ove
 # POMARAŃCZOWE: niebo (lewo) i ulice (prawo), x 33-49, y 13-17
 # ======================================================================
 f('DEJ_air_root', 'GFX_focus_generic_copy_plane_designs', 36, 13, cost=4, avail=WON, filt='FOCUS_FILTER_AIR_XP',
-  reward='air_experience = 25\nadd_ai_strategy = { type = air_factory_balance value = 25 }',
+  # autor 2026-10-21: DEJ dostawał bonusy lotnicze bez żadnego samolotu, więc fokus daje sam myśliwiec (CAS przy okazji)
+  reward='set_technology = {\n\taa_lmg = 1\n\tiw_small_airframe = 1\n\tbasic_small_airframe = 1\n\tengines_1 = 1\n\tearly_bombs = 1\n}\nair_experience = 25\nadd_ai_strategy = { type = air_factory_balance value = 25 }',
   ai='base = 45', name='Paper Planes over Olecko',
   desc='The Dejvonian air force started with forty paper planes thrown from the castle tower during a parade. Thirty of them landed in the lake. Ten of them reached the market square, which our generals consider an excellent result for a first sortie.')
 f('DEJ_air_workshop', 'GFX_focus_generic_aircraft_production', 34, 14, pre=[['DEJ_air_root']], cost=4, filt='FOCUS_FILTER_AIR_XP',
@@ -461,7 +462,7 @@ f('DEJ_air_pickcraft', 'GFX_goal_generic_air_bomber', 35, 16, pre=[['DEJ_air_ult
   ai='base = 40', name='Pickcraft Bomber Command',
   desc='The bombers of Dejvonia drop bombs in a perfectly square pattern, as if the land were made of blocks. Nobody knows who taught them this. The commander only says that he played a lot of Pickcraft as a kid.')
 f('DEJ_air_aces', 'GFX_goal_generic_air_fighter', 38, 16, pre=[['DEJ_air_flak'], ['DEJ_air_mice']], cost=4, filt='FOCUS_FILTER_AIR_XP',
-  reward=tech('DEJ_air_aces', 0.5, 1, 'light_fighter') + '\nair_experience = 25',
+  reward='set_technology = { improved_small_airframe = 1 } # następny myśliwiec (autor 2026-10-21)\n' + tech('DEJ_air_aces', 0.5, 1, 'light_fighter') + '\nair_experience = 25',
   ai='base = 40', name='Combat Masters Ace Program',
   desc='The best pilots of the kingdom are selected through a Combat Masters tournament streamed on Twitch. The winner gets a plane, a medal and a sponsorship from an energy drink. The second place gets a plane too, because we need more planes.')
 f('DEJ_air_supremacy', 'GFX_focus_generic_air_partners', 36, 17, pre=[['DEJ_air_pickcraft'], ['DEJ_air_aces']], cost=5, filt='FOCUS_FILTER_AIR_XP',
@@ -814,7 +815,7 @@ e('DEJ_air.1', 'The Workshop Delivers', 'The garage behind the sawmill has produ
 e('DEJ_air.2', 'Square Bombs', 'The first exercise of Pickcraft Bomber Command was a success. The bombs fell in a perfect grid over the training range near Kowale Oleckie. The range now looks like a chessboard. King Dejv wants to frame the aerial photo.', [
     ('Tactical bombers, more!', tech('DEJ_air_pc', 0.5, 2, 'tactical_bomber') + '\nadd_ai_strategy = { type = equipment_production_factor id = tactical_bomber value = 25 }\nair_experience = 25')], pic='GFX_report_event_airplane_factory')
 e('DEJ_air.3', 'The Rospuda Air Plan', 'The plan is on the table. Fighters from Olecko and Elk sweep the Rospuda valley, bombers hit the bridges, and every factory that can build a plane builds a plane. Oritopia has the radars. Dejvonia has numbers, courage and Dako. The sky over Podlasie will be ours.', [
-    ('Full throttle', 'add_ideas = DEJ_r_skies\nair_experience = 50\nadd_ai_strategy = { type = equipment_production_factor id = fighter value = 50 }\nadd_ai_strategy = { type = air_factory_balance value = 40 }\n' + tech('DEJ_air_plan', 0.5, 1, 'air_doctrine'))], pic='GFX_report_event_airplane_factory')
+    ('Full throttle', 'add_ideas = DEJ_r_skies\nair_experience = 50\nadd_ai_strategy = { type = equipment_production_factor id = fighter value = 50 }\nadd_ai_strategy = { type = air_factory_balance value = 40 }\n' + tech('DEJ_air_plan', 0.5, 1, 'air_doctrine'))], pic='GFX_report_event_airplane_factory')
 # niebo: comiesięczny raport kończy kolejny fokus lotniczy (z on_weekly_DEJ)
 e('DEJ_air.10', 'Report from the Hangar', 'The Aeronautical Workshop sends its regular report. As always it is forty pages long, half of it is drawings of planes with flames on the sides and one page is a complaint about Dako eating a propeller. Somewhere in the middle there is a finished project waiting for a royal signature.', [
     ('Sign it', AIR_NEXT, 'base = 100'),

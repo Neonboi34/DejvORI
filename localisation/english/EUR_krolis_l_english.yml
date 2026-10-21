@@ -1,4 +1,5 @@
 ﻿l_english:
+ EUR_kr_ignore_warn_tt: "If Aurelistan ignores this until §Y1 June 2026§!, it happens anyway: §RCaught Off Guard§! for 180 days (§R-20%§! political power, §R-5%§! stability) and §RKrolis's Grip +15§!."
  EUR_kr_reveal_tt: "Reveals §YKrolis's Grip§! on Aurelistan and unlocks §YThe Krolis Question§! decisions."
  EUR_kr_who_is_krolis: "Who Is Krolis?"
  EUR_kr_who_is_krolis_desc: "The intelligence report is three pages long. Page one: a photo of a small rabbit with a very serious face. Page two: the same photo, zoomed in. Page three: 'he is behind everything'. The cabinet laughs. The head of intelligence does not."
@@ -28,6 +29,8 @@
  EUR_kr_minus_25_tt: "Krolis's Grip: §G-25§!"
  EUR_kr_end_of_the_burrows: "The End of the Burrows"
  EUR_kr_end_of_the_burrows_desc: "The last burrow under Krotoszyn is filled with concrete. Krolis is still out there, somewhere, but Aurelistan is standing. For now. The rabbit has been seen near the border, writing something on a wall. Two words."
+ EUR_kr_caught_off_guard: "Caught Off Guard"
+ EUR_kr_caught_off_guard_desc: "Nobody read the intelligence report about the rabbit. Now the rabbit is on the evening news and the cabinet is reading it out loud, page by page, very slowly."
  EUR_kr_patrols_idea: "Garden Patrols"
  EUR_kr_patrols_idea_desc: "Torches, thermoses and a laminated photo of a rabbit."
  EUR_kr_rabbit_proof_idea: "A Rabbit-Proof Constitution"

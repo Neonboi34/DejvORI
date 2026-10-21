@@ -1,0 +1,36 @@
+# wygenerowane przez gen_usa_south.py (generatory), nie edytuj ręcznie
+# FED opiekuje się Bombelską odnogą (autor 2026-10-21)
+FED_protect_BBL = {
+	enable = {
+		original_tag = FED
+		country_exists = BBL
+		has_global_flag = usa_civil_war_MOD
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = protect
+		id = "BBL"
+		value = 200
+	}
+	ai_strategy = {
+		type = support
+		id = "BBL"
+		value = 200
+	}
+	ai_strategy = {
+		type = befriend
+		id = "BBL"
+		value = 100
+	}
+	ai_strategy = {
+		type = send_lend_lease_desire
+		id = "BBL"
+		value = 100
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "BBL"
+		value = 100
+	}
+}

@@ -1,0 +1,41 @@
+# Meksyk: inwazja na TEX albo KET, gdy jeden z nich zjednoczy Teksas (autor 2026-10-21)
+# Utrata 5% punktów zwycięstwa (surrender_progress > 0.05) = porażka i biały pokój (MEX_texas_on_actions.txt)
+MEX_texas_category = {
+
+	MEX_invade_texas = {
+		icon = GFX_decision_generic_military
+		targets = { TEX KET }
+		target_trigger = {
+			FROM = { USW_texas_unifier = yes }
+		}
+		visible = {
+			NOT = { has_war_with = FROM }
+		}
+		available = {
+			has_war = no
+			NOT = { has_country_flag = MEX_texas_war }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = MEX_texas_war
+			custom_effect_tooltip = MEX_invade_texas_tt
+			FROM = {
+				every_owned_state = {
+					limit = { is_USW_texas_state = yes }
+					add_claim_by = ROOT
+				}
+			}
+			declare_war_on = {
+				target = FROM
+				type = annex_everything
+			}
+			hidden_effect = {
+				news_event = { id = MEX_texas.1 hours = 6 } # major: raz, gra sama pokazuje wszystkim
+			}
+		}
+		ai_will_do = {
+			base = 5 # rzadko: inwazja ma się kończyć porażką, żeby nie psuć wojny domowej
+		}
+	}
+}
