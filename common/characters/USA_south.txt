@@ -17,14 +17,14 @@ characters = {
 	HRV_harven = {
 		name = HRV_harven
 		portraits = {
-				DV_drama_server
 			civilian = {
 				large = "gfx/leaders/DV_lore/HRV_harven.dds"
 			}
 		}
 		country_leader = {
 			ideology = oligarchism
-			traits = { }
+			traits = {
+				DV_drama_server }
 			expire = "2150.1.1"
 		}
 	}

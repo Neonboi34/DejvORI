@@ -57,6 +57,13 @@ REGIONS = [
     ('Wasilkow', {'pps': 22}),
     ('Suprasl', {'pps': 8, 'palik': 14}),
 ]
+# obozy rządu (flagi z gen_ori.py): klucz, warunek, portret, nazwa obozu, lider; ostatni = domyślny
+GOV = [
+    ('kul', 'has_country_flag = ORI_gov_kul', 'gfx/leaders/DV_lore/ORI_kulkien.dds', 'The Podlasie Spirit', 'Kulkien'),
+    ('komi', 'has_country_flag = ORI_gov_haj', 'gfx/leaders/DV_lore/ORI_komi.dds', 'The Hajnowka Camp', 'Komi'),
+    ('ori', 'NOT = { has_country_flag = ORI_gov_kul has_country_flag = ORI_gov_haj }', 'gfx/leaders/ORI/GFX_portrait_Ori.dds', 'The Choroszcz Camp', 'Ori'),
+]
+GOV_PORTRAITS = [(g[0], g[2]) for g in GOV]
 SEATS = 100
 THRESHOLD = 5
 HMAX = 12  # wiersze historii
@@ -151,6 +158,8 @@ button('btn_red', (190, 30, 35), 110, 32)
 panel('open_btn', 236, 28, (32, 26, 38, 235), (160, 70, 165))
 panel('row', 340, 30, (34, 31, 40, 230), (80, 75, 92))
 panel('row_sel', 340, 30, (0, 0, 0, 0), (200, 120, 205), 3)
+panel('portrait_frame', 172, 226, (34, 31, 40, 235), (160, 70, 165), 3)
+panel('gov_box', 360, 470, (28, 25, 33, 220), (80, 75, 92))
 st = Image.new('RGBA', (220, 220), (0, 0, 0, 0))
 sd = ImageDraw.Draw(st)
 sd.rectangle((10, 80, 210, 140), outline=(210, 30, 30), width=6)
@@ -165,8 +174,13 @@ for n, f, extra in [('card_' + p[0], 'card_' + p[0], '') for p in PARTIES] + [
         ('open_btn', 'open_btn', 'effectFile = "gfx/FX/buttonstate.lua"'),
         ('row', 'row', 'effectFile = "gfx/FX/buttonstate.lua"'),
         ('row_sel', 'row_sel', ''),
+        ('portrait_frame', 'portrait_frame', ''),
+        ('gov_box', 'gov_box', ''),
         ('stamp', 'stamp', '')]:
     GFX += f'\tspriteType = {{\n\t\tname = "GFX_ORI_pty_{n}"\n\t\ttexturefile = "gfx/interface/ori_parties/{f}.png"\n' + (f'\t\t{extra}\n' if extra else '') + '\t}\n'
+# portrety liderów obozów (zakładka Government)
+for n, f in GOV_PORTRAITS:
+    GFX += f'\tspriteType = {{\n\t\tname = "GFX_ORI_pty_gov_{n}"\n\t\ttexturefile = "{f}"\n\t}}\n'
 GFX += '}\n'
 
 # =====================================================================
@@ -191,7 +205,12 @@ for p, *_ in PARTIES:
            f'if = {{ limit = {{ has_country_flag = ORI_pty_op_sab_{p} }} subtract_from_variable = {{ ORI_pty_cost_pp = {COST_SAB} }} }}']
 _c += ['set_variable = { ORI_pty_cost_cg_pct = ORI_pty_cost_cg }', 'multiply_variable = { ORI_pty_cost_cg_pct = 100 }',
        'add_to_variable = { ORI_pty_dirty = 1 }']
+_c.insert(-1, 'ORI_pty_calc_coal_now = yes')
 eff('ORI_pty_update_costs', J(*_c))
+
+# obecna koalicja: mandaty partnerów w obecnym Sejmiku (zakładka Government)
+eff('ORI_pty_calc_coal_now', J('set_variable = { ORI_pty_coal_now = 0 }',
+                               *[f'if = {{ limit = {{ ORI_pty_partner_{p} = yes NOT = {{ {gone(p)} }} }} add_to_variable = {{ ORI_pty_coal_now = ORI_pty_seats_{p} }} }}' for p, *_ in PARTIES]))
 
 # normalizacja poparcia do 100
 _n = ['set_temp_variable = { ori_tot = 0 }']
@@ -283,6 +302,7 @@ eff('ORI_pty_hold_election', J(
     'ORI_pty_allocate_seats = yes',
     'ORI_pty_store_hist = yes',
     'ORI_pty_eval_coalition = yes',
+    'ORI_pty_calc_coal_now = yes',
     'add_to_variable = { ORI_pty_next = 2 }',
     'country_event = { id = ORI_parl.1 hours = 2 }'))
 
@@ -335,7 +355,7 @@ for p, _, _, _, _, ally in PARTIES:
 _m += ['ORI_pty_normalize = yes', 'ORI_pty_regions = yes', '# sabotaż może wyjść na jaw', 'set_temp_variable = { ori_sabn = 0 }']
 _m += [f'if = {{ limit = {{ has_country_flag = ORI_pty_op_sab_{p} }} add_to_temp_variable = {{ ori_sabn = 1 }} }}' for p, *_ in PARTIES]
 _m.append('if = {\n\tlimit = { check_variable = { ori_sabn > 0 } is_ai = no }\n\trandom = {\n\t\tchance = 6\n\t\tcountry_event = ORI_parl.3\n\t}\n}')
-_m += ['ORI_pty_check_elections = yes', 'add_to_variable = { ORI_pty_dirty = 1 }']
+_m += ['ORI_pty_check_elections = yes', 'ORI_pty_calc_coal_now = yes', 'add_to_variable = { ORI_pty_dirty = 1 }']
 eff('ORI_pty_monthly', J(*_m))
 
 # rozwiązanie partii (opcja eventu ORI_parl.1x)
@@ -516,12 +536,14 @@ loc.add('ORI_PTY_OPEN_TT', 'Open the parties window: support, sabotage and the h
 main = [
     btn('ORI_pty_tab1', 'GFX_strategic_air_sort', 20, 16, 'ORI_PTY_TAB1', '', 'hoi_18mbs', quad=True),
     btn('ORI_pty_tab2', 'GFX_strategic_air_sort', 190, 16, 'ORI_PTY_TAB2', '', 'hoi_18mbs', quad=True),
+    btn('ORI_pty_tab3', 'GFX_strategic_air_sort', 360, 16, 'ORI_PTY_TAB3', '', 'hoi_18mbs', quad=True),
     tb('ORI_pty_title_txt', 380, 14, 'ORI_PTY_WIN_TITLE', 560, 26, 'hoi_24header', 'right'),
     tb('ORI_pty_subtitle_txt', 380, 40, 'ORI_PTY_WIN_SUB', 560, 20, 'hoi_16mbs', 'right'),
     f'buttonType = {{\n\tname = "ORI_pty_close"\n\tposition = {{ x = {W - 40} y = 10 }}\n\tquadTextureSprite = "GFX_closebutton"\n\tclicksound = click_close\n\tshortcut = "ESCAPE"\n}}',
 ]
 loc.add('ORI_PTY_TAB1', 'Parties and support')
-loc.add('ORI_PTY_TAB2', 'History')
+loc.add('ORI_PTY_TAB2', 'Government')
+loc.add('ORI_PTY_TAB3', 'History')
 loc.add('ORI_PTY_WIN_TITLE', '§H[ORI_pty_title]§!')
 loc.add('ORI_PTY_WIN_SUB', 'Parties support window!')
 GUI.append(win('ORI_pty_window', 0, 0, W, H, J(*main), 'GFX_tiled_window_2b_border',
@@ -565,7 +587,64 @@ for p in CARD_ORDER:
     loc.add(f'ORI_PTY_DESC_{p}', DESC[p])
 GUI.append(win('ORI_pty_tab_parties', 0, 60, W, H - 60, J(*cards)))
 
-# zakładka 2: historia + półkole
+# zakładka 2: obecny rząd (obóz, lider, partia rządząca, koalicja w Sejmiku)
+gov = [tb('ORI_gov_head', 20, 4, 'ORI_GOV_HEAD', 560, 28, 'hoi_24header'),
+       icon('ORI_gov_frame', 'GFX_ORI_pty_portrait_frame', 30, 44)]
+for g in GOV:
+    gov.append(icon(f'ORI_gov_portrait_{g[0]}', f'GFX_ORI_pty_gov_{g[0]}', 38, 52))
+gov += [tb('ORI_gov_leader', 10, 278, 'ORI_GOV_LEADER', 212, 26, 'hoi_18mbs', 'center'),
+        tb('ORI_gov_camp', 10, 304, 'ORI_GOV_CAMP', 212, 22, 'hoi_16mbs', 'center'),
+        tb('ORI_gov_info', 240, 50, 'ORI_GOV_INFO', 340, 130, 'hoi_18mbs', multi='yes'),
+        tb('ORI_gov_desc', 240, 190, 'ORI_GOV_DESC', 340, 160, 'hoi_16mbs', multi='yes'),
+        tb('ORI_gov_foot', 20, 370, 'ORI_GOV_FOOT', 560, 110, 'hoi_16mbs', multi='yes'),
+        icon('ORI_gov_box', 'GFX_ORI_pty_gov_box', 610, 10),
+        tb('ORI_gov_sejm_head', 625, 20, 'ORI_GOV_SEJM_HEAD', 330, 26, 'hoi_24header', 'center')]
+loc.add('ORI_GOV_HEAD', '§HCurrent Government§!')
+loc.add('ORI_GOV_LEADER', '§H[Root.GetLeader]§!')
+loc.add('ORI_GOV_CAMP', '[ORI_pty_gov_camp]')
+loc.add('ORI_GOV_INFO', f'Leading camp: §Y[ORI_pty_gov_camp]§!{NL}Ruling party: §Y[Root.GetRulingParty]§!{NL}Ideology: §Y[Root.GetRulingIdeology]§!{NL}'
+        f'Next Sejmik elections: §Yoctober [?ORI_pty_next|0]§!')
+loc.add('ORI_GOV_DESC', '[ORI_pty_gov_desc]')
+loc.add('ORI_GOV_FOOT', f'The government and the Sejmik are elected separately. The leader comes out of the Choroszcz-Hajnowka struggle; the Sejmik comes out of the ballot box every 2 years.{NL}'
+        'Partners are allies from the focus tree and every party the government campaigns for. Nobody else is obliged to vote with you, and nobody else will.')
+GOV_DESC = {
+    'ori': 'Ori runs the country from Choroszcz with a planner, a thermos and a serious face. Everything is on schedule except the parties, which never were.',
+    'komi': 'Komi governs from Hajnowka, and every cabinet meeting starts with the bus timetable. The parties are tolerated as long as they arrive on time.',
+    'kul': 'Kulkien took the wheel in the name of the Podlasie Spirit. The Sejmik still sits, mostly because nobody has told it to stop yet.',
+}
+sl('ORI_pty_gov_camp', [(g[1], f'ORI_PTY_GOV_CAMP_{g[0]}') for g in GOV[:-1]], f'ORI_PTY_GOV_CAMP_{GOV[-1][0]}')
+sl('ORI_pty_gov_desc', [(g[1], f'ORI_PTY_GOV_DESC_{g[0]}') for g in GOV[:-1]], f'ORI_PTY_GOV_DESC_{GOV[-1][0]}')
+for g in GOV:
+    loc.add(f'ORI_PTY_GOV_CAMP_{g[0]}', f'{g[3]} ({g[4]})')
+    loc.add(f'ORI_PTY_GOV_DESC_{g[0]}', GOV_DESC[g[0]])
+for ci, p in enumerate(CARD_ORDER):
+    y = 64 + ci * 56
+    ally = PARTIES[IDX[p] - 1][5]
+    gov += [icon(f'ORI_gov_sw_{p}', 'GFX_ORI_pty_dots', 630, y + 3, IDX[p]),
+            tb(f'ORI_gov_row_{p}', 656, y, f'ORI_GOV_ROW_{p}', 300, 50, 'hoi_18mbs', multi='yes')]
+    loc.add(f'ORI_GOV_ROW_{p}', f'{PARTIES[IDX[p] - 1][1]}: §Y[?ORI_pty_seats_{p}|0]§! seats{NL}[ORI_pty_govrole_{p}]')
+    roles = [(gone(p), 'ORI_PTY_GOVROLE_GONE')]
+    if ally:
+        roles.append((f'has_country_flag = {ally}', 'ORI_PTY_GOVROLE_ALLY'))
+    roles.append((f'has_country_flag = ORI_pty_op_sup_{p}', 'ORI_PTY_GOVROLE_BACKED'))
+    sl(f'ORI_pty_govrole_{p}', roles, 'ORI_PTY_GOVROLE_OPP')
+loc.add('ORI_PTY_GOVROLE_GONE', '§RDisbanded§!')
+loc.add('ORI_PTY_GOVROLE_ALLY', '§GCoalition (ally)§!')
+loc.add('ORI_PTY_GOVROLE_BACKED', '§GCoalition (campaign)§!')
+loc.add('ORI_PTY_GOVROLE_OPP', '§ROpposition§!')
+gov += [tb('ORI_gov_coal', 625, 300, 'ORI_GOV_COAL', 330, 50, 'hoi_18mbs', 'center', 'yes'),
+        tb('ORI_gov_last', 625, 360, 'ORI_GOV_LAST', 330, 110, 'hoi_16mbs', 'center', 'yes')]
+sl('ORI_pty_coal_now_txt', [(f'check_variable = {{ ORI_pty_coal_now > {SEATS // 2} }}', 'ORI_PTY_COALNOW_MAJ'),
+                            ('check_variable = { ORI_pty_coal_now > 39 }', 'ORI_PTY_COALNOW_HUNG')], 'ORI_PTY_COALNOW_OPP')
+loc.add('ORI_GOV_SEJM_HEAD', 'Sejmik [?ORI_pty_el_year|0]')
+loc.add('ORI_GOV_COAL', 'Coalition today: [ORI_pty_coal_now_txt]')
+loc.add('ORI_PTY_COALNOW_MAJ', f'§G[?ORI_pty_coal_now|0]§!/{SEATS} seats, a majority')
+loc.add('ORI_PTY_COALNOW_HUNG', f'§Y[?ORI_pty_coal_now|0]§!/{SEATS} seats, no majority')
+loc.add('ORI_PTY_COALNOW_OPP', f'§R[?ORI_pty_coal_now|0]§!/{SEATS} seats, a hostile chamber')
+loc.add('ORI_GOV_LAST', 'After the last election: [ORI_pty_coal_txt]')
+GUI.append(win('ORI_pty_tab_gov', 0, 60, W, H - 60, J(*gov)))
+
+# zakładka 3: historia + półkole
 hist = []
 for i in range(1, HMAX + 1):
     y = 10 + (i - 1) * 36
@@ -626,6 +705,7 @@ for i in range(1, HMAX + 1):
     h_eff.append(f'ORI_ph_row_{i}_click = {{\n\tset_variable = {{ ORI_ph_sel = {i} }}\n\tORI_pty_select_hist = yes\n}}')
     h_trg += [f'ORI_ph_row_{i}_visible = {{ check_variable = {{ ORI_ph_n > {i - 1} }} }}',
               f'ORI_ph_sel_{i}_visible = {{ check_variable = {{ ORI_ph_sel = {i} }} check_variable = {{ ORI_ph_n > {i - 1} }} }}']
+gov_trg = [f'ORI_gov_portrait_{g[0]}_visible = {{ {g[1]} }}' for g in GOV]
 props = '\n'.join(f'ORI_hc_dot_{k} = {{ frame = ORI_hc_{k} }}' for k in range(1, SEATS + 1))
 
 SG = HDR + f'''scripted_gui = {{
@@ -660,11 +740,13 @@ SG = HDR + f'''scripted_gui = {{
 		effects = {{
 			ORI_pty_tab1_click = {{ set_variable = {{ ORI_pty_tab = 1 }} {DIRTY} }}
 			ORI_pty_tab2_click = {{ set_variable = {{ ORI_pty_tab = 2 }} {DIRTY} }}
+			ORI_pty_tab3_click = {{ set_variable = {{ ORI_pty_tab = 3 }} {DIRTY} }}
 			ORI_pty_close_click = {{ clr_country_flag = ORI_pty_open {DIRTY} }}
 		}}
 		triggers = {{
 			ORI_pty_tab1_click_enabled = {{ NOT = {{ check_variable = {{ ORI_pty_tab = 1 }} }} }}
 			ORI_pty_tab2_click_enabled = {{ NOT = {{ check_variable = {{ ORI_pty_tab = 2 }} }} }}
+			ORI_pty_tab3_click_enabled = {{ NOT = {{ check_variable = {{ ORI_pty_tab = 3 }} }} }}
 		}}
 	}}
 
@@ -674,12 +756,24 @@ SG = HDR + f'''scripted_gui = {{
 		parent_window_name = "ORI_pty_window"
 		dirty = ORI_pty_dirty
 		ai_enabled = {{ always = no }}
-		visible = {{ has_country_flag = ORI_pty_open NOT = {{ check_variable = {{ ORI_pty_tab = 2 }} }} }}
+		visible = {{ has_country_flag = ORI_pty_open NOT = {{ check_variable = {{ ORI_pty_tab = 2 }} }} NOT = {{ check_variable = {{ ORI_pty_tab = 3 }} }} }}
 		effects = {{
 {ind(chr(10).join(sg_eff), 3)}
 		}}
 		triggers = {{
 {ind(chr(10).join(sg_trg), 3)}
+		}}
+	}}
+
+	ORI_pty_tab_gov = {{
+		context_type = player_context
+		window_name = "ORI_pty_tab_gov"
+		parent_window_name = "ORI_pty_window"
+		dirty = ORI_pty_dirty
+		ai_enabled = {{ always = no }}
+		visible = {{ has_country_flag = ORI_pty_open check_variable = {{ ORI_pty_tab = 2 }} }}
+		triggers = {{
+{ind(chr(10).join(gov_trg), 3)}
 		}}
 	}}
 
@@ -689,7 +783,7 @@ SG = HDR + f'''scripted_gui = {{
 		parent_window_name = "ORI_pty_window"
 		dirty = ORI_pty_dirty
 		ai_enabled = {{ always = no }}
-		visible = {{ has_country_flag = ORI_pty_open check_variable = {{ ORI_pty_tab = 2 }} }}
+		visible = {{ has_country_flag = ORI_pty_open check_variable = {{ ORI_pty_tab = 3 }} }}
 		effects = {{
 {ind(chr(10).join(h_eff), 3)}
 		}}

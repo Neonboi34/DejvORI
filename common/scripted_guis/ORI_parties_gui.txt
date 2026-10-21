@@ -31,11 +31,13 @@ scripted_gui = {
 		effects = {
 			ORI_pty_tab1_click = { set_variable = { ORI_pty_tab = 1 } add_to_variable = { ORI_pty_dirty = 1 } }
 			ORI_pty_tab2_click = { set_variable = { ORI_pty_tab = 2 } add_to_variable = { ORI_pty_dirty = 1 } }
+			ORI_pty_tab3_click = { set_variable = { ORI_pty_tab = 3 } add_to_variable = { ORI_pty_dirty = 1 } }
 			ORI_pty_close_click = { clr_country_flag = ORI_pty_open add_to_variable = { ORI_pty_dirty = 1 } }
 		}
 		triggers = {
 			ORI_pty_tab1_click_enabled = { NOT = { check_variable = { ORI_pty_tab = 1 } } }
 			ORI_pty_tab2_click_enabled = { NOT = { check_variable = { ORI_pty_tab = 2 } } }
+			ORI_pty_tab3_click_enabled = { NOT = { check_variable = { ORI_pty_tab = 3 } } }
 		}
 	}
 
@@ -45,7 +47,7 @@ scripted_gui = {
 		parent_window_name = "ORI_pty_window"
 		dirty = ORI_pty_dirty
 		ai_enabled = { always = no }
-		visible = { has_country_flag = ORI_pty_open NOT = { check_variable = { ORI_pty_tab = 2 } } }
+		visible = { has_country_flag = ORI_pty_open NOT = { check_variable = { ORI_pty_tab = 2 } } NOT = { check_variable = { ORI_pty_tab = 3 } } }
 		effects = {
 			ORI_pty_razem_sup_click = {
 				if = { limit = { has_country_flag = ORI_pty_op_sup_razem } clr_country_flag = ORI_pty_op_sup_razem }
@@ -188,13 +190,27 @@ scripted_gui = {
 		}
 	}
 
+	ORI_pty_tab_gov = {
+		context_type = player_context
+		window_name = "ORI_pty_tab_gov"
+		parent_window_name = "ORI_pty_window"
+		dirty = ORI_pty_dirty
+		ai_enabled = { always = no }
+		visible = { has_country_flag = ORI_pty_open check_variable = { ORI_pty_tab = 2 } }
+		triggers = {
+			ORI_gov_portrait_kul_visible = { has_country_flag = ORI_gov_kul }
+			ORI_gov_portrait_komi_visible = { has_country_flag = ORI_gov_haj }
+			ORI_gov_portrait_ori_visible = { NOT = { has_country_flag = ORI_gov_kul has_country_flag = ORI_gov_haj } }
+		}
+	}
+
 	ORI_pty_tab_history = {
 		context_type = player_context
 		window_name = "ORI_pty_tab_history"
 		parent_window_name = "ORI_pty_window"
 		dirty = ORI_pty_dirty
 		ai_enabled = { always = no }
-		visible = { has_country_flag = ORI_pty_open check_variable = { ORI_pty_tab = 2 } }
+		visible = { has_country_flag = ORI_pty_open check_variable = { ORI_pty_tab = 3 } }
 		effects = {
 			ORI_ph_row_1_click = {
 				set_variable = { ORI_ph_sel = 1 }

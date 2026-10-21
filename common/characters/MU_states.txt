@@ -4,56 +4,56 @@ characters = {
 	PIG_piggy = {
 		name = PIG_piggy
 		portraits = {
-				DV_chonk
 			civilian = {
 				large = "gfx/leaders/DV_lore/PIG_piggy.dds"
 			}
 		}
 		country_leader = {
 			ideology = liberalism
-			traits = { }
+			traits = {
+				DV_chonk }
 			expire = "2150.1.1"
 		}
 	}
 	SUC_suchar = {
 		name = SUC_suchar
 		portraits = {
-				DV_ciompek
 			civilian = {
 				large = "gfx/leaders/DV_lore/SUC_suchar.dds"
 			}
 		}
 		country_leader = {
 			ideology = despotism
-			traits = { }
+			traits = {
+				DV_ciompek }
 			expire = "2150.1.1"
 		}
 	}
 	INM_editor = {
 		name = INM_editor
 		portraits = {
-				DV_they_censor_us
 			civilian = {
 				large = "gfx/leaders/DV_lore/INM_editor.dds"
 			}
 		}
 		country_leader = {
 			ideology = moderatism
-			traits = { }
+			traits = {
+				DV_they_censor_us }
 			expire = "2150.1.1"
 		}
 	}
 	PLF_narrator = {
 		name = PLF_narrator
 		portraits = {
-				DV_top_ten
 			civilian = {
 				large = "gfx/leaders/DV_lore/PLF_narrator.dds"
 			}
 		}
 		country_leader = {
 			ideology = oligarchism
-			traits = { }
+			traits = {
+				DV_top_ten }
 			expire = "2150.1.1"
 		}
 	}

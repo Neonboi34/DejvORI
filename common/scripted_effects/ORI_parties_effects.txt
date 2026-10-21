@@ -16,7 +16,16 @@ ORI_pty_update_costs = {
 	if = { limit = { has_country_flag = ORI_pty_op_sab_hejt } subtract_from_variable = { ORI_pty_cost_pp = 0.15 } }
 	set_variable = { ORI_pty_cost_cg_pct = ORI_pty_cost_cg }
 	multiply_variable = { ORI_pty_cost_cg_pct = 100 }
+	ORI_pty_calc_coal_now = yes
 	add_to_variable = { ORI_pty_dirty = 1 }
+}
+
+ORI_pty_calc_coal_now = {
+	set_variable = { ORI_pty_coal_now = 0 }
+	if = { limit = { ORI_pty_partner_razem = yes NOT = { has_country_flag = ORI_pty_gone_razem } } add_to_variable = { ORI_pty_coal_now = ORI_pty_seats_razem } }
+	if = { limit = { ORI_pty_partner_pps = yes NOT = { has_country_flag = ORI_pty_gone_pps } } add_to_variable = { ORI_pty_coal_now = ORI_pty_seats_pps } }
+	if = { limit = { ORI_pty_partner_palik = yes NOT = { has_country_flag = ORI_pty_gone_palik } } add_to_variable = { ORI_pty_coal_now = ORI_pty_seats_palik } }
+	if = { limit = { ORI_pty_partner_hejt = yes NOT = { has_country_flag = ORI_pty_gone_hejt } } add_to_variable = { ORI_pty_coal_now = ORI_pty_seats_hejt } }
 }
 
 ORI_pty_normalize = {
@@ -1257,6 +1266,7 @@ ORI_pty_hold_election = {
 	ORI_pty_allocate_seats = yes
 	ORI_pty_store_hist = yes
 	ORI_pty_eval_coalition = yes
+	ORI_pty_calc_coal_now = yes
 	add_to_variable = { ORI_pty_next = 2 }
 	country_event = { id = ORI_parl.1 hours = 2 }
 }
@@ -1493,6 +1503,7 @@ ORI_pty_monthly = {
 		}
 	}
 	ORI_pty_check_elections = yes
+	ORI_pty_calc_coal_now = yes
 	add_to_variable = { ORI_pty_dirty = 1 }
 }
 

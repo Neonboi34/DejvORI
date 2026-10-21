@@ -46,7 +46,27 @@ spriteTypes = {
 		texturefile = "gfx/interface/ori_parties/row_sel.png"
 	}
 	spriteType = {
+		name = "GFX_ORI_pty_portrait_frame"
+		texturefile = "gfx/interface/ori_parties/portrait_frame.png"
+	}
+	spriteType = {
+		name = "GFX_ORI_pty_gov_box"
+		texturefile = "gfx/interface/ori_parties/gov_box.png"
+	}
+	spriteType = {
 		name = "GFX_ORI_pty_stamp"
 		texturefile = "gfx/interface/ori_parties/stamp.png"
+	}
+	spriteType = {
+		name = "GFX_ORI_pty_gov_kul"
+		texturefile = "gfx/leaders/DV_lore/ORI_kulkien.dds"
+	}
+	spriteType = {
+		name = "GFX_ORI_pty_gov_komi"
+		texturefile = "gfx/leaders/DV_lore/ORI_komi.dds"
+	}
+	spriteType = {
+		name = "GFX_ORI_pty_gov_ori"
+		texturefile = "gfx/leaders/ORI/GFX_portrait_Ori.dds"
 	}
 }

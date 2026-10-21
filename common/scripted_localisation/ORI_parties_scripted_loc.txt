@@ -1030,3 +1030,154 @@ defined_text = {
 		localization_key = ORI_PTY_EMPTY
 	}
 }
+
+defined_text = {
+	name = ORI_pty_gov_camp
+	text = {
+		trigger = {
+			has_country_flag = ORI_gov_kul
+		}
+		localization_key = ORI_PTY_GOV_CAMP_kul
+	}
+	text = {
+		trigger = {
+			has_country_flag = ORI_gov_haj
+		}
+		localization_key = ORI_PTY_GOV_CAMP_komi
+	}
+	text = {
+		localization_key = ORI_PTY_GOV_CAMP_ori
+	}
+}
+
+defined_text = {
+	name = ORI_pty_gov_desc
+	text = {
+		trigger = {
+			has_country_flag = ORI_gov_kul
+		}
+		localization_key = ORI_PTY_GOV_DESC_kul
+	}
+	text = {
+		trigger = {
+			has_country_flag = ORI_gov_haj
+		}
+		localization_key = ORI_PTY_GOV_DESC_komi
+	}
+	text = {
+		localization_key = ORI_PTY_GOV_DESC_ori
+	}
+}
+
+defined_text = {
+	name = ORI_pty_govrole_razem
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_gone_razem
+		}
+		localization_key = ORI_PTY_GOVROLE_GONE
+	}
+	text = {
+		trigger = {
+			has_country_flag = ORI_ally_razem
+		}
+		localization_key = ORI_PTY_GOVROLE_ALLY
+	}
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_sup_razem
+		}
+		localization_key = ORI_PTY_GOVROLE_BACKED
+	}
+	text = {
+		localization_key = ORI_PTY_GOVROLE_OPP
+	}
+}
+
+defined_text = {
+	name = ORI_pty_govrole_hejt
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_gone_hejt
+		}
+		localization_key = ORI_PTY_GOVROLE_GONE
+	}
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_sup_hejt
+		}
+		localization_key = ORI_PTY_GOVROLE_BACKED
+	}
+	text = {
+		localization_key = ORI_PTY_GOVROLE_OPP
+	}
+}
+
+defined_text = {
+	name = ORI_pty_govrole_pps
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_gone_pps
+		}
+		localization_key = ORI_PTY_GOVROLE_GONE
+	}
+	text = {
+		trigger = {
+			has_country_flag = ORI_ally_pps
+		}
+		localization_key = ORI_PTY_GOVROLE_ALLY
+	}
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_sup_pps
+		}
+		localization_key = ORI_PTY_GOVROLE_BACKED
+	}
+	text = {
+		localization_key = ORI_PTY_GOVROLE_OPP
+	}
+}
+
+defined_text = {
+	name = ORI_pty_govrole_palik
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_gone_palik
+		}
+		localization_key = ORI_PTY_GOVROLE_GONE
+	}
+	text = {
+		trigger = {
+			has_country_flag = ORI_ally_palikot
+		}
+		localization_key = ORI_PTY_GOVROLE_ALLY
+	}
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_sup_palik
+		}
+		localization_key = ORI_PTY_GOVROLE_BACKED
+	}
+	text = {
+		localization_key = ORI_PTY_GOVROLE_OPP
+	}
+}
+
+defined_text = {
+	name = ORI_pty_coal_now_txt
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_coal_now > 50 }
+		}
+		localization_key = ORI_PTY_COALNOW_MAJ
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_coal_now > 39 }
+		}
+		localization_key = ORI_PTY_COALNOW_HUNG
+	}
+	text = {
+		localization_key = ORI_PTY_COALNOW_OPP
+	}
+}

@@ -252,18 +252,6 @@ characters = {
 			expire = "2150.1.1"
 		}
 	}
-	DV_UKR_leader = {
-		name = DV_UKR_leader
-		portraits = {
-			civilian = {
-				large = "gfx/leaders/DV_world/DV_UKR_leader.dds"
-			}
-		}
-		country_leader = {
-			ideology = leninism
-			expire = "2150.1.1"
-		}
-	}
 	DV_VEN_leader = {
 		name = DV_VEN_leader
 		portraits = {
@@ -741,6 +729,18 @@ characters = {
 		}
 		country_leader = {
 			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	DV_HUN_magyar = {
+		name = DV_HUN_magyar
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_HUN_magyar.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
 			expire = "2150.1.1"
 		}
 	}

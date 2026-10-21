@@ -65,7 +65,7 @@ NEW = {
     'EST': ('Kristen Michal', 'despotism', 'Kristen Michal'),
     'FIN': ('Alexander Stubb', 'conservatism', 'Alexander Stubb'),
     'HAI': ('Alix Didier Fils-Aime', 'conservatism', 'Alix Didier Fils-Aimé'),
-    'HUN': ('Peter Magyar', 'conservatism', 'Péter Magyar'),
+    'HUN': ('Viktor Orban', 'conservatism', 'Viktor Orbán'),  # autor: na start Orban, Magyar w SPARE
     'IRQ': ('Mohammed Shia al-Sudani', 'conservatism', 'Mohammed Shia al-Sudani'),
     'JOR': ('Abdullah II', 'despotism', 'Abdullah II of Jordan'),
     'KUW': ('Mishal Al-Ahmad Al-Jaber Al-Sabah', 'despotism', 'Mishal Al-Ahmad Al-Jaber Al-Sabah'),
@@ -92,6 +92,8 @@ NEW = {
     'SLO': ('Robert Fico', 'socialism', 'Robert Fico'),  # istnieje przez blok 1939 w stanach z gry
     'MJH': ('Osama bin Laden', 'despotism', 'Osama bin Laden'),  # autor 2026-10-21; Shura z group chatu zostaje w historii
 }
+# postacie w plikach, ale bez miejsca w historii (do użycia w eventach)
+SPARE = {'DV_HUN_magyar': ('Peter Magyar', 'conservatism', 'Péter Magyar')}
 PARTY = {'conservatism': 'democratic', 'liberalism': 'democratic', 'socialism': 'democratic', 'despotism': 'neutrality',
          'leninism': 'communism', 'marxism': 'communism', 'fascism_ideology': 'fascism'}
 # historia z gry stoi w 1936: kopia do moda + partia rządząca zgodna z przywódcą (ELS to też kopia z gry)
@@ -192,6 +194,10 @@ for tag, (name, ide, title) in NEW.items():
     p = fetch(cid, title)
     if p:
         paths[cid] = portrait(cid, p)
+for cid, (name, ide, title) in SPARE.items():
+    p = fetch(cid, title)
+    if p:
+        paths[cid] = portrait(cid, p)
 for cid, (fn, _) in LOCAL.items():
     p = os.path.join(CACHE, fn)
     if os.path.exists(p):
@@ -220,6 +226,13 @@ for tag, (name, ide, title) in NEW.items():
     out += ['\t%s = {' % cid, '\t\tname = %s' % cid, '\t\tportraits = {', '\t\t\tcivilian = {',
             '\t\t\t\tlarge = "%s"' % paths[cid], '\t\t\t}', '\t\t}', '\t\tcountry_leader = {',
             '\t\t\tideology = %s' % ide, '\t\t\texpire = "2150.1.1"', '\t\t}', '\t}']
+    loc.append(' %s: "%s"' % (cid, name))
+for cid, (name, ide, title) in SPARE.items():
+    if cid not in paths:
+        continue
+    out += ['	%s = {' % cid, '		name = %s' % cid, '		portraits = {', '			civilian = {',
+            '				large = "%s"' % paths[cid], '			}', '		}', '		country_leader = {',
+            '			ideology = %s' % ide, '			expire = "2150.1.1"', '		}', '	}']
     loc.append(' %s: "%s"' % (cid, name))
 out.append('}')
 open(MOD + '/common/characters/DV_world_leaders.txt', 'w', encoding='utf-8', newline='\n').write('\n'.join(out) + '\n')
