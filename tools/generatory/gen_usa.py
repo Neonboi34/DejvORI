@@ -278,7 +278,8 @@ DE.d('USA_region_war_category', 'USA_region_war', 'Attack [From.GetName]', f"""a
 }}
 targets = {{ {' '.join(WARLORDS)} }}
 target_root_trigger = {{
-	has_global_flag = usa_civil_war_MOD
+	# najpierw wojny ze scenariusza (USA_civil_war.103-.108, do ok. 21 dni), dopiero potem AI wybiera wojny regionalne
+	has_global_flag = {{ flag = usa_civil_war_MOD days > 25 }}
 	is_USA_civil_war_warlord = yes
 }}
 target_trigger = {{
