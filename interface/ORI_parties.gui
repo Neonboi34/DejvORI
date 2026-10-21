@@ -1,0 +1,1422 @@
+# wygenerowane przez gen_parties.py (generatory), nie edytuj ręcznie
+guiTypes = {
+	containerWindowType = {
+		name = "ORI_pty_button_container"
+		position = { x = 205 y = 9 }
+		size = { width = 240 height = 30 }
+		buttonType = {
+			name = "ORI_pty_open"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_ORI_pty_open_btn"
+			buttonText = "ORI_PTY_OPEN_BTN"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PTY_OPEN_TT"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+	}
+
+	containerWindowType = {
+		name = "ORI_pty_window"
+		position = { x = 0 y = 0 }
+		size = { width = 1000 height = 620 }
+		background = { name = "ORI_pty_window_bg" quadTextureSprite = "GFX_tiled_window_2b_border" }
+		orientation = center
+		origo = center
+		moveable = yes
+		clipping = no
+		buttonType = {
+			name = "ORI_pty_tab1"
+			position = { x = 20 y = 16 }
+			quadTextureSprite = "GFX_strategic_air_sort"
+			buttonText = "ORI_PTY_TAB1"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		buttonType = {
+			name = "ORI_pty_tab2"
+			position = { x = 190 y = 16 }
+			quadTextureSprite = "GFX_strategic_air_sort"
+			buttonText = "ORI_PTY_TAB2"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		instantTextBoxType = {
+			name = "ORI_pty_title_txt"
+			position = { x = 380 y = 14 }
+			font = "hoi_24header"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_PTY_WIN_TITLE"
+			maxWidth = 560
+			maxHeight = 26
+			format = right
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_pty_subtitle_txt"
+			position = { x = 380 y = 40 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_PTY_WIN_SUB"
+			maxWidth = 560
+			maxHeight = 20
+			format = right
+			multiline = no
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "ORI_pty_close"
+			position = { x = 960 y = 10 }
+			quadTextureSprite = "GFX_closebutton"
+			clicksound = click_close
+			shortcut = "ESCAPE"
+		}
+	}
+
+	containerWindowType = {
+		name = "ORI_pty_tab_parties"
+		position = { x = 0 y = 60 }
+		size = { width = 1000 height = 560 }
+		iconType = {
+			name = "ORI_pty_card_razem"
+			spriteType = "GFX_ORI_pty_card_razem"
+			position = { x = 17 y = 10 }
+			pdx_tooltip = "ORI_PTY_DESC_razem"
+		}
+		iconType = {
+			name = "ORI_pty_stamp_razem"
+			spriteType = "GFX_ORI_pty_stamp"
+			position = { x = 22 y = 60 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_pty_sup_razem"
+			position = { x = 29 y = 291 }
+			font = "hoi_24header"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_PTY_CARD_SUP_razem"
+			maxWidth = 206
+			maxHeight = 26
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_pty_info_razem"
+			position = { x = 29 y = 318 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_PTY_CARD_INFO_razem"
+			maxWidth = 206
+			maxHeight = 90
+			format = left
+			multiline = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "ORI_pty_razem_sup"
+			position = { x = 20 y = 418 }
+			spriteType = "GFX_ORI_pty_btn_green"
+			buttonText = "ORI_PTY_BTN_SUP_razem"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PTY_TT_SUP"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		buttonType = {
+			name = "ORI_pty_razem_fund"
+			position = { x = 134 y = 418 }
+			spriteType = "GFX_ORI_pty_btn_green"
+			buttonText = "ORI_PTY_BTN_FUND_razem"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PTY_TT_FUND"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		buttonType = {
+			name = "ORI_pty_razem_sab"
+			position = { x = 20 y = 456 }
+			spriteType = "GFX_ORI_pty_btn_red"
+			buttonText = "ORI_PTY_BTN_SAB_razem"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PTY_TT_SAB"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		buttonType = {
+			name = "ORI_pty_razem_ban"
+			position = { x = 134 y = 456 }
+			spriteType = "GFX_ORI_pty_btn_red"
+			buttonText = "ORI_PTY_BTN_BAN"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PTY_TT_BAN"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "ORI_pty_card_hejt"
+			spriteType = "GFX_ORI_pty_card_hejt"
+			position = { x = 262 y = 10 }
+			pdx_tooltip = "ORI_PTY_DESC_hejt"
+		}
+		iconType = {
+			name = "ORI_pty_stamp_hejt"
+			spriteType = "GFX_ORI_pty_stamp"
+			position = { x = 267 y = 60 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_pty_sup_hejt"
+			position = { x = 274 y = 291 }
+			font = "hoi_24header"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_PTY_CARD_SUP_hejt"
+			maxWidth = 206
+			maxHeight = 26
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_pty_info_hejt"
+			position = { x = 274 y = 318 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_PTY_CARD_INFO_hejt"
+			maxWidth = 206
+			maxHeight = 90
+			format = left
+			multiline = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "ORI_pty_hejt_sup"
+			position = { x = 265 y = 418 }
+			spriteType = "GFX_ORI_pty_btn_green"
+			buttonText = "ORI_PTY_BTN_SUP_hejt"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PTY_TT_SUP"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		buttonType = {
+			name = "ORI_pty_hejt_fund"
+			position = { x = 379 y = 418 }
+			spriteType = "GFX_ORI_pty_btn_green"
+			buttonText = "ORI_PTY_BTN_FUND_hejt"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PTY_TT_FUND"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		buttonType = {
+			name = "ORI_pty_hejt_sab"
+			position = { x = 265 y = 456 }
+			spriteType = "GFX_ORI_pty_btn_red"
+			buttonText = "ORI_PTY_BTN_SAB_hejt"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PTY_TT_SAB"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		buttonType = {
+			name = "ORI_pty_hejt_ban"
+			position = { x = 379 y = 456 }
+			spriteType = "GFX_ORI_pty_btn_red"
+			buttonText = "ORI_PTY_BTN_BAN"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PTY_TT_BAN"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "ORI_pty_card_pps"
+			spriteType = "GFX_ORI_pty_card_pps"
+			position = { x = 507 y = 10 }
+			pdx_tooltip = "ORI_PTY_DESC_pps"
+		}
+		iconType = {
+			name = "ORI_pty_stamp_pps"
+			spriteType = "GFX_ORI_pty_stamp"
+			position = { x = 512 y = 60 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_pty_sup_pps"
+			position = { x = 519 y = 291 }
+			font = "hoi_24header"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_PTY_CARD_SUP_pps"
+			maxWidth = 206
+			maxHeight = 26
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_pty_info_pps"
+			position = { x = 519 y = 318 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_PTY_CARD_INFO_pps"
+			maxWidth = 206
+			maxHeight = 90
+			format = left
+			multiline = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "ORI_pty_pps_sup"
+			position = { x = 510 y = 418 }
+			spriteType = "GFX_ORI_pty_btn_green"
+			buttonText = "ORI_PTY_BTN_SUP_pps"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PTY_TT_SUP"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		buttonType = {
+			name = "ORI_pty_pps_fund"
+			position = { x = 624 y = 418 }
+			spriteType = "GFX_ORI_pty_btn_green"
+			buttonText = "ORI_PTY_BTN_FUND_pps"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PTY_TT_FUND"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		buttonType = {
+			name = "ORI_pty_pps_sab"
+			position = { x = 510 y = 456 }
+			spriteType = "GFX_ORI_pty_btn_red"
+			buttonText = "ORI_PTY_BTN_SAB_pps"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PTY_TT_SAB"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		buttonType = {
+			name = "ORI_pty_pps_ban"
+			position = { x = 624 y = 456 }
+			spriteType = "GFX_ORI_pty_btn_red"
+			buttonText = "ORI_PTY_BTN_BAN"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PTY_TT_BAN"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "ORI_pty_card_palik"
+			spriteType = "GFX_ORI_pty_card_palik"
+			position = { x = 752 y = 10 }
+			pdx_tooltip = "ORI_PTY_DESC_palik"
+		}
+		iconType = {
+			name = "ORI_pty_stamp_palik"
+			spriteType = "GFX_ORI_pty_stamp"
+			position = { x = 757 y = 60 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_pty_sup_palik"
+			position = { x = 764 y = 291 }
+			font = "hoi_24header"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_PTY_CARD_SUP_palik"
+			maxWidth = 206
+			maxHeight = 26
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_pty_info_palik"
+			position = { x = 764 y = 318 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_PTY_CARD_INFO_palik"
+			maxWidth = 206
+			maxHeight = 90
+			format = left
+			multiline = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "ORI_pty_palik_sup"
+			position = { x = 755 y = 418 }
+			spriteType = "GFX_ORI_pty_btn_green"
+			buttonText = "ORI_PTY_BTN_SUP_palik"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PTY_TT_SUP"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		buttonType = {
+			name = "ORI_pty_palik_fund"
+			position = { x = 869 y = 418 }
+			spriteType = "GFX_ORI_pty_btn_green"
+			buttonText = "ORI_PTY_BTN_FUND_palik"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PTY_TT_FUND"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		buttonType = {
+			name = "ORI_pty_palik_sab"
+			position = { x = 755 y = 456 }
+			spriteType = "GFX_ORI_pty_btn_red"
+			buttonText = "ORI_PTY_BTN_SAB_palik"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PTY_TT_SAB"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		buttonType = {
+			name = "ORI_pty_palik_ban"
+			position = { x = 869 y = 456 }
+			spriteType = "GFX_ORI_pty_btn_red"
+			buttonText = "ORI_PTY_BTN_BAN"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PTY_TT_BAN"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		instantTextBoxType = {
+			name = "ORI_pty_footer"
+			position = { x = 20 y = 500 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_PTY_FOOTER"
+			maxWidth = 960
+			maxHeight = 44
+			format = center
+			multiline = yes
+			alwaystransparent = yes
+		}
+	}
+
+	containerWindowType = {
+		name = "ORI_pty_tab_history"
+		position = { x = 0 y = 60 }
+		size = { width = 1000 height = 560 }
+		iconType = {
+			name = "ORI_ph_sel_1"
+			spriteType = "GFX_ORI_pty_row_sel"
+			position = { x = 20 y = 10 }
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "ORI_ph_row_1"
+			position = { x = 20 y = 10 }
+			spriteType = "GFX_ORI_pty_row"
+			buttonText = "ORI_PH_ROW_1"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PH_ROW_TT"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "ORI_ph_sel_2"
+			spriteType = "GFX_ORI_pty_row_sel"
+			position = { x = 20 y = 46 }
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "ORI_ph_row_2"
+			position = { x = 20 y = 46 }
+			spriteType = "GFX_ORI_pty_row"
+			buttonText = "ORI_PH_ROW_2"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PH_ROW_TT"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "ORI_ph_sel_3"
+			spriteType = "GFX_ORI_pty_row_sel"
+			position = { x = 20 y = 82 }
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "ORI_ph_row_3"
+			position = { x = 20 y = 82 }
+			spriteType = "GFX_ORI_pty_row"
+			buttonText = "ORI_PH_ROW_3"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PH_ROW_TT"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "ORI_ph_sel_4"
+			spriteType = "GFX_ORI_pty_row_sel"
+			position = { x = 20 y = 118 }
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "ORI_ph_row_4"
+			position = { x = 20 y = 118 }
+			spriteType = "GFX_ORI_pty_row"
+			buttonText = "ORI_PH_ROW_4"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PH_ROW_TT"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "ORI_ph_sel_5"
+			spriteType = "GFX_ORI_pty_row_sel"
+			position = { x = 20 y = 154 }
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "ORI_ph_row_5"
+			position = { x = 20 y = 154 }
+			spriteType = "GFX_ORI_pty_row"
+			buttonText = "ORI_PH_ROW_5"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PH_ROW_TT"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "ORI_ph_sel_6"
+			spriteType = "GFX_ORI_pty_row_sel"
+			position = { x = 20 y = 190 }
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "ORI_ph_row_6"
+			position = { x = 20 y = 190 }
+			spriteType = "GFX_ORI_pty_row"
+			buttonText = "ORI_PH_ROW_6"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PH_ROW_TT"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "ORI_ph_sel_7"
+			spriteType = "GFX_ORI_pty_row_sel"
+			position = { x = 20 y = 226 }
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "ORI_ph_row_7"
+			position = { x = 20 y = 226 }
+			spriteType = "GFX_ORI_pty_row"
+			buttonText = "ORI_PH_ROW_7"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PH_ROW_TT"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "ORI_ph_sel_8"
+			spriteType = "GFX_ORI_pty_row_sel"
+			position = { x = 20 y = 262 }
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "ORI_ph_row_8"
+			position = { x = 20 y = 262 }
+			spriteType = "GFX_ORI_pty_row"
+			buttonText = "ORI_PH_ROW_8"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PH_ROW_TT"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "ORI_ph_sel_9"
+			spriteType = "GFX_ORI_pty_row_sel"
+			position = { x = 20 y = 298 }
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "ORI_ph_row_9"
+			position = { x = 20 y = 298 }
+			spriteType = "GFX_ORI_pty_row"
+			buttonText = "ORI_PH_ROW_9"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PH_ROW_TT"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "ORI_ph_sel_10"
+			spriteType = "GFX_ORI_pty_row_sel"
+			position = { x = 20 y = 334 }
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "ORI_ph_row_10"
+			position = { x = 20 y = 334 }
+			spriteType = "GFX_ORI_pty_row"
+			buttonText = "ORI_PH_ROW_10"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PH_ROW_TT"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "ORI_ph_sel_11"
+			spriteType = "GFX_ORI_pty_row_sel"
+			position = { x = 20 y = 370 }
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "ORI_ph_row_11"
+			position = { x = 20 y = 370 }
+			spriteType = "GFX_ORI_pty_row"
+			buttonText = "ORI_PH_ROW_11"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PH_ROW_TT"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "ORI_ph_sel_12"
+			spriteType = "GFX_ORI_pty_row_sel"
+			position = { x = 20 y = 406 }
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "ORI_ph_row_12"
+			position = { x = 20 y = 406 }
+			spriteType = "GFX_ORI_pty_row"
+			buttonText = "ORI_PH_ROW_12"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ORI_PH_ROW_TT"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "ORI_hc_dot_1"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 571 y = 291 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_2"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 543 y = 291 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_3"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 515 y = 291 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_4"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 487 y = 291 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_5"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 459 y = 291 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_6"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 431 y = 291 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_7"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 434 y = 255 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_8"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 462 y = 256 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_9"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 490 y = 255 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_10"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 519 y = 254 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_11"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 548 y = 255 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_12"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 441 y = 221 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_13"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 470 y = 222 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_14"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 578 y = 253 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_15"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 500 y = 221 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_16"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 454 y = 187 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_17"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 531 y = 219 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_18"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 483 y = 190 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_19"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 561 y = 222 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_20"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 516 y = 189 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_21"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 471 y = 156 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_22"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 501 y = 161 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_23"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 551 y = 188 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_24"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 597 y = 220 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_25"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 492 y = 127 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_26"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 538 y = 160 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_27"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 583 y = 193 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_28"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 524 y = 134 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_29"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 517 y = 102 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_30"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 578 y = 161 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_31"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 564 y = 136 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_32"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 551 y = 111 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_33"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 546 y = 81 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_34"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 626 y = 196 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_35"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 612 y = 171 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_36"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 580 y = 93 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_37"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 595 y = 117 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_38"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 609 y = 141 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_39"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 577 y = 64 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_40"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 612 y = 80 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_41"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 611 y = 51 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_42"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 628 y = 104 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_43"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 645 y = 158 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_44"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 644 y = 129 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_45"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 662 y = 183 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_46"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 646 y = 72 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_47"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 645 y = 44 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_48"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 663 y = 98 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_49"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 681 y = 153 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_50"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 681 y = 125 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_51"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 681 y = 69 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_52"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 681 y = 41 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_53"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 699 y = 98 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_54"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 717 y = 44 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_55"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 716 y = 72 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_56"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 700 y = 183 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_57"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 718 y = 129 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_58"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 717 y = 158 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_59"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 734 y = 104 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_60"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 751 y = 51 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_61"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 750 y = 80 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_62"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 785 y = 64 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_63"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 753 y = 141 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_64"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 767 y = 117 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_65"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 782 y = 93 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_66"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 736 y = 196 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_67"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 750 y = 171 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_68"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 816 y = 81 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_69"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 811 y = 111 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_70"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 798 y = 136 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_71"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 784 y = 161 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_72"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 845 y = 102 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_73"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 779 y = 193 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_74"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 838 y = 134 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_75"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 824 y = 160 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_76"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 870 y = 127 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_77"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 765 y = 220 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_78"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 811 y = 188 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_79"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 861 y = 161 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_80"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 891 y = 156 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_81"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 846 y = 189 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_82"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 801 y = 222 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_83"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 879 y = 190 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_84"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 831 y = 219 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_85"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 908 y = 187 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_86"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 862 y = 221 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_87"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 784 y = 253 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_88"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 892 y = 222 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_89"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 921 y = 221 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_90"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 814 y = 255 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_91"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 843 y = 254 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_92"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 872 y = 255 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_93"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 900 y = 256 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_94"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 928 y = 255 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_95"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 791 y = 291 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_96"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 819 y = 291 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_97"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 847 y = 291 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_98"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 875 y = 291 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_99"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 903 y = 291 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hc_dot_100"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 931 y = 291 }
+			frame = 5
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_hs_title"
+			position = { x = 380 y = 10 }
+			font = "hoi_24header"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_HS_TITLE"
+			maxWidth = 600
+			maxHeight = 26
+			format = center
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_hs_total"
+			position = { x = 610 y = 234 }
+			font = "hoi_36header"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_HS_TOTAL"
+			maxWidth = 160
+			maxHeight = 40
+			format = center
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_hs_seats_lbl"
+			position = { x = 610 y = 274 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_HS_SEATS"
+			maxWidth = 160
+			maxHeight = 20
+			format = center
+			multiline = no
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hs_sw_razem"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 400 y = 332 }
+			frame = 1
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_hs_row_razem"
+			position = { x = 426 y = 330 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_HS_ROW_razem"
+			maxWidth = 270
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hs_sw_pps"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 700 y = 332 }
+			frame = 2
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_hs_row_pps"
+			position = { x = 726 y = 330 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_HS_ROW_pps"
+			maxWidth = 270
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hs_sw_palik"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 400 y = 366 }
+			frame = 3
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_hs_row_palik"
+			position = { x = 426 y = 364 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_HS_ROW_palik"
+			maxWidth = 270
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_hs_sw_hejt"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 700 y = 366 }
+			frame = 4
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_hs_row_hejt"
+			position = { x = 726 y = 364 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_HS_ROW_hejt"
+			maxWidth = 270
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_hs_note"
+			position = { x = 400 y = 404 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_HS_NOTE"
+			maxWidth = 580
+			maxHeight = 60
+			format = center
+			multiline = yes
+			alwaystransparent = yes
+		}
+	}
+}

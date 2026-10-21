@@ -1,0 +1,1032 @@
+# wygenerowane przez gen_parties.py (generatory), nie edytuj ręcznie
+defined_text = {
+	name = ORI_pty_title
+	text = {
+		trigger = {
+			has_country_flag = ORI_gov_kul
+		}
+		localization_key = ORI_PTY_TITLE_KUL
+	}
+	text = {
+		trigger = {
+			has_country_flag = ORI_gov_haj
+		}
+		localization_key = ORI_PTY_TITLE_KOMI
+	}
+	text = {
+		localization_key = ORI_PTY_TITLE_ORI
+	}
+}
+
+defined_text = {
+	name = ORI_pty_coal_txt
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_res_maj
+		}
+		localization_key = ORI_PTY_COAL_MAJ
+	}
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_res_hung
+		}
+		localization_key = ORI_PTY_COAL_HUNG
+	}
+	text = {
+		localization_key = ORI_PTY_COAL_OPP
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_razem_0
+	text = {
+		trigger = {
+			NOT = { check_variable = { ORI_pty_reg_1 = 1 } }
+			NOT = { check_variable = { ORI_pty_reg_2 = 1 } }
+			NOT = { check_variable = { ORI_pty_reg_3 = 1 } }
+			NOT = { check_variable = { ORI_pty_reg_4 = 1 } }
+			NOT = { check_variable = { ORI_pty_reg_5 = 1 } }
+			NOT = { check_variable = { ORI_pty_reg_6 = 1 } }
+			NOT = { check_variable = { ORI_pty_reg_7 = 1 } }
+		}
+		localization_key = ORI_PTY_REG_NONE
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_razem_1
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_1 = 1 }
+		}
+		localization_key = ORI_PTY_REG_1
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_razem_2
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_2 = 1 }
+			OR = {
+				check_variable = { ORI_pty_reg_1 = 1 }
+			}
+		}
+		localization_key = ORI_PTY_REG_2_NEXT
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_2 = 1 }
+		}
+		localization_key = ORI_PTY_REG_2
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_razem_3
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_3 = 1 }
+			OR = {
+				check_variable = { ORI_pty_reg_1 = 1 }
+				check_variable = { ORI_pty_reg_2 = 1 }
+			}
+		}
+		localization_key = ORI_PTY_REG_3_NEXT
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_3 = 1 }
+		}
+		localization_key = ORI_PTY_REG_3
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_razem_4
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_4 = 1 }
+			OR = {
+				check_variable = { ORI_pty_reg_1 = 1 }
+				check_variable = { ORI_pty_reg_2 = 1 }
+				check_variable = { ORI_pty_reg_3 = 1 }
+			}
+		}
+		localization_key = ORI_PTY_REG_4_NEXT
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_4 = 1 }
+		}
+		localization_key = ORI_PTY_REG_4
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_razem_5
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_5 = 1 }
+			OR = {
+				check_variable = { ORI_pty_reg_1 = 1 }
+				check_variable = { ORI_pty_reg_2 = 1 }
+				check_variable = { ORI_pty_reg_3 = 1 }
+				check_variable = { ORI_pty_reg_4 = 1 }
+			}
+		}
+		localization_key = ORI_PTY_REG_5_NEXT
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_5 = 1 }
+		}
+		localization_key = ORI_PTY_REG_5
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_razem_6
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_6 = 1 }
+			OR = {
+				check_variable = { ORI_pty_reg_1 = 1 }
+				check_variable = { ORI_pty_reg_2 = 1 }
+				check_variable = { ORI_pty_reg_3 = 1 }
+				check_variable = { ORI_pty_reg_4 = 1 }
+				check_variable = { ORI_pty_reg_5 = 1 }
+			}
+		}
+		localization_key = ORI_PTY_REG_6_NEXT
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_6 = 1 }
+		}
+		localization_key = ORI_PTY_REG_6
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_razem_7
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_7 = 1 }
+			OR = {
+				check_variable = { ORI_pty_reg_1 = 1 }
+				check_variable = { ORI_pty_reg_2 = 1 }
+				check_variable = { ORI_pty_reg_3 = 1 }
+				check_variable = { ORI_pty_reg_4 = 1 }
+				check_variable = { ORI_pty_reg_5 = 1 }
+				check_variable = { ORI_pty_reg_6 = 1 }
+			}
+		}
+		localization_key = ORI_PTY_REG_7_NEXT
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_7 = 1 }
+		}
+		localization_key = ORI_PTY_REG_7
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_suptxt_razem
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_gone_razem
+		}
+		localization_key = ORI_PTY_SUP_GONE
+	}
+	text = {
+		localization_key = ORI_PTY_SUP_razem
+	}
+}
+
+defined_text = {
+	name = ORI_pty_role_razem
+	text = {
+		trigger = {
+			has_country_flag = ORI_ally_razem
+		}
+		localization_key = ORI_PTY_ROLE_ALLY
+	}
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_sup_razem
+		}
+		localization_key = ORI_PTY_ROLE_BACKED
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_st_sup_razem
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_sup_razem
+		}
+		localization_key = ORI_PTY_ON
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_st_fund_razem
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_fund_razem
+		}
+		localization_key = ORI_PTY_ON
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_st_sab_razem
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_sab_razem
+		}
+		localization_key = ORI_PTY_ON
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_pps_0
+	text = {
+		trigger = {
+			NOT = { check_variable = { ORI_pty_reg_1 = 2 } }
+			NOT = { check_variable = { ORI_pty_reg_2 = 2 } }
+			NOT = { check_variable = { ORI_pty_reg_3 = 2 } }
+			NOT = { check_variable = { ORI_pty_reg_4 = 2 } }
+			NOT = { check_variable = { ORI_pty_reg_5 = 2 } }
+			NOT = { check_variable = { ORI_pty_reg_6 = 2 } }
+			NOT = { check_variable = { ORI_pty_reg_7 = 2 } }
+		}
+		localization_key = ORI_PTY_REG_NONE
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_pps_1
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_1 = 2 }
+		}
+		localization_key = ORI_PTY_REG_1
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_pps_2
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_2 = 2 }
+			OR = {
+				check_variable = { ORI_pty_reg_1 = 2 }
+			}
+		}
+		localization_key = ORI_PTY_REG_2_NEXT
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_2 = 2 }
+		}
+		localization_key = ORI_PTY_REG_2
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_pps_3
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_3 = 2 }
+			OR = {
+				check_variable = { ORI_pty_reg_1 = 2 }
+				check_variable = { ORI_pty_reg_2 = 2 }
+			}
+		}
+		localization_key = ORI_PTY_REG_3_NEXT
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_3 = 2 }
+		}
+		localization_key = ORI_PTY_REG_3
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_pps_4
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_4 = 2 }
+			OR = {
+				check_variable = { ORI_pty_reg_1 = 2 }
+				check_variable = { ORI_pty_reg_2 = 2 }
+				check_variable = { ORI_pty_reg_3 = 2 }
+			}
+		}
+		localization_key = ORI_PTY_REG_4_NEXT
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_4 = 2 }
+		}
+		localization_key = ORI_PTY_REG_4
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_pps_5
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_5 = 2 }
+			OR = {
+				check_variable = { ORI_pty_reg_1 = 2 }
+				check_variable = { ORI_pty_reg_2 = 2 }
+				check_variable = { ORI_pty_reg_3 = 2 }
+				check_variable = { ORI_pty_reg_4 = 2 }
+			}
+		}
+		localization_key = ORI_PTY_REG_5_NEXT
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_5 = 2 }
+		}
+		localization_key = ORI_PTY_REG_5
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_pps_6
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_6 = 2 }
+			OR = {
+				check_variable = { ORI_pty_reg_1 = 2 }
+				check_variable = { ORI_pty_reg_2 = 2 }
+				check_variable = { ORI_pty_reg_3 = 2 }
+				check_variable = { ORI_pty_reg_4 = 2 }
+				check_variable = { ORI_pty_reg_5 = 2 }
+			}
+		}
+		localization_key = ORI_PTY_REG_6_NEXT
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_6 = 2 }
+		}
+		localization_key = ORI_PTY_REG_6
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_pps_7
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_7 = 2 }
+			OR = {
+				check_variable = { ORI_pty_reg_1 = 2 }
+				check_variable = { ORI_pty_reg_2 = 2 }
+				check_variable = { ORI_pty_reg_3 = 2 }
+				check_variable = { ORI_pty_reg_4 = 2 }
+				check_variable = { ORI_pty_reg_5 = 2 }
+				check_variable = { ORI_pty_reg_6 = 2 }
+			}
+		}
+		localization_key = ORI_PTY_REG_7_NEXT
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_7 = 2 }
+		}
+		localization_key = ORI_PTY_REG_7
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_suptxt_pps
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_gone_pps
+		}
+		localization_key = ORI_PTY_SUP_GONE
+	}
+	text = {
+		localization_key = ORI_PTY_SUP_pps
+	}
+}
+
+defined_text = {
+	name = ORI_pty_role_pps
+	text = {
+		trigger = {
+			has_country_flag = ORI_ally_pps
+		}
+		localization_key = ORI_PTY_ROLE_ALLY
+	}
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_sup_pps
+		}
+		localization_key = ORI_PTY_ROLE_BACKED
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_st_sup_pps
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_sup_pps
+		}
+		localization_key = ORI_PTY_ON
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_st_fund_pps
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_fund_pps
+		}
+		localization_key = ORI_PTY_ON
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_st_sab_pps
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_sab_pps
+		}
+		localization_key = ORI_PTY_ON
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_palik_0
+	text = {
+		trigger = {
+			NOT = { check_variable = { ORI_pty_reg_1 = 3 } }
+			NOT = { check_variable = { ORI_pty_reg_2 = 3 } }
+			NOT = { check_variable = { ORI_pty_reg_3 = 3 } }
+			NOT = { check_variable = { ORI_pty_reg_4 = 3 } }
+			NOT = { check_variable = { ORI_pty_reg_5 = 3 } }
+			NOT = { check_variable = { ORI_pty_reg_6 = 3 } }
+			NOT = { check_variable = { ORI_pty_reg_7 = 3 } }
+		}
+		localization_key = ORI_PTY_REG_NONE
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_palik_1
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_1 = 3 }
+		}
+		localization_key = ORI_PTY_REG_1
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_palik_2
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_2 = 3 }
+			OR = {
+				check_variable = { ORI_pty_reg_1 = 3 }
+			}
+		}
+		localization_key = ORI_PTY_REG_2_NEXT
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_2 = 3 }
+		}
+		localization_key = ORI_PTY_REG_2
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_palik_3
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_3 = 3 }
+			OR = {
+				check_variable = { ORI_pty_reg_1 = 3 }
+				check_variable = { ORI_pty_reg_2 = 3 }
+			}
+		}
+		localization_key = ORI_PTY_REG_3_NEXT
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_3 = 3 }
+		}
+		localization_key = ORI_PTY_REG_3
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_palik_4
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_4 = 3 }
+			OR = {
+				check_variable = { ORI_pty_reg_1 = 3 }
+				check_variable = { ORI_pty_reg_2 = 3 }
+				check_variable = { ORI_pty_reg_3 = 3 }
+			}
+		}
+		localization_key = ORI_PTY_REG_4_NEXT
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_4 = 3 }
+		}
+		localization_key = ORI_PTY_REG_4
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_palik_5
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_5 = 3 }
+			OR = {
+				check_variable = { ORI_pty_reg_1 = 3 }
+				check_variable = { ORI_pty_reg_2 = 3 }
+				check_variable = { ORI_pty_reg_3 = 3 }
+				check_variable = { ORI_pty_reg_4 = 3 }
+			}
+		}
+		localization_key = ORI_PTY_REG_5_NEXT
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_5 = 3 }
+		}
+		localization_key = ORI_PTY_REG_5
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_palik_6
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_6 = 3 }
+			OR = {
+				check_variable = { ORI_pty_reg_1 = 3 }
+				check_variable = { ORI_pty_reg_2 = 3 }
+				check_variable = { ORI_pty_reg_3 = 3 }
+				check_variable = { ORI_pty_reg_4 = 3 }
+				check_variable = { ORI_pty_reg_5 = 3 }
+			}
+		}
+		localization_key = ORI_PTY_REG_6_NEXT
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_6 = 3 }
+		}
+		localization_key = ORI_PTY_REG_6
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_palik_7
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_7 = 3 }
+			OR = {
+				check_variable = { ORI_pty_reg_1 = 3 }
+				check_variable = { ORI_pty_reg_2 = 3 }
+				check_variable = { ORI_pty_reg_3 = 3 }
+				check_variable = { ORI_pty_reg_4 = 3 }
+				check_variable = { ORI_pty_reg_5 = 3 }
+				check_variable = { ORI_pty_reg_6 = 3 }
+			}
+		}
+		localization_key = ORI_PTY_REG_7_NEXT
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_7 = 3 }
+		}
+		localization_key = ORI_PTY_REG_7
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_suptxt_palik
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_gone_palik
+		}
+		localization_key = ORI_PTY_SUP_GONE
+	}
+	text = {
+		localization_key = ORI_PTY_SUP_palik
+	}
+}
+
+defined_text = {
+	name = ORI_pty_role_palik
+	text = {
+		trigger = {
+			has_country_flag = ORI_ally_palikot
+		}
+		localization_key = ORI_PTY_ROLE_ALLY
+	}
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_sup_palik
+		}
+		localization_key = ORI_PTY_ROLE_BACKED
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_st_sup_palik
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_sup_palik
+		}
+		localization_key = ORI_PTY_ON
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_st_fund_palik
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_fund_palik
+		}
+		localization_key = ORI_PTY_ON
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_st_sab_palik
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_sab_palik
+		}
+		localization_key = ORI_PTY_ON
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_hejt_0
+	text = {
+		trigger = {
+			NOT = { check_variable = { ORI_pty_reg_1 = 4 } }
+			NOT = { check_variable = { ORI_pty_reg_2 = 4 } }
+			NOT = { check_variable = { ORI_pty_reg_3 = 4 } }
+			NOT = { check_variable = { ORI_pty_reg_4 = 4 } }
+			NOT = { check_variable = { ORI_pty_reg_5 = 4 } }
+			NOT = { check_variable = { ORI_pty_reg_6 = 4 } }
+			NOT = { check_variable = { ORI_pty_reg_7 = 4 } }
+		}
+		localization_key = ORI_PTY_REG_NONE
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_hejt_1
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_1 = 4 }
+		}
+		localization_key = ORI_PTY_REG_1
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_hejt_2
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_2 = 4 }
+			OR = {
+				check_variable = { ORI_pty_reg_1 = 4 }
+			}
+		}
+		localization_key = ORI_PTY_REG_2_NEXT
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_2 = 4 }
+		}
+		localization_key = ORI_PTY_REG_2
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_hejt_3
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_3 = 4 }
+			OR = {
+				check_variable = { ORI_pty_reg_1 = 4 }
+				check_variable = { ORI_pty_reg_2 = 4 }
+			}
+		}
+		localization_key = ORI_PTY_REG_3_NEXT
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_3 = 4 }
+		}
+		localization_key = ORI_PTY_REG_3
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_hejt_4
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_4 = 4 }
+			OR = {
+				check_variable = { ORI_pty_reg_1 = 4 }
+				check_variable = { ORI_pty_reg_2 = 4 }
+				check_variable = { ORI_pty_reg_3 = 4 }
+			}
+		}
+		localization_key = ORI_PTY_REG_4_NEXT
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_4 = 4 }
+		}
+		localization_key = ORI_PTY_REG_4
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_hejt_5
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_5 = 4 }
+			OR = {
+				check_variable = { ORI_pty_reg_1 = 4 }
+				check_variable = { ORI_pty_reg_2 = 4 }
+				check_variable = { ORI_pty_reg_3 = 4 }
+				check_variable = { ORI_pty_reg_4 = 4 }
+			}
+		}
+		localization_key = ORI_PTY_REG_5_NEXT
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_5 = 4 }
+		}
+		localization_key = ORI_PTY_REG_5
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_hejt_6
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_6 = 4 }
+			OR = {
+				check_variable = { ORI_pty_reg_1 = 4 }
+				check_variable = { ORI_pty_reg_2 = 4 }
+				check_variable = { ORI_pty_reg_3 = 4 }
+				check_variable = { ORI_pty_reg_4 = 4 }
+				check_variable = { ORI_pty_reg_5 = 4 }
+			}
+		}
+		localization_key = ORI_PTY_REG_6_NEXT
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_6 = 4 }
+		}
+		localization_key = ORI_PTY_REG_6
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_dom_hejt_7
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_7 = 4 }
+			OR = {
+				check_variable = { ORI_pty_reg_1 = 4 }
+				check_variable = { ORI_pty_reg_2 = 4 }
+				check_variable = { ORI_pty_reg_3 = 4 }
+				check_variable = { ORI_pty_reg_4 = 4 }
+				check_variable = { ORI_pty_reg_5 = 4 }
+				check_variable = { ORI_pty_reg_6 = 4 }
+			}
+		}
+		localization_key = ORI_PTY_REG_7_NEXT
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_7 = 4 }
+		}
+		localization_key = ORI_PTY_REG_7
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_suptxt_hejt
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_gone_hejt
+		}
+		localization_key = ORI_PTY_SUP_GONE
+	}
+	text = {
+		localization_key = ORI_PTY_SUP_hejt
+	}
+}
+
+defined_text = {
+	name = ORI_pty_role_hejt
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_sup_hejt
+		}
+		localization_key = ORI_PTY_ROLE_BACKED
+	}
+	text = {
+		localization_key = ORI_PTY_ROLE_HOSTILE
+	}
+}
+
+defined_text = {
+	name = ORI_pty_st_sup_hejt
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_sup_hejt
+		}
+		localization_key = ORI_PTY_ON
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_st_fund_hejt
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_fund_hejt
+		}
+		localization_key = ORI_PTY_ON
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_st_sab_hejt
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_sab_hejt
+		}
+		localization_key = ORI_PTY_ON
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}

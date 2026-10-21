@@ -1,0 +1,7 @@
+# wygenerowane przez gen_parties.py (generatory), nie edytuj ręcznie
+ORI_pty_costs_mod = {
+	icon = GFX_idea_generic_pp_unity_bonus
+	enable = { always = yes }
+	political_power_gain = ORI_pty_cost_pp
+	consumer_goods_factor = ORI_pty_cost_cg
+}

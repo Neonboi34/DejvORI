@@ -1,0 +1,377 @@
+# wygenerowane przez gen_parties.py (generatory), nie edytuj ręcznie
+scripted_gui = {
+	# przycisk w oknie Political
+	ORI_pty_button = {
+		context_type = player_context
+		window_name = "ORI_pty_button_container"
+		parent_window_token = politics_tab
+		ai_enabled = { always = no }
+		visible = { original_tag = ORI }
+		effects = {
+			ORI_pty_open_click = {
+				if = {
+					limit = { has_country_flag = ORI_pty_open }
+					clr_country_flag = ORI_pty_open
+				}
+				else = {
+					set_country_flag = ORI_pty_open
+					if = { limit = { NOT = { has_variable = ORI_pty_tab } } set_variable = { ORI_pty_tab = 1 } }
+				}
+				add_to_variable = { ORI_pty_dirty = 1 }
+			}
+		}
+	}
+
+	ORI_pty_window = {
+		context_type = player_context
+		window_name = "ORI_pty_window"
+		dirty = ORI_pty_dirty
+		ai_enabled = { always = no }
+		visible = { original_tag = ORI has_country_flag = ORI_pty_open is_ai = no }
+		effects = {
+			ORI_pty_tab1_click = { set_variable = { ORI_pty_tab = 1 } add_to_variable = { ORI_pty_dirty = 1 } }
+			ORI_pty_tab2_click = { set_variable = { ORI_pty_tab = 2 } add_to_variable = { ORI_pty_dirty = 1 } }
+			ORI_pty_close_click = { clr_country_flag = ORI_pty_open add_to_variable = { ORI_pty_dirty = 1 } }
+		}
+		triggers = {
+			ORI_pty_tab1_click_enabled = { NOT = { check_variable = { ORI_pty_tab = 1 } } }
+			ORI_pty_tab2_click_enabled = { NOT = { check_variable = { ORI_pty_tab = 2 } } }
+		}
+	}
+
+	ORI_pty_tab_parties = {
+		context_type = player_context
+		window_name = "ORI_pty_tab_parties"
+		parent_window_name = "ORI_pty_window"
+		dirty = ORI_pty_dirty
+		ai_enabled = { always = no }
+		visible = { has_country_flag = ORI_pty_open NOT = { check_variable = { ORI_pty_tab = 2 } } }
+		effects = {
+			ORI_pty_razem_sup_click = {
+				if = { limit = { has_country_flag = ORI_pty_op_sup_razem } clr_country_flag = ORI_pty_op_sup_razem }
+				else = { set_country_flag = ORI_pty_op_sup_razem }
+				ORI_pty_update_costs = yes
+			}
+			ORI_pty_razem_fund_click = {
+				if = { limit = { has_country_flag = ORI_pty_op_fund_razem } clr_country_flag = ORI_pty_op_fund_razem }
+				else = { set_country_flag = ORI_pty_op_fund_razem }
+				ORI_pty_update_costs = yes
+			}
+			ORI_pty_razem_sab_click = {
+				if = { limit = { has_country_flag = ORI_pty_op_sab_razem } clr_country_flag = ORI_pty_op_sab_razem }
+				else = { set_country_flag = ORI_pty_op_sab_razem }
+				ORI_pty_update_costs = yes
+			}
+			ORI_pty_razem_ban_click = {
+				country_event = ORI_parl.10
+			}
+			ORI_pty_pps_sup_click = {
+				if = { limit = { has_country_flag = ORI_pty_op_sup_pps } clr_country_flag = ORI_pty_op_sup_pps }
+				else = { set_country_flag = ORI_pty_op_sup_pps }
+				ORI_pty_update_costs = yes
+			}
+			ORI_pty_pps_fund_click = {
+				if = { limit = { has_country_flag = ORI_pty_op_fund_pps } clr_country_flag = ORI_pty_op_fund_pps }
+				else = { set_country_flag = ORI_pty_op_fund_pps }
+				ORI_pty_update_costs = yes
+			}
+			ORI_pty_pps_sab_click = {
+				if = { limit = { has_country_flag = ORI_pty_op_sab_pps } clr_country_flag = ORI_pty_op_sab_pps }
+				else = { set_country_flag = ORI_pty_op_sab_pps }
+				ORI_pty_update_costs = yes
+			}
+			ORI_pty_pps_ban_click = {
+				country_event = ORI_parl.11
+			}
+			ORI_pty_palik_sup_click = {
+				if = { limit = { has_country_flag = ORI_pty_op_sup_palik } clr_country_flag = ORI_pty_op_sup_palik }
+				else = { set_country_flag = ORI_pty_op_sup_palik }
+				ORI_pty_update_costs = yes
+			}
+			ORI_pty_palik_fund_click = {
+				if = { limit = { has_country_flag = ORI_pty_op_fund_palik } clr_country_flag = ORI_pty_op_fund_palik }
+				else = { set_country_flag = ORI_pty_op_fund_palik }
+				ORI_pty_update_costs = yes
+			}
+			ORI_pty_palik_sab_click = {
+				if = { limit = { has_country_flag = ORI_pty_op_sab_palik } clr_country_flag = ORI_pty_op_sab_palik }
+				else = { set_country_flag = ORI_pty_op_sab_palik }
+				ORI_pty_update_costs = yes
+			}
+			ORI_pty_palik_ban_click = {
+				country_event = ORI_parl.12
+			}
+			ORI_pty_hejt_sup_click = {
+				if = { limit = { has_country_flag = ORI_pty_op_sup_hejt } clr_country_flag = ORI_pty_op_sup_hejt }
+				else = { set_country_flag = ORI_pty_op_sup_hejt }
+				ORI_pty_update_costs = yes
+			}
+			ORI_pty_hejt_fund_click = {
+				if = { limit = { has_country_flag = ORI_pty_op_fund_hejt } clr_country_flag = ORI_pty_op_fund_hejt }
+				else = { set_country_flag = ORI_pty_op_fund_hejt }
+				ORI_pty_update_costs = yes
+			}
+			ORI_pty_hejt_sab_click = {
+				if = { limit = { has_country_flag = ORI_pty_op_sab_hejt } clr_country_flag = ORI_pty_op_sab_hejt }
+				else = { set_country_flag = ORI_pty_op_sab_hejt }
+				ORI_pty_update_costs = yes
+			}
+			ORI_pty_hejt_ban_click = {
+				country_event = ORI_parl.13
+			}
+		}
+		triggers = {
+			ORI_pty_razem_sup_click_enabled = {
+				NOT = { has_country_flag = ORI_pty_gone_razem }
+				NOT = { has_country_flag = ORI_pty_op_sab_razem }
+			}
+			ORI_pty_razem_fund_click_enabled = {
+				NOT = { has_country_flag = ORI_pty_gone_razem }
+				NOT = { has_country_flag = ORI_pty_op_sab_razem }
+			}
+			ORI_pty_razem_sab_click_enabled = {
+				NOT = { has_country_flag = ORI_pty_gone_razem }
+				NOT = { ORI_pty_partner_razem = yes }
+				NOT = { has_country_flag = ORI_pty_op_sup_razem }
+				NOT = { has_country_flag = ORI_pty_op_fund_razem }
+			}
+			ORI_pty_razem_ban_click_enabled = { ORI_pty_can_ban_razem = yes }
+			ORI_pty_stamp_razem_visible = { has_country_flag = ORI_pty_gone_razem }
+			ORI_pty_pps_sup_click_enabled = {
+				NOT = { has_country_flag = ORI_pty_gone_pps }
+				NOT = { has_country_flag = ORI_pty_op_sab_pps }
+			}
+			ORI_pty_pps_fund_click_enabled = {
+				NOT = { has_country_flag = ORI_pty_gone_pps }
+				NOT = { has_country_flag = ORI_pty_op_sab_pps }
+			}
+			ORI_pty_pps_sab_click_enabled = {
+				NOT = { has_country_flag = ORI_pty_gone_pps }
+				NOT = { ORI_pty_partner_pps = yes }
+				NOT = { has_country_flag = ORI_pty_op_sup_pps }
+				NOT = { has_country_flag = ORI_pty_op_fund_pps }
+			}
+			ORI_pty_pps_ban_click_enabled = { ORI_pty_can_ban_pps = yes }
+			ORI_pty_stamp_pps_visible = { has_country_flag = ORI_pty_gone_pps }
+			ORI_pty_palik_sup_click_enabled = {
+				NOT = { has_country_flag = ORI_pty_gone_palik }
+				NOT = { has_country_flag = ORI_pty_op_sab_palik }
+			}
+			ORI_pty_palik_fund_click_enabled = {
+				NOT = { has_country_flag = ORI_pty_gone_palik }
+				NOT = { has_country_flag = ORI_pty_op_sab_palik }
+			}
+			ORI_pty_palik_sab_click_enabled = {
+				NOT = { has_country_flag = ORI_pty_gone_palik }
+				NOT = { ORI_pty_partner_palik = yes }
+				NOT = { has_country_flag = ORI_pty_op_sup_palik }
+				NOT = { has_country_flag = ORI_pty_op_fund_palik }
+			}
+			ORI_pty_palik_ban_click_enabled = { ORI_pty_can_ban_palik = yes }
+			ORI_pty_stamp_palik_visible = { has_country_flag = ORI_pty_gone_palik }
+			ORI_pty_hejt_sup_click_enabled = {
+				NOT = { has_country_flag = ORI_pty_gone_hejt }
+				NOT = { has_country_flag = ORI_pty_op_sab_hejt }
+			}
+			ORI_pty_hejt_fund_click_enabled = {
+				NOT = { has_country_flag = ORI_pty_gone_hejt }
+				NOT = { has_country_flag = ORI_pty_op_sab_hejt }
+			}
+			ORI_pty_hejt_sab_click_enabled = {
+				NOT = { has_country_flag = ORI_pty_gone_hejt }
+				NOT = { ORI_pty_partner_hejt = yes }
+				NOT = { has_country_flag = ORI_pty_op_sup_hejt }
+				NOT = { has_country_flag = ORI_pty_op_fund_hejt }
+			}
+			ORI_pty_hejt_ban_click_enabled = { ORI_pty_can_ban_hejt = yes }
+			ORI_pty_stamp_hejt_visible = { has_country_flag = ORI_pty_gone_hejt }
+		}
+	}
+
+	ORI_pty_tab_history = {
+		context_type = player_context
+		window_name = "ORI_pty_tab_history"
+		parent_window_name = "ORI_pty_window"
+		dirty = ORI_pty_dirty
+		ai_enabled = { always = no }
+		visible = { has_country_flag = ORI_pty_open check_variable = { ORI_pty_tab = 2 } }
+		effects = {
+			ORI_ph_row_1_click = {
+				set_variable = { ORI_ph_sel = 1 }
+				ORI_pty_select_hist = yes
+			}
+			ORI_ph_row_2_click = {
+				set_variable = { ORI_ph_sel = 2 }
+				ORI_pty_select_hist = yes
+			}
+			ORI_ph_row_3_click = {
+				set_variable = { ORI_ph_sel = 3 }
+				ORI_pty_select_hist = yes
+			}
+			ORI_ph_row_4_click = {
+				set_variable = { ORI_ph_sel = 4 }
+				ORI_pty_select_hist = yes
+			}
+			ORI_ph_row_5_click = {
+				set_variable = { ORI_ph_sel = 5 }
+				ORI_pty_select_hist = yes
+			}
+			ORI_ph_row_6_click = {
+				set_variable = { ORI_ph_sel = 6 }
+				ORI_pty_select_hist = yes
+			}
+			ORI_ph_row_7_click = {
+				set_variable = { ORI_ph_sel = 7 }
+				ORI_pty_select_hist = yes
+			}
+			ORI_ph_row_8_click = {
+				set_variable = { ORI_ph_sel = 8 }
+				ORI_pty_select_hist = yes
+			}
+			ORI_ph_row_9_click = {
+				set_variable = { ORI_ph_sel = 9 }
+				ORI_pty_select_hist = yes
+			}
+			ORI_ph_row_10_click = {
+				set_variable = { ORI_ph_sel = 10 }
+				ORI_pty_select_hist = yes
+			}
+			ORI_ph_row_11_click = {
+				set_variable = { ORI_ph_sel = 11 }
+				ORI_pty_select_hist = yes
+			}
+			ORI_ph_row_12_click = {
+				set_variable = { ORI_ph_sel = 12 }
+				ORI_pty_select_hist = yes
+			}
+		}
+		triggers = {
+			ORI_ph_row_1_visible = { check_variable = { ORI_ph_n > 0 } }
+			ORI_ph_sel_1_visible = { check_variable = { ORI_ph_sel = 1 } check_variable = { ORI_ph_n > 0 } }
+			ORI_ph_row_2_visible = { check_variable = { ORI_ph_n > 1 } }
+			ORI_ph_sel_2_visible = { check_variable = { ORI_ph_sel = 2 } check_variable = { ORI_ph_n > 1 } }
+			ORI_ph_row_3_visible = { check_variable = { ORI_ph_n > 2 } }
+			ORI_ph_sel_3_visible = { check_variable = { ORI_ph_sel = 3 } check_variable = { ORI_ph_n > 2 } }
+			ORI_ph_row_4_visible = { check_variable = { ORI_ph_n > 3 } }
+			ORI_ph_sel_4_visible = { check_variable = { ORI_ph_sel = 4 } check_variable = { ORI_ph_n > 3 } }
+			ORI_ph_row_5_visible = { check_variable = { ORI_ph_n > 4 } }
+			ORI_ph_sel_5_visible = { check_variable = { ORI_ph_sel = 5 } check_variable = { ORI_ph_n > 4 } }
+			ORI_ph_row_6_visible = { check_variable = { ORI_ph_n > 5 } }
+			ORI_ph_sel_6_visible = { check_variable = { ORI_ph_sel = 6 } check_variable = { ORI_ph_n > 5 } }
+			ORI_ph_row_7_visible = { check_variable = { ORI_ph_n > 6 } }
+			ORI_ph_sel_7_visible = { check_variable = { ORI_ph_sel = 7 } check_variable = { ORI_ph_n > 6 } }
+			ORI_ph_row_8_visible = { check_variable = { ORI_ph_n > 7 } }
+			ORI_ph_sel_8_visible = { check_variable = { ORI_ph_sel = 8 } check_variable = { ORI_ph_n > 7 } }
+			ORI_ph_row_9_visible = { check_variable = { ORI_ph_n > 8 } }
+			ORI_ph_sel_9_visible = { check_variable = { ORI_ph_sel = 9 } check_variable = { ORI_ph_n > 8 } }
+			ORI_ph_row_10_visible = { check_variable = { ORI_ph_n > 9 } }
+			ORI_ph_sel_10_visible = { check_variable = { ORI_ph_sel = 10 } check_variable = { ORI_ph_n > 9 } }
+			ORI_ph_row_11_visible = { check_variable = { ORI_ph_n > 10 } }
+			ORI_ph_sel_11_visible = { check_variable = { ORI_ph_sel = 11 } check_variable = { ORI_ph_n > 10 } }
+			ORI_ph_row_12_visible = { check_variable = { ORI_ph_n > 11 } }
+			ORI_ph_sel_12_visible = { check_variable = { ORI_ph_sel = 12 } check_variable = { ORI_ph_n > 11 } }
+		}
+		properties = {
+			ORI_hc_dot_1 = { frame = ORI_hc_1 }
+			ORI_hc_dot_2 = { frame = ORI_hc_2 }
+			ORI_hc_dot_3 = { frame = ORI_hc_3 }
+			ORI_hc_dot_4 = { frame = ORI_hc_4 }
+			ORI_hc_dot_5 = { frame = ORI_hc_5 }
+			ORI_hc_dot_6 = { frame = ORI_hc_6 }
+			ORI_hc_dot_7 = { frame = ORI_hc_7 }
+			ORI_hc_dot_8 = { frame = ORI_hc_8 }
+			ORI_hc_dot_9 = { frame = ORI_hc_9 }
+			ORI_hc_dot_10 = { frame = ORI_hc_10 }
+			ORI_hc_dot_11 = { frame = ORI_hc_11 }
+			ORI_hc_dot_12 = { frame = ORI_hc_12 }
+			ORI_hc_dot_13 = { frame = ORI_hc_13 }
+			ORI_hc_dot_14 = { frame = ORI_hc_14 }
+			ORI_hc_dot_15 = { frame = ORI_hc_15 }
+			ORI_hc_dot_16 = { frame = ORI_hc_16 }
+			ORI_hc_dot_17 = { frame = ORI_hc_17 }
+			ORI_hc_dot_18 = { frame = ORI_hc_18 }
+			ORI_hc_dot_19 = { frame = ORI_hc_19 }
+			ORI_hc_dot_20 = { frame = ORI_hc_20 }
+			ORI_hc_dot_21 = { frame = ORI_hc_21 }
+			ORI_hc_dot_22 = { frame = ORI_hc_22 }
+			ORI_hc_dot_23 = { frame = ORI_hc_23 }
+			ORI_hc_dot_24 = { frame = ORI_hc_24 }
+			ORI_hc_dot_25 = { frame = ORI_hc_25 }
+			ORI_hc_dot_26 = { frame = ORI_hc_26 }
+			ORI_hc_dot_27 = { frame = ORI_hc_27 }
+			ORI_hc_dot_28 = { frame = ORI_hc_28 }
+			ORI_hc_dot_29 = { frame = ORI_hc_29 }
+			ORI_hc_dot_30 = { frame = ORI_hc_30 }
+			ORI_hc_dot_31 = { frame = ORI_hc_31 }
+			ORI_hc_dot_32 = { frame = ORI_hc_32 }
+			ORI_hc_dot_33 = { frame = ORI_hc_33 }
+			ORI_hc_dot_34 = { frame = ORI_hc_34 }
+			ORI_hc_dot_35 = { frame = ORI_hc_35 }
+			ORI_hc_dot_36 = { frame = ORI_hc_36 }
+			ORI_hc_dot_37 = { frame = ORI_hc_37 }
+			ORI_hc_dot_38 = { frame = ORI_hc_38 }
+			ORI_hc_dot_39 = { frame = ORI_hc_39 }
+			ORI_hc_dot_40 = { frame = ORI_hc_40 }
+			ORI_hc_dot_41 = { frame = ORI_hc_41 }
+			ORI_hc_dot_42 = { frame = ORI_hc_42 }
+			ORI_hc_dot_43 = { frame = ORI_hc_43 }
+			ORI_hc_dot_44 = { frame = ORI_hc_44 }
+			ORI_hc_dot_45 = { frame = ORI_hc_45 }
+			ORI_hc_dot_46 = { frame = ORI_hc_46 }
+			ORI_hc_dot_47 = { frame = ORI_hc_47 }
+			ORI_hc_dot_48 = { frame = ORI_hc_48 }
+			ORI_hc_dot_49 = { frame = ORI_hc_49 }
+			ORI_hc_dot_50 = { frame = ORI_hc_50 }
+			ORI_hc_dot_51 = { frame = ORI_hc_51 }
+			ORI_hc_dot_52 = { frame = ORI_hc_52 }
+			ORI_hc_dot_53 = { frame = ORI_hc_53 }
+			ORI_hc_dot_54 = { frame = ORI_hc_54 }
+			ORI_hc_dot_55 = { frame = ORI_hc_55 }
+			ORI_hc_dot_56 = { frame = ORI_hc_56 }
+			ORI_hc_dot_57 = { frame = ORI_hc_57 }
+			ORI_hc_dot_58 = { frame = ORI_hc_58 }
+			ORI_hc_dot_59 = { frame = ORI_hc_59 }
+			ORI_hc_dot_60 = { frame = ORI_hc_60 }
+			ORI_hc_dot_61 = { frame = ORI_hc_61 }
+			ORI_hc_dot_62 = { frame = ORI_hc_62 }
+			ORI_hc_dot_63 = { frame = ORI_hc_63 }
+			ORI_hc_dot_64 = { frame = ORI_hc_64 }
+			ORI_hc_dot_65 = { frame = ORI_hc_65 }
+			ORI_hc_dot_66 = { frame = ORI_hc_66 }
+			ORI_hc_dot_67 = { frame = ORI_hc_67 }
+			ORI_hc_dot_68 = { frame = ORI_hc_68 }
+			ORI_hc_dot_69 = { frame = ORI_hc_69 }
+			ORI_hc_dot_70 = { frame = ORI_hc_70 }
+			ORI_hc_dot_71 = { frame = ORI_hc_71 }
+			ORI_hc_dot_72 = { frame = ORI_hc_72 }
+			ORI_hc_dot_73 = { frame = ORI_hc_73 }
+			ORI_hc_dot_74 = { frame = ORI_hc_74 }
+			ORI_hc_dot_75 = { frame = ORI_hc_75 }
+			ORI_hc_dot_76 = { frame = ORI_hc_76 }
+			ORI_hc_dot_77 = { frame = ORI_hc_77 }
+			ORI_hc_dot_78 = { frame = ORI_hc_78 }
+			ORI_hc_dot_79 = { frame = ORI_hc_79 }
+			ORI_hc_dot_80 = { frame = ORI_hc_80 }
+			ORI_hc_dot_81 = { frame = ORI_hc_81 }
+			ORI_hc_dot_82 = { frame = ORI_hc_82 }
+			ORI_hc_dot_83 = { frame = ORI_hc_83 }
+			ORI_hc_dot_84 = { frame = ORI_hc_84 }
+			ORI_hc_dot_85 = { frame = ORI_hc_85 }
+			ORI_hc_dot_86 = { frame = ORI_hc_86 }
+			ORI_hc_dot_87 = { frame = ORI_hc_87 }
+			ORI_hc_dot_88 = { frame = ORI_hc_88 }
+			ORI_hc_dot_89 = { frame = ORI_hc_89 }
+			ORI_hc_dot_90 = { frame = ORI_hc_90 }
+			ORI_hc_dot_91 = { frame = ORI_hc_91 }
+			ORI_hc_dot_92 = { frame = ORI_hc_92 }
+			ORI_hc_dot_93 = { frame = ORI_hc_93 }
+			ORI_hc_dot_94 = { frame = ORI_hc_94 }
+			ORI_hc_dot_95 = { frame = ORI_hc_95 }
+			ORI_hc_dot_96 = { frame = ORI_hc_96 }
+			ORI_hc_dot_97 = { frame = ORI_hc_97 }
+			ORI_hc_dot_98 = { frame = ORI_hc_98 }
+			ORI_hc_dot_99 = { frame = ORI_hc_99 }
+			ORI_hc_dot_100 = { frame = ORI_hc_100 }
+		}
+	}
+}

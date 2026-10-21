@@ -1,0 +1,21 @@
+# wygenerowane przez gen_parties.py (generatory), nie edytuj ręcznie
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { country_exists = ORI }
+				ORI = {
+					if = {
+						limit = { NOT = { has_country_flag = ORI_pty_init } }
+						ORI_pty_init_all = yes
+					}
+				}
+			}
+		}
+	}
+	on_monthly_ORI = {
+		effect = {
+			ORI_pty_monthly = yes
+		}
+	}
+}

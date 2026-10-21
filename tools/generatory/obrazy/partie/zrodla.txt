@@ -1,0 +1,5 @@
+Logo partii do okna partii Oritopii (gen_parties.py), Wikimedia Commons:
+razem.png  - File:Razem-logo.svg, Partia Razem, public domain
+pps.png    - File:Logo PPS.svg, CC BY 3.0 (autor wg strony pliku na Commons)
+palik.png  - File:Ruch Palikota Teillogo 2012.svg, public domain
+Hejterzy   - rysowane kodem w gen_parties.py
