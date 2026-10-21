@@ -281,8 +281,8 @@ ONA = HDR + '''on_actions = {
 		effect = {
 			USA = {
 				# AI Biden jest prezydentem (autor 2026-10-20), FDR z vanilli odchodzi
-				recruit_character = USA_joe_biden
-				promote_character = USA_joe_biden
+				# recruit_character = USA_joe_biden # teraz w historii USA (gen_world_leaders.py), on_startup nie widac w lobby
+				# promote_character = USA_joe_biden # teraz w historii USA (gen_world_leaders.py), on_startup nie widac w lobby
 				country_event = { id = DV_world.1 days = 50 } # cła na Dejvonię, ok. 20 lutego 2026
 				country_event = { id = DV_world.4 days = 130 } # beef Dejva z Trumpem, ok. 10 maja 2026
 			}

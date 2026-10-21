@@ -1,3 +1,4 @@
+# West African Federation (gen_africa_fed.py): DAH, TOG, GHA, IVO, LIB, SIE, GNA, GNB, GAM, SEN, CMR
 # West African Federation (gen_africa_fed.py): DAH, TOG, GHA, IVO, LIB, SIE, GNA, GNB, GAM, SEN
 # Afryka 2026 (gen_africa.py): uśpione państwo, bez armii i treści
 capital = 558

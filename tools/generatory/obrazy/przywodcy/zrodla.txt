@@ -57,3 +57,37 @@ DV_VEN_leader: Delcy_Rodríguez_-_02_(19-01-2026)_(cropped_2)_(b).jpg | Public d
 DV_VIN_leader: Tô_Lâm_20260519_(cropped).jpg | GODL-India | Ministry of Defence (India) | https://commons.wikimedia.org/wiki/File:T%C3%B4_L%C3%A2m_20260519_(cropped).jpg
 DV_YEM_leader: Rashad_al-Alimi_2022_(cropped).jpg | CC BY-SA 4.0 | Ali mamon | https://commons.wikimedia.org/wiki/File:Rashad_al-Alimi_2022_(cropped).jpg
 DV_YUG_leader: Aleksandar_Vučić_2025_(cropped).jpg | CC BY 4.0 | Oliver Bunic | https://commons.wikimedia.org/wiki/File:Aleksandar_Vu%C4%8Di%C4%87_2025_(cropped).jpg
+DV_ARG_leader: Javier_Milei_in_pull-aside_meeting_at_the_United_Nations_Headquarters_(3x4_cropped).jpg | Public domain | The White House | https://commons.wikimedia.org/wiki/File:Javier_Milei_in_pull-aside_meeting_at_the_United_Nations_Headquarters_(3x4_cropped).jpg
+DV_BHU_leader: Prime_Minister_of_Bharat_Shri_Narendra_Damodardas_Modi_with_Jigme_Khesar_Namgyel_Wangchuck_and_Jetsun_Pema_(cropped).jpg | GODL-India | Prime Minister's Office | https://commons.wikimedia.org/wiki/File:Prime_Minister_of_Bharat_Shri_Narendra_Damodardas_Modi_with_Jigme_Khesar_Namgyel_Wangchuck_and_Jetsun_Pema_(cropped).jpg
+DV_CHL_leader: Retrato_Presidente_José_Antonio_Kast.png | CC BY 3.0 cl | Unknown authorUnknown author | https://commons.wikimedia.org/wiki/File:Retrato_Presidente_Jos%C3%A9_Antonio_Kast.png
+DV_COL_leader: Foto_Oficial_Presidente_Gustavo_Petro_(3x4_cropped).jpg | CC BY 2.0 | Departamento Nacional de Planeación | https://commons.wikimedia.org/wiki/File:Foto_Oficial_Presidente_Gustavo_Petro_(3x4_cropped).jpg
+DV_DOM_leader: Sergio_Mattarella_e_Luis_Rodolfo_Abinader_al_Quirinale_2024_(2)_(cropped).jpg | Attribution | Presidenza della Repubblica | https://commons.wikimedia.org/wiki/File:Sergio_Mattarella_e_Luis_Rodolfo_Abinader_al_Quirinale_2024_(2)_(cropped).jpg
+DV_ECU_leader: Noboa_en_24_mayo_de_2026.jpg | CC0 | Juan Montenegro/Presidencia de la República | https://commons.wikimedia.org/wiki/File:Noboa_en_24_mayo_de_2026.jpg
+DV_ELS_leader: Presidente_Nayib_Bukele_(cropped).jpg | CC BY-SA 4.0 | AndreX | https://commons.wikimedia.org/wiki/File:Presidente_Nayib_Bukele_(cropped).jpg
+DV_EST_leader: Kristen_Michal_in_2026.jpg | CC BY 4.0 | Stenbocki maja | https://commons.wikimedia.org/wiki/File:Kristen_Michal_in_2026.jpg
+DV_FIN_leader: Finnish_President_Alexander_Stubb_arrives_to_the_South_Portico_of_the_White_House_for_a_meeting_with_President_Donald_Trump_(54732037329)_(cropped_2).jpg | Public domain | The White House | https://commons.wikimedia.org/wiki/File:Finnish_President_Alexander_Stubb_arrives_to_the_South_Portico_of_the_White_House_for_a_meeting_with_President_Donald_Trump_(54732037329)_(cropped_2).jpg
+DV_HAI_leader: 2026_Alix_Didier_Fils-Aimé_(cropped).jpg | Public domain | U.S. Department of State | https://commons.wikimedia.org/wiki/File:2026_Alix_Didier_Fils-Aim%C3%A9_(cropped).jpg
+DV_HUN_leader: Péter_Magyar_at_EC,_May_2026.jpg | CC BY 4.0 | Xavier Lejeune / European Commission | https://commons.wikimedia.org/wiki/File:P%C3%A9ter_Magyar_at_EC,_May_2026.jpg
+DV_IRQ_leader: Prime_Minister_Keir_Starmer_meets_Iraq_Prime_Minister_Al-Sudani_(54266610408)_(cropped)(2).jpg | OGL 3 | Number 10 | https://commons.wikimedia.org/wiki/File:Prime_Minister_Keir_Starmer_meets_Iraq_Prime_Minister_Al-Sudani_(54266610408)_(cropped)(2).jpg
+DV_JOR_leader: Abdullah_II_portrait_crop_3_at_10_Downing_Street_June_2025.jpg | OGL 3 | Number 10 | https://commons.wikimedia.org/wiki/File:Abdullah_II_portrait_crop_3_at_10_Downing_Street_June_2025.jpg
+DV_KUW_leader: Emir_of_Kuwait_Sheikh_Mishal_Al-Ahmad_Al-Jaber_Al-Sabah.jpg | GODL-India | Prime Minister's Office | https://commons.wikimedia.org/wiki/File:Emir_of_Kuwait_Sheikh_Mishal_Al-Ahmad_Al-Jaber_Al-Sabah.jpg
+DV_LAT_leader: Evika_Siliņa_(2024)_(cropped).jpg | Attribution | European Union | https://commons.wikimedia.org/wiki/File:Evika_Sili%C5%86a_(2024)_(cropped).jpg
+DV_LEB_leader: Official_Portrait_of_the_President_of_the_Republic_of_Lebanon_(cropped).jpg | CC BY 4.0 | Republic of Lebanon | https://commons.wikimedia.org/wiki/File:Official_Portrait_of_the_President_of_the_Republic_of_Lebanon_(cropped).jpg
+DV_MEX_leader: Claudia_Sheinbaum_in_2025_(3x4_cropped).jpg | CC BY 4.0 | Eneas | https://commons.wikimedia.org/wiki/File:Claudia_Sheinbaum_in_2025_(3x4_cropped).jpg
+DV_MON_leader: Official_presidential_portrait_of_Ukhnaagiin_Khurelsukh.jpg | CC BY 4.0 | Монгол Улсын Ерөнхийлөгчийн Тамгийн газар | https://commons.wikimedia.org/wiki/File:Official_presidential_portrait_of_Ukhnaagiin_Khurelsukh.jpg
+DV_NEP_leader: Sushila_Karki.jpg | Public domain | US Embassy Kathmandu | https://commons.wikimedia.org/wiki/File:Sushila_Karki.jpg
+DV_NOR_leader: Jonas_Gahr_Støre_under_åpningen_av_det_nye_regjeringskvartalet_130426_(cropped).jpg | CC BY 4.0 | Torbjørn Kjosvold/SMK | https://commons.wikimedia.org/wiki/File:Jonas_Gahr_St%C3%B8re_under_%C3%A5pningen_av_det_nye_regjeringskvartalet_130426_(cropped).jpg
+DV_NZL_leader: LUXON,_Christopher_-_Botany_(cropped).png | CC BY-SA 4.0 | New Zealand National Party | https://commons.wikimedia.org/wiki/File:LUXON,_Christopher_-_Botany_(cropped).png
+DV_OMA_leader: Haitham_bin_Tariq_2025.jpg | GODL-India | Prime Minister's Office | https://commons.wikimedia.org/wiki/File:Haitham_bin_Tariq_2025.jpg
+DV_PAL_leader: Mahmoud_Abbas_2026-01-22.jpg | CC BY 4.0 | kremlin.ru | https://commons.wikimedia.org/wiki/File:Mahmoud_Abbas_2026-01-22.jpg
+DV_PAR_leader: Santiago_Peña_junio_2026.jpg | Public domain | Presidencia de la República del Ecuador | https://commons.wikimedia.org/wiki/File:Santiago_Pe%C3%B1a_junio_2026.jpg
+DV_PER_leader: Masoud_Pezeshkian_2025_(cropped).jpg | CC BY 4.0 | khamenei.ir | https://commons.wikimedia.org/wiki/File:Masoud_Pezeshkian_2025_(cropped).jpg
+DV_PHI_leader: Portrait_of_President_Ferdinand_R._Marcos,_Jr_(cropped2).jpg | Public domain | Office of the President of the Philippines | https://commons.wikimedia.org/wiki/File:Portrait_of_President_Ferdinand_R._Marcos,_Jr_(cropped2).jpg
+DV_PRU_leader: President_José_Jerí.jpg | Public domain | http://www.presidencia.gob.ec/ | https://commons.wikimedia.org/wiki/File:President_Jos%C3%A9_Jer%C3%AD.jpg
+DV_SAF_leader: Cyril_Ramaphosa_in_2026.jpg | CC BY-SA 4.0 | Lula Oficial | https://commons.wikimedia.org/wiki/File:Cyril_Ramaphosa_in_2026.jpg
+DV_SIA_leader: Anutin_Charnvirakul_September_2026_(cropped).jpg | CC BY-SA 4.0 | Jonathan Mazin | https://commons.wikimedia.org/wiki/File:Anutin_Charnvirakul_September_2026_(cropped).jpg
+DV_SWE_leader: Ulf_Kristersson_June_2025_(cropped2).jpg | CC BY 4.0 | Lowe Lilliehorn | https://commons.wikimedia.org/wiki/File:Ulf_Kristersson_June_2025_(cropped2).jpg
+DV_SWI_leader: Guy_Parmelin_(2026)_(cropped).jpg | Attribution | Schweizerische Bundeskanzlei | https://commons.wikimedia.org/wiki/File:Guy_Parmelin_(2026)_(cropped).jpg
+DV_SYR_leader: Ahmed_al-Sharaa,_President_of_Syria,_in_March_2026.jpg | CC BY 4.0 | Original photo by Foreign, Commonwealth &amp; Development Office, used under CC BY 4.0. Cropped by HurricaneEdgar. | https://commons.wikimedia.org/wiki/File:Ahmed_al-Sharaa,_President_of_Syria,_in_March_2026.jpg
+DV_TUR_leader: Turkish_President_Recep_Tayyip_Erdoğan_in_January_2024_(cropped).jpg | CC BY 2.0 | Rory Arnold | https://commons.wikimedia.org/wiki/File:Turkish_President_Recep_Tayyip_Erdo%C4%9Fan_in_January_2024_(cropped).jpg
+DV_URG_leader: Yamandú_Orsi_2025.jpg | Public domain | Fotografía oficial de la Presidencia de Colombia | https://commons.wikimedia.org/wiki/File:Yamand%C3%BA_Orsi_2025.jpg

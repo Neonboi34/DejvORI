@@ -162,8 +162,8 @@ ECU = {
 	color_ui = rgb { 255 190 127 }
 }
 ELS = {
-	color = rgb { 152 130 191 }
-	color_ui = rgb { 198 169 248 }
+	color = rgb { 40 70 160 }
+	color_ui = rgb { 40 70 160 }
 }
 ETH = {
 	color = rgb { 152 130 191 }

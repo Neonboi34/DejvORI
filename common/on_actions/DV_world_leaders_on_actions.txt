@@ -1,16 +1,4 @@
 # wygenerowane przez gen_world_leaders.py (generatory), nie edytuj ręcznie
-# obecni przywódcy krajów, których historia jest z gry
+# nieuzywane: przywodcy sa teraz w historii krajow (blok 2026.1.1), bo on_startup nie widac w lobby
 on_actions = {
-	on_startup = {
-		effect = {
-			AST = { recruit_character = DV_AST_leader promote_character = DV_AST_leader }
-			CAN = { recruit_character = DV_CAN_leader promote_character = DV_CAN_leader }
-			CUB = { recruit_character = DV_CUB_leader promote_character = DV_CUB_leader }
-			MAL = { recruit_character = DV_MAL_leader promote_character = DV_MAL_leader }
-			SAU = { recruit_character = DV_SAU_leader promote_character = DV_SAU_leader }
-			VEN = { recruit_character = DV_VEN_leader promote_character = DV_VEN_leader }
-			VIN = { recruit_character = DV_VIN_leader promote_character = DV_VIN_leader }
-			YEM = { recruit_character = DV_YEM_leader promote_character = DV_YEM_leader }
-		}
-	}
 }

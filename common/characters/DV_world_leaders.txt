@@ -188,7 +188,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = despotism
+			ideology = conservatism
 			expire = "2150.1.1"
 		}
 	}
@@ -260,7 +260,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = fascism_ideology
+			ideology = marxism
 			expire = "2150.1.1"
 		}
 	}
@@ -272,7 +272,7 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = conservatism
+			ideology = leninism
 			expire = "2150.1.1"
 		}
 	}
@@ -297,6 +297,414 @@ characters = {
 		}
 		country_leader = {
 			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	DV_ARG_leader = {
+		name = DV_ARG_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_ARG_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "2150.1.1"
+		}
+	}
+	DV_BHU_leader = {
+		name = DV_BHU_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_BHU_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	DV_CHL_leader = {
+		name = DV_CHL_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_CHL_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	DV_COL_leader = {
+		name = DV_COL_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_COL_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			expire = "2150.1.1"
+		}
+	}
+	DV_DOM_leader = {
+		name = DV_DOM_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_DOM_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	DV_ECU_leader = {
+		name = DV_ECU_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_ECU_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	DV_ELS_leader = {
+		name = DV_ELS_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_ELS_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	DV_EST_leader = {
+		name = DV_EST_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_EST_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	DV_FIN_leader = {
+		name = DV_FIN_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_FIN_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	DV_HAI_leader = {
+		name = DV_HAI_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_HAI_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	DV_HUN_leader = {
+		name = DV_HUN_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_HUN_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	DV_IRQ_leader = {
+		name = DV_IRQ_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_IRQ_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	DV_JOR_leader = {
+		name = DV_JOR_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_JOR_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	DV_KUW_leader = {
+		name = DV_KUW_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_KUW_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	DV_LAT_leader = {
+		name = DV_LAT_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_LAT_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	DV_LEB_leader = {
+		name = DV_LEB_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_LEB_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	DV_MEX_leader = {
+		name = DV_MEX_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_MEX_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			expire = "2150.1.1"
+		}
+	}
+	DV_MON_leader = {
+		name = DV_MON_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_MON_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			expire = "2150.1.1"
+		}
+	}
+	DV_NEP_leader = {
+		name = DV_NEP_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_NEP_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "2150.1.1"
+		}
+	}
+	DV_NOR_leader = {
+		name = DV_NOR_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_NOR_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			expire = "2150.1.1"
+		}
+	}
+	DV_NZL_leader = {
+		name = DV_NZL_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_NZL_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	DV_OMA_leader = {
+		name = DV_OMA_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_OMA_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	DV_PAL_leader = {
+		name = DV_PAL_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_PAL_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	DV_PAR_leader = {
+		name = DV_PAR_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_PAR_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	DV_PER_leader = {
+		name = DV_PER_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_PER_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	DV_PHI_leader = {
+		name = DV_PHI_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_PHI_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	DV_PRU_leader = {
+		name = DV_PRU_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_PRU_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	DV_SAF_leader = {
+		name = DV_SAF_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_SAF_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			expire = "2150.1.1"
+		}
+	}
+	DV_SIA_leader = {
+		name = DV_SIA_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_SIA_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	DV_SWE_leader = {
+		name = DV_SWE_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_SWE_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	DV_SWI_leader = {
+		name = DV_SWI_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_SWI_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	DV_SYR_leader = {
+		name = DV_SYR_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_SYR_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	DV_TUR_leader = {
+		name = DV_TUR_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_TUR_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	DV_URG_leader = {
+		name = DV_URG_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_world/DV_URG_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = socialism
 			expire = "2150.1.1"
 		}
 	}

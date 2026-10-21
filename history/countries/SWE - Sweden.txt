@@ -33,3 +33,8 @@ set_convoys = 25
 add_ideas = {
 	Europa_union
 }
+# obecny przywodca (gen_world_leaders.py)
+2026.1.1 = {
+	recruit_character = DV_SWE_leader
+	promote_character = DV_SWE_leader
+}
