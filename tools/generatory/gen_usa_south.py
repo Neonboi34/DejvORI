@@ -477,7 +477,7 @@ EV.namespace('USA_south')
 EV.ev('USA_south.1', 'Florida Has Opinions',
       p('Nobody in Richmond planned for this. While the Confederation was busy fighting New France and the Republic of Florida, four more flags went up in the South. In Tampa the Chester Stone Movement took the harbour and the local TV station. In Miami the Harven Formation took everything else. Between Georgia and Alabama the Republicane Japlema proclaimed the pure and eternal state of Japlennia, which so far consists of ten counties, one radio tower and a lot of very bad uniforms.',
         'Further north, a piece of the Federal Government got cut off in the Carolinas and decided to keep going anyway. They call themselves the Bombel Branch and still answer the phone with "Washington, how can we help". Everyone in the South now claims the whole South. Cartographers have stopped coming to work.'),
-      [('The South will be won by whoever is left.', '')], pic='GFX_news_event_generic_rally_3', kind='news_event', major=True)
+      [('The South will be won by whoever is left.', '')], pic='GFX_news_event_dv_usa_south_1', kind='news_event', major=True)
 EV.ev('USA_south.2', 'The Branch Rejoins the Tree',
       p('Richmond is quiet, New Orleans is quiet, Japlennia has run out of uniforms and nobody in Florida is shouting anymore. The Bombel Branch is the last flag standing in the South. Bombel spent the whole war telling everyone that this was just a temporary office of the Federal Government.',
         'Now it is time to prove it. The Federals in Washington are on the line, and they want their branch back.'),
@@ -515,7 +515,7 @@ add_war_support = 0.1''', 'base = 100')], pic='GFX_report_event_generic_rally')
 EV.ev('USA_south.3', 'The Bombel Branch Returns',
       p('After months of war in the South, the Bombel Branch has handed everything it won to the Federal Government. The Carolinas, Florida and the old Confederation now officially answer to Washington again.',
         'Federal officials thanked Bombel for "keeping the lights on". When asked what exactly they did down there, the official answer was "a lot of paperwork, and also the war".'),
-      [('The Feds are back in the South.', '')], pic='GFX_news_event_generic_parliament', kind='news_event', major=True)
+      [('The Feds are back in the South.', '')], pic='GFX_news_event_dv_usa_south_3', kind='news_event', major=True)
 write_script(M('events', 'USA_south_events.txt'), EV.text(HDR))
 
 # ---------- loc

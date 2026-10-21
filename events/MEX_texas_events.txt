@@ -5,7 +5,7 @@ news_event = {
 	id = MEX_texas.1
 	title = MEX_texas.1.t
 	desc = MEX_texas.1.d
-	picture = GFX_news_event_generic_rally_3
+	picture = GFX_news_event_dv_mex_texas_1
 	major = yes
 	is_triggered_only = yes
 
@@ -19,7 +19,7 @@ news_event = {
 	id = MEX_texas.2
 	title = MEX_texas.2.t
 	desc = MEX_texas.2.d
-	picture = GFX_news_event_generic_rally_3
+	picture = GFX_news_event_dv_mex_texas_2
 	major = yes
 	is_triggered_only = yes
 

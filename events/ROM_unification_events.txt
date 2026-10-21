@@ -5,7 +5,7 @@ news_event = {
 	id = ROM_unif.1
 	title = ROM_unif.1.t
 	desc = ROM_unif.1.d
-	picture = GFX_news_event_battle_for_the_bosporus
+	picture = GFX_news_event_dv_rom_unif_1
 	major = yes
 	is_triggered_only = yes
 
@@ -19,7 +19,7 @@ news_event = {
 	id = ROM_unif.2
 	title = ROM_unif.2.t
 	desc = ROM_unif.2.d
-	picture = GFX_news_event_battle_for_the_bosporus
+	picture = GFX_news_event_dv_rom_unif_2
 	major = yes
 	is_triggered_only = yes
 
@@ -33,7 +33,7 @@ news_event = {
 	id = ROM_unif.3
 	title = ROM_unif.3.t
 	desc = ROM_unif.3.d
-	picture = GFX_news_event_generic_rally_3
+	picture = GFX_news_event_dv_rom_unif_3
 	major = yes
 	is_triggered_only = yes
 
@@ -47,7 +47,7 @@ news_event = {
 	id = ROM_unif.4
 	title = ROM_unif.4.t
 	desc = ROM_unif.4.d
-	picture = GFX_news_event_battle_for_the_bosporus
+	picture = GFX_news_event_dv_rom_unif_4
 	major = yes
 	is_triggered_only = yes
 
@@ -61,7 +61,7 @@ news_event = {
 	id = ROM_unif.5
 	title = ROM_unif.5.t
 	desc = ROM_unif.5.d
-	picture = GFX_news_event_generic_rally_3
+	picture = GFX_news_event_dv_rom_unif_5
 	major = yes
 	is_triggered_only = yes
 

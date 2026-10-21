@@ -1,0 +1,11 @@
+{
+"ROM_unif.1": {"pick": 2},
+"ROM_unif.2": {"pick": 2},
+"ROM_unif.3": {"pick": 3},
+"ROM_unif.4": {"pick": 4, "archive": [3]},
+"ROM_unif.5": {"pick": 2},
+"MEX_texas.1": {"pick": 1},
+"MEX_texas.2": {"pick": 2},
+"USA_south.1": {"pick": 2},
+"USA_south.3": {"pick": 2}
+}
