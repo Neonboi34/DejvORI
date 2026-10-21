@@ -20,7 +20,7 @@ CONSTANTS = {
     'GB_OPACITY_NEAR': '0.99f', 'GB_OPACITY_FAR': '1.00f',
     'BORDER_LIGHT_REMOVAL_FACTOR': '0.99f', 'GB_STRENGTH_CH2': '0.4', 'GB_FIRST_LAYER_PRIORITY': '0.5',
     # pastel: jaśniejsza woda, lżejsza mgła i fog of war, mniej szarej nocy
-    'WATER_COLOR_LIGHTNESS': '0.75',
+    'WATER_COLOR_LIGHTNESS': '0.95',
     'FOG_COLOR': 'float3( 0.35, 0.58, 0.85 )', 'FOG_MAX': '0.2f',
     'FOW_MAX': '0.4f',
     'BORDER_NIGHT_DESATURATION_MAX': '0.1f',
@@ -73,8 +73,8 @@ def lum(c):
 def water(c):
     # jasny akwamaryn jak mapy z ~2009, głębia zostaje
     l = lum(c)
-    out = np.array([0.30, 0.68, 0.92]) * (0.55 + 0.95 * l)
-    return np.clip(out * 0.75 + c * 0.25, 0, 1)
+    out = np.array([0.22, 0.70, 1.00]) * (0.80 + 0.90 * l)
+    return np.clip(out * 0.88 + c * 0.12, 0, 1)
 
 
 def land(c):
