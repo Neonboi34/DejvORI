@@ -43,7 +43,7 @@ NEW = {
     'CAL': ('A._Schwarzenegger.png', 'Arnold Schwarzenegger', 'conservatism', ('cover', 0.5, 0.45, 1.0), ['DV_ill_be_back']),
     'ADT': ('alien.png', 'The Alien', 'despotism', ('cover', 0.37, 0.5, 1.0), ['DV_abductions']),
     'CAS': ('bigfoot.png', 'Bigfoot', 'liberalism', ('cover', 0.5, 0.38, 1.0), ['DV_out_of_focus']),
-    'TFC': ('blueman.png', 'Blueman', 'despotism', ('cover', 0.4, 0.5, 1.0), []),
+    'TFC': ('blueman.png', 'Blueman', 'despotism', ('cover', 0.66, 0.5, 1.0), []),
     'SAN': ('cj.png', 'Carl Johnson', 'conservatism', ('cover', 0.5, 0.42, 1.0), ['DV_here_we_go_again']),
     'VER': ('Flag_of_Vermont.png', 'Vermont State', 'liberalism', ('fit', 0.02), []),
     'FRG': ('forest.png', 'Forest', 'despotism', ('fit', 0.06), []),
@@ -71,7 +71,10 @@ PARTY = {'conservatism': 'democratic', 'liberalism': 'democratic', 'socialism': 
          'leninism': 'communism', 'marxism': 'communism', 'fascism_ideology': 'fascism'}
 GENERIC = 'geografia.png'
 # zmiany nazw krajów: klucz loc -> tekst
-COUNTRY_NAMES = {'VER': 'Vermont State', 'VER_DEF': 'Vermont State', 'VER_neutrality': 'Vermont State',
+COUNTRY_NAMES = {'FRG': 'Forest', 'FRG_DEF': 'Forest', 'FRG_neutrality': 'Forest', 'FRG_neutrality_DEF': 'Forest',
+                 'FRG_democratic': 'Forest', 'FRG_democratic_DEF': 'Forest', 'FRG_fascism': 'Forest', 'FRG_fascism_DEF': 'Forest',
+                 'FRG_communism': 'Forest', 'FRG_communism_DEF': 'Forest',
+                 'VER': 'Vermont State', 'VER_DEF': 'Vermont State', 'VER_neutrality': 'Vermont State',
                  'VER_neutrality_DEF': 'Vermont State', 'VER_democratic': 'Vermont State', 'VER_democratic_DEF': 'Vermont State'}
 
 # cechy: id -> (modyfikatory, nazwa, opis)
@@ -160,8 +163,17 @@ def make(src, crop, key):
         m = crop[1]
         bw, bh = int(W * (1 - 2 * m)), int(H * (1 - 2 * m))
         s = min(bw / w, bh / h)
+        # obrazek z pełnym tłem (białe logo): tło portretu w kolorze jego brzegu, bez kwadratu na ciemnym tle
+        k = min(4, w // 10, h // 10)  # kilka pikseli od brzegu: część obrazków ma cienką ramkę
+        edge = [im.getpixel((x, y)) for x in range(k, w - k, max(1, w // 20)) for y in (k, h - 1 - k)] + \
+               [im.getpixel((x, y)) for y in range(k, h - k, max(1, h // 20)) for x in (k, w - 1 - k)]
+        opaque = [p for p in edge if p[3] > 200]
         im = im.resize((max(1, int(w * s)), max(1, int(h * s))), Image.LANCZOS)
-        out = BG.copy().convert('RGBA')
+        if len(opaque) > 0.8 * len(edge):
+            col = tuple(sorted(opaque, key=lambda p: sum(p[:3]))[len(opaque) // 2][:3])
+            out = Image.new('RGBA', (W, H), col + (255,))
+        else:
+            out = BG.copy().convert('RGBA')
         out.alpha_composite(im, ((W - im.width) // 2, (H - im.height) // 2))
     else:
         _, cx, cy, zoom = crop
@@ -177,7 +189,7 @@ def make(src, crop, key):
         out.alpha_composite(im)
     out = out.convert('RGB')
     rel = '%s/%s.dds' % (OUT, key)
-    out.save(os.path.join(MOD, rel), pixel_format='DXT1')
+    out.convert('RGBA').save(os.path.join(MOD, rel))  # bez kompresji: 210 nie dzieli się przez 4, DXT1 mógł robić artefakty
     out.save(os.path.join(CACHE, 'kadr', key + '.png'))
     return rel
 
@@ -215,11 +227,16 @@ def add_traits(raw, cid, traits):
     a, b = sp
     blk = raw[a:b]
     nl = '\r\n' if '\r\n' in raw else '\n'
+    # sprzątanie po błędzie z 365bec6: cechy wpisane do bloku portraits (regex łapał "portraits = {")
+    cl = blk.find('country_leader')
+    if cl > 0:
+        head = re.sub(r'(?m)^[ \t]*(?:%s)[ \t]*\r?\n' % '|'.join(TRAITS), '', blk[:cl])
+        blk = head + blk[cl:]
     miss = [t for t in traits if not re.search(r'\b%s\b' % t, blk)]
     if not miss:
-        return raw
-    if re.search(r'traits\s*=\s*\{', blk):
-        blk = re.sub(r'(traits\s*=\s*\{)', lambda m: m[1] + ''.join(nl + '\t\t\t\t' + t for t in miss), blk, count=1)
+        return raw[:a] + blk + raw[b:]
+    if re.search(r'(?<![\w])traits\s*=\s*\{', blk):
+        blk = re.sub(r'((?<![\w])traits\s*=\s*\{)', lambda m: m[1] + ''.join(nl + '\t\t\t\t' + t for t in miss), blk, count=1)
     else:
         blk = re.sub(r'(ideology\s*=\s*\w+)', lambda m: m[1] + nl + '\t\t\ttraits = {' +
                      ''.join(nl + '\t\t\t\t' + t for t in miss) + nl + '\t\t\t}', blk, count=1)
@@ -342,7 +359,7 @@ open(MOD + '/interface/DV_lore_portraits.gfx', 'w', encoding='utf-8', newline='\
     'spriteTypes = {\n\tspriteType = {\n\t\tname = "GFX_portrait_dv_geografia"\n\t\ttexturefile = "%s"\n\t}\n}\n' % gen)
 pf = os.path.join(MOD, 'portraits', '00_portraits.txt')
 os.makedirs(os.path.dirname(pf), exist_ok=True)
-van = open(GAME + '/portraits/00_portraits.txt', encoding='utf-8-sig').read()
+van = open(GAME + '/portraits/00_portraits.txt', encoding='utf-8-sig').read().replace(chr(0xFEFF), '')  # w pliku z gry jest drugi BOM
 
 
 def political_only(text):

@@ -3,7 +3,6 @@ characters = {
 	SIL_antok = {
 		name = SIL_antok
 		portraits = {
-				DV_concrete
 			civilian = {
 				large = "gfx/leaders/DV_lore/SIL_antok.dds"
 			}
@@ -11,14 +10,14 @@ characters = {
 		country_leader = {
 			desc = SIL_antok_desc
 			ideology = conservatism
-			traits = { }
+			traits = {
+				DV_concrete }
 			expire = "2150.1.1"
 		}
 	}
 	DNZ_fafik = {
 		name = DNZ_fafik
 		portraits = {
-				DV_lodger
 			civilian = {
 				large = "gfx/leaders/DV_lore/DNZ_fafik.dds"
 			}
@@ -26,7 +25,8 @@ characters = {
 		country_leader = {
 			desc = DNZ_fafik_desc
 			ideology = liberalism
-			traits = { }
+			traits = {
+				DV_lodger }
 			expire = "2150.1.1"
 		}
 	}
