@@ -85,6 +85,11 @@ on_actions = {
 						FROM = { is_subject_of = SOV }
 					}
 				}
+				# autor 2026-10-21: zwycięstwo nad UKR daje CyberEntropii +50 kontroli nad UKS
+				SOV = {
+					add_to_variable = { CBE_ctrl_UKS = 50 }
+					clamp_variable = { var = CBE_ctrl_UKS min = 0 max = 100 }
+				}
 				# stany zajęte przez innych wrogów idą do okupanta
 				every_owned_state = {
 					limit = {

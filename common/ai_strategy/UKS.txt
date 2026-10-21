@@ -10,3 +10,41 @@ UKS_build_army = {
 		value = 100
 	}
 }
+
+# UKS: Ukraina to największe zagrożenie, całe wojsko na granicę z UKR (autor 2026-10-21)
+UKS_fear_UKR = {
+	enable = {
+		original_tag = UKS
+		country_exists = UKR
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = contain
+		id = "UKR"
+		value = 300
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "UKR"
+		value = 200
+	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = UKR
+		value = 200
+	}
+	# inne fronty dostają mniej dywizji
+	ai_strategy = {
+		type = front_unit_request
+		country_trigger = { NOT = { original_tag = UKR } }
+		value = -80
+	}
+	ai_strategy = {
+		type = front_control
+		tag = UKR
+		priority = 100
+		ordertype = front
+		execution_type = careful
+	}
+}

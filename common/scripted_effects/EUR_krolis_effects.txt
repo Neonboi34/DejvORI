@@ -27,6 +27,14 @@ EUR_krolis_takeover = {
 
 # co miesiąc (scope EUR): wzrost wpływu Królisia i progi
 EUR_krolis_monthly = {
+	# autor 2026-10-21: AI omijało gałąź Królisia, więc "Who Is Krolis?" robi się samo po 5 miesiącach
+	if = {
+		limit = {
+			date > 2026.6.1
+			NOT = { has_completed_focus = EUR_kr_who_is_krolis }
+		}
+		complete_national_focus = EUR_kr_who_is_krolis
+	}
 	if = {
 		limit = {
 			NOT = { has_country_flag = EUR_krolis_rules }

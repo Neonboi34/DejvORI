@@ -9,6 +9,9 @@ on_actions = {
 				}
 				set_country_flag = UKR_beat_UKS
 				mark_focus_tree_layout_dirty = yes
+				# buff przeciwpancerny po pokonaniu UKS (autor 2026-10-21)
+				add_ideas = UKR_tank_hunters
+				add_tech_bonus = { name = UKR_tank_hunters bonus = 1 uses = 2 category = cat_anti_tank }
 			}
 		}
 	}

@@ -76,6 +76,7 @@
  UKR.1.d: "An envelope arrived from the Ukrainian government in exile. Inside: a polite invitation to join Ukraine, a box of Lviv chocolate and a photo of a very large army standing very politely next to our border.\n\nWe have been neutral for years. Neutral is comfortable. But the chocolate is really good."
  UKR.1.a: "fine, we're coming home"
  UKR.1.a_tt: "[FROM.GetName] §Yannexes§! us together with our army."
+ UKR.1.a_tt2: "[FROM.GetName] takes §YBukovina§!."
  UKR.1.b: "we like being alone on our hill"
  UKR.2.t: "Bukovina Comes Home"
  UKR.2.d: "[FROM.GetName] has accepted our invitation. Chernivtsi is Ukrainian again, and its university, the prettiest building in the country, now hosts the Ministry of Coffee."

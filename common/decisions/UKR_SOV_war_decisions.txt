@@ -183,7 +183,7 @@ UKR_eastern_offensive_category = {
 
 UKR_postwar_category = {
 
-	# kupno południowej Besarabii (766) jakiś czas po wygranej; wymaga istnienia MOL (później opcja najazdu na MOL)
+	# kupno południowej Besarabii (766) jakiś czas po wygranej; oferta idzie do właściciela 766 (później opcja najazdu)
 	UKR_buy_southern_bessarabia = {
 		icon = GFX_decision_generic_factory
 		allowed = { original_tag = UKR }
@@ -195,7 +195,7 @@ UKR_postwar_category = {
 				tooltip = UKR_half_year_after_victory_tt
 				has_global_flag = { flag = UKR_total_victory days > 180 }
 			}
-			country_exists = MOL
+			#country_exists = MOL # wyłączone (autor 2026-10-21): liczy się właściciel 766, nie MOL
 			766 = {
 				OWNER = {
 					NOT = { has_war_with = ROOT }

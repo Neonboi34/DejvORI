@@ -1,0 +1,24 @@
+# MOL i ROM: wzajemne roszczenia na swoje stany (autor 2026-10-21), co miesiąc, bo granice się zmieniają
+on_actions = {
+	on_monthly_MOL = {
+		effect = {
+			if = {
+				limit = { country_exists = ROM }
+				every_state = {
+					limit = {
+						is_owned_by = ROM
+						NOT = { is_claimed_by = MOL }
+					}
+					add_claim_by = MOL
+				}
+				every_state = {
+					limit = {
+						is_owned_by = MOL
+						NOT = { is_claimed_by = ROM }
+					}
+					add_claim_by = ROM
+				}
+			}
+		}
+	}
+}

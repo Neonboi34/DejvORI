@@ -15,6 +15,27 @@
 	}
 }
 
+division_template = {
+	name = "Zaporizhian Rifles" # drugi szablon piechoty (autor 2026-10-21)
+
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		artillery_brigade = { x = 2 y = 0 }
+		artillery_brigade = { x = 2 y = 1 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		anti_tank = { x = 0 y = 2 }
+		artillery = { x = 0 y = 3 }
+	}
+}
+
 units = {
 
 	division = {
@@ -120,5 +141,66 @@ units = {
 		location = 11479
 		division_template = "Cossaks"
 		start_experience_factor = 1
+	}
+
+	# Zaporizhian Rifles (buff UKR, autor 2026-10-21)
+	division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 11479
+		division_template = "Zaporizhian Rifles"
+		start_experience_factor = 0.5
+	}
+
+	division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 2
+		}
+		location = 11479
+		division_template = "Zaporizhian Rifles"
+		start_experience_factor = 0.5
+	}
+
+	division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 3
+		}
+		location = 11479
+		division_template = "Zaporizhian Rifles"
+		start_experience_factor = 0.5
+	}
+
+	division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 4
+		}
+		location = 11479
+		division_template = "Zaporizhian Rifles"
+		start_experience_factor = 0.5
+	}
+
+	division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 5
+		}
+		location = 11479
+		division_template = "Zaporizhian Rifles"
+		start_experience_factor = 0.5
+	}
+
+	division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 6
+		}
+		location = 11479
+		division_template = "Zaporizhian Rifles"
+		start_experience_factor = 0.5
 	}
 }

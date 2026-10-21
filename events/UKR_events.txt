@@ -1,6 +1,6 @@
 add_namespace = UKR
 
-# Bukowina dostaje zaproszenie od Ukrainy (FROM = UKR, z fokusu UKR_chernivtsi_calls_home)
+# właściciel Bukowiny (80) dostaje zaproszenie od Ukrainy (FROM = UKR, z fokusu UKR_chernivtsi_calls_home)
 country_event = {
 	id = UKR.1
 	title = UKR.1.t
@@ -8,17 +8,29 @@ country_event = {
 	picture = GFX_report_event_generic_sign_treaty1
 	is_triggered_only = yes
 
-	# zgoda: Ukraina anektuje Bukowinę
+	# zgoda: kraj z samą Bukowiną (np. BUC) idzie do Ukrainy cały, większy oddaje tylko stan 80
 	option = {
 		name = UKR.1.a
-		custom_effect_tooltip = UKR.1.a_tt
+		if = {
+			limit = { NOT = { any_owned_state = { NOT = { state = 80 } } } }
+			custom_effect_tooltip = UKR.1.a_tt
+		}
+		else = {
+			custom_effect_tooltip = UKR.1.a_tt2
+		}
 		hidden_effect = {
 			FROM = { country_event = { id = UKR.2 } }
-			FROM = {
-				annex_country = {
-					target = ROOT
-					transfer_troops = yes
+			if = {
+				limit = { NOT = { any_owned_state = { NOT = { state = 80 } } } }
+				FROM = {
+					annex_country = {
+						target = ROOT
+						transfer_troops = yes
+					}
 				}
+			}
+			else = {
+				FROM = { transfer_state = 80 }
 			}
 		}
 		ai_chance = { base = 70 }
@@ -46,7 +58,7 @@ country_event = {
 	}
 }
 
-# Bukowina odmówiła (FROM = BUC)
+# właściciel Bukowiny odmówił (FROM = właściciel 80)
 country_event = {
 	id = UKR.3
 	title = UKR.3.t
@@ -56,9 +68,19 @@ country_event = {
 
 	option = {
 		name = UKR.3.a
-		create_wargoal = {
-			type = annex_everything
-			target = FROM
+		if = {
+			limit = { FROM = { NOT = { any_owned_state = { NOT = { state = 80 } } } } }
+			create_wargoal = {
+				type = annex_everything
+				target = FROM
+			}
+		}
+		else = {
+			create_wargoal = {
+				type = take_state_focus
+				target = FROM
+				generator = { 80 }
+			}
 		}
 		ai_chance = { base = 80 }
 	}
