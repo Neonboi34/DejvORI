@@ -50,7 +50,7 @@ NEW = {
     'ROM': ('Nicusor Dan', 'conservatism', 'Nicușor Dan'),
     'SAU': ('Mohammed bin Salman', 'despotism', 'Mohammed bin Salman'),
     'SPR': ('Pedro Sanchez', 'socialism', 'Pedro Sánchez'),
-    'UKR': ('Volodymyr Zelensky', 'leninism', 'Volodymyr Zelenskyy'),
+    # 'UKR': ('Volodymyr Zelensky', 'leninism', 'Volodymyr Zelenskyy'),  # autor 2026-10-21: UKR prowadzi Zycio (gen_lore_portraits.py)
     'VEN': ('Delcy Rodriguez', 'marxism', 'Delcy Rodríguez'),
     'VIN': ('To Lam', 'leninism', 'Tô Lâm'),
     'YEM': ('Rashad al-Alimi', 'despotism', 'Rashad al-Alimi'),

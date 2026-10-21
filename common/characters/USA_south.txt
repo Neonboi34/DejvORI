@@ -5,7 +5,7 @@ characters = {
 		name = CST_chester_stone
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/USA/Portrait_USA_Generic_1.dds"
+				large = "gfx/leaders/DV_lore/CST_chester_stone.dds"
 			}
 		}
 		country_leader = {
@@ -17,8 +17,9 @@ characters = {
 	HRV_harven = {
 		name = HRV_harven
 		portraits = {
+				DV_drama_server
 			civilian = {
-				large = "gfx/leaders/USA/Portrait_USA_Generic_2.dds"
+				large = "gfx/leaders/DV_lore/HRV_harven.dds"
 			}
 		}
 		country_leader = {
@@ -31,7 +32,7 @@ characters = {
 		name = BBL_bombel
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/USA/Portrait_USA_Generic_3.dds"
+				large = "gfx/leaders/DV_lore/BBL_bombel.dds"
 			}
 		}
 		country_leader = {
@@ -44,7 +45,7 @@ characters = {
 		name = JPL_japlem
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/USA/Portrait_USA_Generic_land_1.dds"
+				large = "gfx/leaders/DV_lore/JPL_japlem.dds"
 			}
 		}
 		country_leader = {

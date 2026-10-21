@@ -246,7 +246,7 @@ characters = {
 		name = DEJ_prawda_board_leader
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Europe/portrait_europe_generic_land_19.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -259,7 +259,7 @@ characters = {
 		name = DEJ_alt_liberal
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Europe/Portrait_Europe_Generic_1.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -285,7 +285,7 @@ characters = {
 		name = DEJ_alt_pirate
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Europe/Portrait_Europe_Generic_2.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -298,7 +298,7 @@ characters = {
 		name = GZY_mayor
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Europe/Portrait_Europe_Generic_3.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -311,7 +311,7 @@ characters = {
 		name = ELK_council
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Asia/Portrait_Asia_Generic_female_1.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -324,7 +324,7 @@ characters = {
 		name = BKR_manager
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Europe/Portrait_Europe_Generic_1.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {

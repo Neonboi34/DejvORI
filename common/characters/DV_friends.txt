@@ -3,8 +3,9 @@ characters = {
 	SIL_antok = {
 		name = SIL_antok
 		portraits = {
+				DV_concrete
 			civilian = {
-				large = "gfx/leaders/Europe/Portrait_Europe_Generic_2.dds"
+				large = "gfx/leaders/DV_lore/SIL_antok.dds"
 			}
 		}
 		country_leader = {
@@ -17,8 +18,9 @@ characters = {
 	DNZ_fafik = {
 		name = DNZ_fafik
 		portraits = {
+				DV_lodger
 			civilian = {
-				large = "gfx/leaders/Europe/Portrait_Europe_Generic_3.dds"
+				large = "gfx/leaders/DV_lore/DNZ_fafik.dds"
 			}
 		}
 		country_leader = {
@@ -32,7 +34,7 @@ characters = {
 		name = POL_dogme
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Europe/Portrait_Europe_Generic_1.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {

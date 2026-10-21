@@ -40,3 +40,8 @@ set_popularities = {
 	communism = 0
 	neutrality = 100
 }
+# przywodca od autora (gen_lore_portraits.py)
+2026.1.1 = {
+	recruit_character = DV_ADT_lore_leader
+	promote_character = DV_ADT_lore_leader
+}

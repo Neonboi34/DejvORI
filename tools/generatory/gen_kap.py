@@ -94,7 +94,7 @@ ID.idea('KAP_crew_idea', 'generic_morale_bonus', 'stability_factor = 0.05\nwar_s
 for cid, nm, _, _, _ in CREW:
     loc.add(cid, nm)
     loc.add(cid + '_joins_tt', f'§Y{nm}§! joins the Kapitan Army and can be appointed as an advisor.')
-loc.add('KAP_kapitan', 'The Kapitan')
+loc.add('KAP_kapitan', 'Kapitan')
 
 # =====================================================================
 # POSTACIE I DRZEWKO
@@ -104,7 +104,7 @@ chars = ['characters = {', '''	KAP_kapitan = {
 		name = KAP_kapitan
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/USA/Portrait_USA_Generic_1.dds"
+				large = "gfx/leaders/DV_lore/KAP_kapitan.dds"
 			}
 		}
 		country_leader = {

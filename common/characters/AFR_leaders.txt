@@ -40,7 +40,7 @@ characters = {
 		name = AFR_BRD_leader
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Africa/Portrait_Africa_Generic_2.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -64,7 +64,7 @@ characters = {
 		name = AFR_CHA_leader
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Africa/Portrait_Africa_Generic_2.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -100,7 +100,7 @@ characters = {
 		name = AFR_DAH_leader
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Africa/Portrait_Africa_Generic_2.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -172,7 +172,7 @@ characters = {
 		name = AFR_GAM_leader
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Africa/Portrait_Africa_Generic_2.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -184,7 +184,7 @@ characters = {
 		name = AFR_GHA_leader
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Africa/Portrait_Africa_Generic_2.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -196,7 +196,7 @@ characters = {
 		name = AFR_GNA_leader
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Africa/Portrait_Africa_Generic_land_1.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -208,7 +208,7 @@ characters = {
 		name = AFR_GNB_leader
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Africa/Portrait_Africa_Generic_3.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -220,7 +220,7 @@ characters = {
 		name = AFR_IVO_leader
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Africa/Portrait_Africa_Generic_1.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -256,7 +256,7 @@ characters = {
 		name = AFR_LIB_leader
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Africa/Portrait_Africa_Generic_land_3.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -352,7 +352,7 @@ characters = {
 		name = AFR_NGR_leader
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Africa/Portrait_Africa_Generic_land_2.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -388,7 +388,7 @@ characters = {
 		name = AFR_RWA_leader
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Africa/Portrait_Africa_Generic_1.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -400,7 +400,7 @@ characters = {
 		name = AFR_SEN_leader
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Africa/Portrait_Africa_Generic_1.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -412,7 +412,7 @@ characters = {
 		name = AFR_SIE_leader
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Africa/Portrait_Africa_Generic_land_2.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -424,7 +424,7 @@ characters = {
 		name = AFR_SOM_leader
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Africa/Portrait_Africa_Generic_3.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -436,7 +436,7 @@ characters = {
 		name = AFR_SSD_leader
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Africa/Portrait_Africa_Generic_2.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -472,7 +472,7 @@ characters = {
 		name = AFR_TOG_leader
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Africa/Portrait_Africa_Generic_1.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -496,7 +496,7 @@ characters = {
 		name = AFR_TZN_leader
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Asia/Portrait_Asia_Generic_female_1.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -508,7 +508,7 @@ characters = {
 		name = AFR_UGA_leader
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Africa/Portrait_Africa_Generic_1.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -520,7 +520,7 @@ characters = {
 		name = AFR_VOL_leader
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Africa/Portrait_Africa_Generic_3.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {

@@ -4,7 +4,7 @@ characters = {
 		name = MUU_ra_mu
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Asia/Portrait_Asia_Generic_3.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {

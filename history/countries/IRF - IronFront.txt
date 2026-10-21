@@ -58,3 +58,8 @@ if = {
 		basic_heavy_tank = 1
 	}
 }
+# przywodca od autora (gen_lore_portraits.py)
+2026.1.1 = {
+	recruit_character = DV_IRF_lore_leader
+	promote_character = DV_IRF_lore_leader
+}

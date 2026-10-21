@@ -1,0 +1,399 @@
+# wygenerowane przez gen_lore_portraits.py (generatory), nie edytuj ręcznie
+characters = {
+	DV_IRF_lore_leader = {
+		name = DV_IRF_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_IRF_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = marxism
+			traits = {
+				DV_three_arrows
+			}
+			expire = "2150.1.1"
+		}
+	}
+	DV_CHV_lore_leader = {
+		name = DV_CHV_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_CHV_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = {
+				DV_anonymous
+			}
+			expire = "2150.1.1"
+		}
+	}
+	DV_CAL_lore_leader = {
+		name = DV_CAL_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_CAL_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = {
+				DV_ill_be_back
+			}
+			expire = "2150.1.1"
+		}
+	}
+	DV_ADT_lore_leader = {
+		name = DV_ADT_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_ADT_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = {
+				DV_abductions
+			}
+			expire = "2150.1.1"
+		}
+	}
+	DV_CAS_lore_leader = {
+		name = DV_CAS_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_CAS_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = {
+				DV_out_of_focus
+			}
+			expire = "2150.1.1"
+		}
+	}
+	DV_TFC_lore_leader = {
+		name = DV_TFC_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_TFC_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	DV_SAN_lore_leader = {
+		name = DV_SAN_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_SAN_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = {
+				DV_here_we_go_again
+			}
+			expire = "2150.1.1"
+		}
+	}
+	DV_VER_lore_leader = {
+		name = DV_VER_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_VER_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "2150.1.1"
+		}
+	}
+	DV_FRG_lore_leader = {
+		name = DV_FRG_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_FRG_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	DV_ALM_lore_leader = {
+		name = DV_ALM_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_ALM_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			traits = {
+				DV_success
+			}
+			expire = "2150.1.1"
+		}
+	}
+	DV_HRD_lore_leader = {
+		name = DV_HRD_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_HRD_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	DV_NWE_lore_leader = {
+		name = DV_NWE_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_NWE_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = {
+				DV_ibuki_ai
+			}
+			expire = "2150.1.1"
+		}
+	}
+	DV_DET_lore_leader = {
+		name = DV_DET_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_DET_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = {
+				DV_three_laws
+			}
+			expire = "2150.1.1"
+		}
+	}
+	DV_FED_lore_leader = {
+		name = DV_FED_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_FED_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = {
+				USA_ai_or_not
+			}
+			expire = "2150.1.1"
+		}
+	}
+	DV_KET_lore_leader = {
+		name = DV_KET_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_KET_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = {
+				DV_categorical_imperative
+			}
+			expire = "2150.1.1"
+		}
+	}
+	DV_MID_lore_leader = {
+		name = DV_MID_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_MID_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = {
+				DV_prove_me_wrong
+			}
+			expire = "2150.1.1"
+		}
+	}
+	DV_NFR_lore_leader = {
+		name = DV_NFR_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_NFR_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = {
+				DV_grande_armee
+			}
+			expire = "2150.1.1"
+		}
+	}
+	DV_CHG_lore_leader = {
+		name = DV_CHG_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_CHG_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			traits = {
+				DV_yes_we_can
+			}
+			expire = "2150.1.1"
+		}
+	}
+	DV_TEX_lore_leader = {
+		name = DV_TEX_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_TEX_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	DV_NRU_lore_leader = {
+		name = DV_NRU_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_NRU_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			traits = {
+				DV_march_on_moscow
+			}
+			expire = "2150.1.1"
+		}
+	}
+	DV_FLO_lore_leader = {
+		name = DV_FLO_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_FLO_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = {
+				DV_florida_man
+			}
+			expire = "2150.1.1"
+		}
+	}
+	DV_NEY_lore_leader = {
+		name = DV_NEY_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_NEY_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = {
+				DV_red_berets
+			}
+			expire = "2150.1.1"
+		}
+	}
+	DV_CSA_lore_leader = {
+		name = DV_CSA_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_CSA_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2150.1.1"
+		}
+	}
+	DV_WEE_lore_leader = {
+		name = DV_WEE_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_WEE_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = {
+				DV_tariff_man
+			}
+			expire = "2150.1.1"
+		}
+	}
+	DV_LEG_lore_leader = {
+		name = DV_LEG_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_LEG_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = {
+				DV_frumentarii
+			}
+			expire = "2150.1.1"
+		}
+	}
+	DV_UKR_lore_leader = {
+		name = DV_UKR_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_UKR_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = leninism
+			expire = "2150.1.1"
+		}
+	}
+	DV_LUB_lore_leader = {
+		name = DV_LUB_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_LUB_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "2150.1.1"
+		}
+	}
+	DV_AZR_lore_leader = {
+		name = DV_AZR_lore_leader
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/DV_AZR_lore_leader.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = {
+				DV_glorp
+			}
+			expire = "2150.1.1"
+		}
+	}
+}

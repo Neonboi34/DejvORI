@@ -3,7 +3,7 @@ characters = {
 		name = SOV_entropia
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/SOV/Portrait_Soviet_Generic_1.dds" # tymczasowy, do podmiany
+				large = "gfx/leaders/DV_lore/SOV_Entropia.dds" # tymczasowy, do podmiany
 			}
 		}
 

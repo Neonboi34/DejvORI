@@ -1,0 +1,6 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_portrait_dv_geografia"
+		texturefile = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
+	}
+}

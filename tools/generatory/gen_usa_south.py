@@ -26,13 +26,13 @@ def p(*a):
 # tag, plik, nazwa, przymiotnik, DEF, kolor, partia, pod-ideologia, lider, imię lidera, portret, stolica, stany startowe, sprzęt
 NEW = [
     ('CST', 'ChesterStone', 'Chester Stone Movement', 'Stonite', 'the Chester Stone Movement', (40, 170, 160),
-     'neutrality', 'despotism', 'CST_chester_stone', 'Chester Stone', 'gfx/leaders/USA/Portrait_USA_Generic_1.dds', 1193, [1193], 1000),
+     'neutrality', 'despotism', 'CST_chester_stone', 'Chester Stone', 'gfx/leaders/DV_lore/CST_chester_stone.dds', 1193, [1193], 1000),
     ('HRV', 'HarvenFormation', 'Harven Formation', 'Harvenite', 'the Harven Formation', (190, 60, 140),
-     'neutrality', 'oligarchism', 'HRV_harven', 'Harven', 'gfx/leaders/USA/Portrait_USA_Generic_2.dds', 1194, [1194], 1000),
+     'neutrality', 'oligarchism', 'HRV_harven', 'Harven', 'gfx/leaders/DV_lore/HRV_harven.dds', 1194, [1194], 1000),
     ('BBL', 'BombelBranch', 'Bombel Branch', 'Bombelian', 'the Bombel Branch', (90, 80, 170),
-     'democratic', 'conservatism', 'BBL_bombel', 'Bombel', 'gfx/leaders/USA/Portrait_USA_Generic_3.dds', 363, [363, 1195], 1500),
+     'democratic', 'conservatism', 'BBL_bombel', 'Bombel', 'gfx/leaders/DV_lore/BBL_bombel.dds', 363, [363, 1195], 1500),
     ('JPL', 'Japlem', 'Republicane Japlema', 'Japlemian', 'the Republicane Japlema', (105, 45, 35),
-     'fascism', 'nazism', 'JPL_japlem', 'Japlem', 'gfx/leaders/USA/Portrait_USA_Generic_land_1.dds', 1196, [1196], 1500),
+     'fascism', 'nazism', 'JPL_japlem', 'Japlem', 'gfx/leaders/DV_lore/JPL_japlem.dds', 1196, [1196], 1500),
 ]
 TAGS = [n[0] for n in NEW]
 OLD = ['CSA', 'FLO', 'NFR']

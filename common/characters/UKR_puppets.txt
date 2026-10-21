@@ -4,7 +4,7 @@ characters = {
 		name = UKR_bgr_leader
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Europe/Portrait_Europe_Generic_1.dds" # tymczasowy
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds" # tymczasowy
 			}
 		}
 		country_leader = {
@@ -18,7 +18,7 @@ characters = {
 		name = UKR_rmd_leader
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Europe/Portrait_Europe_Generic_2.dds" # tymczasowy
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds" # tymczasowy
 			}
 		}
 		country_leader = {
@@ -32,7 +32,7 @@ characters = {
 		name = UKR_kro_leader
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Europe/Portrait_Europe_Generic_3.dds" # tymczasowy
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds" # tymczasowy
 			}
 		}
 		country_leader = {

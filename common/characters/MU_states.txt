@@ -4,8 +4,9 @@ characters = {
 	PIG_piggy = {
 		name = PIG_piggy
 		portraits = {
+				DV_chonk
 			civilian = {
-				large = "gfx/leaders/Asia/Portrait_Asia_Generic_navy_1.dds"
+				large = "gfx/leaders/DV_lore/PIG_piggy.dds"
 			}
 		}
 		country_leader = {
@@ -17,8 +18,9 @@ characters = {
 	SUC_suchar = {
 		name = SUC_suchar
 		portraits = {
+				DV_ciompek
 			civilian = {
-				large = "gfx/leaders/Asia/Portrait_Asia_Generic_1.dds"
+				large = "gfx/leaders/DV_lore/SUC_suchar.dds"
 			}
 		}
 		country_leader = {
@@ -30,8 +32,9 @@ characters = {
 	INM_editor = {
 		name = INM_editor
 		portraits = {
+				DV_they_censor_us
 			civilian = {
-				large = "gfx/leaders/Asia/Portrait_Asia_Generic_2.dds"
+				large = "gfx/leaders/DV_lore/INM_editor.dds"
 			}
 		}
 		country_leader = {
@@ -43,8 +46,9 @@ characters = {
 	PLF_narrator = {
 		name = PLF_narrator
 		portraits = {
+				DV_top_ten
 			civilian = {
-				large = "gfx/leaders/Asia/Portrait_Asia_Generic_3.dds"
+				large = "gfx/leaders/DV_lore/PLF_narrator.dds"
 			}
 		}
 		country_leader = {
@@ -57,7 +61,7 @@ characters = {
 		name = MRK_markon
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Asia/Portrait_Asia_Generic_land_1.dds"
+				large = "gfx/leaders/DV_lore/MRK_markon.dds"
 			}
 		}
 		country_leader = {
@@ -70,7 +74,7 @@ characters = {
 		name = NRW_overthinker
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Asia/Portrait_Asia_Generic_land_2.dds"
+				large = "gfx/leaders/DV_lore/NRW_overthinker.dds"
 			}
 		}
 		country_leader = {
@@ -83,7 +87,7 @@ characters = {
 		name = CLW_ringmaster
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Asia/Portrait_Asia_Generic_land_3.dds"
+				large = "gfx/leaders/DV_lore/CLW_ringmaster.dds"
 			}
 		}
 		country_leader = {

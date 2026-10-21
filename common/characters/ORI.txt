@@ -23,6 +23,11 @@ characters = {
 	# Komi: liderka strony Hajnówki, wchodzi po wygranych wyborach (bez portretu, gra da losowy)
 	ORI_komi = {
 		name = ORI_komi
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/ORI_komi.dds"
+			}
+		}
 		country_leader = {
 			ideology = socialism
 			traits = {
@@ -36,6 +41,11 @@ characters = {
 	# Kulkien (he/him): nacjonalizm podlaski, przejmuje władzę po remisie w wyborach (ORI_kul.3), bez portretu
 	ORI_kulkien = {
 		name = ORI_kulkien
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/ORI_kulkien.dds"
+			}
+		}
 		country_leader = {
 			ideology = despotism
 			traits = {
@@ -49,6 +59,11 @@ characters = {
 	# Rypin
 	RYP_astra = {
 		name = RYP_astra
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/DV_lore/RYP_astra.dds"
+			}
+		}
 		country_leader = {
 			ideology = socialism
 			traits = {

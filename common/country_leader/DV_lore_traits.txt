@@ -1,0 +1,153 @@
+# wygenerowane przez gen_lore_portraits.py (generatory), nie edytuj ręcznie
+leader_traits = {
+	DV_lodger = {
+		random = no
+		stability_factor = 0.08
+		ai_will_do = { factor = 1 }
+	}
+	DV_drama_server = {
+		random = no
+		political_power_factor = 0.08
+		stability_factor = -0.05
+		ai_will_do = { factor = 1 }
+	}
+	DV_concrete = {
+		random = no
+		production_speed_buildings_factor = 0.08
+		ai_will_do = { factor = 1 }
+	}
+	DV_chonk = {
+		random = no
+		army_morale_factor = 0.05
+		ai_will_do = { factor = 1 }
+	}
+	DV_top_ten = {
+		random = no
+		research_speed_factor = 0.05
+		stability_factor = -0.02
+		ai_will_do = { factor = 1 }
+	}
+	DV_ciompek = {
+		random = no
+		stability_factor = 0.03
+		political_power_factor = 0.03
+		ai_will_do = { factor = 1 }
+	}
+	DV_they_censor_us = {
+		random = no
+		civilian_intel_factor = 0.15
+		drift_defence_factor = 0.15
+		ai_will_do = { factor = 1 }
+	}
+	DV_three_arrows = {
+		random = no
+		army_defence_factor = 0.05
+		drift_defence_factor = 0.2
+		ai_will_do = { factor = 1 }
+	}
+	DV_anonymous = {
+		random = no
+		civilian_intel_factor = 0.2
+		stability_factor = -0.05
+		ai_will_do = { factor = 1 }
+	}
+	DV_ill_be_back = {
+		random = no
+		army_defence_factor = 0.05
+		war_support_factor = 0.05
+		ai_will_do = { factor = 1 }
+	}
+	DV_abductions = {
+		random = no
+		research_speed_factor = 0.05
+		ai_will_do = { factor = 1 }
+	}
+	DV_out_of_focus = {
+		random = no
+		army_defence_factor = 0.05
+		civilian_intel_factor = 0.1
+		ai_will_do = { factor = 1 }
+	}
+	DV_here_we_go_again = {
+		random = no
+		army_morale_factor = 0.08
+		stability_factor = -0.03
+		ai_will_do = { factor = 1 }
+	}
+	DV_success = {
+		random = no
+		political_power_factor = 0.1
+		ai_will_do = { factor = 1 }
+	}
+	DV_ibuki_ai = {
+		random = no
+		research_speed_factor = 0.07
+		stability_factor = -0.03
+		ai_will_do = { factor = 1 }
+	}
+	DV_three_laws = {
+		random = no
+		production_factory_max_efficiency_factor = 0.05
+		ai_will_do = { factor = 1 }
+	}
+	DV_categorical_imperative = {
+		random = no
+		stability_factor = 0.08
+		war_support_factor = -0.05
+		ai_will_do = { factor = 1 }
+	}
+	DV_prove_me_wrong = {
+		random = no
+		political_power_factor = 0.08
+		stability_factor = -0.03
+		ai_will_do = { factor = 1 }
+	}
+	DV_grande_armee = {
+		random = no
+		army_attack_factor = 0.07
+		planning_speed = 0.1
+		ai_will_do = { factor = 1 }
+	}
+	DV_yes_we_can = {
+		random = no
+		stability_factor = 0.05
+		war_support_factor = 0.03
+		ai_will_do = { factor = 1 }
+	}
+	DV_march_on_moscow = {
+		random = no
+		army_attack_factor = 0.08
+		stability_factor = -0.05
+		ai_will_do = { factor = 1 }
+	}
+	DV_florida_man = {
+		random = no
+		war_support_factor = 0.05
+		stability_factor = 0.02
+		ai_will_do = { factor = 1 }
+	}
+	DV_red_berets = {
+		random = no
+		stability_factor = 0.05
+		army_defence_factor = 0.03
+		ai_will_do = { factor = 1 }
+	}
+	DV_tariff_man = {
+		random = no
+		political_power_factor = 0.1
+		consumer_goods_factor = 0.03
+		ai_will_do = { factor = 1 }
+	}
+	DV_frumentarii = {
+		random = no
+		civilian_intel_factor = 0.2
+		army_intel_factor = 0.2
+		ai_will_do = { factor = 1 }
+	}
+	DV_glorp = {
+		random = no
+		stability_factor = -0.03
+		political_power_factor = 0.08
+		ai_will_do = { factor = 1 }
+	}
+}

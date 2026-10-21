@@ -3,7 +3,7 @@ characters = {
 		name = CHW_deputy_commissar
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Europe/Portrait_Europe_Generic_2.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {

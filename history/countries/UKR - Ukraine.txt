@@ -44,8 +44,8 @@ recruit_character = UKR_nikita_krushchyov
 recruit_character = UKR_kost_levytsky
 recruit_character = IA_olga_taratuta 
 recruit_character = UKR_pavlo_shandruk 
-# obecny przywodca (gen_world_leaders.py)
+# przywodca od autora (gen_lore_portraits.py)
 2026.1.1 = {
-	recruit_character = DV_UKR_leader
-	promote_character = DV_UKR_leader
+	recruit_character = DV_UKR_lore_leader
+	promote_character = DV_UKR_lore_leader
 }

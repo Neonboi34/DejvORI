@@ -4,7 +4,7 @@ characters = {
 		name = KAP_kapitan
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/USA/Portrait_USA_Generic_1.dds"
+				large = "gfx/leaders/DV_lore/KAP_kapitan.dds"
 			}
 		}
 		country_leader = {

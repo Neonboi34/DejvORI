@@ -5,7 +5,7 @@ characters = {
 		name = PND_pandom
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Europe/portrait_europe_generic_4.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -18,7 +18,7 @@ characters = {
 		name = NSM_commandant
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Europe/portrait_europe_generic_land_19.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {
@@ -31,7 +31,7 @@ characters = {
 		name = DYN_dynoxia
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Europe/portrait_europe_generic_5.dds"
+				large = "gfx/leaders/DV_lore/DV_generic_geografia.dds"
 			}
 		}
 		country_leader = {

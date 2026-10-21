@@ -46,5 +46,8 @@ set_popularities = {
 add_ideas = {
 DEJ_neg3
 }
-
-
+# przywodca od autora (gen_lore_portraits.py)
+2026.1.1 = {
+	recruit_character = DV_LUB_lore_leader
+	promote_character = DV_LUB_lore_leader
+}
