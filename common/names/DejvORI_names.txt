@@ -4296,6 +4296,24 @@ ZUL = {  # jak NSP
 	}
 	surnames = { "Kowalczyk" "Wojcik" "Wozniak" "Mazur" "Krawczyk" "Kaczmarek" }
 }
+CHW = {  # jak SOV (Cyberian Highway Administration nie miała imion: error.log "Failed to generate a name", 2026-10-21)
+	male = {
+		names = {
+			Aleksandr Aleksey Andrey Anton Boris Dmitry Fyodor Gennady Igor Ivan Kirill Konstantin
+			Leonid Maksim Mikhail Nikolai Oleg Pavel Pyotr Roman Sergey Stanislav Vadim Viktor Vladimir Yuri
+		}
+	}
+	female = {
+		names = { Alina Anastasia Anna Darya Ekaterina Elena Irina Ksenia Maria Natalia Olga Svetlana Tatiana Yulia }
+	}
+	surnames = {
+		Antonov Belov Bogdanov Volkov Vorobyov Gusev Zaitsev Ivanov Kozlov Kuznetsov Lebedev Morozov Novikov
+		Orlov Pavlov Petrov Popov Semyonov Smirnov Sokolov Solovyov Fyodorov Egorov Yakovlev
+	}
+	callsigns = { Router Toll Vignette Boiler Asphalt Exit Ramp Pothole }
+	car_names = { }
+	war_ship_names = { }
+}
 # >>> gen_usa_south.py: teatr CSA
 CST = {  # jak USA
 	male = {

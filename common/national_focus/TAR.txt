@@ -577,6 +577,7 @@ focus_tree = {
 		prerequisite = { focus = TAR_watch_the_onyx }
 		prerequisite = { focus = TAR_ask_someone_with_a_map }
 		available = {
+			date > 2027.6.5 # autor 2026-10-21: wojna z Onyxem 2,5 miesiąca później (fokus trwa 70 dni, wargoal nie przed 15.08.2027)
 			country_exists = ONY
 			NOT = {
 				has_war_with = ONY

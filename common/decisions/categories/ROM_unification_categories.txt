@@ -1,0 +1,12 @@
+# Zjednoczenie Rumunii: zwycięski watażka i sprawa Bukaresztu (autor 2026-10-21)
+ROM_unif_category = {
+	icon = GFX_decision_category_military_operation
+	priority = 90
+	allowed = {
+		is_ROM_cw_warlord = yes
+	}
+	visible = {
+		has_country_flag = ROM_unif_winner
+		country_exists = ROM
+	}
+}

@@ -1,0 +1,56 @@
+# Meksyk w Teksasie: po utracie 5% punktów zwycięstwa przegrywa i wycofuje się (biały pokój)
+on_actions = {
+	on_weekly_MEX = {
+		effect = {
+			# AI: jeden rzut (20%), gdy ktoś zjednoczy Teksas; bez niego decyzja ma wagę 0
+			if = {
+				limit = {
+					is_ai = yes
+					NOT = { has_country_flag = MEX_texas_ai_rolled }
+					any_country = { USW_texas_unifier = yes }
+				}
+				set_country_flag = MEX_texas_ai_rolled
+				random = {
+					chance = 20
+					set_country_flag = MEX_texas_ai_go
+				}
+			}
+			if = {
+				limit = { has_country_flag = MEX_texas_war }
+				if = {
+					limit = { surrender_progress > 0.05 }
+					every_country = {
+						limit = {
+							has_war_with = ROOT
+							OR = {
+								original_tag = TEX
+								original_tag = KET
+							}
+						}
+						white_peace = { tag = ROOT } # wygrywa Teksańczyk
+					}
+					clr_country_flag = MEX_texas_war
+					set_country_flag = MEX_texas_done
+					add_timed_idea = { idea = MEX_texas_fiasco days = 365 }
+					news_event = { id = MEX_texas.2 hours = 6 }
+				}
+				# wojna skończyła się inaczej (np. Teksańczyk przegrał z innym watażką)
+				else_if = {
+					limit = {
+						NOT = {
+							any_country = {
+								has_war_with = ROOT
+								OR = {
+									original_tag = TEX
+									original_tag = KET
+								}
+							}
+						}
+					}
+					clr_country_flag = MEX_texas_war
+					set_country_flag = MEX_texas_done
+				}
+			}
+		}
+	}
+}

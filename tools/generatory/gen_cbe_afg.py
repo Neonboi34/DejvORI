@@ -73,6 +73,7 @@ DE.d('CBE_AFG_CATEGORY', 'CBE_afg_withdraw', 'Pack the Routers',
            'set_country_flag = CBE_afg_withdrawn',
            'remove_ideas = CBE_afg_quagmire',
            'add_political_power = 75',
+           'add_timed_idea = { idea = CBE_afg_peace_dividend days = 365 } # autor 2026-10-21: rok +15% PP',
            'if = {\n\tlimit = { country_exists = AFG AFG = { has_idea = AFG_soviet_advisors } }\n\tAFG = { remove_ideas = AFG_soviet_advisors }\n}',
            'hidden_effect = { CBE_afg_split_chw = yes }',
            'custom_effect_tooltip = CBE_afg_split_tt',
@@ -185,6 +186,8 @@ DE.d('CBE_AFG_CATEGORY', 'CBE_afg_form_republic', 'Proclaim the Afghan Steam Rep
 ID.idea('CBE_afg_quagmire', 'generic_disjointed_gov',
         'stability_factor = -0.15\nwar_support_factor = -0.10\npolitical_power_gain = -0.5\nproduction_speed_buildings_factor = -0.15\nproduction_factory_max_efficiency_factor = -0.10\narmy_morale_factor = -0.10',
         'Stuck in the Mountains', 'Nine days on the Salang Pass and counting. The boilers are frozen, the advisors are bored and the Duma wants an answer. Until Moscow decides whether to stay or go home, the whole country is stuck on the pass with them.')
+ID.idea('CBE_afg_peace_dividend', 'generic_pp_unity_bonus', 'political_power_factor = 0.15',
+        'Routers Back Home', 'The advisors are home, the Salang Pass is somebody else\'s problem and the Duma finally has time to argue about things that matter, like the colour of the new steam boilers.')
 ID.idea('CBE_afg_steam_republic', 'generic_production_bonus',
         'stability_factor = 0.10\nproduction_speed_infrastructure_factor = 0.25\nlocal_resources_factor = 0.10',
         'The Afghan Steam Republic', 'Every village has a boiler, every road has a toll booth and every elder has unlimited mobile data. It is the most connected mountain range on Earth.')

@@ -84,6 +84,10 @@ ACT_DIV = 40
 AI_PARTNER = [('has_country_flag = ORI_gov_kul', 'palik'), ('has_country_flag = ORI_gov_haj', 'pps'), ('always = yes', 'razem')]
 AI_SAB_MIN, AI_SAB_MAX = 3, 12
 BAR_FR = 21  # paski poparcia co 5%
+# losowe wydarzenia partyjne (autor 2026-10-21): 3-4 na kadencję Sejmiku (24 miesiące)
+PEV_MAX = 4
+PEV_PACE = 0.15  # tyle wydarzeń na miesiąc kadencji; poniżej tempa szansa rośnie
+PEV_CHANCE_BEHIND, PEV_CHANCE_AHEAD = 40, 6
 
 # =====================================================================
 # GRAFIKA
@@ -325,6 +329,7 @@ eff('ORI_pty_eval_coalition', J(*_co))
 
 eff('ORI_pty_hold_election', J(
     'set_variable = { ORI_pty_el_year = ORI_pty_next }',
+    'ORI_pty_reset_term_events = yes',
     'ORI_pty_allocate_seats = yes',
     'ORI_pty_store_hist = yes',
     'ORI_pty_eval_coalition = yes',
@@ -339,7 +344,7 @@ for i, y in enumerate(YEARS):
 eff('ORI_pty_check_elections', J(*_el))
 
 # start: wartości, założycielski Sejmik 2025 (bez duchów), modyfikator kosztów
-_i = ['set_country_flag = ORI_pty_init', 'set_variable = { ORI_pty_next = 2027 }', 'set_variable = { ORI_ph_n = 0 }']
+_i = ['set_country_flag = ORI_pty_init', 'set_variable = { ORI_pty_next = 2027 }', 'set_variable = { ORI_ph_n = 0 }', 'ORI_pty_reset_term_events = yes']
 for p, _, _, s, a, _ in PARTIES:
     _i += [f'set_variable = {{ ORI_pty_sup_{p} = {s} }}', f'set_variable = {{ ORI_pty_base_{p} = {s} }}', f'set_variable = {{ ORI_pty_act_{p} = {a} }}']
 _i += ['ORI_pty_regions = yes', 'ORI_pty_allocate_seats = yes', 'set_variable = { ORI_pty_el_year = 2025 }', 'ORI_pty_store_hist = yes',
@@ -405,7 +410,7 @@ for p, _, _, _, _, ally in PARTIES:
 _m += ['ORI_pty_normalize = yes', 'ORI_pty_regions = yes', '# sabotaż może wyjść na jaw', 'set_temp_variable = { ori_sabn = 0 }']
 _m += [f'if = {{ limit = {{ has_country_flag = ORI_pty_op_sab_{p} }} add_to_temp_variable = {{ ori_sabn = 1 }} }}' for p, *_ in PARTIES]
 _m.append('if = {\n\tlimit = { check_variable = { ori_sabn > 0 } is_ai = no }\n\trandom = {\n\t\tchance = 6\n\t\tcountry_event = ORI_parl.3\n\t}\n}')
-_m += ['ORI_pty_check_elections = yes', 'ORI_pty_calc_coal_now = yes', 'add_to_variable = { ORI_pty_dirty = 1 }']
+_m += ['ORI_pty_check_elections = yes', 'ORI_pty_calc_coal_now = yes', 'ORI_pty_roll_event = yes', 'add_to_variable = { ORI_pty_dirty = 1 }']
 eff('ORI_pty_monthly', J(*_m))
 
 # rozwiązanie partii (opcja eventu ORI_parl.1x)
@@ -453,6 +458,76 @@ BAN_TXT = {
 for k, (p, name, *_) in enumerate(PARTIES):
     EV.ev(f'ORI_parl.1{k}', f'Disband {name}?', BAN_TXT[p],
           [('Sign it. Dissolve the party.', f'ORI_pty_ban_{p} = yes'), ('Not today.', '')], pic='GFX_report_event_generic_parliament')
+
+# ---------- losowe wydarzenia partyjne (ORI_parl.20+)
+def psup(p, n):
+    k = f'ORI_pev_sup_{p}_{n}'.replace('-', 'm')
+    if k not in loc.keys:
+        loc.add(k, f'{PARTIES[IDX[p] - 1][1]}: support §{"G" if n > 0 else "R"}{n:+}%§!')
+    return J(f'custom_effect_tooltip = {k}', f'hidden_effect = {{ if = {{ limit = {{ NOT = {{ {gone(p)} }} }} add_to_variable = {{ ORI_pty_sup_{p} = {n} }} clamp_variable = {{ var = ORI_pty_sup_{p} min = 0.5 max = 100 }} }} }}')
+
+
+def pact(p, n):
+    k = f'ORI_pev_act_{p}_{n}'.replace('-', 'm')
+    if k not in loc.keys:
+        loc.add(k, f'{PARTIES[IDX[p] - 1][1]}: activity §{"G" if n > 0 else "R"}{n:+}§!')
+    return J(f'custom_effect_tooltip = {k}', f'hidden_effect = {{ if = {{ limit = {{ NOT = {{ {gone(p)} }} }} add_to_variable = {{ ORI_pty_act_{p} = {n} }} clamp_variable = {{ var = ORI_pty_act_{p} min = 0 max = 100 }} }} }}')
+
+
+AFTER = 'hidden_effect = { ORI_pty_normalize = yes ORI_pty_regions = yes add_to_variable = { ORI_pty_dirty = 1 } }'
+# (id, tytuł, opis, partie wymagane do losowania, opcje, obrazek)
+PEV = [
+    ('The Purple Livestream', 'Razem streams a six-hour panel about rent in Bialystok, a metropole where millions live and all of them pay too much. Nobody expected anyone to watch. Forty thousand people watched. The chat spammed purple hearts and one guy asked about the footnotes for three hours straight.',
+     ['razem'], [('Share it from every government account.', J(psup('razem', 3), pact('razem', 5), psup('hejt', 1)), 'base = 50'),
+                 ('Let it trend on its own.', psup('razem', 1), 'base = 50')], 'GFX_report_event_generic_rally'),
+    ('The Comment Section Strikes', 'Every post of the government, including the one about bus timetables, now has four thousand replies in caps lock. The Hejterzy call it "civic engagement". The ministry calls it Tuesday.',
+     ['hejt'], [('Reply to them. Point by point.', J(psup('hejt', 3), 'add_stability = -0.01'), 'base = 30'),
+                ('Mute, block, touch grass.', J(pact('hejt', -10), 'add_political_power = -15'), 'base = 70')], 'GFX_report_event_generic_riot'),
+    ('The Oldest Party Throws a Party', 'The PPS celebrates another anniversary. There is a brass band, a cake shaped like a hammer and a speech about 1892 that somehow also covers the price of coal today. The veterans want the government in the front row.',
+     ['pps'], [('Sit in the front row and clap.', J(psup('pps', 3), 'add_political_power = -10'), 'base = 50'),
+               ('Send flowers and a nice card.', psup('pps', 1), 'base = 50')], 'GFX_report_event_generic_parliament'),
+    ('A New Bar in Choroszcz', 'Ruch Palikota opens a bar in Choroszcz with a party office in the back room. The first meeting is in the bar, because the back room is full of crates. Membership applications are written on beer mats and they are, legally speaking, valid.',
+     ['palik'], [('Cut the ribbon. Have one.', J(psup('palik', 3), 'add_stability = -0.01'), 'base = 50'),
+                 ('Send the health inspection.', J(pact('palik', -10), psup('palik', -2), 'add_political_power = -10'), 'base = 50')], 'GFX_report_event_generic_read_write'),
+    ('The War of the Comma', 'Razem and the PPS were supposed to sign a joint statement on workers\' rights. They agree on every word. They do not agree on one comma. The negotiations are in their third week and both sides have published a 20-page position paper on punctuation.',
+     ['razem', 'pps'], [('Side with Razem: the comma stays.', J(psup('razem', 2), psup('pps', -2)), 'base = 40'),
+                        ('Side with the PPS: the comma goes.', J(psup('pps', 2), psup('razem', -2)), 'base = 40'),
+                        ('Stay out of it.', J(psup('razem', -1), psup('pps', -1)), 'base = 20')], 'GFX_report_event_generic_parliament'),
+    ('A Group Chat Leaks', 'Somebody forwarded a screenshot. It is always a screenshot. The ministry now holds the complete internal chat of a rival party, including the memes, the polls about pizza toppings and a voice message that should never have been recorded.',
+     ['hejt', 'palik'], [('Leak the Hejterzy chat.', J(psup('hejt', -3), pact('hejt', 5), 'add_political_power = -20'), 'base = 40'),
+                         ('Leak the Ruch Palikota chat.', J(psup('palik', -3), 'add_political_power = -20'), 'base = 20'),
+                         ('Delete it. We are better than this.', 'add_stability = 0.01', 'base = 40')], 'GFX_report_event_generic_read_write'),
+    ('Student Elections at the University', 'The student union of the University of Bialystok elects its board. Purple flyers on one side, a meme page on the other, and a canteen that has become the most contested ground in Podlasie since the Rospuda.',
+     ['razem', 'hejt'], [('Fund the student debates.', J(psup('razem', 2), psup('hejt', -1), 'add_political_power = -25'), 'base = 50'),
+                         ('Let the kids fight it out.', psup('hejt', 2), 'base = 50')], 'GFX_report_event_election_vote'),
+    ('The Village Tour', 'Summer in Podlasie means every party rents a bus and tours the villages. The PPS brings a brass band and a speech about coal. Ruch Palikota brings a festival stage and free sausages. The villages are deciding which bus to wave at.',
+     ['pps', 'palik'], [('Pay for the PPS bus.', J(psup('pps', 2), pact('pps', 10), 'add_political_power = -20'), 'base = 50'),
+                        ('Pay for the festival stage.', J(psup('palik', 2), pact('palik', 10), 'add_political_power = -20'), 'base = 50')], 'GFX_report_event_generic_rally'),
+]
+PEV_IDS = []
+for i, (title, desc, need, opts, pic) in enumerate(PEV):
+    eid = f'ORI_parl.{20 + i}'
+    PEV_IDS.append((eid, need))
+    EV.ev(eid, title, desc + f'{NL}{NL}§HParty events this Sejmik term: [?ORI_pty_ev_n|0] of up to {PEV_MAX}.§!',
+          [(o[0], J(o[1], AFTER), o[2]) for o in opts], pic=pic)
+
+eff('ORI_pty_reset_term_events', J('set_variable = { ORI_pty_ev_n = 0 }', 'set_variable = { ORI_pty_ev_months = 0 }',
+                                   *[f'clr_country_flag = ORI_pty_ev_done_{i}' for i in range(len(PEV))]))
+_rl = []
+for i, (eid, need) in enumerate(PEV_IDS):
+    _rl.append(f'10 = {{\n\tmodifier = {{ factor = 0 has_country_flag = ORI_pty_ev_done_{i} }}\n'
+               + ''.join(f'\tmodifier = {{ factor = 0 {gone(q)} }}\n' for q in need)
+               + f'\tset_country_flag = ORI_pty_ev_done_{i}\n\tcountry_event = {{ id = {eid} days = 1 }}\n}}')
+eff('ORI_pty_roll_event', J(
+    'add_to_variable = { ORI_pty_ev_months = 1 }',
+    '# tempo: ok. 3,5 wydarzenia na 24 miesiące; poniżej tempa szansa rośnie',
+    'set_temp_variable = { ori_pev_target = ORI_pty_ev_months }',
+    f'multiply_temp_variable = {{ ori_pev_target = {PEV_PACE} }}',
+    f'set_temp_variable = {{ ori_pev_chance = {PEV_CHANCE_AHEAD} }}',
+    f'if = {{ limit = {{ check_variable = {{ ORI_pty_ev_n < ori_pev_target }} }} set_temp_variable = {{ ori_pev_chance = {PEV_CHANCE_BEHIND} }} }}',
+    f'set_temp_variable_to_random = {{ var = ori_pev_roll min = 0 max = 100 }}',
+    'if = {\n\tlimit = {\n\t\tcheck_variable = { ORI_pty_ev_n < ' + str(PEV_MAX) + ' }\n\t\tcheck_variable = { ori_pev_roll < ori_pev_chance }\n\t}\n'
+    '\tadd_to_variable = { ORI_pty_ev_n = 1 }\n\trandom_list = {\n' + ind(J(*_rl), 2) + '\n\t}\n}'))
 
 # =====================================================================
 # IDEE i MODYFIKATOR KOSZTÓW
@@ -928,6 +1003,7 @@ HELP_R = (f'§HThe Sejmik§!{NL}Elected every 2 years in October, starting in 20
           f'Hejterzy in the Sejmik and not on your side add their own spirit.{NL}{NL}'
           f'§HSejmik Politics focuses§!{NL}A small branch of the national focus tree. Its focuses unlock only when the right parties are strong enough: '
           f'support, seats, or the size of the whole coalition.{NL}{NL}'
+          f'§HParty events§!{NL}About {PEV_MAX - 1}-{PEV_MAX} random events per Sejmik term help or hurt particular parties.{NL}{NL}'
           f'§HTabs§!{NL}Government shows who rules and who votes with them, All parties is the full table, History keeps the last {HMAX} elections.')
 helpw = [icon('ORI_help_box_l', 'GFX_ORI_pty_help_box', 25, 10), icon('ORI_help_box_r', 'GFX_ORI_pty_help_box', 510, 10),
          tb('ORI_help_l', 40, 22, 'ORI_HELP_L', 435, 450, 'hoi_16mbs', multi='yes'),

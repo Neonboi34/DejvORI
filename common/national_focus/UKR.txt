@@ -117,9 +117,14 @@ focus_tree = {
 		cost = 7
 		prerequisite = { focus = UKR_government_in_exile }
 		available = {
-			country_exists = BUC
-			NOT = { has_war_with = BUC }
-			BUC = { is_subject = no }
+			# autor 2026-10-21: zaproszenie idzie do właściciela Bukowiny (80), nie tylko do BUC
+			80 = {
+				NOT = { is_owned_by = ROOT }
+				OWNER = {
+					NOT = { has_war_with = ROOT }
+					is_subject = no
+				}
+			}
 		}
 		# wyłączone: bypass pomijał fokus na starcie, bo BUC powstaje dopiero w rozpadzie Rumunii
 		#bypass = {
@@ -129,7 +134,7 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = UKR_chernivtsi_calls_home_tt
-			BUC = { country_event = { id = UKR.1 days = 1 } }
+			80 = { OWNER = { country_event = { id = UKR.1 days = 1 } } }
 		}
 
 		ai_will_do = {

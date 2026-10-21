@@ -3,5 +3,6 @@ rule_group_dejvori_no_manual_join = {
 	default_rule = joining_rule_dejvori_scripted_only
 	rules = {
 		joining_rule_dejvori_scripted_only
+		joining_rule_unia_closed # szablon Unii (bez grupy gra pisała: did not match any of the rule groups)
 	}
 }

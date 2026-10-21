@@ -7,6 +7,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pdxgen import *
 
 MOD = sys.argv[1]
+# blokada (audyt 2026-10-21): po federacjach generator widzi tylko ERI/SOM i skasowałby przywódców Afryki
+if os.environ.get('AFRICA_FORCE') != '1':
+    sys.exit('gen_africa.py zablokowany: nadpisalby AFR_leaders.txt, AFR_triggers.txt i AFR loc (ustaw AFRICA_FORCE=1)')
 gfx = Gfx(MOD)
 loc = Loc()
 rloc = Loc()

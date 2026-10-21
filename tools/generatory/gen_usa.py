@@ -278,7 +278,8 @@ DE.d('USA_region_war_category', 'USA_region_war', 'Attack [From.GetName]', f"""a
 }}
 targets = {{ {' '.join(WARLORDS)} }}
 target_root_trigger = {{
-	has_global_flag = usa_civil_war_MOD
+	# najpierw wojny ze scenariusza (USA_civil_war.103-.108, do ok. 21 dni), dopiero potem AI wybiera wojny regionalne
+	has_global_flag = {{ flag = usa_civil_war_MOD days > 25 }}
 	is_USA_civil_war_warlord = yes
 }}
 target_trigger = {{
@@ -287,6 +288,9 @@ target_trigger = {{
 		OR = {{
 			any_owned_state = {{ USA_state_in_root_region = yes }}
 			USW_texas_unifier = yes
+			# autor 2026-10-21: Cascadia (wybrzeże) i Legion (góry) mogą się bić mimo różnych regionów
+			AND = {{ original_tag = LEG ROOT = {{ original_tag = CAS }} }}
+			AND = {{ original_tag = CAS ROOT = {{ original_tag = LEG }} }}
 		}}
 	}}
 	# Bombelska odnoga i FED się nie biją (gen_usa_south.py)

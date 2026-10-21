@@ -100,4 +100,4 @@
   BLS_INF_REQ_SOV_big_TT:0 "Cyberian influence is at least §Y10%§!"
   BLS_INF_REQ_SOV_2_TT:0 "Russian influence is at least §Y60%§!"
 
-  ORI_invest_influence_TT:0 "§YLet use our influence in Belarus to import milk from them in lowass prices§!"
+  ORI_invest_influence_TT:0 "§YLet use our influence in Belarus to import milk from them in lowass prices§!\nCosts §R5%§! of our influence in Belarus. The cows remember."

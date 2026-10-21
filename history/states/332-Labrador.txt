@@ -17,8 +17,10 @@ state={
 
 	}
 
+	# jeziora usunięte z listy (psują kapitulację), audyt 2026-10-21: 13165 13180
+
 	provinces={
-		1426 1785 4720 4787 12503 13165 13180 
+ 1426 1785 4720 4787 12503 
 	}
 	manpower=22179
 	buildings_max_level_factor=1.000

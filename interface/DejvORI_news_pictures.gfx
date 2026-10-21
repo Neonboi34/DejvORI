@@ -404,4 +404,40 @@ spriteTypes = {
 		name = "GFX_news_event_dv_dv_news_65" # DV_news.65 (piesmiomiego.png od autora)
 		texturefile = "gfx/event_pictures/news_event_dv_dv_news_65.dds"
 	}
+	spriteType = {
+		name = "GFX_news_event_dv_rom_unif_1" # ROM_unif.1
+		texturefile = "gfx/event_pictures/news_event_dv_rom_unif_1.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_rom_unif_2" # ROM_unif.2
+		texturefile = "gfx/event_pictures/news_event_dv_rom_unif_2.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_rom_unif_3" # ROM_unif.3
+		texturefile = "gfx/event_pictures/news_event_dv_rom_unif_3.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_rom_unif_4" # ROM_unif.4
+		texturefile = "gfx/event_pictures/news_event_dv_rom_unif_4.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_rom_unif_5" # ROM_unif.5
+		texturefile = "gfx/event_pictures/news_event_dv_rom_unif_5.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_mex_texas_1" # MEX_texas.1
+		texturefile = "gfx/event_pictures/news_event_dv_mex_texas_1.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_mex_texas_2" # MEX_texas.2
+		texturefile = "gfx/event_pictures/news_event_dv_mex_texas_2.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_usa_south_1" # USA_south.1
+		texturefile = "gfx/event_pictures/news_event_dv_usa_south_1.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_dv_usa_south_3" # USA_south.3
+		texturefile = "gfx/event_pictures/news_event_dv_usa_south_3.dds"
+	}
 }

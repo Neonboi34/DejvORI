@@ -14,6 +14,7 @@ CBE_AFG_CATEGORY = {
 			set_country_flag = CBE_afg_withdrawn
 			remove_ideas = CBE_afg_quagmire
 			add_political_power = 75
+			add_timed_idea = { idea = CBE_afg_peace_dividend days = 365 } # autor 2026-10-21: rok +15% PP
 			if = {
 				limit = { country_exists = AFG AFG = { has_idea = AFG_soviet_advisors } }
 				AFG = { remove_ideas = AFG_soviet_advisors }

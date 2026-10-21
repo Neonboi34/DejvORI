@@ -33,9 +33,11 @@ state = {
 		add_core_of = ETH
 	}
 
+	# jeziora usunięte z listy (psują kapitulację), audyt 2026-10-21: 13137
+
 	provinces = {
- 		1984 2040 13137 13241
- 	}
+ 1984 2040 13241
+ }
 
 	local_supplies = 0.0 
 }

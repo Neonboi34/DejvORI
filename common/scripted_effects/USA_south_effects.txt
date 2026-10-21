@@ -89,6 +89,16 @@ USA_south_setup = {
 	1193 = { add_dynamic_modifier = { modifier = USA_south_florida_swamp } }
 	1194 = { add_dynamic_modifier = { modifier = USA_south_florida_swamp } }
 	BBL = { add_ideas = BBL_federal_grudge }
+	HRV = { add_ideas = HRV_paper_formation } # autor 2026-10-21: debuff HRV
+	# BBL: te same projekty czołgów co FED (USA_create_tank_designs) i część ich zapasu
+	BBL = {
+		USA_create_tank_designs = yes
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "M28 Liberty" amount = 350 producer = BBL }
+			add_equipment_to_stockpile = { type = light_tank_chassis_1 variant_name = "M28 Bulldog" amount = 150 producer = BBL }
+		}
+	}
 	CSA = { add_timed_idea = { idea = CSA_south_shaky_start days = 120 } }
 	# Bombelska odnoga to nadal Federalni: dostęp wojskowy w obie strony
 	if = {

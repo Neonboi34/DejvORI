@@ -79,7 +79,8 @@ assert os.path.exists(DST), 'brak portretu Królisia'
 # FOKUSY: kryzys Królisia (tu x 33-41, przy zapisie +8, bo drzewko Unii u EUR zajmuje x 27-34)
 # =====================================================================
 FO.f('EUR_kr_who_is_krolis', 'GFX_focus_generic_coffee', 37, 1, cost=5,
-     reward=J('set_country_flag = EUR_krolis_revealed', 'add_political_power = 50',
+     reward=J(TT('EUR_kr_ignore_warn_tt', 'If Aurelistan ignores this until §Y1 June 2026§!, it happens anyway: §RCaught Off Guard§! for 180 days (§R-20%§! political power, §R-5%§! stability) and §RKrolis\'s Grip +15§!.'),
+              'set_country_flag = EUR_krolis_revealed', 'add_political_power = 50',
               'hidden_effect = {\n\tset_global_flag = DV_news_5_done\n\tnews_event = { id = DV_news.5 days = 2 } # major = yes: raz dla świata (every_country dawał kopię na każdy kraj)\n}',
               TT('EUR_kr_reveal_tt', 'Reveals §YKrolis\'s Grip§! on Aurelistan and unlocks §YThe Krolis Question§! decisions.')),
      ai=kr_ai(ai(60)), name='Who Is Krolis?',
@@ -126,6 +127,8 @@ FO.f('EUR_kr_end_of_the_burrows', 'GFX_goal_generic_national_unity', 38, 6, pre=
 # =====================================================================
 # IDEE
 # =====================================================================
+ID.idea('EUR_kr_caught_off_guard', 'generic_disjointed_gov', 'political_power_factor = -0.20\nstability_factor = -0.05', 'Caught Off Guard',
+        'Nobody read the intelligence report about the rabbit. Now the rabbit is on the evening news and the cabinet is reading it out loud, page by page, very slowly.')
 ID.idea('EUR_kr_patrols_idea', 'generic_fortify_the_borders', 'stability_factor = 0.03\nconsumer_goods_factor = 0.01', 'Garden Patrols',
         'Torches, thermoses and a laminated photo of a rabbit.')
 ID.idea('EUR_kr_rabbit_proof_idea', 'generic_research_bonus', 'stability_factor = 0.05\npolitical_power_factor = 0.05', 'A Rabbit-Proof Constitution',
@@ -246,6 +249,20 @@ EUR_krolis_takeover = {
 
 # co miesiąc (scope EUR): wzrost wpływu Królisia i progi
 EUR_krolis_monthly = {
+	# autor 2026-10-21: AI omijało gałąź Królisia, więc "Who Is Krolis?" robi się samo po 5 miesiącach
+	if = {
+		limit = {
+			date > 2026.6.1
+			NOT = { has_completed_focus = EUR_kr_who_is_krolis }
+			NOT = { has_country_flag = EUR_kr_auto_reveal } # raz: przy innym drzewku fokus nigdy nie byłby ukończony
+		}
+		set_country_flag = EUR_kr_auto_reveal
+		complete_national_focus = EUR_kr_who_is_krolis
+		# kara za przespanie sprawy: tymczasowy debuff polityczny i mocniejszy Króliś na start
+		add_timed_idea = { idea = EUR_kr_caught_off_guard days = 180 }
+		add_to_variable = { EUR_krolis = 15 }
+		clamp_variable = { var = EUR_krolis min = 0 max = 100 }
+	}
 	if = {
 		limit = {
 			NOT = { has_country_flag = EUR_krolis_rules }

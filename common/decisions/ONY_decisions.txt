@@ -11,7 +11,7 @@ ONY_tarnow_category = {
 			NOT = { has_war_with = TAR }
 		}
 		available = {
-			date > 2027.6.1 # ok. półtora roku od startu
+			date > 2027.8.15 # autor 2026-10-21: 2,5 miesiąca później (było 2027.6.1)
 			NOT = { TAR = { has_completed_focus = TAR_paint_kielce_black } }
 			NOT = { is_in_faction_with = TAR }
 			TAR = { is_subject = no }

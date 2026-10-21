@@ -1288,6 +1288,7 @@ ORI_pty_eval_coalition = {
 
 ORI_pty_hold_election = {
 	set_variable = { ORI_pty_el_year = ORI_pty_next }
+	ORI_pty_reset_term_events = yes
 	ORI_pty_allocate_seats = yes
 	ORI_pty_store_hist = yes
 	ORI_pty_eval_coalition = yes
@@ -1321,6 +1322,7 @@ ORI_pty_init_all = {
 	set_country_flag = ORI_pty_init
 	set_variable = { ORI_pty_next = 2027 }
 	set_variable = { ORI_ph_n = 0 }
+	ORI_pty_reset_term_events = yes
 	set_variable = { ORI_pty_sup_razem = 41 }
 	set_variable = { ORI_pty_base_razem = 41 }
 	set_variable = { ORI_pty_act_razem = 55 }
@@ -1647,6 +1649,7 @@ ORI_pty_monthly = {
 	}
 	ORI_pty_check_elections = yes
 	ORI_pty_calc_coal_now = yes
+	ORI_pty_roll_event = yes
 	add_to_variable = { ORI_pty_dirty = 1 }
 }
 
@@ -1716,5 +1719,89 @@ ORI_pty_ban_hejt = {
 		ORI_pty_allocate_seats = yes
 		ORI_pty_update_costs = yes
 		if = { limit = { check_variable = { ORI_pty_seats_hejt < 1 } } remove_ideas = ORI_sejmik_hejterzy }
+	}
+}
+
+ORI_pty_reset_term_events = {
+	set_variable = { ORI_pty_ev_n = 0 }
+	set_variable = { ORI_pty_ev_months = 0 }
+	clr_country_flag = ORI_pty_ev_done_0
+	clr_country_flag = ORI_pty_ev_done_1
+	clr_country_flag = ORI_pty_ev_done_2
+	clr_country_flag = ORI_pty_ev_done_3
+	clr_country_flag = ORI_pty_ev_done_4
+	clr_country_flag = ORI_pty_ev_done_5
+	clr_country_flag = ORI_pty_ev_done_6
+	clr_country_flag = ORI_pty_ev_done_7
+}
+
+ORI_pty_roll_event = {
+	add_to_variable = { ORI_pty_ev_months = 1 }
+	# tempo: ok. 3,5 wydarzenia na 24 miesiące; poniżej tempa szansa rośnie
+	set_temp_variable = { ori_pev_target = ORI_pty_ev_months }
+	multiply_temp_variable = { ori_pev_target = 0.15 }
+	set_temp_variable = { ori_pev_chance = 6 }
+	if = { limit = { check_variable = { ORI_pty_ev_n < ori_pev_target } } set_temp_variable = { ori_pev_chance = 40 } }
+	set_temp_variable_to_random = { var = ori_pev_roll min = 0 max = 100 }
+	if = {
+		limit = {
+			check_variable = { ORI_pty_ev_n < 4 }
+			check_variable = { ori_pev_roll < ori_pev_chance }
+		}
+		add_to_variable = { ORI_pty_ev_n = 1 }
+		random_list = {
+			10 = {
+				modifier = { factor = 0 has_country_flag = ORI_pty_ev_done_0 }
+				modifier = { factor = 0 has_country_flag = ORI_pty_gone_razem }
+				set_country_flag = ORI_pty_ev_done_0
+				country_event = { id = ORI_parl.20 days = 1 }
+			}
+			10 = {
+				modifier = { factor = 0 has_country_flag = ORI_pty_ev_done_1 }
+				modifier = { factor = 0 has_country_flag = ORI_pty_gone_hejt }
+				set_country_flag = ORI_pty_ev_done_1
+				country_event = { id = ORI_parl.21 days = 1 }
+			}
+			10 = {
+				modifier = { factor = 0 has_country_flag = ORI_pty_ev_done_2 }
+				modifier = { factor = 0 has_country_flag = ORI_pty_gone_pps }
+				set_country_flag = ORI_pty_ev_done_2
+				country_event = { id = ORI_parl.22 days = 1 }
+			}
+			10 = {
+				modifier = { factor = 0 has_country_flag = ORI_pty_ev_done_3 }
+				modifier = { factor = 0 has_country_flag = ORI_pty_gone_palik }
+				set_country_flag = ORI_pty_ev_done_3
+				country_event = { id = ORI_parl.23 days = 1 }
+			}
+			10 = {
+				modifier = { factor = 0 has_country_flag = ORI_pty_ev_done_4 }
+				modifier = { factor = 0 has_country_flag = ORI_pty_gone_razem }
+				modifier = { factor = 0 has_country_flag = ORI_pty_gone_pps }
+				set_country_flag = ORI_pty_ev_done_4
+				country_event = { id = ORI_parl.24 days = 1 }
+			}
+			10 = {
+				modifier = { factor = 0 has_country_flag = ORI_pty_ev_done_5 }
+				modifier = { factor = 0 has_country_flag = ORI_pty_gone_hejt }
+				modifier = { factor = 0 has_country_flag = ORI_pty_gone_palik }
+				set_country_flag = ORI_pty_ev_done_5
+				country_event = { id = ORI_parl.25 days = 1 }
+			}
+			10 = {
+				modifier = { factor = 0 has_country_flag = ORI_pty_ev_done_6 }
+				modifier = { factor = 0 has_country_flag = ORI_pty_gone_razem }
+				modifier = { factor = 0 has_country_flag = ORI_pty_gone_hejt }
+				set_country_flag = ORI_pty_ev_done_6
+				country_event = { id = ORI_parl.26 days = 1 }
+			}
+			10 = {
+				modifier = { factor = 0 has_country_flag = ORI_pty_ev_done_7 }
+				modifier = { factor = 0 has_country_flag = ORI_pty_gone_pps }
+				modifier = { factor = 0 has_country_flag = ORI_pty_gone_palik }
+				set_country_flag = ORI_pty_ev_done_7
+				country_event = { id = ORI_parl.27 days = 1 }
+			}
+		}
 	}
 }

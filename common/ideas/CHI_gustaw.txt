@@ -37,6 +37,7 @@ ideas = {
 				political_power_factor = 0.1
 				stability_factor = 0.05
 				war_support_factor = -0.05
+				surrender_limit = -0.20 # autor 2026-10-21
 			}
 		}
 

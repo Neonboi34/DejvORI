@@ -14,6 +14,14 @@ ideas = {
 			}
 		}
 
+		CBE_afg_peace_dividend = {
+			picture = generic_pp_unity_bonus
+			allowed_civil_war = { always = yes }
+			modifier = {
+				political_power_factor = 0.15
+			}
+		}
+
 		CBE_afg_steam_republic = {
 			picture = generic_production_bonus
 			allowed_civil_war = { always = yes }

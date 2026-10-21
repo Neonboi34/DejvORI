@@ -43,3 +43,15 @@ USA_south_bbl_won = {
 		}
 	}
 }
+
+
+# zakres kraju: cały teatr CSA kontrolują BBL i FED (BBL_join_FED, jak NE_held_by_irf_and_fed)
+USA_south_held_by_bbl_and_fed = {
+	NOT = {
+		any_state = {
+			is_USA_south_theater_state = yes
+			NOT = { is_controlled_by = BBL }
+			NOT = { is_controlled_by = FED }
+		}
+	}
+}

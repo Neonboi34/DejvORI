@@ -1246,6 +1246,7 @@ completion_reward = {
 		x = 23
 		y = 8
 		cost = 5
+		mutually_exclusive = { focus = DEJ_focus_59 } # autor 2026-10-21: wybór zamiast robienia wszystkiego
 		prerequisite = { focus = DEJ_focus_56 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -1264,6 +1265,7 @@ completion_reward = {
 		x = 20
 		y = 8
 		cost = 5
+		mutually_exclusive = { focus = DEJ_focus_58 } # autor 2026-10-21: wybór zamiast robienia wszystkiego
 		prerequisite = { focus = DEJ_focus_56 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -1282,6 +1284,7 @@ completion_reward = {
 		x = 28
 		y = 8
 		cost = 5
+		mutually_exclusive = { focus = DEJ_focus_66 } # autor 2026-10-21: wybór zamiast robienia wszystkiego
 		prerequisite = { focus = DEJ_focus_56 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -1422,6 +1425,7 @@ add_resource = {
 		x = 25
 		y = 8
 		cost = 5
+		mutually_exclusive = { focus = DEJ_focus_60 } # autor 2026-10-21: wybór zamiast robienia wszystkiego
 		prerequisite = { focus = DEJ_focus_56 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -1665,11 +1669,14 @@ add_resource = {
 		is_in_faction = yes
 		}
 
-		prerequisite = { focus = DEJ_focus_73 }
-	    prerequisite = { focus = DEJ_focus_63 }
-	    prerequisite = { focus = DEJ_focus_65 }
+		# autor 2026-10-21: po jednej gałęzi z każdego wyboru (Campus/Szwed i Something is coming/Line of barts)
+		prerequisite = { focus = DEJ_focus_73 focus = DEJ_focus_63 }
+		prerequisite = { focus = DEJ_focus_65 focus = DEJ_focus_67 }
+#		prerequisite = { focus = DEJ_focus_73 }
+#	    prerequisite = { focus = DEJ_focus_63 }
+#	    prerequisite = { focus = DEJ_focus_65 }
 	    prerequisite = { focus = DEJ_focus_55 }
-	    prerequisite = { focus = DEJ_focus_67 }
+#	    prerequisite = { focus = DEJ_focus_67 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		will_lead_to_war_with = ORI
@@ -5160,6 +5167,13 @@ add_resource = {
 		}
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		completion_reward = {
+			set_technology = {
+				aa_lmg = 1
+				iw_small_airframe = 1
+				basic_small_airframe = 1
+				engines_1 = 1
+				early_bombs = 1
+			}
 			air_experience = 25
 			add_ai_strategy = { type = air_factory_balance value = 25 }
 		}
@@ -5395,6 +5409,7 @@ add_resource = {
 		prerequisite = { focus = DEJ_air_mice }
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		completion_reward = {
+			set_technology = { improved_small_airframe = 1 } # następny myśliwiec (autor 2026-10-21)
 			add_tech_bonus = {
 				name = DEJ_air_aces
 				bonus = 0.5

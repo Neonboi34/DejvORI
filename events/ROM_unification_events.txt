@@ -1,0 +1,244 @@
+add_namespace = ROM_unif
+
+# news: watażka zjednoczył Rumunię (ROM_unification_on_actions, ROOT = zwycięzca)
+news_event = {
+	id = ROM_unif.1
+	title = ROM_unif.1.t
+	desc = ROM_unif.1.d
+	picture = GFX_news_event_dv_rom_unif_1
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ROM_unif.1.a
+	}
+}
+
+# news: Bukareszt stawia opór z pełnym wsparciem Unii (ROOT = watażka)
+news_event = {
+	id = ROM_unif.2
+	title = ROM_unif.2.t
+	desc = ROM_unif.2.d
+	picture = GFX_news_event_dv_rom_unif_2
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ROM_unif.2.a
+	}
+}
+
+# news: Bukareszt anektowany bez walki (ROOT = watażka)
+news_event = {
+	id = ROM_unif.3
+	title = ROM_unif.3.t
+	desc = ROM_unif.3.d
+	picture = GFX_news_event_dv_rom_unif_3
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ROM_unif.3.a
+	}
+}
+
+# news: watażka zdobył Bukareszt (ROOT = ROM, FROM = watażka)
+news_event = {
+	id = ROM_unif.4
+	title = ROM_unif.4.t
+	desc = ROM_unif.4.d
+	picture = GFX_news_event_dv_rom_unif_4
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ROM_unif.4.a
+	}
+}
+
+# news: Bukareszt zjednoczył Rumunię, wygrana Unii (ROOT = watażka, FROM = ROM)
+news_event = {
+	id = ROM_unif.5
+	title = ROM_unif.5.t
+	desc = ROM_unif.5.d
+	picture = GFX_news_event_dv_rom_unif_5
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ROM_unif.5.a
+	}
+}
+
+# ROM prosi Bartka o wsparcie (3 razy w czasie decyzji watażki); BEL odpowiada w ROM_unif.2x
+country_event = {
+	id = ROM_unif.10
+	title = ROM_unif.10.t
+	desc = ROM_unif.10.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = ROM_unif.10.a
+		custom_effect_tooltip = ROM_unif_ask_tt
+		hidden_effect = {
+			if = {
+				limit = { country_exists = BEL }
+				BEL = { country_event = { id = ROM_unif.20 days = 1 } }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = ROM_unif.11
+	title = ROM_unif.11.t
+	desc = ROM_unif.11.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = ROM_unif.11.a
+		custom_effect_tooltip = ROM_unif_ask_tt
+		hidden_effect = {
+			if = {
+				limit = { country_exists = BEL }
+				BEL = { country_event = { id = ROM_unif.21 days = 1 } }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = ROM_unif.12
+	title = ROM_unif.12.t
+	desc = ROM_unif.12.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = ROM_unif.12.a
+		custom_effect_tooltip = ROM_unif_ask_tt
+		hidden_effect = {
+			if = {
+				limit = { country_exists = BEL }
+				BEL = { country_event = { id = ROM_unif.22 days = 1 } }
+			}
+		}
+	}
+}
+
+# Bartek (BEL) odpowiada na prośby Bukaresztu; tylko 3 x pełne wsparcie daje opór (FROM = ROM)
+country_event = {
+	id = ROM_unif.20
+	title = ROM_unif.20.t
+	desc = ROM_unif.20.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = { # pełne wsparcie
+		name = ROM_unif.20.a
+		add_political_power = -50
+		custom_effect_tooltip = ROM_unif_full_tt
+		hidden_effect = { add_to_variable = { global.ROM_union_support = 1 } }
+		if = {
+			limit = { country_exists = ROM }
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 1000
+				target = ROM
+			}
+		}
+		ai_chance = {
+			base = 70
+			modifier = { factor = 1.5 check_variable = { global.union_cohesion > 60 } }
+		}
+	}
+	option = { # same słowa
+		name = ROM_unif.20.b
+		add_political_power = -10
+		custom_effect_tooltip = ROM_unif_partial_tt
+		ai_chance = { base = 20 }
+	}
+	option = { # odmowa
+		name = ROM_unif.20.c
+		custom_effect_tooltip = ROM_unif_refuse_tt
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = ROM_unif.21
+	title = ROM_unif.21.t
+	desc = ROM_unif.21.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = { # pełne wsparcie
+		name = ROM_unif.21.a
+		add_political_power = -50
+		custom_effect_tooltip = ROM_unif_full_tt
+		hidden_effect = { add_to_variable = { global.ROM_union_support = 1 } }
+		if = {
+			limit = { country_exists = ROM }
+			send_equipment = {
+				equipment = support_equipment
+				amount = 200
+				target = ROM
+			}
+		}
+		ai_chance = {
+			base = 70
+			modifier = { factor = 1.5 check_variable = { global.union_cohesion > 60 } }
+		}
+	}
+	option = { # same słowa
+		name = ROM_unif.21.b
+		add_political_power = -10
+		custom_effect_tooltip = ROM_unif_partial_tt
+		ai_chance = { base = 20 }
+	}
+	option = { # odmowa
+		name = ROM_unif.21.c
+		custom_effect_tooltip = ROM_unif_refuse_tt
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = ROM_unif.22
+	title = ROM_unif.22.t
+	desc = ROM_unif.22.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = { # pełne wsparcie
+		name = ROM_unif.22.a
+		add_political_power = -75
+		custom_effect_tooltip = ROM_unif_full_tt
+		hidden_effect = { add_to_variable = { global.ROM_union_support = 1 } }
+		if = {
+			limit = { country_exists = ROM }
+			send_equipment = {
+				equipment = artillery_equipment
+				amount = 100
+				target = ROM
+			}
+		}
+		ai_chance = {
+			base = 70
+			modifier = { factor = 1.5 check_variable = { global.union_cohesion > 60 } }
+		}
+	}
+	option = { # same słowa
+		name = ROM_unif.22.b
+		add_political_power = -10
+		custom_effect_tooltip = ROM_unif_partial_tt
+		ai_chance = { base = 20 }
+	}
+	option = { # odmowa
+		name = ROM_unif.22.c
+		custom_effect_tooltip = ROM_unif_refuse_tt
+		ai_chance = { base = 10 }
+	}
+}

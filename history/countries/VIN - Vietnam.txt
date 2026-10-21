@@ -1,6 +1,6 @@
 ﻿capital = 671 #Hanoi
 
-oob = "VIN_1936"
+oob = "VIN_2026" # było VIN_1936, którego nie ma (bez armii), audyt 2026-10-21
 
 set_research_slots = 3
 

@@ -17,7 +17,7 @@ state={
 		buildings = {
 			infrastructure = 4 #was: 8
 			industrial_complex = 5
-			dockyard = 7
+			#dockyard = 7 # wyłączone 2026-10-21: stan bez prowincji nadmorskiej (error.log: invalid state building dockyard)
 			air_base = 2
 		}
 		add_core_of = USA
@@ -27,7 +27,7 @@ state={
 		1939.1.1 = {
 			buildings = {
 				industrial_complex = 6
-				dockyard = 8
+				#dockyard = 8 # wyłączone 2026-10-21: stan bez prowincji nadmorskiej (error.log: invalid state building dockyard)
 			}
 		}
 

@@ -27,6 +27,20 @@ EUR_krolis_takeover = {
 
 # co miesiąc (scope EUR): wzrost wpływu Królisia i progi
 EUR_krolis_monthly = {
+	# autor 2026-10-21: AI omijało gałąź Królisia, więc "Who Is Krolis?" robi się samo po 5 miesiącach
+	if = {
+		limit = {
+			date > 2026.6.1
+			NOT = { has_completed_focus = EUR_kr_who_is_krolis }
+			NOT = { has_country_flag = EUR_kr_auto_reveal } # raz: przy innym drzewku fokus nigdy nie byłby ukończony
+		}
+		set_country_flag = EUR_kr_auto_reveal
+		complete_national_focus = EUR_kr_who_is_krolis
+		# kara za przespanie sprawy: tymczasowy debuff polityczny i mocniejszy Króliś na start
+		add_timed_idea = { idea = EUR_kr_caught_off_guard days = 180 }
+		add_to_variable = { EUR_krolis = 15 }
+		clamp_variable = { var = EUR_krolis min = 0 max = 100 }
+	}
 	if = {
 		limit = {
 			NOT = { has_country_flag = EUR_krolis_rules }

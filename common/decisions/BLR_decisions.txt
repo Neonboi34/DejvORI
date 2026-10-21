@@ -163,9 +163,9 @@ ORI_BELARUS_INFLUENCE_CATEGORY = {
 			tag = ORI
 		}
 
-		# The variable we TAKE influence from must have at least 10% left,
-		# otherwise it would drop below 0% (and the gainer would exceed 100%).
+		# koszt: 5% wpływów ORI (przechodzą do Białorusi), więc trzeba mieć co wydać
 		available = {
+			BLS_struggle_open = yes # po niepodległości Mińska walka zamknięta
 			custom_trigger_tooltip = {
 				tooltip = BLS_INF_REQ_ORI_TT
 				check_variable = { global.ori_belarus_influence > 4 }
@@ -181,6 +181,11 @@ ORI_BELARUS_INFLUENCE_CATEGORY = {
 			custom_effect_tooltip = ORI_invest_influence_TT
 			custom_effect_tooltip = generic_skip_one_line_tt
 
+			# audyt 2026-10-21: wcześniej darmowa fabryka co 260 dni, teraz kosztuje wpływy
+			hidden_effect = {
+				add_to_variable = { global.ori_belarus_influence = -5 }
+				BLS_repair_belarus_influence = yes
+			}
 			add_offsite_building = { type = industrial_complex level = 1 }
 			add_timed_idea = {
 				idea = ORI_milk
