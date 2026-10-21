@@ -26,8 +26,10 @@ state = {
 
 	}
 
+	# jeziora usunięte z listy (psują kapitulację), audyt 2026-10-21: 13142
+
 	provinces = {
-		996 1089 4091 7120 10076 11928 11982 13142 
+ 996 1089 4091 7120 10076 11928 11982 
 	}
 
 	local_supplies = 0.0 

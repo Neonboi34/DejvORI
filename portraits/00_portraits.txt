@@ -1,4 +1,4 @@
-﻿# kopia z gry (gen_lore_portraits.py): losowi przywodcy dostaja portret geografia
+# kopia z gry (gen_lore_portraits.py): losowi przywodcy dostaja portret geografia
 default = {
 	#navy = {
 		#male = {

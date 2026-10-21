@@ -381,7 +381,7 @@ def political_only(text):
 
 van = political_only(van)
 van = van.replace('"GFX_portrait_unknown"', '"GFX_portrait_dv_geografia"').replace('"GFX_portrait_unknown_female"', '"GFX_portrait_dv_geografia"')
-open(pf, 'w', encoding='utf-8-sig', newline='\n').write(
+open(pf, 'w', encoding='utf-8', newline='\n').write(  # bez BOM: z BOM gra nie czyta pliku portretów (error.log 2026-10-21)
     '# kopia z gry (gen_lore_portraits.py): losowi przywodcy dostaja portret geografia\n' + van)
 GENERIC_RE = re.compile(r'large\s*=\s*"?gfx/leaders/[^"\s]*(?:Generic|generic)[^"\s]*\.dds"?')
 for cf in glob.glob(MOD + '/common/characters/*.txt'):

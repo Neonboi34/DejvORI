@@ -72,7 +72,8 @@ FO.f('KAP_the_army', 'GFX_goal_generic_army_doctrines', 6, 2, pre=[['KAP_call_ka
      ai=ai(60), name='The Kapitan Army',
      desc='For the first time the Kapitan Army looks like an army: uniforms, ranks, a flag and a morning roll call that starts only slightly late.')
 FO.f('KAP_fortress_connecticut', 'GFX_goal_fortify_the_westwall', 10, 2, pre=[['KAP_call_multi']], cost=5,
-     reward=J(build(1143, 'bunker', 2), build(1143, 'anti_air_building', 1)),
+     # bunkier to budynek prowincjonalny: bez prowincji gra go nie stawiała (error.log: Incorrect province: 0)
+     reward=J(build(1143, 'bunker', 2, '{ all_provinces = yes }'), build(1143, 'anti_air_building', 1)),
      ai=ai(40), name='Fortress Connecticut',
      desc='Connecticut is small, which means it is easy to defend. Multi\'s volunteers fill every road with sandbags. The insurance companies of Hartford watch in silence.')
 FO.f('KAP_turnpike', 'GFX_focus_generic_army_attack', 8, 3, pre=[['KAP_the_army'], ['KAP_fortress_connecticut']], cost=7,

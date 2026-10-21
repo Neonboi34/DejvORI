@@ -32,7 +32,9 @@ EUR_krolis_monthly = {
 		limit = {
 			date > 2026.6.1
 			NOT = { has_completed_focus = EUR_kr_who_is_krolis }
+			NOT = { has_country_flag = EUR_kr_auto_reveal } # raz: przy innym drzewku fokus nigdy nie byłby ukończony
 		}
+		set_country_flag = EUR_kr_auto_reveal
 		complete_national_focus = EUR_kr_who_is_krolis
 		# kara za przespanie sprawy: tymczasowy debuff polityczny i mocniejszy Króliś na start
 		add_timed_idea = { idea = EUR_kr_caught_off_guard days = 180 }

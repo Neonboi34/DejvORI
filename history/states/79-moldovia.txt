@@ -21,9 +21,10 @@ state=
 		victory_points = {
 			9716 1 
 		}
-		victory_points = {
-			6706 1
-		}
+		# wyłączone 2026-10-21: prowincja 6706 jest w innym stanie (podział Rumunii), VP liczony tam
+#		victory_points = {
+#			6706 1
+#		}
 		add_core_of = ROM
 	}
 	provinces=

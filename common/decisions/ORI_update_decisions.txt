@@ -901,11 +901,24 @@ SUW_projects = {
 					}
 				}
 			}
-			capital_scope = {
-				create_unit = {
-					division = "division_template = \"Milicja Baku\" start_experience_factor = 0.1 start_equipment_factor = 0.8"
-					owner = ROOT
-					count = 2
+			# stolica zajęta przez wroga = create_unit nic nie tworzył (error.log 2026-10-21), wtedy dowolny kontrolowany stan
+			if = {
+				limit = { capital_scope = { is_controlled_by = ROOT } }
+				capital_scope = {
+					create_unit = {
+						division = "division_template = \"Milicja Baku\" start_experience_factor = 0.1 start_equipment_factor = 0.8"
+						owner = ROOT
+						count = 2
+					}
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					create_unit = {
+						division = "division_template = \"Milicja Baku\" start_experience_factor = 0.1 start_equipment_factor = 0.8"
+						owner = ROOT
+						count = 2
+					}
 				}
 			}
 		}
