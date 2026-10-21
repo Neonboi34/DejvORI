@@ -684,7 +684,7 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "Name"
 			position = { x = 5 y = 0 }
-			font = "Kenyan_22"
+			font = "hoi_20bs" # Kenyan_22 rozjezdzal litery (Kenya22.fnt ma za male odstepy)
 			maxWidth = 340
 			maxHeight = 40
 			format = center
