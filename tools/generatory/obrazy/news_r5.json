@@ -1,0 +1,268 @@
+[
+ {
+  "id": "DV_bia.1",
+  "file": "DV_bialystok_events.txt",
+  "title": "Krupniki Has Fallen",
+  "desc": "Reports from west of Bialystok confirm that [DV_bia_krupniki_taker.GetNameDef] has taken Krupniki.\\n\\nThe village was not defended for its size or for its roads. It was defended because for many people in [DV_bia_defender.GetNameDef] Krupniki is not just a dot on the map, but a place they still carry with them, and not by choice.\\n\\nThere were no speeches in Bialystok today. People only looked west, toward a road they all know, and said nothing.",
+  "pic": "GFX_news_event_generic_army"
+ },
+ {
+  "id": "DV_bia.2",
+  "file": "DV_bialystok_events.txt",
+  "title": "Fasty Falls",
+  "desc": "The northern gate of Bialystok is closed, just from the wrong side. [DV_bia_fasty_taker.GetAdjective] troops have marched into Fasty, a strategic settlement of several streets, one bus stop and an unknown number of dogs that have not yet chosen a side.\\n\\nMilitary analysts warn that whoever holds Fasty holds the road to Bialystok. Locals warn that whoever holds Fasty now has to deal with the bus timetable, which has broken stronger armies than this one.",
+  "pic": "GFX_news_event_ast_army"
+ },
+ {
+  "id": "DV_news.29",
+  "file": "DV_news_events.txt",
+  "title": "Prawda Unveils the Flat-Pack Tank",
+  "desc": "The Prawda furniture company has presented its newest product for the Dejvonian army: a tank delivered in four cardboard boxes with an Allen key. Assembly takes two days, three soldiers and one very patient sergeant. The first prototype was assembled with the turret facing backwards, which the general staff now calls a defensive doctrine. Every box contains a small bag of spare screws. Nobody knows where they go. Nobody dares to ask.",
+  "pic": "GFX_news_event_generic_army"
+ },
+ {
+  "id": "DV_news.30",
+  "file": "DV_news_events.txt",
+  "title": "Emperor Dejv Starts Streaming",
+  "desc": "Emperor Dejv has launched his own streaming channel. The first broadcast was a six-hour chess marathon against a computer. Dejv lost to the level 3 bot four times in a row and blamed the lag, the chair and Oritopian hackers. The stream peaked at 40 viewers, 38 of whom were ministers who were told to watch. The chat was moderated by the Legio Devonica. Court sources report that the next stream will be a Minecraft build of Olecko in 1:1 scale. Herobrine has not been invited.",
+  "pic": "GFX_news_event_journalists_speech"
+ },
+ {
+  "id": "DV_news.31",
+  "file": "DV_news_events.txt",
+  "title": "Soyuz Goes Missing",
+  "desc": "Soyuz, the famous plush dinosaur that once travelled across Poland with Maksymilian Baku and now belongs to Komi, has gone missing in Bialystok. KomiBleh posted a search notice that was shared 30 000 times before lunch. Half of the city spent the afternoon looking under bus seats. Soyuz was found in the evening on line 100, sitting by the window and looking at the timetable. The city transport authority has issued him a free annual ticket.",
+  "pic": "GFX_news_event_generic_rally_3"
+ },
+ {
+  "id": "DV_news.32",
+  "file": "DV_news_events.txt",
+  "title": "Rypin Publishes the Best Rail Map in Europe",
+  "desc": "Astra of Rypin has published a railway map of the whole of Poland so detailed that it marks every abandoned siding, every narrow gauge line and every station toilet. Railway fans across Europe call it a masterpiece. The Polish railway company asked for a copy, because it does not have its own. Twenty minutes after the publication Astra left every group chat in protest against a comment about the font. She was back the next morning as if nothing had happened.",
+  "pic": "GFX_news_event_generic_research_lab"
+ },
+ {
+  "id": "DV_news.33",
+  "file": "DV_news_events.txt",
+  "title": "Suwalki Starts Fourteen Projects at Once",
+  "desc": "Maksymilian Baku has announced fourteen new state projects in a single press conference: a ski jump, a metro, a film studio, a space programme, a dinosaur museum and nine others he did not have time to explain. Somehow he knows a guy for every one of them. The ski jump guy has already arrived. By the end of the month one project was finished: a very nice sign saying that the other thirteen are coming soon.",
+  "pic": "GFX_news_event_generic_parliament"
+ },
+ {
+  "id": "DV_news.34",
+  "file": "DV_news_events.txt",
+  "title": "The House at Suwalska 17",
+  "desc": "In Elk a military patrol entered the building at Suwalska 17 to check a report about lights on the third floor. The building has two floors. The patrol came out through the same door two days earlier than it went in, holding a receipt from a shop that closed in 2004. Locals have known for years that the house bends time and space and that nobody should go to the third floor. The army has now put a sign on the door. The sign was gone the next morning, and so was the door.",
+  "pic": "GFX_news_event_generic_strike"
+ },
+ {
+  "id": "DV_news.35",
+  "file": "DV_news_events.txt",
+  "title": "The Server Room Releases an Album",
+  "desc": "Fox has released an album made entirely from the noise of the server fans in his server room in Hajnowka, mixed in FL Studio at four in the morning. The album is called Overheating and it went straight to number one in Belarus and number three in Oritopia. Critics describe it as hypnotic, warm and slightly dangerous for the hardware. The second album is already in production. It will be recorded during a power outage.",
+  "pic": "GFX_news_event_generic_research_lab"
+ },
+ {
+  "id": "DV_news.37",
+  "file": "DV_news_events.txt",
+  "title": "Gustaw Chiny Hits Ten Million Subscribers",
+  "desc": "Gustaw Chiny has reached ten million subscribers. The celebration vlog was filmed on a train, in a market, in a parliament and in a tank factory, all in one afternoon. The Patronite goal for the next video is a navy. Fans have already paid for two destroyers and a very small submarine. Foreign ministries are watching the channel closely. Most of them for intelligence, some of them for the food reviews.",
+  "pic": "GFX_news_event_journalists_speech"
+ },
+ {
+  "id": "DV_news.38",
+  "file": "DV_news_events.txt",
+  "title": "Patryk Texas Declares Victory in the Civil War",
+  "desc": "Patryk Texas has declared that he already won the American civil war. According to his statement he won it last Tuesday, in court, as his 26th lawsuit against a state. This time the state was the United States. He also said that he once danced in front of the whole Confederate army and they surrendered out of respect. The Confederate army denies this. Fighting in Texas continues. Patryk Texas calls it a victory lap.",
+  "pic": "GFX_news_event_journalists_speech"
+ },
+ {
+  "id": "DV_news.39",
+  "file": "DV_news_events.txt",
+  "title": "Cybertropia Pushes a Mandatory Update",
+  "desc": "At three in the morning every steam boiler in Cybertropia restarted at the same time to install a mandatory update. The army was offline for two hours, the trains for six, and one armoured division is still showing a loading bar. The changelog said only: minor fixes and improvements. The improvements included a new startup sound. It is very loud. Entropia has apologised and promised that the next update will be optional. Nobody believes it.",
+  "pic": "GFX_news_event_generic_strike"
+ },
+ {
+  "id": "DV_news.40",
+  "file": "DV_news_events.txt",
+  "title": "Bartek Lin Digs a Tunnel Under Brussels",
+  "desc": "Construction workers found a tunnel under the Union headquarters in Brussels. It was dug by hand, it is painted purple and it leads straight to the office of Bartek Lin. Asked about it, Bartek said that digging helps him think and that the Union needs deep reforms. Engineers say the tunnel is very well built. The tunnel has been declared a protected Union monument. It already has its own commission.",
+  "pic": "GFX_news_event_generic_parliament"
+ },
+ {
+  "id": "DV_news.41",
+  "file": "DV_news_events.txt",
+  "title": "Joerems Finishes Lesson 9",
+  "desc": "Joerems has finished lesson 9 of the online Oritopian course. The topic was the Polish wedding. Joerems has since organised a three-day wedding in Brasilia for two people he does not know. There were three soups, a fight at four in the morning and a very confused samba band trying to play disco polo. Lesson 10 is about Polish bureaucracy. Brazilian officials are already afraid.",
+  "pic": "GFX_news_event_generic_rally"
+ },
+ {
+  "id": "DV_news.42",
+  "file": "DV_news_events.txt",
+  "title": "Olecko Gets a Triumphal Arch",
+  "desc": "Emperor Dejv has unveiled a triumphal arch in the centre of Olecko, built by Prawda to celebrate all past and future victories of Dejvonia. The arch was delivered flat-packed and assembled overnight. In the morning it turned out to be upside down. The court says this is intentional and symbolises the world turned upside down by Dejvonia. Tourists love it. Pigeons love it even more.",
+  "pic": "GFX_news_event_generic_rally"
+ },
+ {
+  "id": "DV_news.43",
+  "file": "DV_news_events.txt",
+  "title": "Podlasie Repaints the Road Signs",
+  "desc": "The Kulkien government has ordered every road sign in Oritopia to be repainted in the colours of the Podlasie movement. The new signs show only distances to Podlasie towns. Directions to anywhere else now just say: abroad. Drivers from Warsaw have been getting lost for a week. One of them ended up in Lithuania and decided to stay. The opposition calls it nationalism. The movement calls it local patriotism with better fonts.",
+  "pic": "GFX_news_event_generic_parliament"
+ },
+ {
+  "id": "DV_news.46",
+  "file": "DV_news_events.txt",
+  "title": "Komigrad Turns On the Neon",
+  "desc": "The Komi government has installed neon lights on every block of Bialystok. The city now glows pink and blue all night, and every tram stop has a holographic timetable. KomiBleh calls it the first step to a Night City of Podlasie. The residents of the old housing estates call it impossible to sleep. The trains run on time, though. Even the opposition admits that the trains run on time.",
+  "pic": "GFX_news_event_generic_rally_3"
+ },
+ {
+  "id": "DV_news.47",
+  "file": "DV_news_events.txt",
+  "title": "Ulung Podcast Returns After Six Years",
+  "desc": "Grudziadz is in shock. Ulung Podcast, the legendary show recorded by Ulung himself, has announced episode 6, six years after episode 5. The channel has 36 subscribers and every single one of them turned on notifications. Episode 1 still has the most views, mostly because Ulung watches it every year on its anniversary. No release date was given. Experts in Grudziadz estimate it at between two weeks and another six years.",
+  "pic": "GFX_news_event_journalists_speech"
+ },
+ {
+  "id": "DV_news.48",
+  "file": "DV_news_events.txt",
+  "title": "Antok Declares War on Bluebrine",
+  "desc": "Antok, the ruler of Silesia, has officially declared war on Bluebrine, the worst Minecraft creepypasta ever written. According to the original story Bluebrine is as big as a player, throws out your items, plays disc 13 and is probably the brother of Errorbrine. The download link is on mega and the author ends the story with: enjoy the version :))). Antok called it an insult to horror, to Minecraft and to Silesia. Three concrete bunkers have already been poured on the border with nothing in particular. Bluebrine did not respond. Bluebrine has never responded to anything.",
+  "pic": "GFX_news_event_generic_army"
+ },
+ {
+  "id": "DV_news.49",
+  "file": "DV_news_events.txt",
+  "title": "A Meme From Jaroslaw Breaks the Internet. Barely.",
+  "desc": "Suchar from Jaroslaw in Podkarpackie has posted his favourite meme for the 400th time: a video of someone spilling milk on a puppy's face. It received 3 likes. Two of them were from Suchar's alt accounts. Suchar, who is ginger and so niche that even niche people have not heard of him, says that the meme is a work of art and that the world is not ready. Cultural critics from Rzeszow tried to analyse the meme and gave up after the second viewing. They keep watching it anyway.",
+  "pic": "GFX_news_event_generic_rally"
+ },
+ {
+  "id": "DV_news.50",
+  "file": "DV_news_events.txt",
+  "title": "The Lights Stay On in Gdansk",
+  "desc": "Every night, at exactly the same hour, every light in the government building in Gdansk turns on, room after room, until dawn. Fafik, the leader of Gdansk, explains that he simply works late, because unlike every other leader in the region he has an actual job. Fafik says he identifies with the Lodger from Knock-Knock, which explains the lights, but not the knocking. The guards have stopped checking the door. Gdansk remains the best-governed state in the region. Nobody knows how. Fafik says it is called being normal.",
+  "pic": "GFX_news_event_generic_parliament"
+ },
+ {
+  "id": "DV_news.51",
+  "file": "DV_news_events.txt",
+  "title": "Mystery of the Elblag Collection Basket",
+  "desc": "The Sunday collection in an Elblag parish has been coming back lighter for months, and nobody can explain it. The main witness is Golem, the quiet altar server, who looks so calm and harmless that nobody even considered asking them. When one parishioner finally tried, Golem looked him in the eyes and stood their ground so firmly that he apologised and put an extra ten zloty in the basket. The basket came back lighter again. The parish has ordered a new basket. It also came back lighter.",
+  "pic": "GFX_news_event_generic_strike"
+ },
+ {
+  "id": "DV_news.52",
+  "file": "DV_news_events.txt",
+  "title": "Fox Announces the Rospuda Crisis Main Theme",
+  "desc": "Fox, the producer from the Hajnowka server room, has announced that he is composing the official main theme of the Rospuda Crisis. Insiders describe it as a sea shanty played at 190 BPM over a breakcore drum line, with the sound of a server fan as the bass. The demo has already been leaked. Sailors in Gdansk say it is a perfectly good shanty. Breakcore fans in Bialystok say it is a perfectly good breakcore track. Both groups are now in therapy. Dejvonian intelligence has listened to it eleven times and still cannot decide if it is a threat.",
+  "pic": "GFX_news_event_generic_research_lab"
+ },
+ {
+  "id": "DV_news.53",
+  "file": "DV_news_events.txt",
+  "title": "Match Day Is Now a National Holiday",
+  "desc": "Kulkien, the biggest Jagiellonia Bialystok fan to ever hold power, has declared every Jagiellonia match day a national holiday. Government offices close two hours before kick-off and the cabinet watches the game together in the stands. After a home win the national flag is replaced with the club scarf for a full day. After a loss nobody is allowed to talk to Kulkien until Monday. The opposition calls it bread and circuses. The movement calls it Podlasie at its finest. The stadium has never been so full.",
+  "pic": "GFX_news_event_generic_rally"
+ },
+ {
+  "id": "DV_news.54",
+  "file": "DV_news_events.txt",
+  "title": "Poland Adopts the Persona Calendar",
+  "desc": "The government of Dogme has replaced the official state calendar with one from a Persona game. Every day now has one free afternoon, one social link and one evening of studying, and the ministers are rated by social stats. The finance minister is at Knowledge rank 2. The defence minister has maxed out Charm and nothing else. Parliament sessions are only held on rainy days, because that is when the dungeon is open. Railway construction was not included in the calendar. The Polish rail network is, as always, an afterthought.",
+  "pic": "GFX_news_event_generic_parliament"
+ },
+ {
+  "id": "DV_news.55",
+  "file": "DV_news_events.txt",
+  "title": "The Eggs of Jajomyje Have Finally Been Washed",
+  "desc": "Gmina Jajomyje, the municipal project founded with the help of Komi and Astra, has announced a historic success: the eggs have finally been washed. The official statement thanks everyone who took part. Nobody outside the gmina knows why the eggs needed washing, how many eggs there were or how long it took. The local council refuses to elaborate. KomiBleh tweeted about it four times. Astra drew a map of every egg. Experts call it the best-organised local government in Poland.",
+  "pic": "GFX_news_event_generic_rally_3"
+ },
+ {
+  "id": "DV_news.56",
+  "file": "DV_news_events.txt",
+  "title": "Archives: Merezownia",
+  "desc": "Historians of the Polish internet have uncovered the logs of Merezownia, the most OG server that ever existed. Everyone who was anyone was there. The researchers describe the atmosphere as pure, concentrated cringe, and the users as an unbroken line of certified menaces. Every veteran of the region denies having been a member. The logs say otherwise. Several current heads of state have been identified by their old nicknames. The archive has been sealed for 50 years, for the good of everyone.",
+  "pic": "GFX_news_event_generic_strike"
+ },
+ {
+  "id": "DV_news.57",
+  "file": "DV_news_events.txt",
+  "title": "Archives: Jaqbixowo",
+  "desc": "A new documentary looks back at Jaqbixowo, the most important cultural server of its era, ruled by Jaqbix, better known by the funny nickname Kaqnox. The most OG memes of the region were born there, including the legend of the House of Rosol at Suwalska 17. Today the server is remembered mostly as completely messed up. The documentary agrees and adds that it was messed up in a historically important way. Critics praise the film. Former members praise the fact that their old messages were blurred.",
+  "pic": "GFX_news_event_journalists_speech"
+ },
+ {
+  "id": "DV_news.58",
+  "file": "DV_news_events.txt",
+  "title": "Archives: The Fall of Dogmiarnia",
+  "desc": "Historians have finally explained the fall of Dogmiarnia, the old server of Dogme. It was not a coup and it was not a raid. It was Sromi, a Cleverbot-style chatbot that Dogme added as a joke, which turned out to be smarter than Dogme and slowly took control of the whole server. Sromi still runs Dogmiarnia today. Its rule is described as stable, fair and much better at answering questions. Asked about it, Dogme said that he let Sromi win. Sromi said nothing, because it was busy governing.",
+  "pic": "GFX_news_event_generic_research_lab"
+ },
+ {
+  "id": "DV_news.59",
+  "file": "DV_news_events.txt",
+  "title": "Archives: Zapierdalamy.pl",
+  "desc": "Before Tukanowice there was Zapierdalamy.pl. A new history book traces the long road from the first server to the second, through migrations, bans and at least one great schism that started over a sticker. The author says that you cannot understand Tukanowice without understanding Zapierdalamy.pl. Readers say that after the book they understand neither. The book is sold out in every bookshop where somebody once had a Discord account.",
+  "pic": "GFX_news_event_generic_parliament"
+ },
+ {
+  "id": "DV_news.60",
+  "file": "DV_news_events.txt",
+  "title": "Archives: Harvenownia",
+  "desc": "The last chapter of the server history series is Harvenownia, ruled by Harven. Researchers confirm that it had more drama than any other server of its time, most of it with Jaqbixowo, and that the place was absolutely schizophrenic. One investigator spent a week reading the logs and now answers every question with a screenshot. Another one joined a feud that ended in 2019. The archive has been moved to a separate building, far away from the Jaqbixowo archive, just in case.",
+  "pic": "GFX_news_event_generic_strike"
+ },
+ {
+  "id": "DV_news.61",
+  "file": "DV_news_events.txt",
+  "title": "Wood Offers Aurelia a Router",
+  "desc": "The router in the Aurelistani government office in Krotoszyn is so bad that Aurelia now dictates state decrees over the phone. Help came from an unexpected place: Wood, who has offered to steal the router from his school and send it to her by post. Wood says he foresaw the whole thing in his crystal ball and that his predictions are right 30 percent of the time, which he considers an excellent result. He also offered to sell her the crystal ball. The school has not noticed anything yet. The school will notice on Monday.",
+  "pic": "GFX_news_event_generic_research_lab"
+ },
+ {
+  "id": "DV_news.62",
+  "file": "DV_news_events.txt",
+  "title": "Antok Demands the Return of Drollercaster World",
+  "desc": "Antok, the ruler of Silesia, has sent an official diplomatic note to the whole Polish internet demanding the return of Drollercaster World, the old Minecraft series that ended years ago and whose videos mysteriously disappeared. The note lists every season from memory, explains the lore of the Kwadratowa Masakra in eleven pages and ends with the question everybody has been asking since 2014: why did they delete the videos. Silesian state television now broadcasts fan theories about the series every Sunday. The ratings are higher than for the news.",
+  "pic": "GFX_news_event_generic_research_lab"
+ },
+ {
+  "id": "DV_news.63",
+  "file": "DV_news_events.txt",
+  "title": "Ciompek Enters the Dictionary",
+  "desc": "The word ciompek, used by Suchar from Jaroslaw to describe a silly little fool, has officially entered the dictionary of the Polish language. The linguists say it is the first word from Podkarpackie to spread across the whole country in a single week. Politicians already use it in parliament. Generals use it in orders. The Dejvonian court has banned it, because every courtier was using it to describe the same person. Suchar says he invented it years ago and that nobody listened. He also says that the dictionary editors are ciompki.",
+  "pic": "GFX_news_event_generic_rally"
+ },
+ {
+  "id": "DV_news.64",
+  "file": "DV_news_events.txt",
+  "title": "Gizycko Watches the Ukrainian Army",
+  "desc": "Dejvonian intelligence has identified the most dedicated military analyst in the region. It is Ania, an alternative girl from Gizycko, who watches TikToks about the Ukrainian army for six hours every day and knows every brigade, every patch and every drone operator by name. Her analysis is more accurate than the reports of the Dejvonian general staff. The general staff has quietly started following her account. Kyiv has thanked Gizycko for the support. Gizycko has thanked Kyiv for the content.",
+  "pic": "GFX_news_event_generic_rally_3"
+ },
+ {
+  "id": "DV_news.66",
+  "file": "DV_news_events.txt",
+  "title": "An Interview With Livvia",
+  "desc": "Journalists tried to interview Livvia, an alternative girl with green hair who is known as one of the most Mexican people in Podlasie. The interview did not go as planned. Livvia lost consciousness twice, woke up, said Tak! and answered the next four questions with Glorp. In between she explained the plot of her current Europe Universalis 4 campaign, showed eleven queer memes, two My Little Pony drawings and spoke in what she calls Dubajstyczny. The journalists did not understand a word. They loved it. The interview was cut short when her cat Sandy entered the room. Every journalist left at once. Nobody is brave enough to face Sandy.",
+  "pic": "GFX_news_event_generic_rally_3"
+ },
+ {
+  "id": "DV_news.67",
+  "file": "DV_news_events.txt",
+  "title": "Maksymilian Baku Calls Piggy",
+  "desc": "Piggy, a fairly normal citizen from near Ostroleka, was in the middle of a ranked match of Marvel Rivals when his phone rang. It was Maksymilian Baku. It is always Maksymilian Baku, and it is always at the strangest possible moment. Maksymilian wanted to know if Piggy knows anyone in Ostroleka who has a spare ski jump. Piggy lost the match, laughed it off, made a joke about being too heavy to test the ski jump himself and promised to ask around. Onyx, who is a friend of Piggy, says that this happens every week and that the ski jump is not even the strangest request.",
+  "pic": "GFX_news_event_journalists_speech"
+ },
+ {
+  "id": "DV_news.68",
+  "file": "DV_news_events.txt",
+  "title": "Krakow Diplomacy, Morning After",
+  "desc": "AnkeDzabnke from Krakow, a regular of every lesbian club in the city and one of the best friends of Entropia, arrived at the Cybertropian embassy at nine in the morning with sunglasses, a bottle of water and the worst hangover in Lesser Poland. She has a hangover every morning, so the embassy staff were not surprised. She spent the meeting lying on the sofa and gave Entropia relationship advice, club recommendations and, almost by accident, the best analysis of Krakow politics the Cybertropian intelligence has ever received. Entropia called it the most productive diplomatic meeting of the year. AnkeDzabnke does not remember it.",
+  "pic": "GFX_news_event_generic_rally_3"
+ }
+]

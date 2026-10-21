@@ -12,8 +12,8 @@ out = sys.argv[4]
 
 GROUPS = [('ASIA_', 'Azja'), ('BRM_', 'Azja'), ('CBE_', 'CyberEntropia_Ukraina'), ('UKR', 'CyberEntropia_Ukraina'),
           ('BLS_', 'Bialorus'), ('DEJ_', 'Polska'), ('ORI_', 'Polska'), ('union', 'Unia'), ('USA_', 'USA'), ('USW', 'USA'),
-          ('DV_news', 'Newsy_2026-2030'), ('BRA_', 'Brazylia'),
-          ('EUR_', 'Aurelistan'), ('POL_cw', 'Polska'), ('YUG', 'Balkany'), ('DV_world', 'Swiat')]
+          ('DV_bia', 'Polska'), ('DV_news', 'Newsy_2026-2030'), ('BRA_', 'Brazylia'),
+          ('EUR_', 'Aurelistan'), ('POL_cw', 'Polska'), ('YUG', 'Balkany'), ('ROM_', 'Balkany'), ('MEX_', 'USA'), ('DV_world', 'Swiat')]
 
 
 def group(ev):

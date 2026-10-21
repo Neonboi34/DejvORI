@@ -6,39 +6,41 @@ guiTypes = {
 #  # #  # #  # #  #  #  #  #   #       #    # #  #   #  #  #    # 
  ##   ##   ##  #  #  #  #  #   #       ###   #   ### #  #  #  ##  
 
+	# okno country eventu: tekstury z gry (581 px), obrazek na srodku nad opcjami, pasuje do 210x176 i 397x153
+	# stary uklad z NVX zakladal tekstury, ktorych w modzie nie ma, wiec sie rozjezdzal
 	containerWindowType = {
 		name = "EventWindow"
-		position = { x=-355 y=-450 }
-		size = { width = 615 height =727 } #NVX# height from 427
+		position = { x=-290 y=-400 }
+		size = { width = 581 height = 0 }
 		moveable = yes
 		Orientation = CENTER
-		
+
 		show_sound = event_popup
 		hide_sound = menu_close_window
-		
+
 		background = {
-			name = "Background"	
+			name = "Background"
 			spriteType ="GFX_tiled_window_transparent"
 		}
 
 		containerWindowType = {
 			name = "top_Window"
-			position = { x=-5 y=-2 }	
+			position = { x=0 y=0 }
 			size = { width = 581 height =121 }
 			moveable = yes
 			Orientation = UPPER_LEFT
 
 			background = {
-				name = "Background"	
+				name = "Background"
 				spriteType ="GFX_event_report_top_win"
-			}			
-		
+			}
+
 			instantTextBoxType = {
 				name = "Title"
-				position = { x = 23 y = 70 }
+				position = { x = 14 y = 70 }
 				font = "Electro_20"
 				borderSize = {x = 1 y = 1}
-				text = "Title text here!"	
+				text = "Title text here!"
 				maxWidth = 551
 				maxHeight = 32
 				format = centre
@@ -46,87 +48,206 @@ guiTypes = {
 
 			buttonType = {
 				name = "btn_minimize"
-				position = {x=30 y=45}
+				position = {x=10 y=45}
 				spriteType = "GFX_event_button_minimize"
 				clicksound = click_default
 				pdx_tooltip = "MINIMIZE_EVENT"
 			}
 		}
-		
+
 		containerWindowType = {
 			name = "midsection"
-			position = { x=-5 y=121 }
-			size = { width = 605 height = 70 }
+			position = { x=0 y=121 }
+			size = { width = 580 height = 100 }
 			moveable = yes
 			clipping = no
 			Orientation = UPPER_LEFT
 
 			background = {
-				name = "Background"	
+				name = "Background"
 				quadTextureSprite ="GFX_event_report_tileable_midsection"
 			}
 			instantTextBoxType = {
 				name = "Description"
-				position = { x = 35 y = 0 }
+				position = { x = 31 y = 0 }
 				font = "Calling Code"
-				borderSize = {x = 5 y = -10}
-				text = "Long text here!"	
-				maxWidth = 550
+				borderSize = {x = 0 y = 0}
+				text = "Long text here!"
+				maxWidth = 512
 				maxHeight = 230
 				format = left
-			}	
-		}	
+			}
+		}
 
+		# wysokosc liczy gra (jak w oknie lidera), opcje zawsze pod obrazkiem
 		containerWindowType = {
 			name = "bottom_Window"
-			position = { x=-5 y=221 }	
-			size = { width = 0 height = 431 } #NVX# height from 206
+			position = { x=0 y=221 }
+			size = { width = 580 height = 0 }
 			moveable = yes
 			clipping = no
 			Orientation = UPPER_LEFT
 
-#			background = {
-#				name = "Background"	
-#				spriteType ="GFX_event_report_tileable_bottom_section"
-#			}
-
 			background = {
-				name = "Background"	
-				spriteType ="GFX_event_report_bottom_win"
+				name = "Background"
+				spriteType ="GFX_event_report_tileable_bottom_section"
 			}
 
 			iconType = {
 				name ="event_picture"
 				spriteType = "GFX_report_event_001"
-				position = { x = 49 y = 130 } #NVX# x from 5; y from 5
+				position = { x = 290 y = 95 }
+				centerPosition = yes
 				Orientation = "UPPER_LEFT"
-				alwaystransparent = yes				
+				alwaystransparent = yes
 			}
-
 
 			gridBoxType = {
 				name = "options_grid"
-				position = { x = 115 y = -15 } #NVX# x from 215
-				size = { width = 300 height = 30 }
-				slotsize = { width = 300 height = 45 }
+				position = { x = 115 y = 192 }
+				size = { width = 300 height = 0 }
+				slotsize = { width = 300 height = 47 }
 				max_slots_horizontal = 1
-				#format = "centre"
+				Orientation = UPPER_LEFT
 			}
 		}
 
+		containerWindowType = {
+			name = "bottom_window_end"
+			position = { x=0 y=-100 }
+			size = { width = 581 height = 59 }
+			moveable = yes
+			Orientation = UPPER_LEFT
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_event_report_bottom_win_end"
+			}
+		}
+	}
+
+	# stary uklad NVX (zakomentowany 2026-10-21, brak jego tekstur w modzie)
+#	containerWindowType = {
+#		name = "EventWindow"
+#		position = { x=-355 y=-450 }
+#		size = { width = 615 height =727 } #NVX# height from 427
+#		moveable = yes
+#		Orientation = CENTER
+		
+#		show_sound = event_popup
+#		hide_sound = menu_close_window
+		
+#		background = {
+#			name = "Background"	
+#			spriteType ="GFX_tiled_window_transparent"
+#		}
+
 #		containerWindowType = {
-#			name = "bottom_window_end"
-#			position = { x=0 y=-100 }
-#			size = { width = 581 height = 59 }
+#			name = "top_Window"
+#			position = { x=-5 y=-2 }	
+#			size = { width = 581 height =121 }
 #			moveable = yes
 #			Orientation = UPPER_LEFT
-#			
+
 #			background = {
 #				name = "Background"	
-#				spriteType ="GFX_event_report_bottom_win_end"
+#				spriteType ="GFX_event_report_top_win"
+#			}			
+		
+#			instantTextBoxType = {
+#				name = "Title"
+#				position = { x = 23 y = 70 }
+#				font = "Electro_20"
+#				borderSize = {x = 1 y = 1}
+#				text = "Title text here!"	
+#				maxWidth = 551
+#				maxHeight = 32
+#				format = centre
+#			}
+
+#			buttonType = {
+#				name = "btn_minimize"
+#				position = {x=30 y=45}
+#				spriteType = "GFX_event_button_minimize"
+#				clicksound = click_default
+#				pdx_tooltip = "MINIMIZE_EVENT"
 #			}
 #		}
-	}
+		
+#		containerWindowType = {
+#			name = "midsection"
+#			position = { x=-5 y=121 }
+#			size = { width = 605 height = 70 }
+#			moveable = yes
+#			clipping = no
+#			Orientation = UPPER_LEFT
+
+#			background = {
+#				name = "Background"	
+#				quadTextureSprite ="GFX_event_report_tileable_midsection"
+#			}
+#			instantTextBoxType = {
+#				name = "Description"
+#				position = { x = 35 y = 0 }
+#				font = "Calling Code"
+#				borderSize = {x = 5 y = -10}
+#				text = "Long text here!"	
+#				maxWidth = 550
+#				maxHeight = 230
+#				format = left
+#			}	
+#		}	
+
+#		containerWindowType = {
+#			name = "bottom_Window"
+#			position = { x=-5 y=221 }	
+#			size = { width = 0 height = 431 } #NVX# height from 206
+#			moveable = yes
+#			clipping = no
+#			Orientation = UPPER_LEFT
+
+##			background = {
+##				name = "Background"	
+##				spriteType ="GFX_event_report_tileable_bottom_section"
+##			}
+
+#			background = {
+#				name = "Background"	
+#				spriteType ="GFX_event_report_bottom_win"
+#			}
+
+#			iconType = {
+#				name ="event_picture"
+#				spriteType = "GFX_report_event_001"
+#				position = { x = 49 y = 130 } #NVX# x from 5; y from 5
+#				Orientation = "UPPER_LEFT"
+#				alwaystransparent = yes				
+#			}
+
+
+#			gridBoxType = {
+#				name = "options_grid"
+#				position = { x = 115 y = -15 } #NVX# x from 215
+#				size = { width = 300 height = 30 }
+#				slotsize = { width = 300 height = 45 }
+#				max_slots_horizontal = 1
+#				#format = "centre"
+#			}
+#		}
+
+##		containerWindowType = {
+##			name = "bottom_window_end"
+##			position = { x=0 y=-100 }
+##			size = { width = 581 height = 59 }
+##			moveable = yes
+##			Orientation = UPPER_LEFT
+##			
+##			background = {
+##				name = "Background"	
+##				spriteType ="GFX_event_report_bottom_win_end"
+##			}
+##		}
+#	}
 
 
  ##  ###  ### ###   ##  ### ### #   # ###     ### #   # ### #  # ###  ## 
@@ -325,7 +446,7 @@ guiTypes = {
 	containerWindowType = {
 		name = "EventWindow_leader"
 		position = { x=-282 y=-310 }	
-		size = { width = 650 height = 0 }
+		size = { width = 581 height = 0 }
 		moveable = yes
 		Orientation = CENTER		
 		
@@ -371,7 +492,7 @@ guiTypes = {
 		containerWindowType = {
 			name = "midsection"
 			position = { x=0 y=121 }	
-			size = { width = 605 height = 235 }
+			size = { width = 580 height = 235 }
 			moveable = yes
 			clipping = no
 			Orientation = UPPER_LEFT	
@@ -417,7 +538,7 @@ guiTypes = {
 		containerWindowType = {
 			name = "bottom_Window"
 			position = { x=0 y=221 }
-			size = { width = 605 height = 0 }
+			size = { width = 580 height = 0 }
 			moveable = yes
 			clipping = no
 			Orientation = UPPER_LEFT
@@ -439,8 +560,8 @@ guiTypes = {
 
 		containerWindowType = {
 			name = "bottom_window_end"
-			position = { x=1 y=0 }
-			size = { width = 581 height = 85 }
+			position = { x=0 y=-100 }
+			size = { width = 581 height = 59 }
 			moveable = yes
 			Orientation = UPPER_LEFT
 

@@ -1,8 +1,23 @@
-# czcionka z gfx/fonts uzywana w eventwindow.gui (bez tego gra szuka jej w kolko: "No font with name")
+# czcionki z gfx/fonts uzywane w eventwindow.gui (bez tego gra szuka jej w kolko: "No font with name")
 bitmapfonts = {
 	bitmapfont = {
 		name = "Calling Code"
 		path = "gfx/fonts/Calling Code"
+		color = 0xffffffff
+	}
+	bitmapfont = {
+		name = "Electro_20"
+		path = "gfx/fonts/Electro_20"
+		color = 0xffffffff
+	}
+	bitmapfont = {
+		name = "Electro"
+		path = "gfx/fonts/Electro_0"
+		color = 0xffffffff
+	}
+	bitmapfont = {
+		name = "Kenyan_22"
+		path = "gfx/fonts/Kenya22"
 		color = 0xffffffff
 	}
 }
