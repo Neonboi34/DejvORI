@@ -3060,6 +3060,321 @@ focus_tree = {
 		}
 		ai_will_do = { base = 20 }
 	}
+	# >>> gen_parties.py (nie edytuj ręcznie)
+	# poddrzewko Sejmiku: warunki to poparcie, mandaty partii i mandaty koalicji
+	focus = {
+		id = ORI_sejm_count_heads
+		icon = GFX_focus_generic_vote
+		x = 47
+		y = 10
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 30
+			custom_effect_tooltip = ORI_sejm_count_heads_tt
+			hidden_effect = {
+				if = { limit = { ORI_pty_active_partner_razem = yes }
+					add_to_variable = { ORI_pty_act_razem = 5 }
+				}
+				if = { limit = { ORI_pty_active_partner_pps = yes }
+					add_to_variable = { ORI_pty_act_pps = 5 }
+				}
+				if = { limit = { ORI_pty_active_partner_palik = yes }
+					add_to_variable = { ORI_pty_act_palik = 5 }
+				}
+				if = { limit = { ORI_pty_active_partner_hejt = yes }
+					add_to_variable = { ORI_pty_act_hejt = 5 }
+				}
+			}
+		}
+		ai_will_do = {
+			base = 15
+		}
+	}
+
+	focus = {
+		id = ORI_sejm_purple_deal
+		icon = GFX_focus_SWE_socialist_reforms
+		x = 43
+		y = 11
+		cost = 5
+		prerequisite = { focus = ORI_sejm_count_heads }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ORI_sejm_need_sup_razem
+				NOT = { has_country_flag = ORI_pty_gone_razem }
+				check_variable = { ORI_pty_sup_razem > 29.999 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_to_variable = { ORI_pty_base_razem = 4 }
+			clamp_variable = { var = ORI_pty_base_razem min = 1 max = 80 }
+			custom_effect_tooltip = ORI_sejm_base_razem_4
+			add_tech_bonus = { name = ORI_sejm_purple_deal bonus = 0.5 uses = 1 category = industry }
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ORI_sejm_fifty_plus_one
+		icon = GFX_focus_AFG_parliamentary_democracy
+		x = 47
+		y = 11
+		cost = 5
+		prerequisite = { focus = ORI_sejm_count_heads }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ORI_sejm_need_coal_51
+				check_variable = { ORI_pty_coal_now > 50 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 50
+			set_country_flag = ORI_pty_cheap_ops
+			ORI_pty_update_costs = yes
+			custom_effect_tooltip = ORI_sejm_cheap_ops_tt
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ORI_sejm_pps_union
+		icon = GFX_focus_ITA_workers_unions
+		x = 51
+		y = 11
+		cost = 5
+		prerequisite = { focus = ORI_sejm_count_heads }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ORI_sejm_need_seats_pps
+				NOT = { has_country_flag = ORI_pty_gone_pps }
+				check_variable = { ORI_pty_seats_pps > 14 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_to_variable = { ORI_pty_base_pps = 3 }
+			clamp_variable = { var = ORI_pty_base_pps min = 1 max = 80 }
+			custom_effect_tooltip = ORI_sejm_base_pps_3
+			add_to_variable = { ORI_pty_act_pps = 10 }
+			clamp_variable = { var = ORI_pty_act_pps min = 0 max = 100 }
+			custom_effect_tooltip = ORI_sejm_act_pps_10
+			army_experience = 20
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ORI_sejm_palikot_show
+		icon = GFX_focus_generic_printing_press
+		x = 43
+		y = 12
+		cost = 5
+		prerequisite = { focus = ORI_sejm_purple_deal }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ORI_sejm_need_sup_palik
+				NOT = { has_country_flag = ORI_pty_gone_palik }
+				check_variable = { ORI_pty_sup_palik > 24.999 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_timed_idea = { idea = ORI_sejm_palikot_idea days = 180 }
+			add_to_variable = { ORI_pty_act_palik = 10 }
+			clamp_variable = { var = ORI_pty_act_palik min = 0 max = 100 }
+			custom_effect_tooltip = ORI_sejm_act_palik_10
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ORI_sejm_supermajority
+		icon = GFX_focus_CHL_endorse_the_constitution
+		x = 47
+		y = 12
+		cost = 7
+		prerequisite = { focus = ORI_sejm_fifty_plus_one }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ORI_sejm_need_coal_67
+				check_variable = { ORI_pty_coal_now > 66 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ORI_sejm_constitution
+			custom_effect_tooltip = ORI_sejm_super_tt
+			hidden_effect = {
+				if = { limit = { ORI_pty_active_partner_razem = yes }
+					add_to_variable = { ORI_pty_base_razem = 2 }
+				}
+				if = { limit = { ORI_pty_active_partner_pps = yes }
+					add_to_variable = { ORI_pty_base_pps = 2 }
+				}
+				if = { limit = { ORI_pty_active_partner_palik = yes }
+					add_to_variable = { ORI_pty_base_palik = 2 }
+				}
+				if = { limit = { ORI_pty_active_partner_hejt = yes }
+					add_to_variable = { ORI_pty_base_hejt = 2 }
+				}
+			}
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ORI_sejm_mute_hejt
+		icon = GFX_focus_HUN_outlaw_the_party_of_national_will
+		x = 51
+		y = 12
+		cost = 5
+		prerequisite = { focus = ORI_sejm_pps_union }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ORI_sejm_need_no_hejt
+				OR = {
+					has_country_flag = ORI_pty_gone_hejt
+					check_variable = { ORI_pty_seats_hejt < 1 }
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			remove_ideas = ORI_sejmik_hejterzy
+			add_to_variable = { ORI_pty_base_hejt = -3 }
+			clamp_variable = { var = ORI_pty_base_hejt min = 1 max = 80 }
+			custom_effect_tooltip = ORI_sejm_base_hejt_m3
+			add_stability = 0.04
+			add_war_support = -0.02
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ORI_sejm_rainbow
+		icon = GFX_focus_CZE_coalition_building
+		x = 45
+		y = 13
+		cost = 7
+		prerequisite = { focus = ORI_sejm_palikot_show focus = ORI_sejm_supermajority }
+		mutually_exclusive = { focus = ORI_sejm_one_party }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ORI_sejm_need_three
+				ORI_pty_three_partners = yes
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ORI_sejm_rainbow_idea
+			custom_effect_tooltip = ORI_sejm_rainbow_tt
+			hidden_effect = {
+				if = { limit = { ORI_pty_active_partner_razem = yes }
+					add_to_variable = { ORI_pty_base_razem = 2 }
+				}
+				if = { limit = { ORI_pty_active_partner_pps = yes }
+					add_to_variable = { ORI_pty_base_pps = 2 }
+				}
+				if = { limit = { ORI_pty_active_partner_palik = yes }
+					add_to_variable = { ORI_pty_base_palik = 2 }
+				}
+				if = { limit = { ORI_pty_active_partner_hejt = yes }
+					add_to_variable = { ORI_pty_base_hejt = 2 }
+				}
+			}
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ORI_sejm_one_party
+		icon = GFX_focus_ARG_keep_it_in_the_party
+		x = 49
+		y = 13
+		cost = 7
+		prerequisite = { focus = ORI_sejm_supermajority focus = ORI_sejm_mute_hejt }
+		mutually_exclusive = { focus = ORI_sejm_rainbow }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ORI_sejm_need_lone
+				OR = {
+					AND = { ORI_pty_active_partner_razem = yes check_variable = { ORI_pty_seats_razem > 50 } }
+					AND = { ORI_pty_active_partner_pps = yes check_variable = { ORI_pty_seats_pps > 50 } }
+					AND = { ORI_pty_active_partner_palik = yes check_variable = { ORI_pty_seats_palik > 50 } }
+					AND = { ORI_pty_active_partner_hejt = yes check_variable = { ORI_pty_seats_hejt > 50 } }
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ORI_sejm_one_party_idea
+			custom_effect_tooltip = ORI_sejm_one_party_tt
+			hidden_effect = {
+				if = { limit = { ORI_pty_active_partner_razem = yes }
+					if = { limit = { check_variable = { ORI_pty_seats_razem > 50 } } add_to_variable = { ORI_pty_base_razem = 5 } }
+				}
+				if = { limit = { ORI_pty_active_partner_pps = yes }
+					if = { limit = { check_variable = { ORI_pty_seats_pps > 50 } } add_to_variable = { ORI_pty_base_pps = 5 } }
+				}
+				if = { limit = { ORI_pty_active_partner_palik = yes }
+					if = { limit = { check_variable = { ORI_pty_seats_palik > 50 } } add_to_variable = { ORI_pty_base_palik = 5 } }
+				}
+				if = { limit = { ORI_pty_active_partner_hejt = yes }
+					if = { limit = { check_variable = { ORI_pty_seats_hejt > 50 } } add_to_variable = { ORI_pty_base_hejt = 5 } }
+				}
+			}
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	focus = {
+		id = ORI_sejm_mandate
+		icon = GFX_focus_GER_defender_of_democracy
+		x = 47
+		y = 14
+		cost = 10
+		prerequisite = { focus = ORI_sejm_rainbow focus = ORI_sejm_one_party }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ORI_sejm_need_coal_51
+				check_variable = { ORI_pty_coal_now > 50 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = ORI_sejm_need_election
+				check_variable = { ORI_pty_el_year > 2025 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_country_flag = ORI_pty_mandate
+			custom_effect_tooltip = ORI_sejm_mandate_tt
+			add_political_power = 100
+			add_stability = 0.05
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+	# <<< gen_parties.py
 	# >>> gen_ori.py (nie edytuj ręcznie)
 
 	focus = {

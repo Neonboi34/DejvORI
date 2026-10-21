@@ -36,7 +36,7 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "ORI_pty_tab2"
-			position = { x = 190 y = 16 }
+			position = { x = 150 y = 16 }
 			quadTextureSprite = "GFX_strategic_air_sort"
 			buttonText = "ORI_PTY_TAB2"
 			buttonFont = "hoi_18mbs"
@@ -44,21 +44,39 @@ guiTypes = {
 			oversound = ui_menu_over
 		}
 		buttonType = {
+			name = "ORI_pty_tab4"
+			position = { x = 280 y = 16 }
+			quadTextureSprite = "GFX_strategic_air_sort"
+			buttonText = "ORI_PTY_TAB4"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		buttonType = {
 			name = "ORI_pty_tab3"
-			position = { x = 360 y = 16 }
+			position = { x = 410 y = 16 }
 			quadTextureSprite = "GFX_strategic_air_sort"
 			buttonText = "ORI_PTY_TAB3"
 			buttonFont = "hoi_18mbs"
 			clicksound = click_default
 			oversound = ui_menu_over
 		}
+		buttonType = {
+			name = "ORI_pty_tab5"
+			position = { x = 540 y = 16 }
+			quadTextureSprite = "GFX_strategic_air_sort"
+			buttonText = "ORI_PTY_TAB5"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
 		instantTextBoxType = {
 			name = "ORI_pty_title_txt"
-			position = { x = 380 y = 14 }
+			position = { x = 670 y = 14 }
 			font = "hoi_24header"
 			borderSize = { x = 0 y = 0 }
 			text = "ORI_PTY_WIN_TITLE"
-			maxWidth = 560
+			maxWidth = 280
 			maxHeight = 26
 			format = right
 			multiline = no
@@ -66,11 +84,11 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "ORI_pty_subtitle_txt"
-			position = { x = 380 y = 40 }
+			position = { x = 670 y = 40 }
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "ORI_PTY_WIN_SUB"
-			maxWidth = 560
+			maxWidth = 280
 			maxHeight = 20
 			format = right
 			multiline = no
@@ -1644,6 +1662,659 @@ guiTypes = {
 			maxWidth = 580
 			maxHeight = 60
 			format = center
+			multiline = yes
+			alwaystransparent = yes
+		}
+	}
+
+	containerWindowType = {
+		name = "ORI_pty_tab_all"
+		position = { x = 0 y = 60 }
+		size = { width = 1000 height = 560 }
+		instantTextBoxType = {
+			name = "ORI_all_h_party"
+			position = { x = 64 y = 8 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_H_PARTY"
+			maxWidth = 160
+			maxHeight = 22
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_h_leader"
+			position = { x = 230 y = 8 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_H_LEADER"
+			maxWidth = 180
+			maxHeight = 22
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_h_sup"
+			position = { x = 420 y = 8 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_H_SUP"
+			maxWidth = 220
+			maxHeight = 22
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_h_seats"
+			position = { x = 640 y = 8 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_H_SEATS"
+			maxWidth = 70
+			maxHeight = 22
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_h_act"
+			position = { x = 715 y = 8 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_H_ACT"
+			maxWidth = 80
+			maxHeight = 22
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_h_role"
+			position = { x = 800 y = 8 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_H_ROLE"
+			maxWidth = 170
+			maxHeight = 22
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_all_bg_razem"
+			spriteType = "GFX_ORI_pty_row_wide"
+			position = { x = 25 y = 36 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_all_sw_razem"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 38 y = 47 }
+			frame = 1
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_name_razem"
+			position = { x = 64 y = 45 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_NAME_razem"
+			maxWidth = 160
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_leader_razem"
+			position = { x = 230 y = 46 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_LEADER_razem"
+			maxWidth = 180
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_all_bar_razem"
+			spriteType = "GFX_ORI_pty_bar_razem"
+			position = { x = 420 y = 49 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_sup_razem"
+			position = { x = 578 y = 46 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_SUP_razem"
+			maxWidth = 60
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_seats_razem"
+			position = { x = 640 y = 46 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_SEATS_razem"
+			maxWidth = 70
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_act_razem"
+			position = { x = 715 y = 46 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_ACT_razem"
+			maxWidth = 80
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_role_razem"
+			position = { x = 800 y = 38 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_ROLE_razem"
+			maxWidth = 170
+			maxHeight = 40
+			format = left
+			multiline = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_all_bg_hejt"
+			spriteType = "GFX_ORI_pty_row_wide"
+			position = { x = 25 y = 82 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_all_sw_hejt"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 38 y = 93 }
+			frame = 4
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_name_hejt"
+			position = { x = 64 y = 91 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_NAME_hejt"
+			maxWidth = 160
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_leader_hejt"
+			position = { x = 230 y = 92 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_LEADER_hejt"
+			maxWidth = 180
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_all_bar_hejt"
+			spriteType = "GFX_ORI_pty_bar_hejt"
+			position = { x = 420 y = 95 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_sup_hejt"
+			position = { x = 578 y = 92 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_SUP_hejt"
+			maxWidth = 60
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_seats_hejt"
+			position = { x = 640 y = 92 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_SEATS_hejt"
+			maxWidth = 70
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_act_hejt"
+			position = { x = 715 y = 92 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_ACT_hejt"
+			maxWidth = 80
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_role_hejt"
+			position = { x = 800 y = 84 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_ROLE_hejt"
+			maxWidth = 170
+			maxHeight = 40
+			format = left
+			multiline = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_all_bg_pps"
+			spriteType = "GFX_ORI_pty_row_wide"
+			position = { x = 25 y = 128 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_all_sw_pps"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 38 y = 139 }
+			frame = 2
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_name_pps"
+			position = { x = 64 y = 137 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_NAME_pps"
+			maxWidth = 160
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_leader_pps"
+			position = { x = 230 y = 138 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_LEADER_pps"
+			maxWidth = 180
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_all_bar_pps"
+			spriteType = "GFX_ORI_pty_bar_pps"
+			position = { x = 420 y = 141 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_sup_pps"
+			position = { x = 578 y = 138 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_SUP_pps"
+			maxWidth = 60
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_seats_pps"
+			position = { x = 640 y = 138 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_SEATS_pps"
+			maxWidth = 70
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_act_pps"
+			position = { x = 715 y = 138 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_ACT_pps"
+			maxWidth = 80
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_role_pps"
+			position = { x = 800 y = 130 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_ROLE_pps"
+			maxWidth = 170
+			maxHeight = 40
+			format = left
+			multiline = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_all_bg_palik"
+			spriteType = "GFX_ORI_pty_row_wide"
+			position = { x = 25 y = 174 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_all_sw_palik"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 38 y = 185 }
+			frame = 3
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_name_palik"
+			position = { x = 64 y = 183 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_NAME_palik"
+			maxWidth = 160
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_leader_palik"
+			position = { x = 230 y = 184 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_LEADER_palik"
+			maxWidth = 180
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_all_bar_palik"
+			spriteType = "GFX_ORI_pty_bar_palik"
+			position = { x = 420 y = 187 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_sup_palik"
+			position = { x = 578 y = 184 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_SUP_palik"
+			maxWidth = 60
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_seats_palik"
+			position = { x = 640 y = 184 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_SEATS_palik"
+			maxWidth = 70
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_act_palik"
+			position = { x = 715 y = 184 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_ACT_palik"
+			maxWidth = 80
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_role_palik"
+			position = { x = 800 y = 176 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_ROLE_palik"
+			maxWidth = 170
+			maxHeight = 40
+			format = left
+			multiline = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_reg_head"
+			position = { x = 30 y = 232 }
+			font = "hoi_24header"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_REG_HEAD"
+			maxWidth = 440
+			maxHeight = 26
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_all_reg_dot_1"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 34 y = 266 }
+			frame = 1
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_reg_1"
+			position = { x = 60 y = 264 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_REG_1"
+			maxWidth = 400
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_all_reg_dot_2"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 34 y = 296 }
+			frame = 1
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_reg_2"
+			position = { x = 60 y = 294 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_REG_2"
+			maxWidth = 400
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_all_reg_dot_3"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 34 y = 326 }
+			frame = 1
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_reg_3"
+			position = { x = 60 y = 324 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_REG_3"
+			maxWidth = 400
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_all_reg_dot_4"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 34 y = 356 }
+			frame = 1
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_reg_4"
+			position = { x = 60 y = 354 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_REG_4"
+			maxWidth = 400
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_all_reg_dot_5"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 34 y = 386 }
+			frame = 1
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_reg_5"
+			position = { x = 60 y = 384 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_REG_5"
+			maxWidth = 400
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_all_reg_dot_6"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 34 y = 416 }
+			frame = 1
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_reg_6"
+			position = { x = 60 y = 414 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_REG_6"
+			maxWidth = 400
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_all_reg_dot_7"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 34 y = 446 }
+			frame = 1
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_reg_7"
+			position = { x = 60 y = 444 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_REG_7"
+			maxWidth = 400
+			maxHeight = 24
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_tot_head"
+			position = { x = 520 y = 232 }
+			font = "hoi_24header"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_TOT_HEAD"
+			maxWidth = 440
+			maxHeight = 26
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_all_tot"
+			position = { x = 520 y = 264 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_ALL_TOT"
+			maxWidth = 440
+			maxHeight = 220
+			format = left
+			multiline = yes
+			alwaystransparent = yes
+		}
+	}
+
+	containerWindowType = {
+		name = "ORI_pty_tab_help"
+		position = { x = 0 y = 60 }
+		size = { width = 1000 height = 560 }
+		iconType = {
+			name = "ORI_help_box_l"
+			spriteType = "GFX_ORI_pty_help_box"
+			position = { x = 25 y = 10 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_help_box_r"
+			spriteType = "GFX_ORI_pty_help_box"
+			position = { x = 510 y = 10 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_help_l"
+			position = { x = 40 y = 22 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_HELP_L"
+			maxWidth = 435
+			maxHeight = 450
+			format = left
+			multiline = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_help_r"
+			position = { x = 525 y = 22 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_HELP_R"
+			maxWidth = 435
+			maxHeight = 450
+			format = left
 			multiline = yes
 			alwaystransparent = yes
 		}

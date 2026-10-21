@@ -1032,6 +1032,87 @@ defined_text = {
 }
 
 defined_text = {
+	name = ORI_pty_win_title
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_tab = 2 }
+		}
+		localization_key = ORI_PTY_WIN_TITLE_2
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_tab = 3 }
+		}
+		localization_key = ORI_PTY_WIN_TITLE_3
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_tab = 4 }
+		}
+		localization_key = ORI_PTY_WIN_TITLE_4
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_tab = 5 }
+		}
+		localization_key = ORI_PTY_WIN_TITLE_5
+	}
+	text = {
+		localization_key = ORI_PTY_WIN_TITLE_1
+	}
+}
+
+defined_text = {
+	name = ORI_pty_win_sub
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_tab = 2 }
+		}
+		localization_key = ORI_PTY_WIN_SUB_2
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_tab = 3 }
+		}
+		localization_key = ORI_PTY_WIN_SUB_3
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_tab = 4 }
+		}
+		localization_key = ORI_PTY_WIN_SUB_4
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_tab = 5 }
+		}
+		localization_key = ORI_PTY_WIN_SUB_5
+	}
+	text = {
+		localization_key = ORI_PTY_WIN_SUB_1
+	}
+}
+
+defined_text = {
+	name = ORI_pty_adj
+	text = {
+		trigger = {
+			has_country_flag = ORI_gov_kul
+		}
+		localization_key = ORI_PTY_ADJ_KUL
+	}
+	text = {
+		trigger = {
+			has_country_flag = ORI_gov_haj
+		}
+		localization_key = ORI_PTY_ADJ_KOMI
+	}
+	text = {
+		localization_key = ORI_PTY_ADJ_ORI
+	}
+}
+
+defined_text = {
 	name = ORI_pty_gov_camp
 	text = {
 		trigger = {
@@ -1179,5 +1260,378 @@ defined_text = {
 	}
 	text = {
 		localization_key = ORI_PTY_COALNOW_OPP
+	}
+}
+
+defined_text = {
+	name = ORI_pty_opn_sup_razem
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_sup_razem
+		}
+		localization_key = ORI_PTY_OPN_sup
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_opn_fund_razem
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_fund_razem
+		}
+		localization_key = ORI_PTY_OPN_fund
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_opn_sab_razem
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_sab_razem
+		}
+		localization_key = ORI_PTY_OPN_sab
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_opn_sup_hejt
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_sup_hejt
+		}
+		localization_key = ORI_PTY_OPN_sup
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_opn_fund_hejt
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_fund_hejt
+		}
+		localization_key = ORI_PTY_OPN_fund
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_opn_sab_hejt
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_sab_hejt
+		}
+		localization_key = ORI_PTY_OPN_sab
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_opn_sup_pps
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_sup_pps
+		}
+		localization_key = ORI_PTY_OPN_sup
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_opn_fund_pps
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_fund_pps
+		}
+		localization_key = ORI_PTY_OPN_fund
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_opn_sab_pps
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_sab_pps
+		}
+		localization_key = ORI_PTY_OPN_sab
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_opn_sup_palik
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_sup_palik
+		}
+		localization_key = ORI_PTY_OPN_sup
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_opn_fund_palik
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_fund_palik
+		}
+		localization_key = ORI_PTY_OPN_fund
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_opn_sab_palik
+	text = {
+		trigger = {
+			has_country_flag = ORI_pty_op_sab_palik
+		}
+		localization_key = ORI_PTY_OPN_sab
+	}
+	text = {
+		localization_key = ORI_PTY_EMPTY
+	}
+}
+
+defined_text = {
+	name = ORI_pty_regname_1
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_1 = 1 }
+		}
+		localization_key = ORI_PTY_PNAME_razem
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_1 = 2 }
+		}
+		localization_key = ORI_PTY_PNAME_pps
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_1 = 3 }
+		}
+		localization_key = ORI_PTY_PNAME_palik
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_1 = 4 }
+		}
+		localization_key = ORI_PTY_PNAME_hejt
+	}
+	text = {
+		localization_key = ORI_PTY_REG_NONE
+	}
+}
+
+defined_text = {
+	name = ORI_pty_regname_2
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_2 = 1 }
+		}
+		localization_key = ORI_PTY_PNAME_razem
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_2 = 2 }
+		}
+		localization_key = ORI_PTY_PNAME_pps
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_2 = 3 }
+		}
+		localization_key = ORI_PTY_PNAME_palik
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_2 = 4 }
+		}
+		localization_key = ORI_PTY_PNAME_hejt
+	}
+	text = {
+		localization_key = ORI_PTY_REG_NONE
+	}
+}
+
+defined_text = {
+	name = ORI_pty_regname_3
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_3 = 1 }
+		}
+		localization_key = ORI_PTY_PNAME_razem
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_3 = 2 }
+		}
+		localization_key = ORI_PTY_PNAME_pps
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_3 = 3 }
+		}
+		localization_key = ORI_PTY_PNAME_palik
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_3 = 4 }
+		}
+		localization_key = ORI_PTY_PNAME_hejt
+	}
+	text = {
+		localization_key = ORI_PTY_REG_NONE
+	}
+}
+
+defined_text = {
+	name = ORI_pty_regname_4
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_4 = 1 }
+		}
+		localization_key = ORI_PTY_PNAME_razem
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_4 = 2 }
+		}
+		localization_key = ORI_PTY_PNAME_pps
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_4 = 3 }
+		}
+		localization_key = ORI_PTY_PNAME_palik
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_4 = 4 }
+		}
+		localization_key = ORI_PTY_PNAME_hejt
+	}
+	text = {
+		localization_key = ORI_PTY_REG_NONE
+	}
+}
+
+defined_text = {
+	name = ORI_pty_regname_5
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_5 = 1 }
+		}
+		localization_key = ORI_PTY_PNAME_razem
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_5 = 2 }
+		}
+		localization_key = ORI_PTY_PNAME_pps
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_5 = 3 }
+		}
+		localization_key = ORI_PTY_PNAME_palik
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_5 = 4 }
+		}
+		localization_key = ORI_PTY_PNAME_hejt
+	}
+	text = {
+		localization_key = ORI_PTY_REG_NONE
+	}
+}
+
+defined_text = {
+	name = ORI_pty_regname_6
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_6 = 1 }
+		}
+		localization_key = ORI_PTY_PNAME_razem
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_6 = 2 }
+		}
+		localization_key = ORI_PTY_PNAME_pps
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_6 = 3 }
+		}
+		localization_key = ORI_PTY_PNAME_palik
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_6 = 4 }
+		}
+		localization_key = ORI_PTY_PNAME_hejt
+	}
+	text = {
+		localization_key = ORI_PTY_REG_NONE
+	}
+}
+
+defined_text = {
+	name = ORI_pty_regname_7
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_7 = 1 }
+		}
+		localization_key = ORI_PTY_PNAME_razem
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_7 = 2 }
+		}
+		localization_key = ORI_PTY_PNAME_pps
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_7 = 3 }
+		}
+		localization_key = ORI_PTY_PNAME_palik
+	}
+	text = {
+		trigger = {
+			check_variable = { ORI_pty_reg_7 = 4 }
+		}
+		localization_key = ORI_PTY_PNAME_hejt
+	}
+	text = {
+		localization_key = ORI_PTY_REG_NONE
 	}
 }

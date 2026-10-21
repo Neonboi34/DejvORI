@@ -35,5 +35,41 @@ ideas = {
 				war_support_factor = 0.02
 			}
 		}
+
+		ORI_sejm_palikot_idea = {
+			picture = JAP_press_association_idea
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.04
+				consumer_goods_factor = -0.02
+			}
+		}
+
+		ORI_sejm_constitution = {
+			picture = POL_april_constitution
+			allowed_civil_war = { always = yes }
+			modifier = {
+				political_power_factor = 0.10
+				stability_factor = 0.05
+			}
+		}
+
+		ORI_sejm_rainbow_idea = {
+			picture = CHL_liberal_party_in_power
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.08
+				political_power_factor = -0.05
+			}
+		}
+
+		ORI_sejm_one_party_idea = {
+			picture = CHL_communist_party_in_power
+			allowed_civil_war = { always = yes }
+			modifier = {
+				political_power_factor = 0.15
+				stability_factor = -0.03
+			}
+		}
 	}
 }

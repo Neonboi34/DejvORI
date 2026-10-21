@@ -32,12 +32,16 @@ scripted_gui = {
 			ORI_pty_tab1_click = { set_variable = { ORI_pty_tab = 1 } add_to_variable = { ORI_pty_dirty = 1 } }
 			ORI_pty_tab2_click = { set_variable = { ORI_pty_tab = 2 } add_to_variable = { ORI_pty_dirty = 1 } }
 			ORI_pty_tab3_click = { set_variable = { ORI_pty_tab = 3 } add_to_variable = { ORI_pty_dirty = 1 } }
+			ORI_pty_tab4_click = { set_variable = { ORI_pty_tab = 4 } add_to_variable = { ORI_pty_dirty = 1 } }
+			ORI_pty_tab5_click = { set_variable = { ORI_pty_tab = 5 } add_to_variable = { ORI_pty_dirty = 1 } }
 			ORI_pty_close_click = { clr_country_flag = ORI_pty_open add_to_variable = { ORI_pty_dirty = 1 } }
 		}
 		triggers = {
 			ORI_pty_tab1_click_enabled = { NOT = { check_variable = { ORI_pty_tab = 1 } } }
 			ORI_pty_tab2_click_enabled = { NOT = { check_variable = { ORI_pty_tab = 2 } } }
 			ORI_pty_tab3_click_enabled = { NOT = { check_variable = { ORI_pty_tab = 3 } } }
+			ORI_pty_tab4_click_enabled = { NOT = { check_variable = { ORI_pty_tab = 4 } } }
+			ORI_pty_tab5_click_enabled = { NOT = { check_variable = { ORI_pty_tab = 5 } } }
 		}
 	}
 
@@ -47,7 +51,7 @@ scripted_gui = {
 		parent_window_name = "ORI_pty_window"
 		dirty = ORI_pty_dirty
 		ai_enabled = { always = no }
-		visible = { has_country_flag = ORI_pty_open NOT = { check_variable = { ORI_pty_tab = 2 } } NOT = { check_variable = { ORI_pty_tab = 3 } } }
+		visible = { has_country_flag = ORI_pty_open NOT = { check_variable = { ORI_pty_tab > 1 } } }
 		effects = {
 			ORI_pty_razem_sup_click = {
 				if = { limit = { has_country_flag = ORI_pty_op_sup_razem } clr_country_flag = ORI_pty_op_sup_razem }
@@ -202,6 +206,36 @@ scripted_gui = {
 			ORI_gov_portrait_komi_visible = { has_country_flag = ORI_gov_haj }
 			ORI_gov_portrait_ori_visible = { NOT = { has_country_flag = ORI_gov_kul has_country_flag = ORI_gov_haj } }
 		}
+	}
+
+	ORI_pty_tab_all = {
+		context_type = player_context
+		window_name = "ORI_pty_tab_all"
+		parent_window_name = "ORI_pty_window"
+		dirty = ORI_pty_dirty
+		ai_enabled = { always = no }
+		visible = { has_country_flag = ORI_pty_open check_variable = { ORI_pty_tab = 4 } }
+		properties = {
+			ORI_all_bar_razem = { frame = ORI_pty_bar_razem }
+			ORI_all_bar_pps = { frame = ORI_pty_bar_pps }
+			ORI_all_bar_palik = { frame = ORI_pty_bar_palik }
+			ORI_all_bar_hejt = { frame = ORI_pty_bar_hejt }
+			ORI_all_reg_dot_1 = { frame = ORI_pty_reg_1 }
+			ORI_all_reg_dot_2 = { frame = ORI_pty_reg_2 }
+			ORI_all_reg_dot_3 = { frame = ORI_pty_reg_3 }
+			ORI_all_reg_dot_4 = { frame = ORI_pty_reg_4 }
+			ORI_all_reg_dot_5 = { frame = ORI_pty_reg_5 }
+			ORI_all_reg_dot_6 = { frame = ORI_pty_reg_6 }
+			ORI_all_reg_dot_7 = { frame = ORI_pty_reg_7 }
+		}
+	}
+
+	ORI_pty_tab_help = {
+		context_type = player_context
+		window_name = "ORI_pty_tab_help"
+		parent_window_name = "ORI_pty_window"
+		ai_enabled = { always = no }
+		visible = { has_country_flag = ORI_pty_open check_variable = { ORI_pty_tab = 5 } }
 	}
 
 	ORI_pty_tab_history = {
