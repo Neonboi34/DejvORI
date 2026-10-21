@@ -1,4 +1,4 @@
-# Afryka 2026: KEN -> East Africa Federation, MLI -> Sahel Republic (ziemia członków, nazwy, kolory, flagi)
+# Afryka 2026: KEN -> East Africa Federation, MLI -> Sahel Republic, NGA -> West African Federation (ziemia członków, nazwy, kolory, flagi)
 # użycie: python -I gen_africa_fed.py "<folder moda>"
 # idempotentny; tagi członków zostają w grze bez ziemi, ich rdzenie zostają na stanach
 import os, re, sys, glob
@@ -8,8 +8,9 @@ MOD = sys.argv[1]
 FED = {
     'KEN': ['UGA', 'TZN', 'RWA', 'BRD', 'SSD', 'SOM'],
     'MLI': ['VOL', 'NGR', 'CHA'],
+    'NGA': ['DAH', 'TOG', 'GHA', 'IVO', 'LIB', 'SIE', 'GNA', 'GNB', 'GAM', 'SEN'],
 }
-COLORS = {'KEN': (38, 122, 128), 'MLI': (196, 142, 58)}
+COLORS = {'KEN': (38, 122, 128), 'MLI': (196, 142, 58), 'NGA': (70, 150, 70)}
 NAMES = {
     'KEN': {
         'fascism': 'East African Dominion', 'democratic': 'East Africa Federation',
@@ -20,6 +21,11 @@ NAMES = {
         'fascism': 'Sahelian Imperium', 'democratic': 'Sahel Republic',
         'neutrality': 'Sahel Republic', 'communism': "Sahelian People's Republic",
         '': 'Sahel Republic', 'ADJ': 'Sahelian',
+    },
+    'NGA': {
+        'fascism': 'West African Military Directorate', 'democratic': 'West African Federation',
+        'neutrality': 'West African Federation', 'communism': "West African Socialist Federation",
+        '': 'West African Federation', 'ADJ': 'West African',
     },
 }
 IDEOS = ['democratic', 'communism', 'fascism', 'neutrality']
@@ -69,13 +75,16 @@ rw(locf, fix_loc)
 # kolory mapy
 def fix_col(raw):
     for tag, (r, g, b) in COLORS.items():
+        if not re.search(rf'(?m)^{tag}\s*=', raw):
+            nl = '\r\n' if '\r\n' in raw else '\n'
+            raw = raw.rstrip('\r\n') + nl + f'{tag} = {{{nl}\tcolor = rgb {{ 0 0 0 }}{nl}\tcolor_ui = rgb {{ 0 0 0 }}{nl}}}{nl}'
         raw = re.sub(rf'(?ms)^({tag}\s*=\s*\{{\s*color\s*=\s*rgb\s*\{{)[^}}]*(\}}\s*color_ui\s*=\s*rgb\s*\{{)[^}}]*(\}})',
                      rf'\g<1> {r} {g} {b} \g<2> {r} {g} {b} \g<3>', raw)
     return raw
 rw(MOD + '/common/countries/colors.txt', fix_col)
 
 # komentarz w historii kraju
-for tag, title in (('KEN', 'East Africa Federation'), ('MLI', 'Sahel Republic')):
+for tag, title in (('KEN', 'East Africa Federation'), ('MLI', 'Sahel Republic'), ('NGA', 'West African Federation')):
     fn = glob.glob(MOD + f'/history/countries/{tag} - *.txt')[0]
     note = f'# {title} (gen_africa_fed.py): ' + ', '.join(FED[tag])
     rw(fn, lambda raw: raw if note in raw else re.sub(r'^(﻿?)', lambda m: m[1] + note + ('\r\n' if '\r\n' in raw else '\n'), raw, count=1))
@@ -108,7 +117,17 @@ def flag_mli():
     return im
 
 
-for tag, im in (('KEN', flag_ken()), ('MLI', flag_mli())):
+def flag_nga():
+    im = Image.new('RGBA', (82, 52), (30, 120, 60, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 17, 81, 34], fill=(245, 245, 245, 255))
+    d.rectangle([0, 35, 81, 51], fill=(200, 60, 40, 255))
+    d.ellipse([31, 16, 50, 35], fill=(245, 200, 40, 255))
+    d.ellipse([35, 20, 46, 31], fill=(30, 120, 60, 255))  # pierścień: 11 członków razem
+    return im
+
+
+for tag, im in (('KEN', flag_ken()), ('MLI', flag_mli()), ('NGA', flag_nga())):
     for sub, size in SIZES:
         x = im.resize(size, Image.LANCZOS)
         for suf in [''] + ['_' + i for i in IDEOS]:

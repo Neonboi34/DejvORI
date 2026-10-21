@@ -1565,3 +1565,11 @@ CLW = {
 	color_ui = rgb { 215 40 60 }
 }
 # <<< gen_mu_split.py
+MLI = {
+	color = rgb { 196 142 58 }
+	color_ui = rgb { 196 142 58 }
+}
+NGA = {
+	color = rgb { 70 150 70 }
+	color_ui = rgb { 70 150 70 }
+}
