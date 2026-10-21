@@ -569,6 +569,19 @@ def act(p, n):
     return J(f'add_to_variable = {{ ORI_pty_act_{p} = {n} }}', f'clamp_variable = {{ var = ORI_pty_act_{p} min = 0 max = 100 }}', f'custom_effect_tooltip = {k}')
 
 
+# manifest frontu (ORI_fd_manifesto w gen_ori.py): lewica w górę, Hejterzy żyją z przypisów
+MANIFESTO = {'razem': (3, 10), 'pps': (2, 10), 'palik': (2, 10), 'hejt': (3, 15)}  # premia do bazy poparcia, aktywność
+_mf = ['if = { limit = { NOT = { has_country_flag = ORI_pty_init } } ORI_pty_init_all = yes }']
+for p, (b, a) in MANIFESTO.items():
+    _mf.append(f'if = {{\n\tlimit = {{ NOT = {{ {gone(p)} }} }}\n\tadd_to_variable = {{ ORI_pty_base_{p} = {b} }}\n\tclamp_variable = {{ var = ORI_pty_base_{p} min = 1 max = 80 }}\n'
+               f'\tadd_to_variable = {{ ORI_pty_sup_{p} = {b} }}\n\tadd_to_variable = {{ ORI_pty_act_{p} = {a} }}\n\tclamp_variable = {{ var = ORI_pty_act_{p} min = 0 max = 100 }}\n}}')
+_mf += ['ORI_pty_normalize = yes', 'ORI_pty_regions = yes', 'ORI_pty_calc_coal_now = yes', 'add_to_variable = { ORI_pty_dirty = 1 }']
+eff('ORI_pty_manifesto', J(*_mf))
+loc.add('ORI_pty_manifesto_tt', '§HSejmik:§! the manifesto gets read in every party office.' + ''.join(
+    f'{NL}{pname(p)}: support and base support §G+{b}%§!, activity §G+{a}§!' for p, (b, a) in MANIFESTO.items() if p != 'hejt')
+    + f'{NL}{pname("hejt")}: support and base support §R+{MANIFESTO["hejt"][0]}%§!, activity §R+{MANIFESTO["hejt"][1]}§! (they read the footnotes)')
+
+
 def partners(eff_fn, key, text):
     loc.add(key, text)
     return J(f'custom_effect_tooltip = {key}', 'hidden_effect = {',

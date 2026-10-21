@@ -225,7 +225,9 @@ FO.f('ORI_fd_manifesto', 'GFX_goal_generic_major_alliance', 4, 13, avail=FD_GATE
      reward=J('ORI_unlock_front_tree = yes',
               IF('country_exists = SUW SUW = { is_in_faction = no }', 'SUW = { country_event = { id = ORI_front.1 days = 1 } }'),
               IF('country_exists = RYP RYP = { is_in_faction = no }', 'RYP = { country_event = { id = ORI_front.1 days = 1 } }'),
-              'add_political_power = 50'),
+              'add_political_power = 50',
+              # wpływ na Sejmik (efekt z gen_parties.py)
+              'custom_effect_tooltip = ORI_pty_manifesto_tt', 'hidden_effect = { ORI_pty_manifesto = yes }'),
      ai=ai(100), name='The Front Manifesto',
      desc='The Anti-Dejvonian Front gets its founding text. Whoever wrote it, it has footnotes, a cactus doodle and a bus timetable in the appendix. Suwalki and Rypin get a copy.')
 FO.f('ORI_fd_razem', 'GFX_focus_generic_support_the_left_right', 1, 14, pre=[['ORI_fd_manifesto']], cost=5,

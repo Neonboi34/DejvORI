@@ -1805,3 +1805,43 @@ ORI_pty_roll_event = {
 		}
 	}
 }
+
+ORI_pty_manifesto = {
+	if = { limit = { NOT = { has_country_flag = ORI_pty_init } } ORI_pty_init_all = yes }
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_razem } }
+		add_to_variable = { ORI_pty_base_razem = 3 }
+		clamp_variable = { var = ORI_pty_base_razem min = 1 max = 80 }
+		add_to_variable = { ORI_pty_sup_razem = 3 }
+		add_to_variable = { ORI_pty_act_razem = 10 }
+		clamp_variable = { var = ORI_pty_act_razem min = 0 max = 100 }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_pps } }
+		add_to_variable = { ORI_pty_base_pps = 2 }
+		clamp_variable = { var = ORI_pty_base_pps min = 1 max = 80 }
+		add_to_variable = { ORI_pty_sup_pps = 2 }
+		add_to_variable = { ORI_pty_act_pps = 10 }
+		clamp_variable = { var = ORI_pty_act_pps min = 0 max = 100 }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_palik } }
+		add_to_variable = { ORI_pty_base_palik = 2 }
+		clamp_variable = { var = ORI_pty_base_palik min = 1 max = 80 }
+		add_to_variable = { ORI_pty_sup_palik = 2 }
+		add_to_variable = { ORI_pty_act_palik = 10 }
+		clamp_variable = { var = ORI_pty_act_palik min = 0 max = 100 }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_hejt } }
+		add_to_variable = { ORI_pty_base_hejt = 3 }
+		clamp_variable = { var = ORI_pty_base_hejt min = 1 max = 80 }
+		add_to_variable = { ORI_pty_sup_hejt = 3 }
+		add_to_variable = { ORI_pty_act_hejt = 15 }
+		clamp_variable = { var = ORI_pty_act_hejt min = 0 max = 100 }
+	}
+	ORI_pty_normalize = yes
+	ORI_pty_regions = yes
+	ORI_pty_calc_coal_now = yes
+	add_to_variable = { ORI_pty_dirty = 1 }
+}

@@ -3750,6 +3750,8 @@ focus_tree = {
 				RYP = { country_event = { id = ORI_front.1 days = 1 } }
 			}
 			add_political_power = 50
+			custom_effect_tooltip = ORI_pty_manifesto_tt
+			hidden_effect = { ORI_pty_manifesto = yes }
 		}
 		ai_will_do = {
 			base = 100

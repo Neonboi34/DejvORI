@@ -91,6 +91,7 @@
  ORI_sejmik_hejterzy: "Hejterzy in the Sejmik"
  ORI_sejmik_hejterzy_desc: "They made it past the threshold. Every session now opens with a quote-tweet read aloud from the rostrum. Everyone is angrier, which is technically good for war support."
  ORI_pty_costs_mod: "Party Operations"
+ ORI_pty_manifesto_tt: "§HSejmik:§! the manifesto gets read in every party office.\nRazem: support and base support §G+3%§!, activity §G+10§!\nPPS: support and base support §G+2%§!, activity §G+10§!\nRuch Palikota: support and base support §G+2%§!, activity §G+10§!\nHejterzy: support and base support §R+3%§!, activity §R+15§! (they read the footnotes)"
  ORI_sejm_count_heads_tt: "Every partner party: activity §G+5§!"
  ORI_sejm_count_heads: "Count the Heads"
  ORI_sejm_count_heads_desc: "Before you can rule the Sejmik you have to know who sits in it. Fox goes row by row with a notebook. Three councillors are asleep, one is streaming, and one turns out to be a cardboard cutout left over from the 2025 campaign."
