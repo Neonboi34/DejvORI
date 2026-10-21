@@ -43,6 +43,15 @@ guiTypes = {
 			clicksound = click_default
 			oversound = ui_menu_over
 		}
+		buttonType = {
+			name = "ORI_pty_tab3"
+			position = { x = 360 y = 16 }
+			quadTextureSprite = "GFX_strategic_air_sort"
+			buttonText = "ORI_PTY_TAB3"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
 		instantTextBoxType = {
 			name = "ORI_pty_title_txt"
 			position = { x = 380 y = 14 }
@@ -392,6 +401,226 @@ guiTypes = {
 			text = "ORI_PTY_FOOTER"
 			maxWidth = 960
 			maxHeight = 44
+			format = center
+			multiline = yes
+			alwaystransparent = yes
+		}
+	}
+
+	containerWindowType = {
+		name = "ORI_pty_tab_gov"
+		position = { x = 0 y = 60 }
+		size = { width = 1000 height = 560 }
+		instantTextBoxType = {
+			name = "ORI_gov_head"
+			position = { x = 20 y = 4 }
+			font = "hoi_24header"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_GOV_HEAD"
+			maxWidth = 560
+			maxHeight = 28
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_gov_frame"
+			spriteType = "GFX_ORI_pty_portrait_frame"
+			position = { x = 30 y = 44 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_gov_portrait_kul"
+			spriteType = "GFX_ORI_pty_gov_kul"
+			position = { x = 38 y = 52 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_gov_portrait_komi"
+			spriteType = "GFX_ORI_pty_gov_komi"
+			position = { x = 38 y = 52 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_gov_portrait_ori"
+			spriteType = "GFX_ORI_pty_gov_ori"
+			position = { x = 38 y = 52 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_gov_leader"
+			position = { x = 10 y = 278 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_GOV_LEADER"
+			maxWidth = 212
+			maxHeight = 26
+			format = center
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_gov_camp"
+			position = { x = 10 y = 304 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_GOV_CAMP"
+			maxWidth = 212
+			maxHeight = 22
+			format = center
+			multiline = no
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_gov_info"
+			position = { x = 240 y = 50 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_GOV_INFO"
+			maxWidth = 340
+			maxHeight = 130
+			format = left
+			multiline = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_gov_desc"
+			position = { x = 240 y = 190 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_GOV_DESC"
+			maxWidth = 340
+			maxHeight = 160
+			format = left
+			multiline = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_gov_foot"
+			position = { x = 20 y = 370 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_GOV_FOOT"
+			maxWidth = 560
+			maxHeight = 110
+			format = left
+			multiline = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_gov_box"
+			spriteType = "GFX_ORI_pty_gov_box"
+			position = { x = 610 y = 10 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_gov_sejm_head"
+			position = { x = 625 y = 20 }
+			font = "hoi_24header"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_GOV_SEJM_HEAD"
+			maxWidth = 330
+			maxHeight = 26
+			format = center
+			multiline = no
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_gov_sw_razem"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 630 y = 67 }
+			frame = 1
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_gov_row_razem"
+			position = { x = 656 y = 64 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_GOV_ROW_razem"
+			maxWidth = 300
+			maxHeight = 50
+			format = left
+			multiline = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_gov_sw_hejt"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 630 y = 123 }
+			frame = 4
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_gov_row_hejt"
+			position = { x = 656 y = 120 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_GOV_ROW_hejt"
+			maxWidth = 300
+			maxHeight = 50
+			format = left
+			multiline = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_gov_sw_pps"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 630 y = 179 }
+			frame = 2
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_gov_row_pps"
+			position = { x = 656 y = 176 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_GOV_ROW_pps"
+			maxWidth = 300
+			maxHeight = 50
+			format = left
+			multiline = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ORI_gov_sw_palik"
+			spriteType = "GFX_ORI_pty_dots"
+			position = { x = 630 y = 235 }
+			frame = 3
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_gov_row_palik"
+			position = { x = 656 y = 232 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_GOV_ROW_palik"
+			maxWidth = 300
+			maxHeight = 50
+			format = left
+			multiline = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_gov_coal"
+			position = { x = 625 y = 300 }
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_GOV_COAL"
+			maxWidth = 330
+			maxHeight = 50
+			format = center
+			multiline = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "ORI_gov_last"
+			position = { x = 625 y = 360 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "ORI_GOV_LAST"
+			maxWidth = 330
+			maxHeight = 110
 			format = center
 			multiline = yes
 			alwaystransparent = yes
