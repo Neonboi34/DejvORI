@@ -1,0 +1,38 @@
+# UKR: Zaporizhian Rifles jako osobna rola, AI tylko produkuje, nie przerabia (autor 2026-10-21)
+UKR_zaporizhian = {
+	available_for = {
+		UKR
+	}
+
+	role = UKR_zaporizhian
+
+	# bez wydawania XP na przeróbki
+	upgrade_prio = {
+		factor = 0
+	}
+
+	UKR_zaporizhian_rifles = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			factor = 1
+		}
+
+		enable = {
+			has_country_flag = UKR_got_UKS_rewards
+		}
+
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				anti_tank = 1
+				artillery = 1
+			}
+			regiments = {
+				infantry = 6
+				artillery_brigade = 2
+			}
+		}
+	}
+}

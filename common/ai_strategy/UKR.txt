@@ -1,0 +1,30 @@
+# UKR po pokonaniu UKS: cała produkcja dywizji w Zaporizhian Rifles (autor 2026-10-21)
+UKR_zaporizhian_army = {
+	enable = {
+		original_tag = UKR
+		has_country_flag = UKR_got_UKS_rewards
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = UKR_zaporizhian
+		value = 300
+	}
+	# zerowanie ról z default.txt
+	ai_strategy = {
+		type = role_ratio
+		id = infantry
+		value = -80
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = mountaineers
+		value = -4
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = armor
+		value = -2
+	}
+}

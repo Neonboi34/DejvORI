@@ -143,7 +143,7 @@
  UKR_victory_in_the_east: "Victory in the East"
  UKR_victory_in_the_east_desc: "Kyiv is ours, the puppet government fled with its routers and Entropia's generals are suddenly very busy elsewhere. Time to make it official."
  UKR_holds_the_east_tt: "We control §YKyiv§! and at least §Y6 of the 10§! core states of the Ukrainian Cyber Republic."
- UKR_victory_in_the_east_tt: "We §Yannex§! the Ukrainian Cyber Republic. If §YCyberentropia§! is at war with us, it signs a §Ywhite peace§!.\nThe §YRebuild the East§! branch of our focus tree becomes available."
+ UKR_victory_in_the_east_tt: "We §Yannex§! the Ukrainian Cyber Republic. If §YCyberentropia§! is at war with us, it signs a §Ywhite peace§!.\nThe §YRebuild the East§! branch of our focus tree becomes available.\nThe veterans of the east get their own template: §YZaporizhian Rifles§! and §YSteam Tank Hunters§!."
 
  # News: Ukraina wygrywa
  UKR.10.t: "Ukraine Takes Back Kyiv"

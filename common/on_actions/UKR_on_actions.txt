@@ -9,9 +9,38 @@ on_actions = {
 				}
 				set_country_flag = UKR_beat_UKS
 				mark_focus_tree_layout_dirty = yes
+			}
+			# nagrody za UKS osobno, bo decyzja UKR_victory_in_the_east sama ustawia flagę
+			if = {
+				limit = {
+					has_country_flag = UKR_beat_UKS
+					NOT = { has_country_flag = UKR_got_UKS_rewards }
+				}
+				set_country_flag = UKR_got_UKS_rewards
 				# buff przeciwpancerny po pokonaniu UKS (autor 2026-10-21)
 				add_ideas = UKR_tank_hunters
 				add_tech_bonus = { name = UKR_tank_hunters bonus = 1 uses = 2 category = cat_anti_tank }
+				# Zaporizhian Rifles dopiero po wygranej, AI robi z nich całą piechotę (common/ai_strategy/UKR.txt)
+				division_template = {
+					name = "Zaporizhian Rifles"
+					priority = 2
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						artillery_brigade = { x = 2 y = 0 }
+						artillery_brigade = { x = 2 y = 1 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						recon = { x = 0 y = 1 }
+						anti_tank = { x = 0 y = 2 }
+						artillery = { x = 0 y = 3 }
+					}
+				}
 			}
 		}
 	}
