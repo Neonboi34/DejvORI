@@ -3,15 +3,19 @@ ORI_pty_update_costs = {
 	set_variable = { ORI_pty_cost_pp = 0 }
 	set_variable = { ORI_pty_cost_cg = 0 }
 	if = { limit = { has_country_flag = ORI_pty_op_sup_razem } subtract_from_variable = { ORI_pty_cost_pp = 0.1 } }
+	if = { limit = { has_country_flag = ORI_pty_op_sup_razem has_country_flag = ORI_pty_cheap_ops } add_to_variable = { ORI_pty_cost_pp = 0.05 } }
 	if = { limit = { has_country_flag = ORI_pty_op_fund_razem } add_to_variable = { ORI_pty_cost_cg = 0.02 } }
 	if = { limit = { has_country_flag = ORI_pty_op_sab_razem } subtract_from_variable = { ORI_pty_cost_pp = 0.15 } }
 	if = { limit = { has_country_flag = ORI_pty_op_sup_pps } subtract_from_variable = { ORI_pty_cost_pp = 0.1 } }
+	if = { limit = { has_country_flag = ORI_pty_op_sup_pps has_country_flag = ORI_pty_cheap_ops } add_to_variable = { ORI_pty_cost_pp = 0.05 } }
 	if = { limit = { has_country_flag = ORI_pty_op_fund_pps } add_to_variable = { ORI_pty_cost_cg = 0.02 } }
 	if = { limit = { has_country_flag = ORI_pty_op_sab_pps } subtract_from_variable = { ORI_pty_cost_pp = 0.15 } }
 	if = { limit = { has_country_flag = ORI_pty_op_sup_palik } subtract_from_variable = { ORI_pty_cost_pp = 0.1 } }
+	if = { limit = { has_country_flag = ORI_pty_op_sup_palik has_country_flag = ORI_pty_cheap_ops } add_to_variable = { ORI_pty_cost_pp = 0.05 } }
 	if = { limit = { has_country_flag = ORI_pty_op_fund_palik } add_to_variable = { ORI_pty_cost_cg = 0.02 } }
 	if = { limit = { has_country_flag = ORI_pty_op_sab_palik } subtract_from_variable = { ORI_pty_cost_pp = 0.15 } }
 	if = { limit = { has_country_flag = ORI_pty_op_sup_hejt } subtract_from_variable = { ORI_pty_cost_pp = 0.1 } }
+	if = { limit = { has_country_flag = ORI_pty_op_sup_hejt has_country_flag = ORI_pty_cheap_ops } add_to_variable = { ORI_pty_cost_pp = 0.05 } }
 	if = { limit = { has_country_flag = ORI_pty_op_fund_hejt } add_to_variable = { ORI_pty_cost_cg = 0.02 } }
 	if = { limit = { has_country_flag = ORI_pty_op_sab_hejt } subtract_from_variable = { ORI_pty_cost_pp = 0.15 } }
 	set_variable = { ORI_pty_cost_cg_pct = ORI_pty_cost_cg }
@@ -241,6 +245,27 @@ ORI_pty_regions = {
 		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 4 } }
 	}
 	set_variable = { ORI_pty_reg_7 = ori_ri }
+	# paski poparcia (klatka 1-21) w zakładce All parties
+	set_variable = { ORI_pty_bar_razem = ORI_pty_sup_razem }
+	divide_variable = { ORI_pty_bar_razem = 5 }
+	round_variable = ORI_pty_bar_razem
+	add_to_variable = { ORI_pty_bar_razem = 1 }
+	clamp_variable = { var = ORI_pty_bar_razem min = 1 max = 21 }
+	set_variable = { ORI_pty_bar_pps = ORI_pty_sup_pps }
+	divide_variable = { ORI_pty_bar_pps = 5 }
+	round_variable = ORI_pty_bar_pps
+	add_to_variable = { ORI_pty_bar_pps = 1 }
+	clamp_variable = { var = ORI_pty_bar_pps min = 1 max = 21 }
+	set_variable = { ORI_pty_bar_palik = ORI_pty_sup_palik }
+	divide_variable = { ORI_pty_bar_palik = 5 }
+	round_variable = ORI_pty_bar_palik
+	add_to_variable = { ORI_pty_bar_palik = 1 }
+	clamp_variable = { var = ORI_pty_bar_palik min = 1 max = 21 }
+	set_variable = { ORI_pty_bar_hejt = ORI_pty_sup_hejt }
+	divide_variable = { ORI_pty_bar_hejt = 5 }
+	round_variable = ORI_pty_bar_hejt
+	add_to_variable = { ORI_pty_bar_hejt = 1 }
+	clamp_variable = { var = ORI_pty_bar_hejt min = 1 max = 21 }
 }
 
 ORI_pty_allocate_seats = {
@@ -1316,22 +1341,136 @@ ORI_pty_init_all = {
 	ORI_pty_update_costs = yes
 }
 
-ORI_pty_monthly = {
-	if = { limit = { NOT = { has_country_flag = ORI_pty_init } } ORI_pty_init_all = yes }
-	# AI popiera Razem (partia Frontu), a gdy jej nie ma, PPS
+ORI_pty_ai = {
+	set_temp_variable = { ori_aip = 0 }
 	if = {
-		limit = { is_ai = yes }
+		limit = { has_country_flag = ORI_gov_kul NOT = { has_country_flag = ORI_pty_gone_palik } }
+		set_temp_variable = { ori_aip = 3 }
+	}
+	else_if = {
+		limit = { has_country_flag = ORI_gov_haj NOT = { has_country_flag = ORI_pty_gone_pps } }
+		set_temp_variable = { ori_aip = 2 }
+	}
+	else_if = {
+		limit = { always = yes NOT = { has_country_flag = ORI_pty_gone_razem } }
+		set_temp_variable = { ori_aip = 1 }
+	}
+	# partii z obozu nie ma: największa z pozostałych (bez Hejterów)
+	if = {
+		limit = { check_variable = { ori_aip = 0 } }
+		set_temp_variable = { ori_best = -1 }
 		if = {
-			limit = { NOT = { has_country_flag = ORI_pty_gone_razem } }
-			set_country_flag = ORI_pty_op_sup_razem
-			clr_country_flag = ORI_pty_op_sup_pps
+			limit = { NOT = { has_country_flag = ORI_pty_gone_razem } check_variable = { ORI_pty_sup_razem > ori_best } }
+			set_temp_variable = { ori_best = ORI_pty_sup_razem }
+			set_temp_variable = { ori_aip = 1 }
+		}
+		if = {
+			limit = { NOT = { has_country_flag = ORI_pty_gone_pps } check_variable = { ORI_pty_sup_pps > ori_best } }
+			set_temp_variable = { ori_best = ORI_pty_sup_pps }
+			set_temp_variable = { ori_aip = 2 }
+		}
+		if = {
+			limit = { NOT = { has_country_flag = ORI_pty_gone_palik } check_variable = { ORI_pty_sup_palik > ori_best } }
+			set_temp_variable = { ori_best = ORI_pty_sup_palik }
+			set_temp_variable = { ori_aip = 3 }
+		}
+	}
+	if = {
+		limit = { check_variable = { ori_aip = 1 } }
+		set_country_flag = ORI_pty_op_sup_razem
+		clr_country_flag = ORI_pty_op_sab_razem
+		if = {
+			limit = { check_variable = { ORI_pty_act_razem < 45 } has_war = no has_stability > 0.5 }
+			set_country_flag = ORI_pty_op_fund_razem
 		}
 		else_if = {
-			limit = { NOT = { has_country_flag = ORI_pty_gone_pps } }
-			set_country_flag = ORI_pty_op_sup_pps
+			limit = { OR = { check_variable = { ORI_pty_act_razem > 70 } has_war = yes has_stability < 0.4 } }
+			clr_country_flag = ORI_pty_op_fund_razem
 		}
-		ORI_pty_update_costs = yes
 	}
+	else = {
+		clr_country_flag = ORI_pty_op_sup_razem
+		clr_country_flag = ORI_pty_op_fund_razem
+	}
+	if = {
+		limit = { check_variable = { ori_aip = 2 } }
+		set_country_flag = ORI_pty_op_sup_pps
+		clr_country_flag = ORI_pty_op_sab_pps
+		if = {
+			limit = { check_variable = { ORI_pty_act_pps < 45 } has_war = no has_stability > 0.5 }
+			set_country_flag = ORI_pty_op_fund_pps
+		}
+		else_if = {
+			limit = { OR = { check_variable = { ORI_pty_act_pps > 70 } has_war = yes has_stability < 0.4 } }
+			clr_country_flag = ORI_pty_op_fund_pps
+		}
+	}
+	else = {
+		clr_country_flag = ORI_pty_op_sup_pps
+		clr_country_flag = ORI_pty_op_fund_pps
+	}
+	if = {
+		limit = { check_variable = { ori_aip = 3 } }
+		set_country_flag = ORI_pty_op_sup_palik
+		clr_country_flag = ORI_pty_op_sab_palik
+		if = {
+			limit = { check_variable = { ORI_pty_act_palik < 45 } has_war = no has_stability > 0.5 }
+			set_country_flag = ORI_pty_op_fund_palik
+		}
+		else_if = {
+			limit = { OR = { check_variable = { ORI_pty_act_palik > 70 } has_war = yes has_stability < 0.4 } }
+			clr_country_flag = ORI_pty_op_fund_palik
+		}
+	}
+	else = {
+		clr_country_flag = ORI_pty_op_sup_palik
+		clr_country_flag = ORI_pty_op_fund_palik
+	}
+	if = {
+		limit = { check_variable = { ori_aip = 4 } }
+		set_country_flag = ORI_pty_op_sup_hejt
+		clr_country_flag = ORI_pty_op_sab_hejt
+		if = {
+			limit = { check_variable = { ORI_pty_act_hejt < 45 } has_war = no has_stability > 0.5 }
+			set_country_flag = ORI_pty_op_fund_hejt
+		}
+		else_if = {
+			limit = { OR = { check_variable = { ORI_pty_act_hejt > 70 } has_war = yes has_stability < 0.4 } }
+			clr_country_flag = ORI_pty_op_fund_hejt
+		}
+	}
+	else = {
+		clr_country_flag = ORI_pty_op_sup_hejt
+		clr_country_flag = ORI_pty_op_fund_hejt
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = ORI_pty_gone_hejt }
+			NOT = { ORI_pty_partner_hejt = yes }
+			check_variable = { ORI_pty_sup_hejt > 3 }
+			check_variable = { ORI_pty_sup_hejt < 12 }
+			has_political_power > 80
+		}
+		set_country_flag = ORI_pty_op_sab_hejt
+	}
+	else_if = {
+		limit = { OR = { has_political_power < 30 check_variable = { ORI_pty_sup_hejt < 3 } has_country_flag = ORI_pty_gone_hejt } }
+		clr_country_flag = ORI_pty_op_sab_hejt
+	}
+	if = {
+		limit = { ORI_pty_can_ban_hejt = yes has_political_power > 150 }
+		random = {
+			chance = 25
+			ORI_pty_ban_hejt = yes
+		}
+	}
+	ORI_pty_update_costs = yes
+}
+
+ORI_pty_monthly = {
+	if = { limit = { NOT = { has_country_flag = ORI_pty_init } } ORI_pty_init_all = yes }
+	# AI: partner wg obozu, fundusze dla partnera, sabotaż i rozwiązanie Hejterów
+	if = { limit = { is_ai = yes } ORI_pty_ai = yes }
 	set_temp_variable = { ori_asum = 0 }
 	set_temp_variable = { ori_acnt = 0 }
 	if = {
@@ -1407,6 +1546,7 @@ ORI_pty_monthly = {
 		add_to_temp_variable = { ori_d = ori_rv }
 		if = { limit = { has_country_flag = ORI_pty_op_sup_razem } add_to_temp_variable = { ori_d = 1 } }
 		if = { limit = { has_country_flag = ORI_ally_razem } add_to_temp_variable = { ori_d = 0.25 } }
+		if = { limit = { has_country_flag = ORI_pty_mandate ORI_pty_partner_razem = yes } add_to_temp_variable = { ori_d = 0.5 } }
 		if = { limit = { check_variable = { ORI_pty_reg_1 = 1 } } add_to_temp_variable = { ori_d = 0.1 } }
 		if = { limit = { check_variable = { ORI_pty_reg_2 = 1 } } add_to_temp_variable = { ori_d = 0.1 } }
 		if = { limit = { check_variable = { ORI_pty_reg_3 = 1 } } add_to_temp_variable = { ori_d = 0.1 } }
@@ -1430,6 +1570,7 @@ ORI_pty_monthly = {
 		add_to_temp_variable = { ori_d = ori_rv }
 		if = { limit = { has_country_flag = ORI_pty_op_sup_pps } add_to_temp_variable = { ori_d = 1 } }
 		if = { limit = { has_country_flag = ORI_ally_pps } add_to_temp_variable = { ori_d = 0.25 } }
+		if = { limit = { has_country_flag = ORI_pty_mandate ORI_pty_partner_pps = yes } add_to_temp_variable = { ori_d = 0.5 } }
 		if = { limit = { check_variable = { ORI_pty_reg_1 = 2 } } add_to_temp_variable = { ori_d = 0.1 } }
 		if = { limit = { check_variable = { ORI_pty_reg_2 = 2 } } add_to_temp_variable = { ori_d = 0.1 } }
 		if = { limit = { check_variable = { ORI_pty_reg_3 = 2 } } add_to_temp_variable = { ori_d = 0.1 } }
@@ -1453,6 +1594,7 @@ ORI_pty_monthly = {
 		add_to_temp_variable = { ori_d = ori_rv }
 		if = { limit = { has_country_flag = ORI_pty_op_sup_palik } add_to_temp_variable = { ori_d = 1 } }
 		if = { limit = { has_country_flag = ORI_ally_palikot } add_to_temp_variable = { ori_d = 0.25 } }
+		if = { limit = { has_country_flag = ORI_pty_mandate ORI_pty_partner_palik = yes } add_to_temp_variable = { ori_d = 0.5 } }
 		if = { limit = { check_variable = { ORI_pty_reg_1 = 3 } } add_to_temp_variable = { ori_d = 0.1 } }
 		if = { limit = { check_variable = { ORI_pty_reg_2 = 3 } } add_to_temp_variable = { ori_d = 0.1 } }
 		if = { limit = { check_variable = { ORI_pty_reg_3 = 3 } } add_to_temp_variable = { ori_d = 0.1 } }
@@ -1475,6 +1617,7 @@ ORI_pty_monthly = {
 		multiply_temp_variable = { ori_rv = 0.05 }
 		add_to_temp_variable = { ori_d = ori_rv }
 		if = { limit = { has_country_flag = ORI_pty_op_sup_hejt } add_to_temp_variable = { ori_d = 1 } }
+		if = { limit = { has_country_flag = ORI_pty_mandate ORI_pty_partner_hejt = yes } add_to_temp_variable = { ori_d = 0.5 } }
 		if = { limit = { check_variable = { ORI_pty_reg_1 = 4 } } add_to_temp_variable = { ori_d = 0.1 } }
 		if = { limit = { check_variable = { ORI_pty_reg_2 = 4 } } add_to_temp_variable = { ori_d = 0.1 } }
 		if = { limit = { check_variable = { ORI_pty_reg_3 = 4 } } add_to_temp_variable = { ori_d = 0.1 } }

@@ -17,6 +17,26 @@ spriteTypes = {
 		texturefile = "gfx/interface/ori_parties/card_hejt.png"
 	}
 	spriteType = {
+		name = "GFX_ORI_pty_bar_razem"
+		texturefile = "gfx/interface/ori_parties/bar_razem.png"
+		noOfFrames = 21
+	}
+	spriteType = {
+		name = "GFX_ORI_pty_bar_pps"
+		texturefile = "gfx/interface/ori_parties/bar_pps.png"
+		noOfFrames = 21
+	}
+	spriteType = {
+		name = "GFX_ORI_pty_bar_palik"
+		texturefile = "gfx/interface/ori_parties/bar_palik.png"
+		noOfFrames = 21
+	}
+	spriteType = {
+		name = "GFX_ORI_pty_bar_hejt"
+		texturefile = "gfx/interface/ori_parties/bar_hejt.png"
+		noOfFrames = 21
+	}
+	spriteType = {
 		name = "GFX_ORI_pty_dots"
 		texturefile = "gfx/interface/ori_parties/dots.png"
 		noOfFrames = 5
@@ -48,6 +68,14 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_ORI_pty_portrait_frame"
 		texturefile = "gfx/interface/ori_parties/portrait_frame.png"
+	}
+	spriteType = {
+		name = "GFX_ORI_pty_row_wide"
+		texturefile = "gfx/interface/ori_parties/row_wide.png"
+	}
+	spriteType = {
+		name = "GFX_ORI_pty_help_box"
+		texturefile = "gfx/interface/ori_parties/help_box.png"
 	}
 	spriteType = {
 		name = "GFX_ORI_pty_gov_box"

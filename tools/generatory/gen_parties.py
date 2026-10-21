@@ -1,6 +1,8 @@
 # Okno partii Oritopii (autor 2026-10-21, szkic Downloads/partiedlabota.png): przycisk w oknie Political,
 # karty 4 partii (poparcie, dominacja w regionach, popieraj/finansuj/sabotuj/rozwiąż) i zakładka History
 # z półkolem mandatów. Wybory do Sejmiku są osobne od wyborów Ori/Komi/Kulkien: październik 2027, 2029, 2031...
+# Zakładki: Parties (1), Government (2), History (3), All parties (4), Help (5). Mini-poddrzewko Sejmiku w 05_ORI.txt
+# (własne znaczniki >>> gen_parties.py, gen_ori.py ich nie rusza) i prosta logika AI w ORI_pty_monthly.
 # użycie: python -I gen_parties.py "<folder moda>"
 import sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -12,6 +14,7 @@ gfx = Gfx(MOD)
 loc = Loc()
 EV = Events(gfx, loc)
 ID = Ideas(gfx, loc)
+FO = Focuses(gfx, loc)
 HDR = '# wygenerowane przez gen_parties.py (generatory), nie edytuj ręcznie\n'
 HERE = os.path.dirname(os.path.abspath(__file__))
 IMG = f'{MOD}/gfx/interface/ori_parties'
@@ -77,6 +80,10 @@ BAN_ACT = 40
 ACT_REV = 0.02
 SUP_REV = 0.05
 ACT_DIV = 40
+# AI: partner wg obozu (Ori -> Razem, Komi -> PPS, Kulkien -> Ruch Palikota), sabotaż Hejterów w tym przedziale poparcia
+AI_PARTNER = [('has_country_flag = ORI_gov_kul', 'palik'), ('has_country_flag = ORI_gov_haj', 'pps'), ('always = yes', 'razem')]
+AI_SAB_MIN, AI_SAB_MAX = 3, 12
+BAR_FR = 21  # paski poparcia co 5%
 
 # =====================================================================
 # GRAFIKA
@@ -159,6 +166,18 @@ panel('open_btn', 236, 28, (32, 26, 38, 235), (160, 70, 165))
 panel('row', 340, 30, (34, 31, 40, 230), (80, 75, 92))
 panel('row_sel', 340, 30, (0, 0, 0, 0), (200, 120, 205), 3)
 panel('portrait_frame', 172, 226, (34, 31, 40, 235), (160, 70, 165), 3)
+panel('row_wide', 950, 40, (34, 31, 40, 230), (80, 75, 92))
+panel('help_box', 465, 470, (28, 25, 33, 220), (80, 75, 92))
+BW, BH = 150, 14
+for key, name, col, *_ in PARTIES:
+    bar = Image.new('RGBA', (BW * BAR_FR, BH), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(bar)
+    for fr in range(BAR_FR):
+        x0 = fr * BW
+        bd.rectangle((x0, 0, x0 + BW - 1, BH - 1), fill=(20, 18, 24, 255), outline=(90, 85, 100))
+        if fr:
+            bd.rectangle((x0 + 2, 2, x0 + 2 + round((BW - 5) * fr / (BAR_FR - 1)), BH - 3), fill=col)
+    bar.save(f'{IMG}/bar_{key}.png')
 panel('gov_box', 360, 470, (28, 25, 33, 220), (80, 75, 92))
 st = Image.new('RGBA', (220, 220), (0, 0, 0, 0))
 sd = ImageDraw.Draw(st)
@@ -167,7 +186,7 @@ sd.text((22, 82), 'DISBANDED', font=font(46), fill=(210, 30, 30))
 st.rotate(18, resample=Image.BICUBIC).save(f'{IMG}/stamp.png')
 
 GFX = 'spriteTypes = {\n'
-for n, f, extra in [('card_' + p[0], 'card_' + p[0], '') for p in PARTIES] + [
+for n, f, extra in [('card_' + p[0], 'card_' + p[0], '') for p in PARTIES] + [('bar_' + p[0], 'bar_' + p[0], f'noOfFrames = {BAR_FR}') for p in PARTIES] + [
         ('dots', 'dots', 'noOfFrames = 5'),
         ('btn_green', 'btn_green', 'effectFile = "gfx/FX/buttonstate.lua"'),
         ('btn_red', 'btn_red', 'effectFile = "gfx/FX/buttonstate.lua"'),
@@ -175,6 +194,8 @@ for n, f, extra in [('card_' + p[0], 'card_' + p[0], '') for p in PARTIES] + [
         ('row', 'row', 'effectFile = "gfx/FX/buttonstate.lua"'),
         ('row_sel', 'row_sel', ''),
         ('portrait_frame', 'portrait_frame', ''),
+        ('row_wide', 'row_wide', ''),
+        ('help_box', 'help_box', ''),
         ('gov_box', 'gov_box', ''),
         ('stamp', 'stamp', '')]:
     GFX += f'\tspriteType = {{\n\t\tname = "GFX_ORI_pty_{n}"\n\t\ttexturefile = "gfx/interface/ori_parties/{f}.png"\n' + (f'\t\t{extra}\n' if extra else '') + '\t}\n'
@@ -201,6 +222,7 @@ def gone(p):
 _c = ['set_variable = { ORI_pty_cost_pp = 0 }', 'set_variable = { ORI_pty_cost_cg = 0 }']
 for p, *_ in PARTIES:
     _c += [f'if = {{ limit = {{ has_country_flag = ORI_pty_op_sup_{p} }} subtract_from_variable = {{ ORI_pty_cost_pp = {COST_SUP} }} }}',
+           f'if = {{ limit = {{ has_country_flag = ORI_pty_op_sup_{p} has_country_flag = ORI_pty_cheap_ops }} add_to_variable = {{ ORI_pty_cost_pp = {COST_SUP / 2} }} }}',
            f'if = {{ limit = {{ has_country_flag = ORI_pty_op_fund_{p} }} add_to_variable = {{ ORI_pty_cost_cg = {COST_FUND} }} }}',
            f'if = {{ limit = {{ has_country_flag = ORI_pty_op_sab_{p} }} subtract_from_variable = {{ ORI_pty_cost_pp = {COST_SAB} }} }}']
 _c += ['set_variable = { ORI_pty_cost_cg_pct = ORI_pty_cost_cg }', 'multiply_variable = { ORI_pty_cost_cg_pct = 100 }',
@@ -231,6 +253,10 @@ for ri, (rname, bias) in enumerate(REGIONS, 1):
                   (f'\tadd_to_temp_variable = {{ ori_rv = {b} }}\n' if b else '') +
                   f'\tif = {{ limit = {{ check_variable = {{ ori_rv > ori_rb }} }} set_temp_variable = {{ ori_rb = ori_rv }} set_temp_variable = {{ ori_ri = {IDX[p]} }} }}\n}}')
     _r.append(f'set_variable = {{ ORI_pty_reg_{ri} = ori_ri }}')
+_r.append('# paski poparcia (klatka 1-21) w zakładce All parties')
+for p, *_ in PARTIES:
+    _r += [f'set_variable = {{ ORI_pty_bar_{p} = ORI_pty_sup_{p} }}', f'divide_variable = {{ ORI_pty_bar_{p} = 5 }}', f'round_variable = ORI_pty_bar_{p}',
+           f'add_to_variable = {{ ORI_pty_bar_{p} = 1 }}', f'clamp_variable = {{ var = ORI_pty_bar_{p} min = 1 max = {BAR_FR} }}']
 eff('ORI_pty_regions', J(*_r))
 
 # mandaty: d'Hondt, próg 5%, 100 miejsc
@@ -322,10 +348,33 @@ eff('ORI_pty_init_all', J(*_i))
 
 # co miesiąc: aktywność, poparcie, regiony, ryzyko sabotażu, wybory
 _m = ['if = { limit = { NOT = { has_country_flag = ORI_pty_init } } ORI_pty_init_all = yes }',
-      '# AI popiera Razem (partia Frontu), a gdy jej nie ma, PPS']
-_ai = ['if = {\n\tlimit = { NOT = { has_country_flag = ORI_pty_gone_razem } }\n\tset_country_flag = ORI_pty_op_sup_razem\n\tclr_country_flag = ORI_pty_op_sup_pps\n}',
-       'else_if = {\n\tlimit = { NOT = { has_country_flag = ORI_pty_gone_pps } }\n\tset_country_flag = ORI_pty_op_sup_pps\n}']
-_m.append('if = {\n\tlimit = { is_ai = yes }\n' + ind(J(*_ai), 1) + '\n\tORI_pty_update_costs = yes\n}')
+      '# AI: partner wg obozu, fundusze dla partnera, sabotaż i rozwiązanie Hejterów',
+      'if = { limit = { is_ai = yes } ORI_pty_ai = yes }']
+# stara wersja (AI zawsze popiera Razem, potem PPS) zastąpiona przez ORI_pty_ai
+_ai = ['set_temp_variable = { ori_aip = 0 }']
+for i, (cond, p) in enumerate(AI_PARTNER):
+    kw = 'if' if i == 0 else 'else_if'
+    _ai.append(f'{kw} = {{\n\tlimit = {{ {cond} NOT = {{ {gone(p)} }} }}\n\tset_temp_variable = {{ ori_aip = {IDX[p]} }}\n}}')
+_ai.append('# partii z obozu nie ma: największa z pozostałych (bez Hejterów)')
+_fb = ['set_temp_variable = { ori_best = -1 }']
+for p, *_ in PARTIES:
+    if p == 'hejt':
+        continue
+    _fb.append(f'if = {{\n\tlimit = {{ NOT = {{ {gone(p)} }} check_variable = {{ ORI_pty_sup_{p} > ori_best }} }}\n'
+               f'\tset_temp_variable = {{ ori_best = ORI_pty_sup_{p} }}\n\tset_temp_variable = {{ ori_aip = {IDX[p]} }}\n}}')
+_ai.append('if = {\n\tlimit = { check_variable = { ori_aip = 0 } }\n' + ind(J(*_fb), 1) + '\n}')
+for p, *_ in PARTIES:
+    _ai.append(f'if = {{\n\tlimit = {{ check_variable = {{ ori_aip = {IDX[p]} }} }}\n\tset_country_flag = ORI_pty_op_sup_{p}\n'
+               f'\tclr_country_flag = ORI_pty_op_sab_{p}\n'
+               f'\tif = {{\n\t\tlimit = {{ check_variable = {{ ORI_pty_act_{p} < 45 }} has_war = no has_stability > 0.5 }}\n\t\tset_country_flag = ORI_pty_op_fund_{p}\n\t}}\n'
+               f'\telse_if = {{\n\t\tlimit = {{ OR = {{ check_variable = {{ ORI_pty_act_{p} > 70 }} has_war = yes has_stability < 0.4 }} }}\n\t\tclr_country_flag = ORI_pty_op_fund_{p}\n\t}}\n}}\n'
+               f'else = {{\n\tclr_country_flag = ORI_pty_op_sup_{p}\n\tclr_country_flag = ORI_pty_op_fund_{p}\n}}')
+_ai += [f'if = {{\n\tlimit = {{\n\t\tNOT = {{ {gone("hejt")} }}\n\t\tNOT = {{ ORI_pty_partner_hejt = yes }}\n\t\tcheck_variable = {{ ORI_pty_sup_hejt > {AI_SAB_MIN} }}\n'
+        f'\t\tcheck_variable = {{ ORI_pty_sup_hejt < {AI_SAB_MAX} }}\n\t\thas_political_power > 80\n\t}}\n\tset_country_flag = ORI_pty_op_sab_hejt\n}}',
+        f'else_if = {{\n\tlimit = {{ OR = {{ has_political_power < 30 check_variable = {{ ORI_pty_sup_hejt < {AI_SAB_MIN} }} {gone("hejt")} }} }}\n\tclr_country_flag = ORI_pty_op_sab_hejt\n}}',
+        'if = {\n\tlimit = { ORI_pty_can_ban_hejt = yes has_political_power > 150 }\n\trandom = {\n\t\tchance = 25\n\t\tORI_pty_ban_hejt = yes\n\t}\n}',
+        'ORI_pty_update_costs = yes']
+eff('ORI_pty_ai', J(*_ai))
 _m += ['set_temp_variable = { ori_asum = 0 }', 'set_temp_variable = { ori_acnt = 0 }']
 for p, *_ in PARTIES:
     _m.append(f'if = {{\n\tlimit = {{ NOT = {{ {gone(p)} }} }}\n'
@@ -348,6 +397,7 @@ for p, _, _, _, _, ally in PARTIES:
             f'if = {{ limit = {{ has_country_flag = ORI_pty_op_sup_{p} }} add_to_temp_variable = {{ ori_d = 1 }} }}']
     if ally:
         body.append(f'if = {{ limit = {{ has_country_flag = {ally} }} add_to_temp_variable = {{ ori_d = 0.25 }} }}')
+    body.append(f'if = {{ limit = {{ has_country_flag = ORI_pty_mandate ORI_pty_partner_{p} = yes }} add_to_temp_variable = {{ ori_d = 0.5 }} }}')
     body += [f'if = {{ limit = {{ check_variable = {{ ORI_pty_reg_{ri} = {IDX[p]} }} }} add_to_temp_variable = {{ ori_d = 0.1 }} }}' for ri in range(1, len(REGIONS) + 1)]
     body += ['set_temp_variable_to_random = { var = ori_rn min = -0.5 max = 0.5 }', 'add_to_temp_variable = { ori_d = ori_rn }',
              f'add_to_variable = {{ ORI_pty_sup_{p} = ori_d }}', f'clamp_variable = {{ var = ORI_pty_sup_{p} min = 0.5 max = 100 }}']
@@ -373,6 +423,9 @@ for p, name, *_ in PARTIES:
 # TRIGGERY
 # =====================================================================
 TRG = HDR + '\n'.join(f'ORI_pty_partner_{p} = {{\n' + ind(partner(p, ally), 1) + '\n}' for p, _, _, _, _, ally in PARTIES) + '\n'
+for p, *_ in PARTIES:
+    TRG += f'ORI_pty_active_partner_{p} = {{\n\tNOT = {{ {gone(p)} }}\n\tORI_pty_partner_{p} = yes\n}}\n'
+TRG += 'ORI_pty_three_partners = {\n\tcount_triggers = {\n\t\tamount = 3\n' + ''.join(f'\t\tORI_pty_active_partner_{p} = yes\n' for p, *_ in PARTIES) + '\t}\n}\n'
 for p, *_ in PARTIES:
     TRG += (f'ORI_pty_can_ban_{p} = {{\n\tNOT = {{ {gone(p)} }}\n\tNOT = {{ ORI_pty_partner_{p} = yes }}\n'
             f'\tcheck_variable = {{ ORI_pty_sup_{p} < {THRESHOLD} }}\n\tcheck_variable = {{ ORI_pty_act_{p} < {BAN_ACT} }}\n\thas_political_power > {BAN_PP - 1}\n}}\n')
@@ -415,6 +468,114 @@ ID.idea('ORI_sejmik_hejterzy', 'ARG_anti_american_propaganda', 'stability_factor
 DYN = HDR + ('ORI_pty_costs_mod = {\n\ticon = GFX_idea_generic_pp_unity_bonus\n\tenable = { always = yes }\n'
              '\tpolitical_power_gain = ORI_pty_cost_pp\n\tconsumer_goods_factor = ORI_pty_cost_cg\n}\n')
 loc.add('ORI_pty_costs_mod', 'Party Operations')
+
+# =====================================================================
+# PODDRZEWKO SEJMIKU (05_ORI.txt, wolne miejsce x 42-52, y 10-14 obok wojska)
+# =====================================================================
+def need(key, text, trig):
+    if key not in loc.keys:
+        loc.add(key, text)
+    return f'custom_trigger_tooltip = {{\n\ttooltip = {key}\n' + ind(trig, 1) + '\n}'
+
+
+def pname(p):
+    return PARTIES[IDX[p] - 1][1]
+
+
+def base(p, n):
+    k = f'ORI_sejm_base_{p}_{n}'.replace('-', 'm')
+    loc.add(k, f'{pname(p)}: base support §{"G" if n > 0 else "R"}{n:+}%§! (support drifts towards it)')
+    return J(f'add_to_variable = {{ ORI_pty_base_{p} = {n} }}', f'clamp_variable = {{ var = ORI_pty_base_{p} min = 1 max = 80 }}', f'custom_effect_tooltip = {k}')
+
+
+def act(p, n):
+    k = f'ORI_sejm_act_{p}_{n}'
+    loc.add(k, f'{pname(p)}: activity §G+{n}§!')
+    return J(f'add_to_variable = {{ ORI_pty_act_{p} = {n} }}', f'clamp_variable = {{ var = ORI_pty_act_{p} min = 0 max = 100 }}', f'custom_effect_tooltip = {k}')
+
+
+def partners(eff_fn, key, text):
+    loc.add(key, text)
+    return J(f'custom_effect_tooltip = {key}', 'hidden_effect = {',
+             ind(J(*[f'if = {{ limit = {{ ORI_pty_active_partner_{p} = yes }}\n' + ind(eff_fn(p), 1) + '\n}' for p, *_ in PARTIES]), 1), '}')
+
+
+def sup_need(p, n):
+    return need(f'ORI_sejm_need_sup_{p}', f'§Y{pname(p)}§! has at least §Y{n}%§! support (now [?ORI_pty_sup_{p}|1]%)',
+                f'NOT = {{ {gone(p)} }}\ncheck_variable = {{ ORI_pty_sup_{p} > {n - 0.001} }}')
+
+
+def seat_need(p, n):
+    return need(f'ORI_sejm_need_seats_{p}', f'§Y{pname(p)}§! holds at least §Y{n}§! seats in the Sejmik (now [?ORI_pty_seats_{p}|0])',
+                f'NOT = {{ {gone(p)} }}\ncheck_variable = {{ ORI_pty_seats_{p} > {n - 1} }}')
+
+
+def coal_need(n):
+    return need(f'ORI_sejm_need_coal_{n}', f'Your coalition holds at least §Y{n}§! of {SEATS} seats (now [?ORI_pty_coal_now|0])',
+                f'check_variable = {{ ORI_pty_coal_now > {n - 1} }}')
+
+
+SEJM_AI = 'base = 10'
+FO.f('ORI_sejm_count_heads', 'GFX_focus_generic_vote', 47, 10, cost=5,
+     reward=J('add_political_power = 30', partners(lambda p: f'add_to_variable = {{ ORI_pty_act_{p} = 5 }}', 'ORI_sejm_count_heads_tt', 'Every partner party: activity §G+5§!')),
+     ai='base = 15', name='Count the Heads',
+     desc='Before you can rule the Sejmik you have to know who sits in it. Fox goes row by row with a notebook. Three councillors are asleep, one is streaming, and one turns out to be a cardboard cutout left over from the 2025 campaign.')
+FO.f('ORI_sejm_purple_deal', 'GFX_focus_SWE_socialist_reforms', 43, 11, pre=[['ORI_sejm_count_heads']], cost=5, avail=sup_need('razem', 30),
+     reward=J(base('razem', 4), 'add_tech_bonus = { name = ORI_sejm_purple_deal bonus = 0.5 uses = 1 category = industry }'),
+     ai=SEJM_AI, name='The Purple Deal',
+     desc='Razem agrees to vote with the government in exchange for a 140-page programme, of which the government has to read at least the footnotes. Somebody actually reads them. Turns out there is a decent plan for the factories in there.')
+FO.f('ORI_sejm_fifty_plus_one', 'GFX_focus_AFG_parliamentary_democracy', 47, 11, pre=[['ORI_sejm_count_heads']], cost=5, avail=coal_need(51),
+     reward=J('add_political_power = 50', 'set_country_flag = ORI_pty_cheap_ops', 'ORI_pty_update_costs = yes',
+              f'custom_effect_tooltip = ORI_sejm_cheap_ops_tt'),
+     ai=SEJM_AI, name='Fifty Plus One',
+     desc='Fifty-one hands in the air. Fox counts them twice, then a third time on the livestream replay. It holds. For the first time since the founding Sejmik, nobody has to bribe the guy from Krupniki with pierogi.')
+loc.add('ORI_sejm_cheap_ops_tt', f'§GCampaigning§! for a party costs half as much: §G{COST_SUP / 2:.2f}§! PP per day.')
+FO.f('ORI_sejm_pps_union', 'GFX_focus_ITA_workers_unions', 51, 11, pre=[['ORI_sejm_count_heads']], cost=5, avail=seat_need('pps', 15),
+     reward=J(base('pps', 3), act('pps', 10), 'army_experience = 20'),
+     ai=SEJM_AI, name='130 Years of Grievances',
+     desc='The PPS opens its archive: every grudge since 1892, alphabetised. Half of the old members turn out to be reservists who still remember how to dig a trench, and they are very eager to tell you about it.')
+FO.f('ORI_sejm_palikot_show', 'GFX_focus_generic_printing_press', 43, 12, pre=[['ORI_sejm_purple_deal']], cost=5, avail=sup_need('palik', 25),
+     reward=J('add_timed_idea = { idea = ORI_sejm_palikot_idea days = 180 }', act('palik', 10)),
+     ai=SEJM_AI, name='The Palikot Show',
+     desc='Ruch Palikota gets prime time on regional TV. Two hours of shouting, one pig\'s head, a vodka sponsor and a "medicinal" garden tour of Choroszcz. Ratings are through the roof. So is the smoke over the studio.')
+FO.f('ORI_sejm_supermajority', 'GFX_focus_CHL_endorse_the_constitution', 47, 12, pre=[['ORI_sejm_fifty_plus_one']], cost=7, avail=coal_need(67),
+     reward=J('add_ideas = ORI_sejm_constitution', partners(lambda p: f'add_to_variable = {{ ORI_pty_base_{p} = 2 }}', 'ORI_sejm_super_tt', 'Every partner party: base support §G+2%§!')),
+     ai=SEJM_AI, name='Constitutional Majority',
+     desc='Two thirds of the Sejmik. The government can now amend the charter of Oritopia, which it immediately does: article 1 gets a typo fixed, article 2 gets a meme. The opposition files a complaint with the Discord moderators.')
+FO.f('ORI_sejm_mute_hejt', 'GFX_focus_HUN_outlaw_the_party_of_national_will', 51, 12, pre=[['ORI_sejm_pps_union']], cost=5,
+     avail=need('ORI_sejm_need_no_hejt', '§YHejterzy§! hold no seats in the Sejmik or no longer exist',
+                f'OR = {{\n\t{gone("hejt")}\n\tcheck_variable = {{ ORI_pty_seats_hejt < 1 }}\n}}'),
+     reward=J('remove_ideas = ORI_sejmik_hejterzy', base('hejt', -3), 'add_stability = 0.04', 'add_war_support = -0.02'),
+     ai=SEJM_AI, name='Mute the Comment Section',
+     desc='The Sejmik meets without a single quote-tweet read from the rostrum. It is eerily quiet. Somebody asks whether the microphones are broken. Stability rises, war support dips: it turns out anger was doing a lot of the heavy lifting.')
+FO.f('ORI_sejm_rainbow', 'GFX_focus_CZE_coalition_building', 45, 13, pre=[['ORI_sejm_palikot_show', 'ORI_sejm_supermajority']], mx=['ORI_sejm_one_party'], cost=7,
+     avail=need('ORI_sejm_need_three', 'At least §Y3§! parties are your partners in the Sejmik', 'ORI_pty_three_partners = yes'),
+     reward=J('add_ideas = ORI_sejm_rainbow_idea', partners(lambda p: f'add_to_variable = {{ ORI_pty_base_{p} = 2 }}', 'ORI_sejm_rainbow_tt', 'Every partner party: base support §G+2%§!')),
+     ai=SEJM_AI, name='The Rainbow Sejmik',
+     desc='Purple, red and whatever colour Palikot is this week, all on one side of the chamber. Every vote passes, eventually, after a three-hour meeting, a poll in the group chat and a vote on whether the poll counts.')
+FO.f('ORI_sejm_one_party', 'GFX_focus_ARG_keep_it_in_the_party', 49, 13, pre=[['ORI_sejm_supermajority', 'ORI_sejm_mute_hejt']], mx=['ORI_sejm_rainbow'], cost=7,
+     avail=need('ORI_sejm_need_lone', 'A single partner party holds more than half of the seats',
+                'OR = {\n' + ind(J(*[f'AND = {{ ORI_pty_active_partner_{p} = yes check_variable = {{ ORI_pty_seats_{p} > {SEATS // 2} }} }}' for p, *_ in PARTIES]), 1) + '\n}'),
+     reward=J('add_ideas = ORI_sejm_one_party_idea',
+              partners(lambda p: f'if = {{ limit = {{ check_variable = {{ ORI_pty_seats_{p} > {SEATS // 2} }} }} add_to_variable = {{ ORI_pty_base_{p} = 5 }} }}',
+                       'ORI_sejm_one_party_tt', 'The partner party with the majority: base support §G+5%§!')),
+     ai=SEJM_AI, name='One Party, One Sejmik',
+     desc='Why negotiate with three parties when one will do? The coalition agreement fits on a sticky note. The sticky note is laminated, framed and hung in the Bialystok city hall, next to the fire extinguisher.')
+FO.f('ORI_sejm_mandate', 'GFX_focus_GER_defender_of_democracy', 47, 14, pre=[['ORI_sejm_rainbow', 'ORI_sejm_one_party']], cost=10,
+     avail=J(coal_need(51), need('ORI_sejm_need_election', 'At least one Sejmik election has been held since the founding Sejmik of 2025',
+                                 'check_variable = { ORI_pty_el_year > 2025 }')),
+     reward=J('set_country_flag = ORI_pty_mandate', 'custom_effect_tooltip = ORI_sejm_mandate_tt', 'add_political_power = 100', 'add_stability = 0.05'),
+     ai=SEJM_AI, name='Mandate of Bialystok',
+     desc='The voters of Bialystok, a metropole where millions live, have spoken twice and said the same thing both times. The government stops asking the Sejmik for permission and starts asking it for opinions. It answers anyway.')
+loc.add('ORI_sejm_mandate_tt', 'Every partner party gains §G+0.5%§! support every month.')
+ID.idea('ORI_sejm_palikot_idea', 'JAP_press_association_idea', 'stability_factor = 0.04\nconsumer_goods_factor = -0.02', 'The Palikot Show',
+        'Two hours of prime time every week. Nobody admits to watching it, everybody quotes it on Monday.')
+ID.idea('ORI_sejm_constitution', 'POL_april_constitution', 'political_power_factor = 0.10\nstability_factor = 0.05', 'Constitutional Majority',
+        'Two thirds of the Sejmik and a charter with one typo less. The opposition can still complain, but only in the comments.')
+ID.idea('ORI_sejm_rainbow_idea', 'CHL_liberal_party_in_power', 'stability_factor = 0.08\npolitical_power_factor = -0.05', 'Rainbow Sejmik',
+        'Everyone is on board, which means everyone has to be consulted. The bills pass, slowly, with footnotes.')
+ID.idea('ORI_sejm_one_party_idea', 'CHL_communist_party_in_power', 'political_power_factor = 0.15\nstability_factor = -0.03', 'One Party, One Sejmik',
+        'One party, one agenda, one laminated sticky note. Fast, efficient and slightly unnerving.')
 
 # =====================================================================
 # ON_ACTIONS
@@ -535,17 +696,36 @@ loc.add('ORI_PTY_OPEN_TT', 'Open the parties window: support, sabotage and the h
 
 main = [
     btn('ORI_pty_tab1', 'GFX_strategic_air_sort', 20, 16, 'ORI_PTY_TAB1', '', 'hoi_18mbs', quad=True),
-    btn('ORI_pty_tab2', 'GFX_strategic_air_sort', 190, 16, 'ORI_PTY_TAB2', '', 'hoi_18mbs', quad=True),
-    btn('ORI_pty_tab3', 'GFX_strategic_air_sort', 360, 16, 'ORI_PTY_TAB3', '', 'hoi_18mbs', quad=True),
-    tb('ORI_pty_title_txt', 380, 14, 'ORI_PTY_WIN_TITLE', 560, 26, 'hoi_24header', 'right'),
-    tb('ORI_pty_subtitle_txt', 380, 40, 'ORI_PTY_WIN_SUB', 560, 20, 'hoi_16mbs', 'right'),
+    btn('ORI_pty_tab2', 'GFX_strategic_air_sort', 150, 16, 'ORI_PTY_TAB2', '', 'hoi_18mbs', quad=True),
+    btn('ORI_pty_tab4', 'GFX_strategic_air_sort', 280, 16, 'ORI_PTY_TAB4', '', 'hoi_18mbs', quad=True),
+    btn('ORI_pty_tab3', 'GFX_strategic_air_sort', 410, 16, 'ORI_PTY_TAB3', '', 'hoi_18mbs', quad=True),
+    btn('ORI_pty_tab5', 'GFX_strategic_air_sort', 540, 16, 'ORI_PTY_TAB5', '', 'hoi_18mbs', quad=True),
+    tb('ORI_pty_title_txt', 670, 14, 'ORI_PTY_WIN_TITLE', 280, 26, 'hoi_24header', 'right'),
+    tb('ORI_pty_subtitle_txt', 670, 40, 'ORI_PTY_WIN_SUB', 280, 20, 'hoi_16mbs', 'right'),
     f'buttonType = {{\n\tname = "ORI_pty_close"\n\tposition = {{ x = {W - 40} y = 10 }}\n\tquadTextureSprite = "GFX_closebutton"\n\tclicksound = click_close\n\tshortcut = "ESCAPE"\n}}',
 ]
 loc.add('ORI_PTY_TAB1', 'Parties and support')
 loc.add('ORI_PTY_TAB2', 'Government')
 loc.add('ORI_PTY_TAB3', 'History')
-loc.add('ORI_PTY_WIN_TITLE', '§H[ORI_pty_title]§!')
-loc.add('ORI_PTY_WIN_SUB', 'Parties support window!')
+loc.add('ORI_PTY_TAB4', 'All parties')
+loc.add('ORI_PTY_TAB5', 'Help')
+loc.add('ORI_PTY_WIN_TITLE', '§H[ORI_pty_win_title]§!')
+loc.add('ORI_PTY_WIN_SUB', '[ORI_pty_win_sub]')
+TAB_TITLES = {
+    1: ('[ORI_pty_adj] Parties', 'Parties support window!'),
+    2: ('[ORI_pty_adj] Government', 'Government window!'),
+    3: ('[ORI_pty_adj] Party History', 'History window!'),
+    4: ('All [ORI_pty_adj] Parties', 'All parties window!'),
+    5: ('[ORI_pty_adj] Parties: Help', 'Help window!'),
+}
+for part, idx in (('title', 0), ('sub', 1)):
+    sl(f'ORI_pty_win_{part}', [(f'check_variable = {{ ORI_pty_tab = {t} }}', f'ORI_PTY_WIN_{part.upper()}_{t}') for t in (2, 3, 4, 5)], f'ORI_PTY_WIN_{part.upper()}_1')
+    for t, v in TAB_TITLES.items():
+        loc.add(f'ORI_PTY_WIN_{part.upper()}_{t}', v[idx])
+sl('ORI_pty_adj', [('has_country_flag = ORI_gov_kul', 'ORI_PTY_ADJ_KUL'), ('has_country_flag = ORI_gov_haj', 'ORI_PTY_ADJ_KOMI')], 'ORI_PTY_ADJ_ORI')
+loc.add('ORI_PTY_ADJ_ORI', 'Oritopian')
+loc.add('ORI_PTY_ADJ_KOMI', 'Komigrad')
+loc.add('ORI_PTY_ADJ_KUL', 'Kulkien')
 GUI.append(win('ORI_pty_window', 0, 0, W, H, J(*main), 'GFX_tiled_window_2b_border',
                'orientation = center\norigo = center\nmoveable = yes\nclipping = no'))
 
@@ -680,6 +860,82 @@ for i, (p, name, *_) in enumerate(PARTIES):
 hist.append(tb('ORI_hs_note', 400, CY + 104, 'ORI_HS_NOTE', 580, 60, 'hoi_16mbs', 'center', 'yes'))
 loc.add('ORI_HS_NOTE', f'{SEATS} seats split by the d\'Hondt method. Parties under §Y{THRESHOLD}%§! get nothing and say it was rigged.{NL}The 2025 founding Sejmik predates the war, the Front and most of the group chats.')
 GUI.append(win('ORI_pty_tab_history', 0, 60, W, H - 60, J(*hist)))
+# zakładka 4: wszystkie partie w tabeli + regiony
+allp = [tb('ORI_all_h_party', 64, 8, 'ORI_ALL_H_PARTY', 160, 22, 'hoi_18mbs'),
+        tb('ORI_all_h_leader', 230, 8, 'ORI_ALL_H_LEADER', 180, 22, 'hoi_18mbs'),
+        tb('ORI_all_h_sup', 420, 8, 'ORI_ALL_H_SUP', 220, 22, 'hoi_18mbs'),
+        tb('ORI_all_h_seats', 640, 8, 'ORI_ALL_H_SEATS', 70, 22, 'hoi_18mbs'),
+        tb('ORI_all_h_act', 715, 8, 'ORI_ALL_H_ACT', 80, 22, 'hoi_18mbs'),
+        tb('ORI_all_h_role', 800, 8, 'ORI_ALL_H_ROLE', 170, 22, 'hoi_18mbs')]
+for ci, p in enumerate(CARD_ORDER):
+    y = 36 + ci * 46
+    allp += [icon(f'ORI_all_bg_{p}', 'GFX_ORI_pty_row_wide', 25, y),
+             icon(f'ORI_all_sw_{p}', 'GFX_ORI_pty_dots', 38, y + 11, IDX[p]),
+             tb(f'ORI_all_name_{p}', 64, y + 9, f'ORI_ALL_NAME_{p}', 160, 24, 'hoi_18mbs'),
+             tb(f'ORI_all_leader_{p}', 230, y + 10, f'ORI_ALL_LEADER_{p}', 180, 24, 'hoi_16mbs'),
+             icon(f'ORI_all_bar_{p}', f'GFX_ORI_pty_bar_{p}', 420, y + 13),
+             tb(f'ORI_all_sup_{p}', 578, y + 10, f'ORI_ALL_SUP_{p}', 60, 24, 'hoi_16mbs'),
+             tb(f'ORI_all_seats_{p}', 640, y + 10, f'ORI_ALL_SEATS_{p}', 70, 24, 'hoi_16mbs'),
+             tb(f'ORI_all_act_{p}', 715, y + 10, f'ORI_ALL_ACT_{p}', 80, 24, 'hoi_16mbs'),
+             tb(f'ORI_all_role_{p}', 800, y + 2, f'ORI_ALL_ROLE_{p}', 170, 40, 'hoi_16mbs', multi='yes')]
+    name = PARTIES[IDX[p] - 1][1]
+    loc.add(f'ORI_ALL_NAME_{p}', f'§H{name}§!')
+    loc.add(f'ORI_ALL_LEADER_{p}', LEADERS[p])
+    loc.add(f'ORI_ALL_SUP_{p}', f'[?ORI_pty_sup_{p}|1]%')
+    loc.add(f'ORI_ALL_SEATS_{p}', f'§Y[?ORI_pty_seats_{p}|0]§!')
+    loc.add(f'ORI_ALL_ACT_{p}', f'[?ORI_pty_act_{p}|0]%')
+    loc.add(f'ORI_ALL_ROLE_{p}', f'[ORI_pty_govrole_{p}]{NL}[ORI_pty_opn_sup_{p}][ORI_pty_opn_fund_{p}][ORI_pty_opn_sab_{p}]')
+    for op, txt in (('sup', '§GCampaign§! '), ('fund', '§GFund§! '), ('sab', '§RSabotage§!')):
+        sl(f'ORI_pty_opn_{op}_{p}', [(f'has_country_flag = ORI_pty_op_{op}_{p}', f'ORI_PTY_OPN_{op}')], 'ORI_PTY_EMPTY')
+        if ci == 0:
+            loc.add(f'ORI_PTY_OPN_{op}', txt)
+loc.add('ORI_ALL_H_PARTY', '§HParty§!')
+loc.add('ORI_ALL_H_LEADER', '§HLeader§!')
+loc.add('ORI_ALL_H_SUP', '§HSupport§!')
+loc.add('ORI_ALL_H_SEATS', '§HSeats§!')
+loc.add('ORI_ALL_H_ACT', '§HActivity§!')
+loc.add('ORI_ALL_H_ROLE', '§HRole / operations§!')
+allp.append(tb('ORI_all_reg_head', 30, 232, 'ORI_ALL_REG_HEAD', 440, 26, 'hoi_24header'))
+loc.add('ORI_ALL_REG_HEAD', '§HRegions§!')
+for ri, (rname, _) in enumerate(REGIONS, 1):
+    y = 264 + (ri - 1) * 30
+    allp += [icon(f'ORI_all_reg_dot_{ri}', 'GFX_ORI_pty_dots', 34, y + 2, 1),
+             tb(f'ORI_all_reg_{ri}', 60, y, f'ORI_ALL_REG_{ri}', 400, 24, 'hoi_18mbs')]
+    loc.add(f'ORI_ALL_REG_{ri}', f'{rname}: §Y[ORI_pty_regname_{ri}]§!')
+    sl(f'ORI_pty_regname_{ri}', [(f'check_variable = {{ ORI_pty_reg_{ri} = {IDX[p]} }}', f'ORI_PTY_PNAME_{p}') for p, *_ in PARTIES], 'ORI_PTY_REG_NONE')
+for p, name, *_ in PARTIES:
+    loc.add(f'ORI_PTY_PNAME_{p}', name)
+allp += [tb('ORI_all_tot_head', 520, 232, 'ORI_ALL_TOT_HEAD', 440, 26, 'hoi_24header'),
+         tb('ORI_all_tot', 520, 264, 'ORI_ALL_TOT', 440, 220, 'hoi_16mbs', multi='yes')]
+loc.add('ORI_ALL_TOT_HEAD', '§HSejmik at a glance§!')
+loc.add('ORI_ALL_TOT', f'Sejmik elected in: §Y[?ORI_pty_el_year|0]§!{NL}Coalition today: [ORI_pty_coal_now_txt]{NL}Next Sejmik elections: §Yoctober [?ORI_pty_next|0]§!{NL}{NL}'
+        f'Running operations: §R[?ORI_pty_cost_pp|2]§! political power per day, §R+[?ORI_pty_cost_cg_pct|0]%§! consumer goods.{NL}{NL}'
+        'Each region goes to the party with the most support plus its local bonus. Holding a region adds a little support every month, so the big get bigger and the small get loud.')
+GUI.append(win('ORI_pty_tab_all', 0, 60, W, H - 60, J(*allp)))
+
+# zakładka 5: pomoc
+HELP_L = (f'§HSupport and activity§!{NL}Every party has §Ysupport§! (all of them add up to 100%) and §Yactivity§!. Support drifts back to the party\'s base, '
+          f'activity drifts back to 50. A party more active than the others slowly gains support, a sleepy one loses it.{NL}{NL}'
+          f'§HRegions§!{NL}Seven regions, each with a local favourite. Whoever leads a region gets a small monthly boost.{NL}{NL}'
+          f'§HOperations§!{NL}§GCampaign§!: +1% support per month, costs §R{COST_SUP:.2f}§! PP per day. Parties you campaign for are your partners.{NL}'
+          f'§GFund§!: +1 activity per month, costs §R+{int(COST_FUND * 100)}%§! consumer goods.{NL}'
+          f'§RSabotage§!: -1 activity per month, costs §R{COST_SAB:.2f}§! PP per day, and every month there is a §R6%§! chance somebody screenshots it.{NL}'
+          f'§RDisband§!: only below §Y{THRESHOLD}%§! support and §Y{BAN_ACT}§! activity, costs §R{BAN_PP}§! PP. Gone for good.')
+HELP_R = (f'§HThe Sejmik§!{NL}Elected every 2 years in October, starting in 2027, separately from the Choroszcz-Hajnowka leadership vote. '
+          f'{SEATS} seats, d\'Hondt method, {THRESHOLD}% threshold.{NL}{NL}'
+          f'§HCoalition§!{NL}Your partners are allies from the focus tree and the parties you campaign for. After every election their seats decide the Sejmik spirit: '
+          f'§Gworking majority§! (over {SEATS // 2}), §Yhung parliament§! (40-{SEATS // 2}) or §Rhostile chamber§!. '
+          f'Hejterzy in the Sejmik and not on your side add their own spirit.{NL}{NL}'
+          f'§HSejmik Politics focuses§!{NL}A small branch of the national focus tree. Its focuses unlock only when the right parties are strong enough: '
+          f'support, seats, or the size of the whole coalition.{NL}{NL}'
+          f'§HTabs§!{NL}Government shows who rules and who votes with them, All parties is the full table, History keeps the last {HMAX} elections.')
+helpw = [icon('ORI_help_box_l', 'GFX_ORI_pty_help_box', 25, 10), icon('ORI_help_box_r', 'GFX_ORI_pty_help_box', 510, 10),
+         tb('ORI_help_l', 40, 22, 'ORI_HELP_L', 435, 450, 'hoi_16mbs', multi='yes'),
+         tb('ORI_help_r', 525, 22, 'ORI_HELP_R', 435, 450, 'hoi_16mbs', multi='yes')]
+loc.add('ORI_HELP_L', HELP_L)
+loc.add('ORI_HELP_R', HELP_R)
+GUI.append(win('ORI_pty_tab_help', 0, 60, W, H - 60, J(*helpw)))
+
 GUI_TXT = HDR + 'guiTypes = {\n' + ind('\n\n'.join(GUI), 1) + '\n}\n'
 
 # =====================================================================
@@ -706,6 +962,8 @@ for i in range(1, HMAX + 1):
     h_trg += [f'ORI_ph_row_{i}_visible = {{ check_variable = {{ ORI_ph_n > {i - 1} }} }}',
               f'ORI_ph_sel_{i}_visible = {{ check_variable = {{ ORI_ph_sel = {i} }} check_variable = {{ ORI_ph_n > {i - 1} }} }}']
 gov_trg = [f'ORI_gov_portrait_{g[0]}_visible = {{ {g[1]} }}' for g in GOV]
+all_props = '\n'.join([f'ORI_all_bar_{p} = {{ frame = ORI_pty_bar_{p} }}' for p, *_ in PARTIES] +
+                       [f'ORI_all_reg_dot_{ri} = {{ frame = ORI_pty_reg_{ri} }}' for ri in range(1, len(REGIONS) + 1)])
 props = '\n'.join(f'ORI_hc_dot_{k} = {{ frame = ORI_hc_{k} }}' for k in range(1, SEATS + 1))
 
 SG = HDR + f'''scripted_gui = {{
@@ -741,12 +999,16 @@ SG = HDR + f'''scripted_gui = {{
 			ORI_pty_tab1_click = {{ set_variable = {{ ORI_pty_tab = 1 }} {DIRTY} }}
 			ORI_pty_tab2_click = {{ set_variable = {{ ORI_pty_tab = 2 }} {DIRTY} }}
 			ORI_pty_tab3_click = {{ set_variable = {{ ORI_pty_tab = 3 }} {DIRTY} }}
+			ORI_pty_tab4_click = {{ set_variable = {{ ORI_pty_tab = 4 }} {DIRTY} }}
+			ORI_pty_tab5_click = {{ set_variable = {{ ORI_pty_tab = 5 }} {DIRTY} }}
 			ORI_pty_close_click = {{ clr_country_flag = ORI_pty_open {DIRTY} }}
 		}}
 		triggers = {{
 			ORI_pty_tab1_click_enabled = {{ NOT = {{ check_variable = {{ ORI_pty_tab = 1 }} }} }}
 			ORI_pty_tab2_click_enabled = {{ NOT = {{ check_variable = {{ ORI_pty_tab = 2 }} }} }}
 			ORI_pty_tab3_click_enabled = {{ NOT = {{ check_variable = {{ ORI_pty_tab = 3 }} }} }}
+			ORI_pty_tab4_click_enabled = {{ NOT = {{ check_variable = {{ ORI_pty_tab = 4 }} }} }}
+			ORI_pty_tab5_click_enabled = {{ NOT = {{ check_variable = {{ ORI_pty_tab = 5 }} }} }}
 		}}
 	}}
 
@@ -756,7 +1018,7 @@ SG = HDR + f'''scripted_gui = {{
 		parent_window_name = "ORI_pty_window"
 		dirty = ORI_pty_dirty
 		ai_enabled = {{ always = no }}
-		visible = {{ has_country_flag = ORI_pty_open NOT = {{ check_variable = {{ ORI_pty_tab = 2 }} }} NOT = {{ check_variable = {{ ORI_pty_tab = 3 }} }} }}
+		visible = {{ has_country_flag = ORI_pty_open NOT = {{ check_variable = {{ ORI_pty_tab > 1 }} }} }}
 		effects = {{
 {ind(chr(10).join(sg_eff), 3)}
 		}}
@@ -775,6 +1037,26 @@ SG = HDR + f'''scripted_gui = {{
 		triggers = {{
 {ind(chr(10).join(gov_trg), 3)}
 		}}
+	}}
+
+	ORI_pty_tab_all = {{
+		context_type = player_context
+		window_name = "ORI_pty_tab_all"
+		parent_window_name = "ORI_pty_window"
+		dirty = ORI_pty_dirty
+		ai_enabled = {{ always = no }}
+		visible = {{ has_country_flag = ORI_pty_open check_variable = {{ ORI_pty_tab = 4 }} }}
+		properties = {{
+{ind(all_props, 3)}
+		}}
+	}}
+
+	ORI_pty_tab_help = {{
+		context_type = player_context
+		window_name = "ORI_pty_tab_help"
+		parent_window_name = "ORI_pty_window"
+		ai_enabled = {{ always = no }}
+		visible = {{ has_country_flag = ORI_pty_open check_variable = {{ ORI_pty_tab = 5 }} }}
 	}}
 
 	ORI_pty_tab_history = {{
@@ -811,4 +1093,37 @@ write_script(f'{MOD}/common/ideas/ORI_parties.txt', ID.text(HDR))
 write_script(f'{MOD}/common/on_actions/ORI_parties_on_actions.txt', ONA)
 write_script(f'{MOD}/events/ORI_parties_events.txt', EV.text(HDR))
 loc.write(f'{MOD}/localisation/english/ORI_parties_l_english.yml')
-print('partie', len(PARTIES), '| regiony', len(REGIONS), '| kropki', len(seats), counts, '| eventy', len(EV.E))
+
+# wstawka do 05_ORI.txt przed blokiem gen_ori.py (albo przed końcem drzewka)
+FPATH = f'{MOD}/common/national_focus/05_ORI.txt'
+raw = open(FPATH, encoding='utf-8', newline='').read()
+crlf = '\r\n' in raw
+t = raw.replace('\r\n', '\n')
+FB, FE = '\t# >>> gen_parties.py (nie edytuj ręcznie)\n', '\t# <<< gen_parties.py\n'
+gen = FB + '\t# poddrzewko Sejmiku: warunki to poparcie, mandaty partii i mandaty koalicji\n' + FO.text() + '\n' + FE
+if FB in t:
+    t = t[:t.index(FB)] + gen + t[t.index(FE) + len(FE):]
+elif '\t# >>> gen_ori.py' in t:
+    k = t.index('\t# >>> gen_ori.py')
+    t = t[:k] + gen + t[k:]
+else:
+    k = t.rstrip().rfind('}')
+    t = t[:k] + gen + t[k:]
+# kontrola: pozycje nowych fokusów nie mogą się pokrywać z resztą drzewka
+import re as _re
+_pos = {}
+for m in _re.finditer(r'\n\tfocus = \{\n\t\tid = (\w+)\n(.*?)\n\t\}', t, _re.S):
+    b = '\n' + m.group(2)
+    if 'relative_position_id' in b:
+        continue
+    x, y = _re.search(r'\n\t\tx = (-?\d+)', b), _re.search(r'\n\t\ty = (-?\d+)', b)
+    if x and y:
+        _pos.setdefault((int(x.group(1)), int(y.group(1))), []).append(m.group(1))
+for d in FO.F:
+    who = _pos.get((d['x'], d['y']), [])
+    assert who == [d['id']], ('kolizja w 05_ORI', d['id'], who)
+    for dx in (-1, 1):
+        assert not _pos.get((d['x'] + dx, d['y'])), ('za blisko w 05_ORI', d['id'], _pos.get((d['x'] + dx, d['y'])))
+FO.check()
+open(FPATH, 'w', encoding='utf-8', newline='').write(t.replace('\n', '\r\n') if crlf else t)
+print('fokusy Sejmiku', len(FO.F), '| partie', len(PARTIES), '| regiony', len(REGIONS), '| kropki', len(seats), counts, '| eventy', len(EV.E))

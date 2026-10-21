@@ -22,6 +22,31 @@ ORI_pty_partner_hejt = {
 		has_country_flag = ORI_pty_op_sup_hejt
 	}
 }
+ORI_pty_active_partner_razem = {
+	NOT = { has_country_flag = ORI_pty_gone_razem }
+	ORI_pty_partner_razem = yes
+}
+ORI_pty_active_partner_pps = {
+	NOT = { has_country_flag = ORI_pty_gone_pps }
+	ORI_pty_partner_pps = yes
+}
+ORI_pty_active_partner_palik = {
+	NOT = { has_country_flag = ORI_pty_gone_palik }
+	ORI_pty_partner_palik = yes
+}
+ORI_pty_active_partner_hejt = {
+	NOT = { has_country_flag = ORI_pty_gone_hejt }
+	ORI_pty_partner_hejt = yes
+}
+ORI_pty_three_partners = {
+	count_triggers = {
+		amount = 3
+		ORI_pty_active_partner_razem = yes
+		ORI_pty_active_partner_pps = yes
+		ORI_pty_active_partner_palik = yes
+		ORI_pty_active_partner_hejt = yes
+	}
+}
 ORI_pty_can_ban_razem = {
 	NOT = { has_country_flag = ORI_pty_gone_razem }
 	NOT = { ORI_pty_partner_razem = yes }
