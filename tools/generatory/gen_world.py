@@ -210,7 +210,7 @@ write_script(M('common', 'characters', 'USA_biden.txt'), HDR + '''characters = {
 		name = USA_joe_biden
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/USA/Portrait_USA_Generic_1.dds"
+				large = "gfx/leaders/DV_world/USA_joe_biden.dds"
 			}
 		}
 		country_leader = {

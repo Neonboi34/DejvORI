@@ -646,3 +646,8 @@ if = {
 	set_variable = { RAJ_congress_decision_cost_increment = 25 }
 
 }
+# obecny przywodca (gen_world_leaders.py)
+2026.1.1 = {
+	recruit_character = DV_RAJ_leader
+	promote_character = DV_RAJ_leader
+}

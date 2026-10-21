@@ -4,7 +4,7 @@ characters = {
 		name = CHI_gustaw_chiny
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Asia/Portrait_Asia_Generic_democracy.dds" # tymczasowy
+				large = "gfx/leaders/DV_world/CHI_gustaw_chiny.dds"
 			}
 		}
 		country_leader = {

@@ -149,3 +149,8 @@ create_equipment_variant = {
 }
 
 set_naval_oob = "JAP_2026_naval"
+# obecny przywodca (gen_world_leaders.py)
+2026.1.1 = {
+	recruit_character = DV_JAP_leader
+	promote_character = DV_JAP_leader
+}

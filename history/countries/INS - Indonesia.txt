@@ -39,3 +39,8 @@ add_ideas = {
 	limited_conscription
 	free_trade
 }
+# obecny przywodca (gen_world_leaders.py)
+2026.1.1 = {
+	recruit_character = DV_INS_leader
+	promote_character = DV_INS_leader
+}

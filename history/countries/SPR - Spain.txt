@@ -35,3 +35,8 @@ set_politics = {
 
 set_convoys = 150
 set_stability = 0.5
+# obecny przywodca (gen_world_leaders.py)
+2026.1.1 = {
+	recruit_character = DV_SPR_leader
+	promote_character = DV_SPR_leader
+}

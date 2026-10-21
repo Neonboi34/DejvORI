@@ -231,3 +231,8 @@ add_ideas = {
 	FRA_political_violence
 	FRA_inefficient_economy_2
 }
+# obecny przywodca (gen_world_leaders.py)
+2026.1.1 = {
+	recruit_character = DV_FRA_leader
+	promote_character = DV_FRA_leader
+}

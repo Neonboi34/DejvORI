@@ -4,7 +4,7 @@ characters = {
 		name = BRM_min_aung_hlaing
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Asia/Portrait_Asia_Generic_land_1.dds"
+				large = "gfx/leaders/DV_world/BRM_min_aung_hlaing.dds"
 			}
 		}
 		country_leader = {
@@ -18,7 +18,7 @@ characters = {
 		name = NUG_duwa_lashi_la
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Asia/Portrait_Asia_Generic_democracy.dds"
+				large = "gfx/leaders/DV_world/NUG_duwa_lashi_la.dds"
 			}
 		}
 		country_leader = {
@@ -32,7 +32,7 @@ characters = {
 		name = ARK_twan_mrat_naing
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Asia/Portrait_Asia_Generic_land_2.dds"
+				large = "gfx/leaders/DV_world/ARK_twan_mrat_naing.dds"
 			}
 		}
 		country_leader = {
@@ -46,7 +46,7 @@ characters = {
 		name = NAL_n_ban_la
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Asia/Portrait_Asia_Generic_land_3.dds"
+				large = "gfx/leaders/DV_world/NAL_n_ban_la.dds"
 			}
 		}
 		country_leader = {
@@ -60,7 +60,7 @@ characters = {
 		name = UWS_bao_youxiang
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/Asia/Portrait_Asia_Generic_warlord1.dds"
+				large = "gfx/leaders/DV_world/UWS_bao_youxiang.dds"
 			}
 		}
 		country_leader = {

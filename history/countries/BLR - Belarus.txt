@@ -40,6 +40,8 @@ set_popularities = {
 recruit_character = BLR_adam_stankievic
 recruit_character = BLR_panteleimon_ponomarenko
 recruit_character = BLR_radislau_astrouski
-
-
-
+# obecny przywodca (gen_world_leaders.py)
+2026.1.1 = {
+	recruit_character = DV_BLR_leader
+	promote_character = DV_BLR_leader
+}

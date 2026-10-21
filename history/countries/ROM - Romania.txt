@@ -44,3 +44,8 @@ set_popularities = {
 	communism = 2
 	neutrality = 20
 }
+# obecny przywodca (gen_world_leaders.py)
+2026.1.1 = {
+	recruit_character = DV_ROM_leader
+	promote_character = DV_ROM_leader
+}
