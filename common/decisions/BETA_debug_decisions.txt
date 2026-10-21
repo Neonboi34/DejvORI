@@ -1,0 +1,317 @@
+# debug (gracz BHU): brakujące mechaniki pod betę 0.0.5 (2026-10-21)
+
+DEJ_debug_category = {
+	# wojna nad Rospudą jak z DEJ_focus_75, bez czekania na drzewko
+	DEJ_debug_rospuda_start = {
+		icon = GFX_decision_generic_military
+		available = {
+			country_exists = DEJ
+			country_exists = ORI
+			NOT = { has_global_flag = rospuda_war_declared }
+		}
+		fire_only_once = yes
+		complete_effect = {
+			set_global_flag = rospuda_war_declared
+			DEJ = {
+				DEJ_rospuda_fortune_roll = yes
+				add_timed_idea = { idea = DEJ_war days = 30 }
+				declare_war_on = { target = ORI type = annex_everything }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	DEJ_debug_rospuda_dej_wins = {
+		icon = GFX_decision_generic_military
+		available = {
+			country_exists = DEJ
+			NOT = { has_global_flag = rospuda_war_over }
+		}
+		fire_only_once = yes
+		complete_effect = {
+			set_global_flag = rospuda_war_declared
+			set_global_flag = rospuda_war_active
+			set_global_flag = rospuda_war_over
+			if = {
+				limit = { country_exists = ORI }
+				DEJ = { annex_country = { target = ORI transfer_troops = yes } }
+			}
+			DEJ = {
+				set_country_flag = DEJ_won_rospuda_war
+				country_event = { id = rospuda_war.2 days = 1 }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	DEJ_debug_rospuda_ori_wins = {
+		icon = GFX_decision_generic_military
+		available = {
+			country_exists = ORI
+			NOT = { has_global_flag = rospuda_war_over }
+		}
+		fire_only_once = yes
+		complete_effect = {
+			set_global_flag = rospuda_war_declared
+			set_global_flag = rospuda_war_active
+			set_global_flag = rospuda_war_over
+			if = {
+				limit = {
+					country_exists = DEJ
+					DEJ = { has_war_with = ORI }
+				}
+				DEJ = { white_peace = { tag = ORI } }
+			}
+			ORI = {
+				set_country_flag = ORI_won_rospuda_war
+				country_event = { id = rospuda_war.3 days = 1 }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	DEJ_debug_crash_advance = {
+		icon = GFX_decision_generic_industry
+		available = {
+			country_exists = DEJ
+			DEJ = {
+				OR = {
+					has_idea = DEJ_crash
+					has_idea = DEJ_crash1
+					has_idea = DEJ_crash2
+				}
+			}
+		}
+		complete_effect = {
+			DEJ = { DEJ_crash_advance = yes }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	DEJ_debug_prawda_up = {
+		icon = GFX_decision_generic_political_discourse
+		available = { country_exists = DEJ }
+		complete_effect = {
+			DEJ = {
+				set_temp_variable = { dej_pi_add = 20 }
+				DEJ_prawda_influence_add = yes
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	DEJ_debug_nsp_collapse = {
+		icon = GFX_decision_generic_break_treaty
+		available = {
+			country_exists = DEJ
+			NOT = { DEJ = { has_country_flag = DEJ_lost_nsp_war } }
+		}
+		fire_only_once = yes
+		complete_effect = {
+			DEJ = { country_event = { id = DEJ_collapse.1 } }
+		}
+		ai_will_do = { base = 0 }
+	}
+}
+
+CBE_debug_category = {
+	# odpowiedniki CBE_afg_stay / CBE_afg_withdraw z CBE_afg_decisions.txt
+	CBE_debug_afg_stay = {
+		icon = GFX_decision_generic_military
+		available = {
+			country_exists = SOV
+			SOV = {
+				NOT = { has_country_flag = CBE_afg_stayed }
+				NOT = { has_country_flag = CBE_afg_withdrawn }
+			}
+		}
+		fire_only_once = yes
+		complete_effect = {
+			SOV = {
+				set_country_flag = CBE_afg_stayed
+				remove_ideas = CBE_afg_quagmire
+				set_variable = { CBE_afg_roads = 20 }
+				set_variable = { CBE_afg_kabul = 20 }
+				set_variable = { CBE_afg_shura = 0 }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	CBE_debug_afg_withdraw = {
+		icon = GFX_decision_generic_break_treaty
+		available = {
+			country_exists = SOV
+			SOV = {
+				NOT = { has_country_flag = CBE_afg_stayed }
+				NOT = { has_country_flag = CBE_afg_withdrawn }
+			}
+		}
+		fire_only_once = yes
+		complete_effect = {
+			SOV = {
+				set_country_flag = CBE_afg_withdrawn
+				remove_ideas = CBE_afg_quagmire
+				if = {
+					limit = { country_exists = AFG AFG = { has_idea = AFG_soviet_advisors } }
+					AFG = { remove_ideas = AFG_soviet_advisors }
+				}
+				CBE_afg_split_chw = yes
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	# trzy paski na 60, żeby od razu odblokować inwazję (CBE_afg_free_vignettes)
+	CBE_debug_afg_bars_full = {
+		icon = GFX_decision_generic_construction
+		available = {
+			country_exists = SOV
+			SOV = { has_country_flag = CBE_afg_stayed }
+		}
+		complete_effect = {
+			SOV = {
+				set_variable = { CBE_afg_roads = 60 }
+				set_variable = { CBE_afg_kabul = 60 }
+				set_variable = { CBE_afg_shura = 60 }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+}
+
+USA_debug_category = {
+	USA_debug_unity_down = {
+		icon = GFX_decision_generic_prepare_civil_war
+		available = {
+			country_exists = USA
+			USA = { has_country_flag = USA_cr_started }
+		}
+		complete_effect = {
+			USA = {
+				set_temp_variable = { USA_cr_amt = -20 }
+				USA_cr_unity = yes
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	USA_debug_unity_up = {
+		icon = GFX_decision_generic_political_discourse
+		available = {
+			country_exists = USA
+			USA = { has_country_flag = USA_cr_started }
+		}
+		complete_effect = {
+			USA = {
+				set_temp_variable = { USA_cr_amt = 20 }
+				USA_cr_unity = yes
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	# Meksyk wchodzi do Teksasu jak w MEX_invade_texas
+	USA_debug_mex_invades_texas = {
+		icon = GFX_decision_generic_military
+		available = {
+			country_exists = MEX
+			MEX = {
+				has_war = no
+				NOT = { has_country_flag = MEX_texas_war }
+			}
+			any_country = {
+				OR = { tag = TEX tag = KET }
+				USW_texas_unifier = yes
+			}
+		}
+		fire_only_once = yes
+		complete_effect = {
+			random_country = {
+				limit = {
+					OR = { tag = TEX tag = KET }
+					USW_texas_unifier = yes
+				}
+				every_owned_state = {
+					limit = { is_USW_texas_state = yes }
+					add_claim_by = MEX
+				}
+				MEX = {
+					set_country_flag = MEX_texas_war
+					declare_war_on = { target = PREV type = annex_everything }
+					news_event = { id = MEX_texas.1 hours = 6 }
+				}
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+}
+
+DV_debug_category = {
+	# kończy 60 dni ultimatum od razu (ROM_unif_resolve u zwycięzcy)
+	DV_debug_rom_resolve = {
+		icon = GFX_decision_generic_military
+		available = {
+			has_global_flag = ROM_unif_ultimatum
+			any_country = { has_country_flag = ROM_unif_winner }
+		}
+		fire_only_once = yes
+		complete_effect = {
+			random_country = {
+				limit = { has_country_flag = ROM_unif_winner }
+				# bez remove_effect, inaczej po 60 dniach drugi raz
+				remove_decision = ROM_unif_bucharest_question
+				ROM_unif_resolve = yes
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	DV_debug_rom_full_support = {
+		icon = GFX_decision_generic_political_discourse
+		available = { has_global_flag = ROM_unif_ultimatum }
+		complete_effect = {
+			set_variable = { global.ROM_union_support = 3 }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	DV_debug_sejmik_now = {
+		icon = GFX_decision_generic_political_discourse
+		available = {
+			country_exists = ORI
+			ORI = { has_variable = ORI_pty_next }
+		}
+		complete_effect = {
+			ORI = { ORI_pty_hold_election = yes }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	DV_debug_krolis_up = {
+		icon = GFX_decision_generic_prepare_civil_war
+		available = {
+			country_exists = EUR
+			EUR = { NOT = { has_country_flag = EUR_krolis_rules } }
+		}
+		complete_effect = {
+			EUR = {
+				add_to_variable = { EUR_krolis = 20 }
+				clamp_variable = { var = EUR_krolis min = 0 max = 100 }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	DV_debug_bra_collapse_up = {
+		icon = GFX_decision_generic_break_treaty
+		available = { country_exists = BRA }
+		complete_effect = {
+			BRA = {
+				set_temp_variable = { BRA_jr_amount = 20 }
+				BRA_jr_add_collapse = yes
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+}

@@ -59,3 +59,17 @@ ORI_debug_category = {
 		}
 	}
 }
+
+# Dejvonia: wojna nad Rospudą, krach, Prawda, NSP
+DEJ_debug_category = {
+	icon = GFX_decision_category_military_operation
+	allowed = { tag = BHU }
+	visible = { is_ai = no }
+}
+
+# CyberEntropia w Afganistanie
+CBE_debug_category = {
+	icon = GFX_decision_category_military_operation
+	allowed = { tag = BHU }
+	visible = { is_ai = no }
+}
