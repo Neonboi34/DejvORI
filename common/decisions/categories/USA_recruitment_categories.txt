@@ -20,5 +20,6 @@ USA_region_war_category = {
 	visible = {
 		has_global_flag = usa_civil_war_MOD
 		is_USA_civil_war_warlord = yes
+		NOT = { USA_at_war_with_warlord = yes }
 	}
 }

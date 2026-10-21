@@ -34,6 +34,11 @@ country_event = {
 			FED = { change_tag_from = ROOT }
 		}
 		every_owned_state = { add_core_of = FED }
+		# autor 2026-10-21: FED dostaje core na wszystkie core BBL
+		every_state = {
+			limit = { is_core_of = ROOT }
+			add_core_of = FED
+		}
 		FED = {
 			# news od FED, bo BBL zaraz znika
 			news_event = { id = USA_south.3 hours = 6 }

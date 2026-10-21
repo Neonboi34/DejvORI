@@ -1422,6 +1422,11 @@ USA_civil = {
 		complete_effect = {
 			custom_effect_tooltip = IRF_join_FED_tt
 			hidden_effect = {
+				# autor 2026-10-21: FED dostaje core na wszystkie core IRF
+				every_state = {
+					limit = { is_core_of = ROOT }
+					add_core_of = FED
+				}
 				FED = { country_event = { id = USA_civil_war.20 } }
 				FED = {
 					annex_country = {

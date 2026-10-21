@@ -428,7 +428,7 @@ loc.add('BBL_join_FED', 'Return to the Federal Government')
 loc.add('BBL_join_FED_desc', 'The Bombel Branch never stopped answering the phone with "Washington, how can we help". The South is ours, or ours and the Federals\'. Time to hand it over.')
 loc.add('BBL_tt_south_won', 'No other faction of the CSA theater is left')
 loc.add('BBL_tt_south_held_with_fed', 'The whole CSA theater is controlled by the §YBombel Branch§! and the §YFederal Government§!')
-loc.add('BBL_join_FED_tt', 'The §YBombel Branch§! joins the §YFederal Government§! together with all its states and army.')
+loc.add('BBL_join_FED_tt', 'The §YBombel Branch§! joins the §YFederal Government§! together with all its states and army. The Federals gain §Ycores§! on all Bombel core states.')
 loc.add('FED_supply_BBL', 'Supply the Bombel Branch')
 loc.add('FED_supply_BBL_desc', 'Trucks full of rifles roll south down the I-95. The paperwork says "office supplies". Bombel signs for them anyway.')
 loc.add('FED_advisors_BBL', 'Send Advisors to the Bombel Branch')
@@ -491,6 +491,11 @@ if = {
 	FED = { change_tag_from = ROOT }
 }
 every_owned_state = { add_core_of = FED }
+# autor 2026-10-21: FED dostaje core na wszystkie core BBL
+every_state = {
+	limit = { is_core_of = ROOT }
+	add_core_of = FED
+}
 FED = {
 	# news od FED, bo BBL zaraz znika
 	news_event = { id = USA_south.3 hours = 6 }

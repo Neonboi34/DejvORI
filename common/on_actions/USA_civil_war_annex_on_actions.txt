@@ -19,6 +19,20 @@ on_actions = {
 					}
 					CONTROLLER = { transfer_state = PREV }
 				}
+				# FED podbija swoją odnogę (IRF, BBL): core na jej core
+				if = {
+					limit = {
+						FROM = { original_tag = FED }
+						OR = {
+							original_tag = IRF
+							original_tag = BBL
+						}
+					}
+					every_state = {
+						limit = { is_core_of = ROOT }
+						add_core_of = FROM
+					}
+				}
 				# reszta do zwycięzcy
 				FROM = {
 					annex_country = {

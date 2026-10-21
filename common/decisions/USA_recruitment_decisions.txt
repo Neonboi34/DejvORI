@@ -3025,6 +3025,8 @@ USA_region_war_category = {
 			# najpierw wojny ze scenariusza (USA_civil_war.103-.108, do ok. 21 dni), dopiero potem AI wybiera wojny regionalne
 			has_global_flag = { flag = usa_civil_war_MOD days > 25 }
 			is_USA_civil_war_warlord = yes
+			# awaryjnie: tylko gdy nie walczymy z żadnym watażką
+			NOT = { USA_at_war_with_warlord = yes }
 		}
 		target_trigger = {
 			FROM = {
@@ -3037,9 +3039,38 @@ USA_region_war_category = {
 					AND = { original_tag = CAS ROOT = { original_tag = LEG } }
 				}
 			}
-			# Bombelska odnoga i FED się nie biją (gen_usa_south.py)
-			NOT = { AND = { original_tag = FED FROM = { original_tag = BBL } } }
-			NOT = { AND = { original_tag = BBL FROM = { original_tag = FED } } }
+			# BBL i IRF to odnogi FED, nie biją się z nim; Chicago FED bierze przez FED_annex_CHG
+			NOT = { AND = { original_tag = FED FROM = { OR = { original_tag = BBL original_tag = IRF original_tag = CHG } } } }
+			NOT = { AND = { FROM = { original_tag = FED } OR = { original_tag = BBL original_tag = IRF } } }
+			# Nowa Anglia ma własne inwazje (NE_invade_*, EUS_invade_new_england)
+			NOT = { AND = { is_EUS_warlord = yes FROM = { is_NE_warlord = yes } } }
+			# WEE i DET: sojusz zrywa tylko nóż w plecy, Chicago przez *_invade_CHG
+			NOT = {
+				AND = {
+					OR = { original_tag = WEE original_tag = DET }
+					FROM = { OR = { original_tag = WEE original_tag = DET original_tag = CHG } }
+				}
+			}
+			# północ idzie na Południe dopiero po upadku WEE i DET (zwykle robi to EUS_invade_south)
+			NOT = {
+				AND = {
+					is_EUS_north_warlord = yes
+					FROM = {
+						OR = {
+							original_tag = CSA
+							original_tag = FLO
+							original_tag = NFR
+							is_USA_south_newcomer = yes
+						}
+					}
+					any_country = {
+						NOT = { tag = ROOT }
+						OR = { original_tag = WEE original_tag = DET }
+					}
+				}
+			}
+			# CSA na FED, WEE i DET ma własne decyzje (CSA_war_*), dostępne po zjednoczeniu Południa
+			NOT = { AND = { original_tag = CSA FROM = { OR = { original_tag = FED original_tag = WEE original_tag = DET } } } }
 			# CSA najpierw kończy Południe, potem północ (autor 2026-10-21: CSA atakowało CHG na starcie)
 			NOT = {
 				AND = {
