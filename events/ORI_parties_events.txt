@@ -1,0 +1,139 @@
+# wygenerowane przez gen_parties.py (generatory), nie edytuj ręcznie
+add_namespace = ORI_parl
+
+country_event = {
+	id = ORI_parl.1
+	title = ORI_parl.1.t
+	desc = ORI_parl.1.d
+	picture = GFX_report_event_election_vote
+	is_triggered_only = yes
+	option = {
+		name = ORI_parl.1.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = ORI_parl.3
+	title = ORI_parl.3.t
+	desc = ORI_parl.3.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+	option = {
+		name = ORI_parl.3.a
+		add_stability = -0.03
+		hidden_effect = {
+			clr_country_flag = ORI_pty_op_sab_razem
+			clr_country_flag = ORI_pty_op_sab_pps
+			clr_country_flag = ORI_pty_op_sab_palik
+			clr_country_flag = ORI_pty_op_sab_hejt
+			ORI_pty_update_costs = yes
+		}
+		custom_effect_tooltip = ORI_pty_sab_stop_tt
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = ORI_parl.3.b
+		add_political_power = -30
+		add_war_support = 0.02
+		hidden_effect = {
+			clr_country_flag = ORI_pty_op_sab_razem
+			clr_country_flag = ORI_pty_op_sab_pps
+			clr_country_flag = ORI_pty_op_sab_palik
+			clr_country_flag = ORI_pty_op_sab_hejt
+			ORI_pty_update_costs = yes
+		}
+		custom_effect_tooltip = ORI_pty_sab_stop_tt
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = ORI_parl.10
+	title = ORI_parl.10.t
+	desc = ORI_parl.10.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = ORI_parl.10.a
+		ORI_pty_ban_razem = yes
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = ORI_parl.10.b
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = ORI_parl.11
+	title = ORI_parl.11.t
+	desc = ORI_parl.11.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = ORI_parl.11.a
+		ORI_pty_ban_pps = yes
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = ORI_parl.11.b
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = ORI_parl.12
+	title = ORI_parl.12.t
+	desc = ORI_parl.12.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = ORI_parl.12.a
+		ORI_pty_ban_palik = yes
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = ORI_parl.12.b
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = ORI_parl.13
+	title = ORI_parl.13.t
+	desc = ORI_parl.13.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = ORI_parl.13.a
+		ORI_pty_ban_hejt = yes
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = ORI_parl.13.b
+		ai_chance = {
+			base = 10
+		}
+	}
+}

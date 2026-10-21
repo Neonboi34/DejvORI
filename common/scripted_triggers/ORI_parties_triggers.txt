@@ -1,0 +1,52 @@
+# wygenerowane przez gen_parties.py (generatory), nie edytuj ręcznie
+ORI_pty_partner_razem = {
+	OR = {
+		has_country_flag = ORI_pty_op_sup_razem
+		has_country_flag = ORI_ally_razem
+	}
+}
+ORI_pty_partner_pps = {
+	OR = {
+		has_country_flag = ORI_pty_op_sup_pps
+		has_country_flag = ORI_ally_pps
+	}
+}
+ORI_pty_partner_palik = {
+	OR = {
+		has_country_flag = ORI_pty_op_sup_palik
+		has_country_flag = ORI_ally_palikot
+	}
+}
+ORI_pty_partner_hejt = {
+	OR = {
+		has_country_flag = ORI_pty_op_sup_hejt
+	}
+}
+ORI_pty_can_ban_razem = {
+	NOT = { has_country_flag = ORI_pty_gone_razem }
+	NOT = { ORI_pty_partner_razem = yes }
+	check_variable = { ORI_pty_sup_razem < 5 }
+	check_variable = { ORI_pty_act_razem < 40 }
+	has_political_power > 99
+}
+ORI_pty_can_ban_pps = {
+	NOT = { has_country_flag = ORI_pty_gone_pps }
+	NOT = { ORI_pty_partner_pps = yes }
+	check_variable = { ORI_pty_sup_pps < 5 }
+	check_variable = { ORI_pty_act_pps < 40 }
+	has_political_power > 99
+}
+ORI_pty_can_ban_palik = {
+	NOT = { has_country_flag = ORI_pty_gone_palik }
+	NOT = { ORI_pty_partner_palik = yes }
+	check_variable = { ORI_pty_sup_palik < 5 }
+	check_variable = { ORI_pty_act_palik < 40 }
+	has_political_power > 99
+}
+ORI_pty_can_ban_hejt = {
+	NOT = { has_country_flag = ORI_pty_gone_hejt }
+	NOT = { ORI_pty_partner_hejt = yes }
+	check_variable = { ORI_pty_sup_hejt < 5 }
+	check_variable = { ORI_pty_act_hejt < 40 }
+	has_political_power > 99
+}

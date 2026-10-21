@@ -1,0 +1,52 @@
+# wygenerowane przez gen_parties.py (generatory), nie edytuj ręcznie
+spriteTypes = {
+	spriteType = {
+		name = "GFX_ORI_pty_card_razem"
+		texturefile = "gfx/interface/ori_parties/card_razem.png"
+	}
+	spriteType = {
+		name = "GFX_ORI_pty_card_pps"
+		texturefile = "gfx/interface/ori_parties/card_pps.png"
+	}
+	spriteType = {
+		name = "GFX_ORI_pty_card_palik"
+		texturefile = "gfx/interface/ori_parties/card_palik.png"
+	}
+	spriteType = {
+		name = "GFX_ORI_pty_card_hejt"
+		texturefile = "gfx/interface/ori_parties/card_hejt.png"
+	}
+	spriteType = {
+		name = "GFX_ORI_pty_dots"
+		texturefile = "gfx/interface/ori_parties/dots.png"
+		noOfFrames = 5
+	}
+	spriteType = {
+		name = "GFX_ORI_pty_btn_green"
+		texturefile = "gfx/interface/ori_parties/btn_green.png"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+	spriteType = {
+		name = "GFX_ORI_pty_btn_red"
+		texturefile = "gfx/interface/ori_parties/btn_red.png"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+	spriteType = {
+		name = "GFX_ORI_pty_open_btn"
+		texturefile = "gfx/interface/ori_parties/open_btn.png"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+	spriteType = {
+		name = "GFX_ORI_pty_row"
+		texturefile = "gfx/interface/ori_parties/row.png"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+	spriteType = {
+		name = "GFX_ORI_pty_row_sel"
+		texturefile = "gfx/interface/ori_parties/row_sel.png"
+	}
+	spriteType = {
+		name = "GFX_ORI_pty_stamp"
+		texturefile = "gfx/interface/ori_parties/stamp.png"
+	}
+}

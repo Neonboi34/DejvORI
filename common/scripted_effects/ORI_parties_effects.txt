@@ -1,0 +1,1566 @@
+# wygenerowane przez gen_parties.py (generatory), nie edytuj ręcznie
+ORI_pty_update_costs = {
+	set_variable = { ORI_pty_cost_pp = 0 }
+	set_variable = { ORI_pty_cost_cg = 0 }
+	if = { limit = { has_country_flag = ORI_pty_op_sup_razem } subtract_from_variable = { ORI_pty_cost_pp = 0.1 } }
+	if = { limit = { has_country_flag = ORI_pty_op_fund_razem } add_to_variable = { ORI_pty_cost_cg = 0.02 } }
+	if = { limit = { has_country_flag = ORI_pty_op_sab_razem } subtract_from_variable = { ORI_pty_cost_pp = 0.15 } }
+	if = { limit = { has_country_flag = ORI_pty_op_sup_pps } subtract_from_variable = { ORI_pty_cost_pp = 0.1 } }
+	if = { limit = { has_country_flag = ORI_pty_op_fund_pps } add_to_variable = { ORI_pty_cost_cg = 0.02 } }
+	if = { limit = { has_country_flag = ORI_pty_op_sab_pps } subtract_from_variable = { ORI_pty_cost_pp = 0.15 } }
+	if = { limit = { has_country_flag = ORI_pty_op_sup_palik } subtract_from_variable = { ORI_pty_cost_pp = 0.1 } }
+	if = { limit = { has_country_flag = ORI_pty_op_fund_palik } add_to_variable = { ORI_pty_cost_cg = 0.02 } }
+	if = { limit = { has_country_flag = ORI_pty_op_sab_palik } subtract_from_variable = { ORI_pty_cost_pp = 0.15 } }
+	if = { limit = { has_country_flag = ORI_pty_op_sup_hejt } subtract_from_variable = { ORI_pty_cost_pp = 0.1 } }
+	if = { limit = { has_country_flag = ORI_pty_op_fund_hejt } add_to_variable = { ORI_pty_cost_cg = 0.02 } }
+	if = { limit = { has_country_flag = ORI_pty_op_sab_hejt } subtract_from_variable = { ORI_pty_cost_pp = 0.15 } }
+	set_variable = { ORI_pty_cost_cg_pct = ORI_pty_cost_cg }
+	multiply_variable = { ORI_pty_cost_cg_pct = 100 }
+	add_to_variable = { ORI_pty_dirty = 1 }
+}
+
+ORI_pty_normalize = {
+	set_temp_variable = { ori_tot = 0 }
+	if = { limit = { NOT = { has_country_flag = ORI_pty_gone_razem } } add_to_temp_variable = { ori_tot = ORI_pty_sup_razem } }
+	if = { limit = { NOT = { has_country_flag = ORI_pty_gone_pps } } add_to_temp_variable = { ori_tot = ORI_pty_sup_pps } }
+	if = { limit = { NOT = { has_country_flag = ORI_pty_gone_palik } } add_to_temp_variable = { ori_tot = ORI_pty_sup_palik } }
+	if = { limit = { NOT = { has_country_flag = ORI_pty_gone_hejt } } add_to_temp_variable = { ori_tot = ORI_pty_sup_hejt } }
+	if = {
+		limit = { check_variable = { ori_tot > 0 } }
+		if = {
+			limit = { NOT = { has_country_flag = ORI_pty_gone_razem } }
+			multiply_variable = { ORI_pty_sup_razem = 100 }
+			divide_variable = { ORI_pty_sup_razem = ori_tot }
+		}
+		else = { set_variable = { ORI_pty_sup_razem = 0 } }
+		if = {
+			limit = { NOT = { has_country_flag = ORI_pty_gone_pps } }
+			multiply_variable = { ORI_pty_sup_pps = 100 }
+			divide_variable = { ORI_pty_sup_pps = ori_tot }
+		}
+		else = { set_variable = { ORI_pty_sup_pps = 0 } }
+		if = {
+			limit = { NOT = { has_country_flag = ORI_pty_gone_palik } }
+			multiply_variable = { ORI_pty_sup_palik = 100 }
+			divide_variable = { ORI_pty_sup_palik = ori_tot }
+		}
+		else = { set_variable = { ORI_pty_sup_palik = 0 } }
+		if = {
+			limit = { NOT = { has_country_flag = ORI_pty_gone_hejt } }
+			multiply_variable = { ORI_pty_sup_hejt = 100 }
+			divide_variable = { ORI_pty_sup_hejt = ori_tot }
+		}
+		else = { set_variable = { ORI_pty_sup_hejt = 0 } }
+	}
+}
+
+ORI_pty_regions = {
+	# Bialystok
+	set_temp_variable = { ori_rb = -1 }
+	set_temp_variable = { ori_ri = 0 }
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_razem } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_razem }
+		add_to_temp_variable = { ori_rv = 8 }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 1 } }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_pps } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_pps }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 2 } }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_palik } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_palik }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 3 } }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_hejt } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_hejt }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 4 } }
+	}
+	set_variable = { ORI_pty_reg_1 = ori_ri }
+	# Fasty
+	set_temp_variable = { ori_rb = -1 }
+	set_temp_variable = { ori_ri = 0 }
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_razem } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_razem }
+		add_to_temp_variable = { ori_rv = 14 }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 1 } }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_pps } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_pps }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 2 } }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_palik } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_palik }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 3 } }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_hejt } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_hejt }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 4 } }
+	}
+	set_variable = { ORI_pty_reg_2 = ori_ri }
+	# Starobojary
+	set_temp_variable = { ori_rb = -1 }
+	set_temp_variable = { ori_ri = 0 }
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_razem } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_razem }
+		add_to_temp_variable = { ori_rv = 10 }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 1 } }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_pps } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_pps }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 2 } }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_palik } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_palik }
+		add_to_temp_variable = { ori_rv = 4 }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 3 } }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_hejt } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_hejt }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 4 } }
+	}
+	set_variable = { ORI_pty_reg_3 = ori_ri }
+	# Krupniki
+	set_temp_variable = { ori_rb = -1 }
+	set_temp_variable = { ori_ri = 0 }
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_razem } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_razem }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 1 } }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_pps } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_pps }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 2 } }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_palik } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_palik }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 3 } }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_hejt } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_hejt }
+		add_to_temp_variable = { ori_rv = 40 }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 4 } }
+	}
+	set_variable = { ORI_pty_reg_4 = ori_ri }
+	# Choroszcz
+	set_temp_variable = { ori_rb = -1 }
+	set_temp_variable = { ori_ri = 0 }
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_razem } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_razem }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 1 } }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_pps } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_pps }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 2 } }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_palik } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_palik }
+		add_to_temp_variable = { ori_rv = 30 }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 3 } }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_hejt } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_hejt }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 4 } }
+	}
+	set_variable = { ORI_pty_reg_5 = ori_ri }
+	# Wasilkow
+	set_temp_variable = { ori_rb = -1 }
+	set_temp_variable = { ori_ri = 0 }
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_razem } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_razem }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 1 } }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_pps } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_pps }
+		add_to_temp_variable = { ori_rv = 22 }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 2 } }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_palik } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_palik }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 3 } }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_hejt } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_hejt }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 4 } }
+	}
+	set_variable = { ORI_pty_reg_6 = ori_ri }
+	# Suprasl
+	set_temp_variable = { ori_rb = -1 }
+	set_temp_variable = { ori_ri = 0 }
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_razem } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_razem }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 1 } }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_pps } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_pps }
+		add_to_temp_variable = { ori_rv = 8 }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 2 } }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_palik } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_palik }
+		add_to_temp_variable = { ori_rv = 14 }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 3 } }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_hejt } }
+		set_temp_variable = { ori_rv = ORI_pty_sup_hejt }
+		if = { limit = { check_variable = { ori_rv > ori_rb } } set_temp_variable = { ori_rb = ori_rv } set_temp_variable = { ori_ri = 4 } }
+	}
+	set_variable = { ORI_pty_reg_7 = ori_ri }
+}
+
+ORI_pty_allocate_seats = {
+	set_variable = { ORI_pty_seats_razem = 0 }
+	set_variable = { ORI_pty_seats_pps = 0 }
+	set_variable = { ORI_pty_seats_palik = 0 }
+	set_variable = { ORI_pty_seats_hejt = 0 }
+	for_loop_effect = {
+		start = 0
+		end = 100
+		value = ori_si
+		set_temp_variable = { ori_best = -1 }
+		set_temp_variable = { ori_bi = 0 }
+		if = {
+			limit = {
+				NOT = { has_country_flag = ORI_pty_gone_razem }
+				check_variable = { ORI_pty_sup_razem > 4.999 }
+			}
+			set_temp_variable = { ori_q = ORI_pty_seats_razem }
+			add_to_temp_variable = { ori_q = 1 }
+			set_temp_variable = { ori_v = ORI_pty_sup_razem }
+			divide_temp_variable = { ori_v = ori_q }
+			if = { limit = { check_variable = { ori_v > ori_best } } set_temp_variable = { ori_best = ori_v } set_temp_variable = { ori_bi = 1 } }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = ORI_pty_gone_pps }
+				check_variable = { ORI_pty_sup_pps > 4.999 }
+			}
+			set_temp_variable = { ori_q = ORI_pty_seats_pps }
+			add_to_temp_variable = { ori_q = 1 }
+			set_temp_variable = { ori_v = ORI_pty_sup_pps }
+			divide_temp_variable = { ori_v = ori_q }
+			if = { limit = { check_variable = { ori_v > ori_best } } set_temp_variable = { ori_best = ori_v } set_temp_variable = { ori_bi = 2 } }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = ORI_pty_gone_palik }
+				check_variable = { ORI_pty_sup_palik > 4.999 }
+			}
+			set_temp_variable = { ori_q = ORI_pty_seats_palik }
+			add_to_temp_variable = { ori_q = 1 }
+			set_temp_variable = { ori_v = ORI_pty_sup_palik }
+			divide_temp_variable = { ori_v = ori_q }
+			if = { limit = { check_variable = { ori_v > ori_best } } set_temp_variable = { ori_best = ori_v } set_temp_variable = { ori_bi = 3 } }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = ORI_pty_gone_hejt }
+				check_variable = { ORI_pty_sup_hejt > 4.999 }
+			}
+			set_temp_variable = { ori_q = ORI_pty_seats_hejt }
+			add_to_temp_variable = { ori_q = 1 }
+			set_temp_variable = { ori_v = ORI_pty_sup_hejt }
+			divide_temp_variable = { ori_v = ori_q }
+			if = { limit = { check_variable = { ori_v > ori_best } } set_temp_variable = { ori_best = ori_v } set_temp_variable = { ori_bi = 4 } }
+		}
+		if = { limit = { check_variable = { ori_bi = 1 } } add_to_variable = { ORI_pty_seats_razem = 1 } }
+		if = { limit = { check_variable = { ori_bi = 2 } } add_to_variable = { ORI_pty_seats_pps = 1 } }
+		if = { limit = { check_variable = { ori_bi = 3 } } add_to_variable = { ORI_pty_seats_palik = 1 } }
+		if = { limit = { check_variable = { ori_bi = 4 } } add_to_variable = { ORI_pty_seats_hejt = 1 } }
+	}
+}
+
+ORI_pty_store_hist = {
+	if = {
+		limit = { check_variable = { ORI_ph_n > 11 } }
+		set_variable = { ORI_ph_year_1 = ORI_ph_year_2 }
+		set_variable = { ORI_ph_seats_razem_1 = ORI_ph_seats_razem_2 }
+		set_variable = { ORI_ph_seats_pps_1 = ORI_ph_seats_pps_2 }
+		set_variable = { ORI_ph_seats_palik_1 = ORI_ph_seats_palik_2 }
+		set_variable = { ORI_ph_seats_hejt_1 = ORI_ph_seats_hejt_2 }
+		set_variable = { ORI_ph_sup_razem_1 = ORI_ph_sup_razem_2 }
+		set_variable = { ORI_ph_sup_pps_1 = ORI_ph_sup_pps_2 }
+		set_variable = { ORI_ph_sup_palik_1 = ORI_ph_sup_palik_2 }
+		set_variable = { ORI_ph_sup_hejt_1 = ORI_ph_sup_hejt_2 }
+		set_variable = { ORI_ph_year_2 = ORI_ph_year_3 }
+		set_variable = { ORI_ph_seats_razem_2 = ORI_ph_seats_razem_3 }
+		set_variable = { ORI_ph_seats_pps_2 = ORI_ph_seats_pps_3 }
+		set_variable = { ORI_ph_seats_palik_2 = ORI_ph_seats_palik_3 }
+		set_variable = { ORI_ph_seats_hejt_2 = ORI_ph_seats_hejt_3 }
+		set_variable = { ORI_ph_sup_razem_2 = ORI_ph_sup_razem_3 }
+		set_variable = { ORI_ph_sup_pps_2 = ORI_ph_sup_pps_3 }
+		set_variable = { ORI_ph_sup_palik_2 = ORI_ph_sup_palik_3 }
+		set_variable = { ORI_ph_sup_hejt_2 = ORI_ph_sup_hejt_3 }
+		set_variable = { ORI_ph_year_3 = ORI_ph_year_4 }
+		set_variable = { ORI_ph_seats_razem_3 = ORI_ph_seats_razem_4 }
+		set_variable = { ORI_ph_seats_pps_3 = ORI_ph_seats_pps_4 }
+		set_variable = { ORI_ph_seats_palik_3 = ORI_ph_seats_palik_4 }
+		set_variable = { ORI_ph_seats_hejt_3 = ORI_ph_seats_hejt_4 }
+		set_variable = { ORI_ph_sup_razem_3 = ORI_ph_sup_razem_4 }
+		set_variable = { ORI_ph_sup_pps_3 = ORI_ph_sup_pps_4 }
+		set_variable = { ORI_ph_sup_palik_3 = ORI_ph_sup_palik_4 }
+		set_variable = { ORI_ph_sup_hejt_3 = ORI_ph_sup_hejt_4 }
+		set_variable = { ORI_ph_year_4 = ORI_ph_year_5 }
+		set_variable = { ORI_ph_seats_razem_4 = ORI_ph_seats_razem_5 }
+		set_variable = { ORI_ph_seats_pps_4 = ORI_ph_seats_pps_5 }
+		set_variable = { ORI_ph_seats_palik_4 = ORI_ph_seats_palik_5 }
+		set_variable = { ORI_ph_seats_hejt_4 = ORI_ph_seats_hejt_5 }
+		set_variable = { ORI_ph_sup_razem_4 = ORI_ph_sup_razem_5 }
+		set_variable = { ORI_ph_sup_pps_4 = ORI_ph_sup_pps_5 }
+		set_variable = { ORI_ph_sup_palik_4 = ORI_ph_sup_palik_5 }
+		set_variable = { ORI_ph_sup_hejt_4 = ORI_ph_sup_hejt_5 }
+		set_variable = { ORI_ph_year_5 = ORI_ph_year_6 }
+		set_variable = { ORI_ph_seats_razem_5 = ORI_ph_seats_razem_6 }
+		set_variable = { ORI_ph_seats_pps_5 = ORI_ph_seats_pps_6 }
+		set_variable = { ORI_ph_seats_palik_5 = ORI_ph_seats_palik_6 }
+		set_variable = { ORI_ph_seats_hejt_5 = ORI_ph_seats_hejt_6 }
+		set_variable = { ORI_ph_sup_razem_5 = ORI_ph_sup_razem_6 }
+		set_variable = { ORI_ph_sup_pps_5 = ORI_ph_sup_pps_6 }
+		set_variable = { ORI_ph_sup_palik_5 = ORI_ph_sup_palik_6 }
+		set_variable = { ORI_ph_sup_hejt_5 = ORI_ph_sup_hejt_6 }
+		set_variable = { ORI_ph_year_6 = ORI_ph_year_7 }
+		set_variable = { ORI_ph_seats_razem_6 = ORI_ph_seats_razem_7 }
+		set_variable = { ORI_ph_seats_pps_6 = ORI_ph_seats_pps_7 }
+		set_variable = { ORI_ph_seats_palik_6 = ORI_ph_seats_palik_7 }
+		set_variable = { ORI_ph_seats_hejt_6 = ORI_ph_seats_hejt_7 }
+		set_variable = { ORI_ph_sup_razem_6 = ORI_ph_sup_razem_7 }
+		set_variable = { ORI_ph_sup_pps_6 = ORI_ph_sup_pps_7 }
+		set_variable = { ORI_ph_sup_palik_6 = ORI_ph_sup_palik_7 }
+		set_variable = { ORI_ph_sup_hejt_6 = ORI_ph_sup_hejt_7 }
+		set_variable = { ORI_ph_year_7 = ORI_ph_year_8 }
+		set_variable = { ORI_ph_seats_razem_7 = ORI_ph_seats_razem_8 }
+		set_variable = { ORI_ph_seats_pps_7 = ORI_ph_seats_pps_8 }
+		set_variable = { ORI_ph_seats_palik_7 = ORI_ph_seats_palik_8 }
+		set_variable = { ORI_ph_seats_hejt_7 = ORI_ph_seats_hejt_8 }
+		set_variable = { ORI_ph_sup_razem_7 = ORI_ph_sup_razem_8 }
+		set_variable = { ORI_ph_sup_pps_7 = ORI_ph_sup_pps_8 }
+		set_variable = { ORI_ph_sup_palik_7 = ORI_ph_sup_palik_8 }
+		set_variable = { ORI_ph_sup_hejt_7 = ORI_ph_sup_hejt_8 }
+		set_variable = { ORI_ph_year_8 = ORI_ph_year_9 }
+		set_variable = { ORI_ph_seats_razem_8 = ORI_ph_seats_razem_9 }
+		set_variable = { ORI_ph_seats_pps_8 = ORI_ph_seats_pps_9 }
+		set_variable = { ORI_ph_seats_palik_8 = ORI_ph_seats_palik_9 }
+		set_variable = { ORI_ph_seats_hejt_8 = ORI_ph_seats_hejt_9 }
+		set_variable = { ORI_ph_sup_razem_8 = ORI_ph_sup_razem_9 }
+		set_variable = { ORI_ph_sup_pps_8 = ORI_ph_sup_pps_9 }
+		set_variable = { ORI_ph_sup_palik_8 = ORI_ph_sup_palik_9 }
+		set_variable = { ORI_ph_sup_hejt_8 = ORI_ph_sup_hejt_9 }
+		set_variable = { ORI_ph_year_9 = ORI_ph_year_10 }
+		set_variable = { ORI_ph_seats_razem_9 = ORI_ph_seats_razem_10 }
+		set_variable = { ORI_ph_seats_pps_9 = ORI_ph_seats_pps_10 }
+		set_variable = { ORI_ph_seats_palik_9 = ORI_ph_seats_palik_10 }
+		set_variable = { ORI_ph_seats_hejt_9 = ORI_ph_seats_hejt_10 }
+		set_variable = { ORI_ph_sup_razem_9 = ORI_ph_sup_razem_10 }
+		set_variable = { ORI_ph_sup_pps_9 = ORI_ph_sup_pps_10 }
+		set_variable = { ORI_ph_sup_palik_9 = ORI_ph_sup_palik_10 }
+		set_variable = { ORI_ph_sup_hejt_9 = ORI_ph_sup_hejt_10 }
+		set_variable = { ORI_ph_year_10 = ORI_ph_year_11 }
+		set_variable = { ORI_ph_seats_razem_10 = ORI_ph_seats_razem_11 }
+		set_variable = { ORI_ph_seats_pps_10 = ORI_ph_seats_pps_11 }
+		set_variable = { ORI_ph_seats_palik_10 = ORI_ph_seats_palik_11 }
+		set_variable = { ORI_ph_seats_hejt_10 = ORI_ph_seats_hejt_11 }
+		set_variable = { ORI_ph_sup_razem_10 = ORI_ph_sup_razem_11 }
+		set_variable = { ORI_ph_sup_pps_10 = ORI_ph_sup_pps_11 }
+		set_variable = { ORI_ph_sup_palik_10 = ORI_ph_sup_palik_11 }
+		set_variable = { ORI_ph_sup_hejt_10 = ORI_ph_sup_hejt_11 }
+		set_variable = { ORI_ph_year_11 = ORI_ph_year_12 }
+		set_variable = { ORI_ph_seats_razem_11 = ORI_ph_seats_razem_12 }
+		set_variable = { ORI_ph_seats_pps_11 = ORI_ph_seats_pps_12 }
+		set_variable = { ORI_ph_seats_palik_11 = ORI_ph_seats_palik_12 }
+		set_variable = { ORI_ph_seats_hejt_11 = ORI_ph_seats_hejt_12 }
+		set_variable = { ORI_ph_sup_razem_11 = ORI_ph_sup_razem_12 }
+		set_variable = { ORI_ph_sup_pps_11 = ORI_ph_sup_pps_12 }
+		set_variable = { ORI_ph_sup_palik_11 = ORI_ph_sup_palik_12 }
+		set_variable = { ORI_ph_sup_hejt_11 = ORI_ph_sup_hejt_12 }
+		set_variable = { ORI_ph_n = 11 }
+	}
+	add_to_variable = { ORI_ph_n = 1 }
+	if = {
+		limit = { check_variable = { ORI_ph_n = 1 } }
+		set_variable = { ORI_ph_year_1 = ORI_pty_el_year }
+		set_variable = { ORI_ph_seats_razem_1 = ORI_pty_seats_razem }
+		set_variable = { ORI_ph_seats_pps_1 = ORI_pty_seats_pps }
+		set_variable = { ORI_ph_seats_palik_1 = ORI_pty_seats_palik }
+		set_variable = { ORI_ph_seats_hejt_1 = ORI_pty_seats_hejt }
+		set_variable = { ORI_ph_sup_razem_1 = ORI_pty_sup_razem }
+		set_variable = { ORI_ph_sup_pps_1 = ORI_pty_sup_pps }
+		set_variable = { ORI_ph_sup_palik_1 = ORI_pty_sup_palik }
+		set_variable = { ORI_ph_sup_hejt_1 = ORI_pty_sup_hejt }
+	}
+	if = {
+		limit = { check_variable = { ORI_ph_n = 2 } }
+		set_variable = { ORI_ph_year_2 = ORI_pty_el_year }
+		set_variable = { ORI_ph_seats_razem_2 = ORI_pty_seats_razem }
+		set_variable = { ORI_ph_seats_pps_2 = ORI_pty_seats_pps }
+		set_variable = { ORI_ph_seats_palik_2 = ORI_pty_seats_palik }
+		set_variable = { ORI_ph_seats_hejt_2 = ORI_pty_seats_hejt }
+		set_variable = { ORI_ph_sup_razem_2 = ORI_pty_sup_razem }
+		set_variable = { ORI_ph_sup_pps_2 = ORI_pty_sup_pps }
+		set_variable = { ORI_ph_sup_palik_2 = ORI_pty_sup_palik }
+		set_variable = { ORI_ph_sup_hejt_2 = ORI_pty_sup_hejt }
+	}
+	if = {
+		limit = { check_variable = { ORI_ph_n = 3 } }
+		set_variable = { ORI_ph_year_3 = ORI_pty_el_year }
+		set_variable = { ORI_ph_seats_razem_3 = ORI_pty_seats_razem }
+		set_variable = { ORI_ph_seats_pps_3 = ORI_pty_seats_pps }
+		set_variable = { ORI_ph_seats_palik_3 = ORI_pty_seats_palik }
+		set_variable = { ORI_ph_seats_hejt_3 = ORI_pty_seats_hejt }
+		set_variable = { ORI_ph_sup_razem_3 = ORI_pty_sup_razem }
+		set_variable = { ORI_ph_sup_pps_3 = ORI_pty_sup_pps }
+		set_variable = { ORI_ph_sup_palik_3 = ORI_pty_sup_palik }
+		set_variable = { ORI_ph_sup_hejt_3 = ORI_pty_sup_hejt }
+	}
+	if = {
+		limit = { check_variable = { ORI_ph_n = 4 } }
+		set_variable = { ORI_ph_year_4 = ORI_pty_el_year }
+		set_variable = { ORI_ph_seats_razem_4 = ORI_pty_seats_razem }
+		set_variable = { ORI_ph_seats_pps_4 = ORI_pty_seats_pps }
+		set_variable = { ORI_ph_seats_palik_4 = ORI_pty_seats_palik }
+		set_variable = { ORI_ph_seats_hejt_4 = ORI_pty_seats_hejt }
+		set_variable = { ORI_ph_sup_razem_4 = ORI_pty_sup_razem }
+		set_variable = { ORI_ph_sup_pps_4 = ORI_pty_sup_pps }
+		set_variable = { ORI_ph_sup_palik_4 = ORI_pty_sup_palik }
+		set_variable = { ORI_ph_sup_hejt_4 = ORI_pty_sup_hejt }
+	}
+	if = {
+		limit = { check_variable = { ORI_ph_n = 5 } }
+		set_variable = { ORI_ph_year_5 = ORI_pty_el_year }
+		set_variable = { ORI_ph_seats_razem_5 = ORI_pty_seats_razem }
+		set_variable = { ORI_ph_seats_pps_5 = ORI_pty_seats_pps }
+		set_variable = { ORI_ph_seats_palik_5 = ORI_pty_seats_palik }
+		set_variable = { ORI_ph_seats_hejt_5 = ORI_pty_seats_hejt }
+		set_variable = { ORI_ph_sup_razem_5 = ORI_pty_sup_razem }
+		set_variable = { ORI_ph_sup_pps_5 = ORI_pty_sup_pps }
+		set_variable = { ORI_ph_sup_palik_5 = ORI_pty_sup_palik }
+		set_variable = { ORI_ph_sup_hejt_5 = ORI_pty_sup_hejt }
+	}
+	if = {
+		limit = { check_variable = { ORI_ph_n = 6 } }
+		set_variable = { ORI_ph_year_6 = ORI_pty_el_year }
+		set_variable = { ORI_ph_seats_razem_6 = ORI_pty_seats_razem }
+		set_variable = { ORI_ph_seats_pps_6 = ORI_pty_seats_pps }
+		set_variable = { ORI_ph_seats_palik_6 = ORI_pty_seats_palik }
+		set_variable = { ORI_ph_seats_hejt_6 = ORI_pty_seats_hejt }
+		set_variable = { ORI_ph_sup_razem_6 = ORI_pty_sup_razem }
+		set_variable = { ORI_ph_sup_pps_6 = ORI_pty_sup_pps }
+		set_variable = { ORI_ph_sup_palik_6 = ORI_pty_sup_palik }
+		set_variable = { ORI_ph_sup_hejt_6 = ORI_pty_sup_hejt }
+	}
+	if = {
+		limit = { check_variable = { ORI_ph_n = 7 } }
+		set_variable = { ORI_ph_year_7 = ORI_pty_el_year }
+		set_variable = { ORI_ph_seats_razem_7 = ORI_pty_seats_razem }
+		set_variable = { ORI_ph_seats_pps_7 = ORI_pty_seats_pps }
+		set_variable = { ORI_ph_seats_palik_7 = ORI_pty_seats_palik }
+		set_variable = { ORI_ph_seats_hejt_7 = ORI_pty_seats_hejt }
+		set_variable = { ORI_ph_sup_razem_7 = ORI_pty_sup_razem }
+		set_variable = { ORI_ph_sup_pps_7 = ORI_pty_sup_pps }
+		set_variable = { ORI_ph_sup_palik_7 = ORI_pty_sup_palik }
+		set_variable = { ORI_ph_sup_hejt_7 = ORI_pty_sup_hejt }
+	}
+	if = {
+		limit = { check_variable = { ORI_ph_n = 8 } }
+		set_variable = { ORI_ph_year_8 = ORI_pty_el_year }
+		set_variable = { ORI_ph_seats_razem_8 = ORI_pty_seats_razem }
+		set_variable = { ORI_ph_seats_pps_8 = ORI_pty_seats_pps }
+		set_variable = { ORI_ph_seats_palik_8 = ORI_pty_seats_palik }
+		set_variable = { ORI_ph_seats_hejt_8 = ORI_pty_seats_hejt }
+		set_variable = { ORI_ph_sup_razem_8 = ORI_pty_sup_razem }
+		set_variable = { ORI_ph_sup_pps_8 = ORI_pty_sup_pps }
+		set_variable = { ORI_ph_sup_palik_8 = ORI_pty_sup_palik }
+		set_variable = { ORI_ph_sup_hejt_8 = ORI_pty_sup_hejt }
+	}
+	if = {
+		limit = { check_variable = { ORI_ph_n = 9 } }
+		set_variable = { ORI_ph_year_9 = ORI_pty_el_year }
+		set_variable = { ORI_ph_seats_razem_9 = ORI_pty_seats_razem }
+		set_variable = { ORI_ph_seats_pps_9 = ORI_pty_seats_pps }
+		set_variable = { ORI_ph_seats_palik_9 = ORI_pty_seats_palik }
+		set_variable = { ORI_ph_seats_hejt_9 = ORI_pty_seats_hejt }
+		set_variable = { ORI_ph_sup_razem_9 = ORI_pty_sup_razem }
+		set_variable = { ORI_ph_sup_pps_9 = ORI_pty_sup_pps }
+		set_variable = { ORI_ph_sup_palik_9 = ORI_pty_sup_palik }
+		set_variable = { ORI_ph_sup_hejt_9 = ORI_pty_sup_hejt }
+	}
+	if = {
+		limit = { check_variable = { ORI_ph_n = 10 } }
+		set_variable = { ORI_ph_year_10 = ORI_pty_el_year }
+		set_variable = { ORI_ph_seats_razem_10 = ORI_pty_seats_razem }
+		set_variable = { ORI_ph_seats_pps_10 = ORI_pty_seats_pps }
+		set_variable = { ORI_ph_seats_palik_10 = ORI_pty_seats_palik }
+		set_variable = { ORI_ph_seats_hejt_10 = ORI_pty_seats_hejt }
+		set_variable = { ORI_ph_sup_razem_10 = ORI_pty_sup_razem }
+		set_variable = { ORI_ph_sup_pps_10 = ORI_pty_sup_pps }
+		set_variable = { ORI_ph_sup_palik_10 = ORI_pty_sup_palik }
+		set_variable = { ORI_ph_sup_hejt_10 = ORI_pty_sup_hejt }
+	}
+	if = {
+		limit = { check_variable = { ORI_ph_n = 11 } }
+		set_variable = { ORI_ph_year_11 = ORI_pty_el_year }
+		set_variable = { ORI_ph_seats_razem_11 = ORI_pty_seats_razem }
+		set_variable = { ORI_ph_seats_pps_11 = ORI_pty_seats_pps }
+		set_variable = { ORI_ph_seats_palik_11 = ORI_pty_seats_palik }
+		set_variable = { ORI_ph_seats_hejt_11 = ORI_pty_seats_hejt }
+		set_variable = { ORI_ph_sup_razem_11 = ORI_pty_sup_razem }
+		set_variable = { ORI_ph_sup_pps_11 = ORI_pty_sup_pps }
+		set_variable = { ORI_ph_sup_palik_11 = ORI_pty_sup_palik }
+		set_variable = { ORI_ph_sup_hejt_11 = ORI_pty_sup_hejt }
+	}
+	if = {
+		limit = { check_variable = { ORI_ph_n = 12 } }
+		set_variable = { ORI_ph_year_12 = ORI_pty_el_year }
+		set_variable = { ORI_ph_seats_razem_12 = ORI_pty_seats_razem }
+		set_variable = { ORI_ph_seats_pps_12 = ORI_pty_seats_pps }
+		set_variable = { ORI_ph_seats_palik_12 = ORI_pty_seats_palik }
+		set_variable = { ORI_ph_seats_hejt_12 = ORI_pty_seats_hejt }
+		set_variable = { ORI_ph_sup_razem_12 = ORI_pty_sup_razem }
+		set_variable = { ORI_ph_sup_pps_12 = ORI_pty_sup_pps }
+		set_variable = { ORI_ph_sup_palik_12 = ORI_pty_sup_palik }
+		set_variable = { ORI_ph_sup_hejt_12 = ORI_pty_sup_hejt }
+	}
+	set_variable = { ORI_ph_sel = ORI_ph_n }
+	ORI_pty_select_hist = yes
+}
+
+ORI_pty_select_hist = {
+	if = {
+		limit = { check_variable = { ORI_ph_sel = 1 } }
+		set_variable = { ORI_hs_year = ORI_ph_year_1 }
+		set_variable = { ORI_hs_seats_razem = ORI_ph_seats_razem_1 }
+		set_variable = { ORI_hs_seats_pps = ORI_ph_seats_pps_1 }
+		set_variable = { ORI_hs_seats_palik = ORI_ph_seats_palik_1 }
+		set_variable = { ORI_hs_seats_hejt = ORI_ph_seats_hejt_1 }
+		set_variable = { ORI_hs_sup_razem = ORI_ph_sup_razem_1 }
+		set_variable = { ORI_hs_sup_pps = ORI_ph_sup_pps_1 }
+		set_variable = { ORI_hs_sup_palik = ORI_ph_sup_palik_1 }
+		set_variable = { ORI_hs_sup_hejt = ORI_ph_sup_hejt_1 }
+	}
+	if = {
+		limit = { check_variable = { ORI_ph_sel = 2 } }
+		set_variable = { ORI_hs_year = ORI_ph_year_2 }
+		set_variable = { ORI_hs_seats_razem = ORI_ph_seats_razem_2 }
+		set_variable = { ORI_hs_seats_pps = ORI_ph_seats_pps_2 }
+		set_variable = { ORI_hs_seats_palik = ORI_ph_seats_palik_2 }
+		set_variable = { ORI_hs_seats_hejt = ORI_ph_seats_hejt_2 }
+		set_variable = { ORI_hs_sup_razem = ORI_ph_sup_razem_2 }
+		set_variable = { ORI_hs_sup_pps = ORI_ph_sup_pps_2 }
+		set_variable = { ORI_hs_sup_palik = ORI_ph_sup_palik_2 }
+		set_variable = { ORI_hs_sup_hejt = ORI_ph_sup_hejt_2 }
+	}
+	if = {
+		limit = { check_variable = { ORI_ph_sel = 3 } }
+		set_variable = { ORI_hs_year = ORI_ph_year_3 }
+		set_variable = { ORI_hs_seats_razem = ORI_ph_seats_razem_3 }
+		set_variable = { ORI_hs_seats_pps = ORI_ph_seats_pps_3 }
+		set_variable = { ORI_hs_seats_palik = ORI_ph_seats_palik_3 }
+		set_variable = { ORI_hs_seats_hejt = ORI_ph_seats_hejt_3 }
+		set_variable = { ORI_hs_sup_razem = ORI_ph_sup_razem_3 }
+		set_variable = { ORI_hs_sup_pps = ORI_ph_sup_pps_3 }
+		set_variable = { ORI_hs_sup_palik = ORI_ph_sup_palik_3 }
+		set_variable = { ORI_hs_sup_hejt = ORI_ph_sup_hejt_3 }
+	}
+	if = {
+		limit = { check_variable = { ORI_ph_sel = 4 } }
+		set_variable = { ORI_hs_year = ORI_ph_year_4 }
+		set_variable = { ORI_hs_seats_razem = ORI_ph_seats_razem_4 }
+		set_variable = { ORI_hs_seats_pps = ORI_ph_seats_pps_4 }
+		set_variable = { ORI_hs_seats_palik = ORI_ph_seats_palik_4 }
+		set_variable = { ORI_hs_seats_hejt = ORI_ph_seats_hejt_4 }
+		set_variable = { ORI_hs_sup_razem = ORI_ph_sup_razem_4 }
+		set_variable = { ORI_hs_sup_pps = ORI_ph_sup_pps_4 }
+		set_variable = { ORI_hs_sup_palik = ORI_ph_sup_palik_4 }
+		set_variable = { ORI_hs_sup_hejt = ORI_ph_sup_hejt_4 }
+	}
+	if = {
+		limit = { check_variable = { ORI_ph_sel = 5 } }
+		set_variable = { ORI_hs_year = ORI_ph_year_5 }
+		set_variable = { ORI_hs_seats_razem = ORI_ph_seats_razem_5 }
+		set_variable = { ORI_hs_seats_pps = ORI_ph_seats_pps_5 }
+		set_variable = { ORI_hs_seats_palik = ORI_ph_seats_palik_5 }
+		set_variable = { ORI_hs_seats_hejt = ORI_ph_seats_hejt_5 }
+		set_variable = { ORI_hs_sup_razem = ORI_ph_sup_razem_5 }
+		set_variable = { ORI_hs_sup_pps = ORI_ph_sup_pps_5 }
+		set_variable = { ORI_hs_sup_palik = ORI_ph_sup_palik_5 }
+		set_variable = { ORI_hs_sup_hejt = ORI_ph_sup_hejt_5 }
+	}
+	if = {
+		limit = { check_variable = { ORI_ph_sel = 6 } }
+		set_variable = { ORI_hs_year = ORI_ph_year_6 }
+		set_variable = { ORI_hs_seats_razem = ORI_ph_seats_razem_6 }
+		set_variable = { ORI_hs_seats_pps = ORI_ph_seats_pps_6 }
+		set_variable = { ORI_hs_seats_palik = ORI_ph_seats_palik_6 }
+		set_variable = { ORI_hs_seats_hejt = ORI_ph_seats_hejt_6 }
+		set_variable = { ORI_hs_sup_razem = ORI_ph_sup_razem_6 }
+		set_variable = { ORI_hs_sup_pps = ORI_ph_sup_pps_6 }
+		set_variable = { ORI_hs_sup_palik = ORI_ph_sup_palik_6 }
+		set_variable = { ORI_hs_sup_hejt = ORI_ph_sup_hejt_6 }
+	}
+	if = {
+		limit = { check_variable = { ORI_ph_sel = 7 } }
+		set_variable = { ORI_hs_year = ORI_ph_year_7 }
+		set_variable = { ORI_hs_seats_razem = ORI_ph_seats_razem_7 }
+		set_variable = { ORI_hs_seats_pps = ORI_ph_seats_pps_7 }
+		set_variable = { ORI_hs_seats_palik = ORI_ph_seats_palik_7 }
+		set_variable = { ORI_hs_seats_hejt = ORI_ph_seats_hejt_7 }
+		set_variable = { ORI_hs_sup_razem = ORI_ph_sup_razem_7 }
+		set_variable = { ORI_hs_sup_pps = ORI_ph_sup_pps_7 }
+		set_variable = { ORI_hs_sup_palik = ORI_ph_sup_palik_7 }
+		set_variable = { ORI_hs_sup_hejt = ORI_ph_sup_hejt_7 }
+	}
+	if = {
+		limit = { check_variable = { ORI_ph_sel = 8 } }
+		set_variable = { ORI_hs_year = ORI_ph_year_8 }
+		set_variable = { ORI_hs_seats_razem = ORI_ph_seats_razem_8 }
+		set_variable = { ORI_hs_seats_pps = ORI_ph_seats_pps_8 }
+		set_variable = { ORI_hs_seats_palik = ORI_ph_seats_palik_8 }
+		set_variable = { ORI_hs_seats_hejt = ORI_ph_seats_hejt_8 }
+		set_variable = { ORI_hs_sup_razem = ORI_ph_sup_razem_8 }
+		set_variable = { ORI_hs_sup_pps = ORI_ph_sup_pps_8 }
+		set_variable = { ORI_hs_sup_palik = ORI_ph_sup_palik_8 }
+		set_variable = { ORI_hs_sup_hejt = ORI_ph_sup_hejt_8 }
+	}
+	if = {
+		limit = { check_variable = { ORI_ph_sel = 9 } }
+		set_variable = { ORI_hs_year = ORI_ph_year_9 }
+		set_variable = { ORI_hs_seats_razem = ORI_ph_seats_razem_9 }
+		set_variable = { ORI_hs_seats_pps = ORI_ph_seats_pps_9 }
+		set_variable = { ORI_hs_seats_palik = ORI_ph_seats_palik_9 }
+		set_variable = { ORI_hs_seats_hejt = ORI_ph_seats_hejt_9 }
+		set_variable = { ORI_hs_sup_razem = ORI_ph_sup_razem_9 }
+		set_variable = { ORI_hs_sup_pps = ORI_ph_sup_pps_9 }
+		set_variable = { ORI_hs_sup_palik = ORI_ph_sup_palik_9 }
+		set_variable = { ORI_hs_sup_hejt = ORI_ph_sup_hejt_9 }
+	}
+	if = {
+		limit = { check_variable = { ORI_ph_sel = 10 } }
+		set_variable = { ORI_hs_year = ORI_ph_year_10 }
+		set_variable = { ORI_hs_seats_razem = ORI_ph_seats_razem_10 }
+		set_variable = { ORI_hs_seats_pps = ORI_ph_seats_pps_10 }
+		set_variable = { ORI_hs_seats_palik = ORI_ph_seats_palik_10 }
+		set_variable = { ORI_hs_seats_hejt = ORI_ph_seats_hejt_10 }
+		set_variable = { ORI_hs_sup_razem = ORI_ph_sup_razem_10 }
+		set_variable = { ORI_hs_sup_pps = ORI_ph_sup_pps_10 }
+		set_variable = { ORI_hs_sup_palik = ORI_ph_sup_palik_10 }
+		set_variable = { ORI_hs_sup_hejt = ORI_ph_sup_hejt_10 }
+	}
+	if = {
+		limit = { check_variable = { ORI_ph_sel = 11 } }
+		set_variable = { ORI_hs_year = ORI_ph_year_11 }
+		set_variable = { ORI_hs_seats_razem = ORI_ph_seats_razem_11 }
+		set_variable = { ORI_hs_seats_pps = ORI_ph_seats_pps_11 }
+		set_variable = { ORI_hs_seats_palik = ORI_ph_seats_palik_11 }
+		set_variable = { ORI_hs_seats_hejt = ORI_ph_seats_hejt_11 }
+		set_variable = { ORI_hs_sup_razem = ORI_ph_sup_razem_11 }
+		set_variable = { ORI_hs_sup_pps = ORI_ph_sup_pps_11 }
+		set_variable = { ORI_hs_sup_palik = ORI_ph_sup_palik_11 }
+		set_variable = { ORI_hs_sup_hejt = ORI_ph_sup_hejt_11 }
+	}
+	if = {
+		limit = { check_variable = { ORI_ph_sel = 12 } }
+		set_variable = { ORI_hs_year = ORI_ph_year_12 }
+		set_variable = { ORI_hs_seats_razem = ORI_ph_seats_razem_12 }
+		set_variable = { ORI_hs_seats_pps = ORI_ph_seats_pps_12 }
+		set_variable = { ORI_hs_seats_palik = ORI_ph_seats_palik_12 }
+		set_variable = { ORI_hs_seats_hejt = ORI_ph_seats_hejt_12 }
+		set_variable = { ORI_hs_sup_razem = ORI_ph_sup_razem_12 }
+		set_variable = { ORI_hs_sup_pps = ORI_ph_sup_pps_12 }
+		set_variable = { ORI_hs_sup_palik = ORI_ph_sup_palik_12 }
+		set_variable = { ORI_hs_sup_hejt = ORI_ph_sup_hejt_12 }
+	}
+	set_temp_variable = { ori_c1 = ORI_hs_seats_razem }
+	set_temp_variable = { ori_c2 = ori_c1 }
+	add_to_temp_variable = { ori_c2 = ORI_hs_seats_pps }
+	set_temp_variable = { ori_c3 = ori_c2 }
+	add_to_temp_variable = { ori_c3 = ORI_hs_seats_palik }
+	set_temp_variable = { ori_c4 = ori_c3 }
+	add_to_temp_variable = { ori_c4 = ORI_hs_seats_hejt }
+	if = { limit = { check_variable = { ori_c1 > 0 } } set_variable = { ORI_hc_1 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 0 } } set_variable = { ORI_hc_1 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 0 } } set_variable = { ORI_hc_1 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 0 } } set_variable = { ORI_hc_1 = 4 } }
+	else = { set_variable = { ORI_hc_1 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 1 } } set_variable = { ORI_hc_2 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 1 } } set_variable = { ORI_hc_2 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 1 } } set_variable = { ORI_hc_2 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 1 } } set_variable = { ORI_hc_2 = 4 } }
+	else = { set_variable = { ORI_hc_2 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 2 } } set_variable = { ORI_hc_3 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 2 } } set_variable = { ORI_hc_3 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 2 } } set_variable = { ORI_hc_3 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 2 } } set_variable = { ORI_hc_3 = 4 } }
+	else = { set_variable = { ORI_hc_3 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 3 } } set_variable = { ORI_hc_4 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 3 } } set_variable = { ORI_hc_4 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 3 } } set_variable = { ORI_hc_4 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 3 } } set_variable = { ORI_hc_4 = 4 } }
+	else = { set_variable = { ORI_hc_4 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 4 } } set_variable = { ORI_hc_5 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 4 } } set_variable = { ORI_hc_5 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 4 } } set_variable = { ORI_hc_5 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 4 } } set_variable = { ORI_hc_5 = 4 } }
+	else = { set_variable = { ORI_hc_5 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 5 } } set_variable = { ORI_hc_6 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 5 } } set_variable = { ORI_hc_6 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 5 } } set_variable = { ORI_hc_6 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 5 } } set_variable = { ORI_hc_6 = 4 } }
+	else = { set_variable = { ORI_hc_6 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 6 } } set_variable = { ORI_hc_7 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 6 } } set_variable = { ORI_hc_7 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 6 } } set_variable = { ORI_hc_7 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 6 } } set_variable = { ORI_hc_7 = 4 } }
+	else = { set_variable = { ORI_hc_7 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 7 } } set_variable = { ORI_hc_8 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 7 } } set_variable = { ORI_hc_8 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 7 } } set_variable = { ORI_hc_8 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 7 } } set_variable = { ORI_hc_8 = 4 } }
+	else = { set_variable = { ORI_hc_8 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 8 } } set_variable = { ORI_hc_9 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 8 } } set_variable = { ORI_hc_9 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 8 } } set_variable = { ORI_hc_9 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 8 } } set_variable = { ORI_hc_9 = 4 } }
+	else = { set_variable = { ORI_hc_9 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 9 } } set_variable = { ORI_hc_10 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 9 } } set_variable = { ORI_hc_10 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 9 } } set_variable = { ORI_hc_10 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 9 } } set_variable = { ORI_hc_10 = 4 } }
+	else = { set_variable = { ORI_hc_10 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 10 } } set_variable = { ORI_hc_11 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 10 } } set_variable = { ORI_hc_11 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 10 } } set_variable = { ORI_hc_11 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 10 } } set_variable = { ORI_hc_11 = 4 } }
+	else = { set_variable = { ORI_hc_11 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 11 } } set_variable = { ORI_hc_12 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 11 } } set_variable = { ORI_hc_12 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 11 } } set_variable = { ORI_hc_12 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 11 } } set_variable = { ORI_hc_12 = 4 } }
+	else = { set_variable = { ORI_hc_12 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 12 } } set_variable = { ORI_hc_13 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 12 } } set_variable = { ORI_hc_13 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 12 } } set_variable = { ORI_hc_13 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 12 } } set_variable = { ORI_hc_13 = 4 } }
+	else = { set_variable = { ORI_hc_13 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 13 } } set_variable = { ORI_hc_14 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 13 } } set_variable = { ORI_hc_14 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 13 } } set_variable = { ORI_hc_14 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 13 } } set_variable = { ORI_hc_14 = 4 } }
+	else = { set_variable = { ORI_hc_14 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 14 } } set_variable = { ORI_hc_15 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 14 } } set_variable = { ORI_hc_15 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 14 } } set_variable = { ORI_hc_15 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 14 } } set_variable = { ORI_hc_15 = 4 } }
+	else = { set_variable = { ORI_hc_15 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 15 } } set_variable = { ORI_hc_16 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 15 } } set_variable = { ORI_hc_16 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 15 } } set_variable = { ORI_hc_16 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 15 } } set_variable = { ORI_hc_16 = 4 } }
+	else = { set_variable = { ORI_hc_16 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 16 } } set_variable = { ORI_hc_17 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 16 } } set_variable = { ORI_hc_17 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 16 } } set_variable = { ORI_hc_17 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 16 } } set_variable = { ORI_hc_17 = 4 } }
+	else = { set_variable = { ORI_hc_17 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 17 } } set_variable = { ORI_hc_18 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 17 } } set_variable = { ORI_hc_18 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 17 } } set_variable = { ORI_hc_18 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 17 } } set_variable = { ORI_hc_18 = 4 } }
+	else = { set_variable = { ORI_hc_18 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 18 } } set_variable = { ORI_hc_19 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 18 } } set_variable = { ORI_hc_19 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 18 } } set_variable = { ORI_hc_19 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 18 } } set_variable = { ORI_hc_19 = 4 } }
+	else = { set_variable = { ORI_hc_19 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 19 } } set_variable = { ORI_hc_20 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 19 } } set_variable = { ORI_hc_20 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 19 } } set_variable = { ORI_hc_20 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 19 } } set_variable = { ORI_hc_20 = 4 } }
+	else = { set_variable = { ORI_hc_20 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 20 } } set_variable = { ORI_hc_21 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 20 } } set_variable = { ORI_hc_21 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 20 } } set_variable = { ORI_hc_21 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 20 } } set_variable = { ORI_hc_21 = 4 } }
+	else = { set_variable = { ORI_hc_21 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 21 } } set_variable = { ORI_hc_22 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 21 } } set_variable = { ORI_hc_22 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 21 } } set_variable = { ORI_hc_22 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 21 } } set_variable = { ORI_hc_22 = 4 } }
+	else = { set_variable = { ORI_hc_22 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 22 } } set_variable = { ORI_hc_23 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 22 } } set_variable = { ORI_hc_23 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 22 } } set_variable = { ORI_hc_23 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 22 } } set_variable = { ORI_hc_23 = 4 } }
+	else = { set_variable = { ORI_hc_23 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 23 } } set_variable = { ORI_hc_24 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 23 } } set_variable = { ORI_hc_24 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 23 } } set_variable = { ORI_hc_24 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 23 } } set_variable = { ORI_hc_24 = 4 } }
+	else = { set_variable = { ORI_hc_24 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 24 } } set_variable = { ORI_hc_25 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 24 } } set_variable = { ORI_hc_25 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 24 } } set_variable = { ORI_hc_25 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 24 } } set_variable = { ORI_hc_25 = 4 } }
+	else = { set_variable = { ORI_hc_25 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 25 } } set_variable = { ORI_hc_26 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 25 } } set_variable = { ORI_hc_26 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 25 } } set_variable = { ORI_hc_26 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 25 } } set_variable = { ORI_hc_26 = 4 } }
+	else = { set_variable = { ORI_hc_26 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 26 } } set_variable = { ORI_hc_27 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 26 } } set_variable = { ORI_hc_27 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 26 } } set_variable = { ORI_hc_27 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 26 } } set_variable = { ORI_hc_27 = 4 } }
+	else = { set_variable = { ORI_hc_27 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 27 } } set_variable = { ORI_hc_28 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 27 } } set_variable = { ORI_hc_28 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 27 } } set_variable = { ORI_hc_28 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 27 } } set_variable = { ORI_hc_28 = 4 } }
+	else = { set_variable = { ORI_hc_28 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 28 } } set_variable = { ORI_hc_29 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 28 } } set_variable = { ORI_hc_29 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 28 } } set_variable = { ORI_hc_29 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 28 } } set_variable = { ORI_hc_29 = 4 } }
+	else = { set_variable = { ORI_hc_29 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 29 } } set_variable = { ORI_hc_30 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 29 } } set_variable = { ORI_hc_30 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 29 } } set_variable = { ORI_hc_30 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 29 } } set_variable = { ORI_hc_30 = 4 } }
+	else = { set_variable = { ORI_hc_30 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 30 } } set_variable = { ORI_hc_31 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 30 } } set_variable = { ORI_hc_31 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 30 } } set_variable = { ORI_hc_31 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 30 } } set_variable = { ORI_hc_31 = 4 } }
+	else = { set_variable = { ORI_hc_31 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 31 } } set_variable = { ORI_hc_32 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 31 } } set_variable = { ORI_hc_32 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 31 } } set_variable = { ORI_hc_32 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 31 } } set_variable = { ORI_hc_32 = 4 } }
+	else = { set_variable = { ORI_hc_32 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 32 } } set_variable = { ORI_hc_33 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 32 } } set_variable = { ORI_hc_33 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 32 } } set_variable = { ORI_hc_33 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 32 } } set_variable = { ORI_hc_33 = 4 } }
+	else = { set_variable = { ORI_hc_33 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 33 } } set_variable = { ORI_hc_34 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 33 } } set_variable = { ORI_hc_34 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 33 } } set_variable = { ORI_hc_34 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 33 } } set_variable = { ORI_hc_34 = 4 } }
+	else = { set_variable = { ORI_hc_34 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 34 } } set_variable = { ORI_hc_35 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 34 } } set_variable = { ORI_hc_35 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 34 } } set_variable = { ORI_hc_35 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 34 } } set_variable = { ORI_hc_35 = 4 } }
+	else = { set_variable = { ORI_hc_35 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 35 } } set_variable = { ORI_hc_36 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 35 } } set_variable = { ORI_hc_36 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 35 } } set_variable = { ORI_hc_36 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 35 } } set_variable = { ORI_hc_36 = 4 } }
+	else = { set_variable = { ORI_hc_36 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 36 } } set_variable = { ORI_hc_37 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 36 } } set_variable = { ORI_hc_37 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 36 } } set_variable = { ORI_hc_37 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 36 } } set_variable = { ORI_hc_37 = 4 } }
+	else = { set_variable = { ORI_hc_37 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 37 } } set_variable = { ORI_hc_38 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 37 } } set_variable = { ORI_hc_38 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 37 } } set_variable = { ORI_hc_38 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 37 } } set_variable = { ORI_hc_38 = 4 } }
+	else = { set_variable = { ORI_hc_38 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 38 } } set_variable = { ORI_hc_39 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 38 } } set_variable = { ORI_hc_39 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 38 } } set_variable = { ORI_hc_39 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 38 } } set_variable = { ORI_hc_39 = 4 } }
+	else = { set_variable = { ORI_hc_39 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 39 } } set_variable = { ORI_hc_40 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 39 } } set_variable = { ORI_hc_40 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 39 } } set_variable = { ORI_hc_40 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 39 } } set_variable = { ORI_hc_40 = 4 } }
+	else = { set_variable = { ORI_hc_40 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 40 } } set_variable = { ORI_hc_41 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 40 } } set_variable = { ORI_hc_41 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 40 } } set_variable = { ORI_hc_41 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 40 } } set_variable = { ORI_hc_41 = 4 } }
+	else = { set_variable = { ORI_hc_41 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 41 } } set_variable = { ORI_hc_42 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 41 } } set_variable = { ORI_hc_42 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 41 } } set_variable = { ORI_hc_42 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 41 } } set_variable = { ORI_hc_42 = 4 } }
+	else = { set_variable = { ORI_hc_42 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 42 } } set_variable = { ORI_hc_43 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 42 } } set_variable = { ORI_hc_43 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 42 } } set_variable = { ORI_hc_43 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 42 } } set_variable = { ORI_hc_43 = 4 } }
+	else = { set_variable = { ORI_hc_43 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 43 } } set_variable = { ORI_hc_44 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 43 } } set_variable = { ORI_hc_44 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 43 } } set_variable = { ORI_hc_44 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 43 } } set_variable = { ORI_hc_44 = 4 } }
+	else = { set_variable = { ORI_hc_44 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 44 } } set_variable = { ORI_hc_45 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 44 } } set_variable = { ORI_hc_45 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 44 } } set_variable = { ORI_hc_45 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 44 } } set_variable = { ORI_hc_45 = 4 } }
+	else = { set_variable = { ORI_hc_45 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 45 } } set_variable = { ORI_hc_46 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 45 } } set_variable = { ORI_hc_46 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 45 } } set_variable = { ORI_hc_46 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 45 } } set_variable = { ORI_hc_46 = 4 } }
+	else = { set_variable = { ORI_hc_46 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 46 } } set_variable = { ORI_hc_47 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 46 } } set_variable = { ORI_hc_47 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 46 } } set_variable = { ORI_hc_47 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 46 } } set_variable = { ORI_hc_47 = 4 } }
+	else = { set_variable = { ORI_hc_47 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 47 } } set_variable = { ORI_hc_48 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 47 } } set_variable = { ORI_hc_48 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 47 } } set_variable = { ORI_hc_48 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 47 } } set_variable = { ORI_hc_48 = 4 } }
+	else = { set_variable = { ORI_hc_48 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 48 } } set_variable = { ORI_hc_49 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 48 } } set_variable = { ORI_hc_49 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 48 } } set_variable = { ORI_hc_49 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 48 } } set_variable = { ORI_hc_49 = 4 } }
+	else = { set_variable = { ORI_hc_49 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 49 } } set_variable = { ORI_hc_50 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 49 } } set_variable = { ORI_hc_50 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 49 } } set_variable = { ORI_hc_50 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 49 } } set_variable = { ORI_hc_50 = 4 } }
+	else = { set_variable = { ORI_hc_50 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 50 } } set_variable = { ORI_hc_51 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 50 } } set_variable = { ORI_hc_51 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 50 } } set_variable = { ORI_hc_51 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 50 } } set_variable = { ORI_hc_51 = 4 } }
+	else = { set_variable = { ORI_hc_51 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 51 } } set_variable = { ORI_hc_52 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 51 } } set_variable = { ORI_hc_52 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 51 } } set_variable = { ORI_hc_52 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 51 } } set_variable = { ORI_hc_52 = 4 } }
+	else = { set_variable = { ORI_hc_52 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 52 } } set_variable = { ORI_hc_53 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 52 } } set_variable = { ORI_hc_53 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 52 } } set_variable = { ORI_hc_53 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 52 } } set_variable = { ORI_hc_53 = 4 } }
+	else = { set_variable = { ORI_hc_53 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 53 } } set_variable = { ORI_hc_54 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 53 } } set_variable = { ORI_hc_54 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 53 } } set_variable = { ORI_hc_54 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 53 } } set_variable = { ORI_hc_54 = 4 } }
+	else = { set_variable = { ORI_hc_54 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 54 } } set_variable = { ORI_hc_55 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 54 } } set_variable = { ORI_hc_55 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 54 } } set_variable = { ORI_hc_55 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 54 } } set_variable = { ORI_hc_55 = 4 } }
+	else = { set_variable = { ORI_hc_55 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 55 } } set_variable = { ORI_hc_56 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 55 } } set_variable = { ORI_hc_56 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 55 } } set_variable = { ORI_hc_56 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 55 } } set_variable = { ORI_hc_56 = 4 } }
+	else = { set_variable = { ORI_hc_56 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 56 } } set_variable = { ORI_hc_57 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 56 } } set_variable = { ORI_hc_57 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 56 } } set_variable = { ORI_hc_57 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 56 } } set_variable = { ORI_hc_57 = 4 } }
+	else = { set_variable = { ORI_hc_57 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 57 } } set_variable = { ORI_hc_58 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 57 } } set_variable = { ORI_hc_58 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 57 } } set_variable = { ORI_hc_58 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 57 } } set_variable = { ORI_hc_58 = 4 } }
+	else = { set_variable = { ORI_hc_58 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 58 } } set_variable = { ORI_hc_59 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 58 } } set_variable = { ORI_hc_59 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 58 } } set_variable = { ORI_hc_59 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 58 } } set_variable = { ORI_hc_59 = 4 } }
+	else = { set_variable = { ORI_hc_59 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 59 } } set_variable = { ORI_hc_60 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 59 } } set_variable = { ORI_hc_60 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 59 } } set_variable = { ORI_hc_60 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 59 } } set_variable = { ORI_hc_60 = 4 } }
+	else = { set_variable = { ORI_hc_60 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 60 } } set_variable = { ORI_hc_61 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 60 } } set_variable = { ORI_hc_61 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 60 } } set_variable = { ORI_hc_61 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 60 } } set_variable = { ORI_hc_61 = 4 } }
+	else = { set_variable = { ORI_hc_61 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 61 } } set_variable = { ORI_hc_62 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 61 } } set_variable = { ORI_hc_62 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 61 } } set_variable = { ORI_hc_62 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 61 } } set_variable = { ORI_hc_62 = 4 } }
+	else = { set_variable = { ORI_hc_62 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 62 } } set_variable = { ORI_hc_63 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 62 } } set_variable = { ORI_hc_63 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 62 } } set_variable = { ORI_hc_63 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 62 } } set_variable = { ORI_hc_63 = 4 } }
+	else = { set_variable = { ORI_hc_63 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 63 } } set_variable = { ORI_hc_64 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 63 } } set_variable = { ORI_hc_64 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 63 } } set_variable = { ORI_hc_64 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 63 } } set_variable = { ORI_hc_64 = 4 } }
+	else = { set_variable = { ORI_hc_64 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 64 } } set_variable = { ORI_hc_65 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 64 } } set_variable = { ORI_hc_65 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 64 } } set_variable = { ORI_hc_65 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 64 } } set_variable = { ORI_hc_65 = 4 } }
+	else = { set_variable = { ORI_hc_65 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 65 } } set_variable = { ORI_hc_66 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 65 } } set_variable = { ORI_hc_66 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 65 } } set_variable = { ORI_hc_66 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 65 } } set_variable = { ORI_hc_66 = 4 } }
+	else = { set_variable = { ORI_hc_66 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 66 } } set_variable = { ORI_hc_67 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 66 } } set_variable = { ORI_hc_67 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 66 } } set_variable = { ORI_hc_67 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 66 } } set_variable = { ORI_hc_67 = 4 } }
+	else = { set_variable = { ORI_hc_67 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 67 } } set_variable = { ORI_hc_68 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 67 } } set_variable = { ORI_hc_68 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 67 } } set_variable = { ORI_hc_68 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 67 } } set_variable = { ORI_hc_68 = 4 } }
+	else = { set_variable = { ORI_hc_68 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 68 } } set_variable = { ORI_hc_69 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 68 } } set_variable = { ORI_hc_69 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 68 } } set_variable = { ORI_hc_69 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 68 } } set_variable = { ORI_hc_69 = 4 } }
+	else = { set_variable = { ORI_hc_69 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 69 } } set_variable = { ORI_hc_70 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 69 } } set_variable = { ORI_hc_70 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 69 } } set_variable = { ORI_hc_70 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 69 } } set_variable = { ORI_hc_70 = 4 } }
+	else = { set_variable = { ORI_hc_70 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 70 } } set_variable = { ORI_hc_71 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 70 } } set_variable = { ORI_hc_71 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 70 } } set_variable = { ORI_hc_71 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 70 } } set_variable = { ORI_hc_71 = 4 } }
+	else = { set_variable = { ORI_hc_71 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 71 } } set_variable = { ORI_hc_72 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 71 } } set_variable = { ORI_hc_72 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 71 } } set_variable = { ORI_hc_72 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 71 } } set_variable = { ORI_hc_72 = 4 } }
+	else = { set_variable = { ORI_hc_72 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 72 } } set_variable = { ORI_hc_73 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 72 } } set_variable = { ORI_hc_73 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 72 } } set_variable = { ORI_hc_73 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 72 } } set_variable = { ORI_hc_73 = 4 } }
+	else = { set_variable = { ORI_hc_73 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 73 } } set_variable = { ORI_hc_74 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 73 } } set_variable = { ORI_hc_74 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 73 } } set_variable = { ORI_hc_74 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 73 } } set_variable = { ORI_hc_74 = 4 } }
+	else = { set_variable = { ORI_hc_74 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 74 } } set_variable = { ORI_hc_75 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 74 } } set_variable = { ORI_hc_75 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 74 } } set_variable = { ORI_hc_75 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 74 } } set_variable = { ORI_hc_75 = 4 } }
+	else = { set_variable = { ORI_hc_75 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 75 } } set_variable = { ORI_hc_76 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 75 } } set_variable = { ORI_hc_76 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 75 } } set_variable = { ORI_hc_76 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 75 } } set_variable = { ORI_hc_76 = 4 } }
+	else = { set_variable = { ORI_hc_76 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 76 } } set_variable = { ORI_hc_77 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 76 } } set_variable = { ORI_hc_77 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 76 } } set_variable = { ORI_hc_77 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 76 } } set_variable = { ORI_hc_77 = 4 } }
+	else = { set_variable = { ORI_hc_77 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 77 } } set_variable = { ORI_hc_78 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 77 } } set_variable = { ORI_hc_78 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 77 } } set_variable = { ORI_hc_78 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 77 } } set_variable = { ORI_hc_78 = 4 } }
+	else = { set_variable = { ORI_hc_78 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 78 } } set_variable = { ORI_hc_79 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 78 } } set_variable = { ORI_hc_79 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 78 } } set_variable = { ORI_hc_79 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 78 } } set_variable = { ORI_hc_79 = 4 } }
+	else = { set_variable = { ORI_hc_79 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 79 } } set_variable = { ORI_hc_80 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 79 } } set_variable = { ORI_hc_80 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 79 } } set_variable = { ORI_hc_80 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 79 } } set_variable = { ORI_hc_80 = 4 } }
+	else = { set_variable = { ORI_hc_80 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 80 } } set_variable = { ORI_hc_81 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 80 } } set_variable = { ORI_hc_81 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 80 } } set_variable = { ORI_hc_81 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 80 } } set_variable = { ORI_hc_81 = 4 } }
+	else = { set_variable = { ORI_hc_81 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 81 } } set_variable = { ORI_hc_82 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 81 } } set_variable = { ORI_hc_82 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 81 } } set_variable = { ORI_hc_82 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 81 } } set_variable = { ORI_hc_82 = 4 } }
+	else = { set_variable = { ORI_hc_82 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 82 } } set_variable = { ORI_hc_83 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 82 } } set_variable = { ORI_hc_83 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 82 } } set_variable = { ORI_hc_83 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 82 } } set_variable = { ORI_hc_83 = 4 } }
+	else = { set_variable = { ORI_hc_83 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 83 } } set_variable = { ORI_hc_84 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 83 } } set_variable = { ORI_hc_84 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 83 } } set_variable = { ORI_hc_84 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 83 } } set_variable = { ORI_hc_84 = 4 } }
+	else = { set_variable = { ORI_hc_84 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 84 } } set_variable = { ORI_hc_85 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 84 } } set_variable = { ORI_hc_85 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 84 } } set_variable = { ORI_hc_85 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 84 } } set_variable = { ORI_hc_85 = 4 } }
+	else = { set_variable = { ORI_hc_85 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 85 } } set_variable = { ORI_hc_86 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 85 } } set_variable = { ORI_hc_86 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 85 } } set_variable = { ORI_hc_86 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 85 } } set_variable = { ORI_hc_86 = 4 } }
+	else = { set_variable = { ORI_hc_86 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 86 } } set_variable = { ORI_hc_87 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 86 } } set_variable = { ORI_hc_87 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 86 } } set_variable = { ORI_hc_87 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 86 } } set_variable = { ORI_hc_87 = 4 } }
+	else = { set_variable = { ORI_hc_87 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 87 } } set_variable = { ORI_hc_88 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 87 } } set_variable = { ORI_hc_88 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 87 } } set_variable = { ORI_hc_88 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 87 } } set_variable = { ORI_hc_88 = 4 } }
+	else = { set_variable = { ORI_hc_88 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 88 } } set_variable = { ORI_hc_89 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 88 } } set_variable = { ORI_hc_89 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 88 } } set_variable = { ORI_hc_89 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 88 } } set_variable = { ORI_hc_89 = 4 } }
+	else = { set_variable = { ORI_hc_89 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 89 } } set_variable = { ORI_hc_90 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 89 } } set_variable = { ORI_hc_90 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 89 } } set_variable = { ORI_hc_90 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 89 } } set_variable = { ORI_hc_90 = 4 } }
+	else = { set_variable = { ORI_hc_90 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 90 } } set_variable = { ORI_hc_91 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 90 } } set_variable = { ORI_hc_91 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 90 } } set_variable = { ORI_hc_91 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 90 } } set_variable = { ORI_hc_91 = 4 } }
+	else = { set_variable = { ORI_hc_91 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 91 } } set_variable = { ORI_hc_92 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 91 } } set_variable = { ORI_hc_92 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 91 } } set_variable = { ORI_hc_92 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 91 } } set_variable = { ORI_hc_92 = 4 } }
+	else = { set_variable = { ORI_hc_92 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 92 } } set_variable = { ORI_hc_93 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 92 } } set_variable = { ORI_hc_93 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 92 } } set_variable = { ORI_hc_93 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 92 } } set_variable = { ORI_hc_93 = 4 } }
+	else = { set_variable = { ORI_hc_93 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 93 } } set_variable = { ORI_hc_94 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 93 } } set_variable = { ORI_hc_94 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 93 } } set_variable = { ORI_hc_94 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 93 } } set_variable = { ORI_hc_94 = 4 } }
+	else = { set_variable = { ORI_hc_94 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 94 } } set_variable = { ORI_hc_95 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 94 } } set_variable = { ORI_hc_95 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 94 } } set_variable = { ORI_hc_95 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 94 } } set_variable = { ORI_hc_95 = 4 } }
+	else = { set_variable = { ORI_hc_95 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 95 } } set_variable = { ORI_hc_96 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 95 } } set_variable = { ORI_hc_96 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 95 } } set_variable = { ORI_hc_96 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 95 } } set_variable = { ORI_hc_96 = 4 } }
+	else = { set_variable = { ORI_hc_96 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 96 } } set_variable = { ORI_hc_97 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 96 } } set_variable = { ORI_hc_97 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 96 } } set_variable = { ORI_hc_97 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 96 } } set_variable = { ORI_hc_97 = 4 } }
+	else = { set_variable = { ORI_hc_97 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 97 } } set_variable = { ORI_hc_98 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 97 } } set_variable = { ORI_hc_98 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 97 } } set_variable = { ORI_hc_98 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 97 } } set_variable = { ORI_hc_98 = 4 } }
+	else = { set_variable = { ORI_hc_98 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 98 } } set_variable = { ORI_hc_99 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 98 } } set_variable = { ORI_hc_99 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 98 } } set_variable = { ORI_hc_99 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 98 } } set_variable = { ORI_hc_99 = 4 } }
+	else = { set_variable = { ORI_hc_99 = 5 } }
+	if = { limit = { check_variable = { ori_c1 > 99 } } set_variable = { ORI_hc_100 = 1 } }
+	else_if = { limit = { check_variable = { ori_c2 > 99 } } set_variable = { ORI_hc_100 = 2 } }
+	else_if = { limit = { check_variable = { ori_c3 > 99 } } set_variable = { ORI_hc_100 = 3 } }
+	else_if = { limit = { check_variable = { ori_c4 > 99 } } set_variable = { ORI_hc_100 = 4 } }
+	else = { set_variable = { ORI_hc_100 = 5 } }
+	add_to_variable = { ORI_pty_dirty = 1 }
+}
+
+ORI_pty_eval_coalition = {
+	set_variable = { ORI_pty_coal = 0 }
+	if = {
+		limit = { ORI_pty_partner_razem = yes }
+		add_to_variable = { ORI_pty_coal = ORI_pty_seats_razem }
+	}
+	if = {
+		limit = { ORI_pty_partner_pps = yes }
+		add_to_variable = { ORI_pty_coal = ORI_pty_seats_pps }
+	}
+	if = {
+		limit = { ORI_pty_partner_palik = yes }
+		add_to_variable = { ORI_pty_coal = ORI_pty_seats_palik }
+	}
+	if = {
+		limit = { ORI_pty_partner_hejt = yes }
+		add_to_variable = { ORI_pty_coal = ORI_pty_seats_hejt }
+	}
+	remove_ideas = ORI_sejmik_majority
+	remove_ideas = ORI_sejmik_hung
+	remove_ideas = ORI_sejmik_opposition
+	remove_ideas = ORI_sejmik_hejterzy
+	clr_country_flag = ORI_pty_res_maj
+	clr_country_flag = ORI_pty_res_hung
+	clr_country_flag = ORI_pty_res_opp
+	if = {
+		limit = { check_variable = { ORI_pty_coal > 50 } }
+		set_country_flag = ORI_pty_res_maj
+		add_ideas = ORI_sejmik_majority
+	}
+	else_if = {
+		limit = { check_variable = { ORI_pty_coal > 39 } }
+		set_country_flag = ORI_pty_res_hung
+		add_ideas = ORI_sejmik_hung
+	}
+	else = {
+		set_country_flag = ORI_pty_res_opp
+		add_ideas = ORI_sejmik_opposition
+	}
+	if = {
+		limit = {
+			check_variable = { ORI_pty_seats_hejt > 0 }
+			NOT = { ORI_pty_partner_hejt = yes }
+		}
+		add_ideas = ORI_sejmik_hejterzy
+	}
+}
+
+ORI_pty_hold_election = {
+	set_variable = { ORI_pty_el_year = ORI_pty_next }
+	ORI_pty_allocate_seats = yes
+	ORI_pty_store_hist = yes
+	ORI_pty_eval_coalition = yes
+	add_to_variable = { ORI_pty_next = 2 }
+	country_event = { id = ORI_parl.1 hours = 2 }
+}
+
+ORI_pty_check_elections = {
+	if = { limit = { check_variable = { ORI_pty_next = 2027 } date > 2027.10.1 } ORI_pty_hold_election = yes }
+	else_if = { limit = { check_variable = { ORI_pty_next = 2029 } date > 2029.10.1 } ORI_pty_hold_election = yes }
+	else_if = { limit = { check_variable = { ORI_pty_next = 2031 } date > 2031.10.1 } ORI_pty_hold_election = yes }
+	else_if = { limit = { check_variable = { ORI_pty_next = 2033 } date > 2033.10.1 } ORI_pty_hold_election = yes }
+	else_if = { limit = { check_variable = { ORI_pty_next = 2035 } date > 2035.10.1 } ORI_pty_hold_election = yes }
+	else_if = { limit = { check_variable = { ORI_pty_next = 2037 } date > 2037.10.1 } ORI_pty_hold_election = yes }
+	else_if = { limit = { check_variable = { ORI_pty_next = 2039 } date > 2039.10.1 } ORI_pty_hold_election = yes }
+	else_if = { limit = { check_variable = { ORI_pty_next = 2041 } date > 2041.10.1 } ORI_pty_hold_election = yes }
+	else_if = { limit = { check_variable = { ORI_pty_next = 2043 } date > 2043.10.1 } ORI_pty_hold_election = yes }
+	else_if = { limit = { check_variable = { ORI_pty_next = 2045 } date > 2045.10.1 } ORI_pty_hold_election = yes }
+	else_if = { limit = { check_variable = { ORI_pty_next = 2047 } date > 2047.10.1 } ORI_pty_hold_election = yes }
+	else_if = { limit = { check_variable = { ORI_pty_next = 2049 } date > 2049.10.1 } ORI_pty_hold_election = yes }
+	else_if = { limit = { check_variable = { ORI_pty_next = 2051 } date > 2051.10.1 } ORI_pty_hold_election = yes }
+	else_if = { limit = { check_variable = { ORI_pty_next = 2053 } date > 2053.10.1 } ORI_pty_hold_election = yes }
+	else_if = { limit = { check_variable = { ORI_pty_next = 2055 } date > 2055.10.1 } ORI_pty_hold_election = yes }
+	else_if = { limit = { check_variable = { ORI_pty_next = 2057 } date > 2057.10.1 } ORI_pty_hold_election = yes }
+	else_if = { limit = { check_variable = { ORI_pty_next = 2059 } date > 2059.10.1 } ORI_pty_hold_election = yes }
+	else_if = { limit = { check_variable = { ORI_pty_next = 2061 } date > 2061.10.1 } ORI_pty_hold_election = yes }
+}
+
+ORI_pty_init_all = {
+	set_country_flag = ORI_pty_init
+	set_variable = { ORI_pty_next = 2027 }
+	set_variable = { ORI_ph_n = 0 }
+	set_variable = { ORI_pty_sup_razem = 41 }
+	set_variable = { ORI_pty_base_razem = 41 }
+	set_variable = { ORI_pty_act_razem = 55 }
+	set_variable = { ORI_pty_sup_pps = 22 }
+	set_variable = { ORI_pty_base_pps = 22 }
+	set_variable = { ORI_pty_act_pps = 40 }
+	set_variable = { ORI_pty_sup_palik = 30 }
+	set_variable = { ORI_pty_base_palik = 30 }
+	set_variable = { ORI_pty_act_palik = 45 }
+	set_variable = { ORI_pty_sup_hejt = 7 }
+	set_variable = { ORI_pty_base_hejt = 7 }
+	set_variable = { ORI_pty_act_hejt = 65 }
+	ORI_pty_regions = yes
+	ORI_pty_allocate_seats = yes
+	set_variable = { ORI_pty_el_year = 2025 }
+	ORI_pty_store_hist = yes
+	add_dynamic_modifier = { modifier = ORI_pty_costs_mod }
+	ORI_pty_update_costs = yes
+}
+
+ORI_pty_monthly = {
+	if = { limit = { NOT = { has_country_flag = ORI_pty_init } } ORI_pty_init_all = yes }
+	# AI popiera Razem (partia Frontu), a gdy jej nie ma, PPS
+	if = {
+		limit = { is_ai = yes }
+		if = {
+			limit = { NOT = { has_country_flag = ORI_pty_gone_razem } }
+			set_country_flag = ORI_pty_op_sup_razem
+			clr_country_flag = ORI_pty_op_sup_pps
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = ORI_pty_gone_pps } }
+			set_country_flag = ORI_pty_op_sup_pps
+		}
+		ORI_pty_update_costs = yes
+	}
+	set_temp_variable = { ori_asum = 0 }
+	set_temp_variable = { ori_acnt = 0 }
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_razem } }
+		if = { limit = { has_country_flag = ORI_pty_op_fund_razem } add_to_variable = { ORI_pty_act_razem = 1 } }
+		if = { limit = { has_country_flag = ORI_pty_op_sab_razem } subtract_from_variable = { ORI_pty_act_razem = 1 } }
+		set_temp_variable_to_random = { var = ori_rn min = -1 max = 1 }
+		add_to_variable = { ORI_pty_act_razem = ori_rn }
+		set_temp_variable = { ori_rv = 50 }
+		subtract_from_temp_variable = { ori_rv = ORI_pty_act_razem }
+		multiply_temp_variable = { ori_rv = 0.02 }
+		add_to_variable = { ORI_pty_act_razem = ori_rv }
+		clamp_variable = { var = ORI_pty_act_razem min = 0 max = 100 }
+		add_to_temp_variable = { ori_asum = ORI_pty_act_razem }
+		add_to_temp_variable = { ori_acnt = 1 }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_pps } }
+		if = { limit = { has_country_flag = ORI_pty_op_fund_pps } add_to_variable = { ORI_pty_act_pps = 1 } }
+		if = { limit = { has_country_flag = ORI_pty_op_sab_pps } subtract_from_variable = { ORI_pty_act_pps = 1 } }
+		set_temp_variable_to_random = { var = ori_rn min = -1 max = 1 }
+		add_to_variable = { ORI_pty_act_pps = ori_rn }
+		set_temp_variable = { ori_rv = 50 }
+		subtract_from_temp_variable = { ori_rv = ORI_pty_act_pps }
+		multiply_temp_variable = { ori_rv = 0.02 }
+		add_to_variable = { ORI_pty_act_pps = ori_rv }
+		clamp_variable = { var = ORI_pty_act_pps min = 0 max = 100 }
+		add_to_temp_variable = { ori_asum = ORI_pty_act_pps }
+		add_to_temp_variable = { ori_acnt = 1 }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_palik } }
+		if = { limit = { has_country_flag = ORI_pty_op_fund_palik } add_to_variable = { ORI_pty_act_palik = 1 } }
+		if = { limit = { has_country_flag = ORI_pty_op_sab_palik } subtract_from_variable = { ORI_pty_act_palik = 1 } }
+		set_temp_variable_to_random = { var = ori_rn min = -1 max = 1 }
+		add_to_variable = { ORI_pty_act_palik = ori_rn }
+		set_temp_variable = { ori_rv = 50 }
+		subtract_from_temp_variable = { ori_rv = ORI_pty_act_palik }
+		multiply_temp_variable = { ori_rv = 0.02 }
+		add_to_variable = { ORI_pty_act_palik = ori_rv }
+		clamp_variable = { var = ORI_pty_act_palik min = 0 max = 100 }
+		add_to_temp_variable = { ori_asum = ORI_pty_act_palik }
+		add_to_temp_variable = { ori_acnt = 1 }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_hejt } }
+		if = { limit = { has_country_flag = ORI_pty_op_fund_hejt } add_to_variable = { ORI_pty_act_hejt = 1 } }
+		if = { limit = { has_country_flag = ORI_pty_op_sab_hejt } subtract_from_variable = { ORI_pty_act_hejt = 1 } }
+		set_temp_variable_to_random = { var = ori_rn min = -1 max = 1 }
+		add_to_variable = { ORI_pty_act_hejt = ori_rn }
+		set_temp_variable = { ori_rv = 50 }
+		subtract_from_temp_variable = { ori_rv = ORI_pty_act_hejt }
+		multiply_temp_variable = { ori_rv = 0.02 }
+		add_to_variable = { ORI_pty_act_hejt = ori_rv }
+		clamp_variable = { var = ORI_pty_act_hejt min = 0 max = 100 }
+		add_to_temp_variable = { ori_asum = ORI_pty_act_hejt }
+		add_to_temp_variable = { ori_acnt = 1 }
+	}
+	set_temp_variable = { ori_aavg = 50 }
+	if = {
+		limit = { check_variable = { ori_acnt > 0 } }
+		set_temp_variable = { ori_aavg = ori_asum }
+		divide_temp_variable = { ori_aavg = ori_acnt }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_razem } }
+		set_temp_variable = { ori_d = ORI_pty_act_razem }
+		subtract_from_temp_variable = { ori_d = ori_aavg }
+		divide_temp_variable = { ori_d = 40 }
+		set_temp_variable = { ori_rv = ORI_pty_base_razem }
+		subtract_from_temp_variable = { ori_rv = ORI_pty_sup_razem }
+		multiply_temp_variable = { ori_rv = 0.05 }
+		add_to_temp_variable = { ori_d = ori_rv }
+		if = { limit = { has_country_flag = ORI_pty_op_sup_razem } add_to_temp_variable = { ori_d = 1 } }
+		if = { limit = { has_country_flag = ORI_ally_razem } add_to_temp_variable = { ori_d = 0.25 } }
+		if = { limit = { check_variable = { ORI_pty_reg_1 = 1 } } add_to_temp_variable = { ori_d = 0.1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_2 = 1 } } add_to_temp_variable = { ori_d = 0.1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_3 = 1 } } add_to_temp_variable = { ori_d = 0.1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_4 = 1 } } add_to_temp_variable = { ori_d = 0.1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_5 = 1 } } add_to_temp_variable = { ori_d = 0.1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_6 = 1 } } add_to_temp_variable = { ori_d = 0.1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_7 = 1 } } add_to_temp_variable = { ori_d = 0.1 } }
+		set_temp_variable_to_random = { var = ori_rn min = -0.5 max = 0.5 }
+		add_to_temp_variable = { ori_d = ori_rn }
+		add_to_variable = { ORI_pty_sup_razem = ori_d }
+		clamp_variable = { var = ORI_pty_sup_razem min = 0.5 max = 100 }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_pps } }
+		set_temp_variable = { ori_d = ORI_pty_act_pps }
+		subtract_from_temp_variable = { ori_d = ori_aavg }
+		divide_temp_variable = { ori_d = 40 }
+		set_temp_variable = { ori_rv = ORI_pty_base_pps }
+		subtract_from_temp_variable = { ori_rv = ORI_pty_sup_pps }
+		multiply_temp_variable = { ori_rv = 0.05 }
+		add_to_temp_variable = { ori_d = ori_rv }
+		if = { limit = { has_country_flag = ORI_pty_op_sup_pps } add_to_temp_variable = { ori_d = 1 } }
+		if = { limit = { has_country_flag = ORI_ally_pps } add_to_temp_variable = { ori_d = 0.25 } }
+		if = { limit = { check_variable = { ORI_pty_reg_1 = 2 } } add_to_temp_variable = { ori_d = 0.1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_2 = 2 } } add_to_temp_variable = { ori_d = 0.1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_3 = 2 } } add_to_temp_variable = { ori_d = 0.1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_4 = 2 } } add_to_temp_variable = { ori_d = 0.1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_5 = 2 } } add_to_temp_variable = { ori_d = 0.1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_6 = 2 } } add_to_temp_variable = { ori_d = 0.1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_7 = 2 } } add_to_temp_variable = { ori_d = 0.1 } }
+		set_temp_variable_to_random = { var = ori_rn min = -0.5 max = 0.5 }
+		add_to_temp_variable = { ori_d = ori_rn }
+		add_to_variable = { ORI_pty_sup_pps = ori_d }
+		clamp_variable = { var = ORI_pty_sup_pps min = 0.5 max = 100 }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_palik } }
+		set_temp_variable = { ori_d = ORI_pty_act_palik }
+		subtract_from_temp_variable = { ori_d = ori_aavg }
+		divide_temp_variable = { ori_d = 40 }
+		set_temp_variable = { ori_rv = ORI_pty_base_palik }
+		subtract_from_temp_variable = { ori_rv = ORI_pty_sup_palik }
+		multiply_temp_variable = { ori_rv = 0.05 }
+		add_to_temp_variable = { ori_d = ori_rv }
+		if = { limit = { has_country_flag = ORI_pty_op_sup_palik } add_to_temp_variable = { ori_d = 1 } }
+		if = { limit = { has_country_flag = ORI_ally_palikot } add_to_temp_variable = { ori_d = 0.25 } }
+		if = { limit = { check_variable = { ORI_pty_reg_1 = 3 } } add_to_temp_variable = { ori_d = 0.1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_2 = 3 } } add_to_temp_variable = { ori_d = 0.1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_3 = 3 } } add_to_temp_variable = { ori_d = 0.1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_4 = 3 } } add_to_temp_variable = { ori_d = 0.1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_5 = 3 } } add_to_temp_variable = { ori_d = 0.1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_6 = 3 } } add_to_temp_variable = { ori_d = 0.1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_7 = 3 } } add_to_temp_variable = { ori_d = 0.1 } }
+		set_temp_variable_to_random = { var = ori_rn min = -0.5 max = 0.5 }
+		add_to_temp_variable = { ori_d = ori_rn }
+		add_to_variable = { ORI_pty_sup_palik = ori_d }
+		clamp_variable = { var = ORI_pty_sup_palik min = 0.5 max = 100 }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ORI_pty_gone_hejt } }
+		set_temp_variable = { ori_d = ORI_pty_act_hejt }
+		subtract_from_temp_variable = { ori_d = ori_aavg }
+		divide_temp_variable = { ori_d = 40 }
+		set_temp_variable = { ori_rv = ORI_pty_base_hejt }
+		subtract_from_temp_variable = { ori_rv = ORI_pty_sup_hejt }
+		multiply_temp_variable = { ori_rv = 0.05 }
+		add_to_temp_variable = { ori_d = ori_rv }
+		if = { limit = { has_country_flag = ORI_pty_op_sup_hejt } add_to_temp_variable = { ori_d = 1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_1 = 4 } } add_to_temp_variable = { ori_d = 0.1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_2 = 4 } } add_to_temp_variable = { ori_d = 0.1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_3 = 4 } } add_to_temp_variable = { ori_d = 0.1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_4 = 4 } } add_to_temp_variable = { ori_d = 0.1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_5 = 4 } } add_to_temp_variable = { ori_d = 0.1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_6 = 4 } } add_to_temp_variable = { ori_d = 0.1 } }
+		if = { limit = { check_variable = { ORI_pty_reg_7 = 4 } } add_to_temp_variable = { ori_d = 0.1 } }
+		set_temp_variable_to_random = { var = ori_rn min = -0.5 max = 0.5 }
+		add_to_temp_variable = { ori_d = ori_rn }
+		add_to_variable = { ORI_pty_sup_hejt = ori_d }
+		clamp_variable = { var = ORI_pty_sup_hejt min = 0.5 max = 100 }
+	}
+	ORI_pty_normalize = yes
+	ORI_pty_regions = yes
+	# sabotaż może wyjść na jaw
+	set_temp_variable = { ori_sabn = 0 }
+	if = { limit = { has_country_flag = ORI_pty_op_sab_razem } add_to_temp_variable = { ori_sabn = 1 } }
+	if = { limit = { has_country_flag = ORI_pty_op_sab_pps } add_to_temp_variable = { ori_sabn = 1 } }
+	if = { limit = { has_country_flag = ORI_pty_op_sab_palik } add_to_temp_variable = { ori_sabn = 1 } }
+	if = { limit = { has_country_flag = ORI_pty_op_sab_hejt } add_to_temp_variable = { ori_sabn = 1 } }
+	if = {
+		limit = { check_variable = { ori_sabn > 0 } is_ai = no }
+		random = {
+			chance = 6
+			country_event = ORI_parl.3
+		}
+	}
+	ORI_pty_check_elections = yes
+	add_to_variable = { ORI_pty_dirty = 1 }
+}
+
+ORI_pty_ban_razem = {
+	add_political_power = -100
+	add_stability = -0.02
+	hidden_effect = {
+		set_country_flag = ORI_pty_gone_razem
+		clr_country_flag = ORI_pty_op_sup_razem
+		clr_country_flag = ORI_pty_op_fund_razem
+		clr_country_flag = ORI_pty_op_sab_razem
+		set_variable = { ORI_pty_sup_razem = 0 }
+		set_variable = { ORI_pty_act_razem = 0 }
+		ORI_pty_normalize = yes
+		ORI_pty_regions = yes
+		ORI_pty_allocate_seats = yes
+		ORI_pty_update_costs = yes
+	}
+}
+
+ORI_pty_ban_pps = {
+	add_political_power = -100
+	add_stability = -0.02
+	hidden_effect = {
+		set_country_flag = ORI_pty_gone_pps
+		clr_country_flag = ORI_pty_op_sup_pps
+		clr_country_flag = ORI_pty_op_fund_pps
+		clr_country_flag = ORI_pty_op_sab_pps
+		set_variable = { ORI_pty_sup_pps = 0 }
+		set_variable = { ORI_pty_act_pps = 0 }
+		ORI_pty_normalize = yes
+		ORI_pty_regions = yes
+		ORI_pty_allocate_seats = yes
+		ORI_pty_update_costs = yes
+	}
+}
+
+ORI_pty_ban_palik = {
+	add_political_power = -100
+	add_stability = -0.02
+	hidden_effect = {
+		set_country_flag = ORI_pty_gone_palik
+		clr_country_flag = ORI_pty_op_sup_palik
+		clr_country_flag = ORI_pty_op_fund_palik
+		clr_country_flag = ORI_pty_op_sab_palik
+		set_variable = { ORI_pty_sup_palik = 0 }
+		set_variable = { ORI_pty_act_palik = 0 }
+		ORI_pty_normalize = yes
+		ORI_pty_regions = yes
+		ORI_pty_allocate_seats = yes
+		ORI_pty_update_costs = yes
+	}
+}
+
+ORI_pty_ban_hejt = {
+	add_political_power = -100
+	add_stability = -0.02
+	hidden_effect = {
+		set_country_flag = ORI_pty_gone_hejt
+		clr_country_flag = ORI_pty_op_sup_hejt
+		clr_country_flag = ORI_pty_op_fund_hejt
+		clr_country_flag = ORI_pty_op_sab_hejt
+		set_variable = { ORI_pty_sup_hejt = 0 }
+		set_variable = { ORI_pty_act_hejt = 0 }
+		ORI_pty_normalize = yes
+		ORI_pty_regions = yes
+		ORI_pty_allocate_seats = yes
+		ORI_pty_update_costs = yes
+		if = { limit = { check_variable = { ORI_pty_seats_hejt < 1 } } remove_ideas = ORI_sejmik_hejterzy }
+	}
+}
