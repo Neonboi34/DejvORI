@@ -383,13 +383,13 @@ country_event = {
 	fire_only_once = yes
 
 	option = {
-		name = ORI_choose_who.2.a
+		name = ORI_choose_who.1.a
 		set_country_flag = for_dem
 		ai_chance = { base = 50 }
 	}
 
 	option = {
-		name = ORI_choose_who.2.b
+		name = ORI_choose_who.1.b
 		set_country_flag = for_com
 		ai_chance = { base = 50 }
 	}
@@ -404,7 +404,7 @@ country_event = {
 	fire_only_once = yes
 
 	option = {
-		name = ORI_bezdomni.2.a
+		name = ORI_bezdomni.1.a
 		add_stability = -0.1
 		swap_ideas = {
 			remove_idea = ORI_bezdomni
@@ -414,7 +414,7 @@ country_event = {
 	}
 
 	option = {
-		name = ORI_bezdomni.2.b
+		name = ORI_bezdomni.1.b
 		add_political_power = -200
 		remove_ideas = ORI_bezdomni
 		ai_chance = { base = 50 }

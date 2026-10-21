@@ -409,6 +409,7 @@ USA_civil = {
 		}
 		available = {
 			NOT = { has_war_with = BBL }
+			has_army_experience > 5
 		}
 		cost = 50
 		days_re_enable = 180

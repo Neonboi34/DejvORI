@@ -6,6 +6,7 @@
  ROM_unif_bucharest_question_tt: "For 60 days Bucharest will beg the §YUnion§! for help three times.\nIf the Union does not give §Yfull support every time§!, we §Gannex Bucharest§! when the time is up.\nIf it does, Bucharest §Rresists§! and we go to war. The Union cannot send troops."
  ROM_unif_ask_tt: "Bucharest asks §YBartek Lin§! and the Union for help."
  ROM_unif_full_tt: "Bucharest gets §Gfull support§! from the Union (all three requests must be answered like this)."
+ ROM_unif_refuse_tt: "Bartek says no. Bucharest is now officially on its own, which the Union will call 'respecting sovereignty'."
  ROM_unif_partial_tt: "Without §Yfull support§! three times, Bucharest will not dare to resist."
  ROM_union_aid: "Union Aid"
  ROM_union_aid_desc: "No Union soldier will ever set foot in Romania. Union money, Union rifles and Union instructors in very civilian jackets, on the other hand, are everywhere."

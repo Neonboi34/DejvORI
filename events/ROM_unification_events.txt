@@ -162,7 +162,7 @@ country_event = {
 	}
 	option = { # odmowa
 		name = ROM_unif.20.c
-		custom_effect_tooltip = ROM_unif_partial_tt
+		custom_effect_tooltip = ROM_unif_refuse_tt
 		ai_chance = { base = 10 }
 	}
 }
@@ -200,7 +200,7 @@ country_event = {
 	}
 	option = { # odmowa
 		name = ROM_unif.21.c
-		custom_effect_tooltip = ROM_unif_partial_tt
+		custom_effect_tooltip = ROM_unif_refuse_tt
 		ai_chance = { base = 10 }
 	}
 }
@@ -238,7 +238,7 @@ country_event = {
 	}
 	option = { # odmowa
 		name = ROM_unif.22.c
-		custom_effect_tooltip = ROM_unif_partial_tt
+		custom_effect_tooltip = ROM_unif_refuse_tt
 		ai_chance = { base = 10 }
 	}
 }

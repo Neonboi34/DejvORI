@@ -2,6 +2,26 @@
 on_actions = {
 	on_weekly = {
 		effect = {
+			# pat: watażka bez wojny z innym watażką (np. EHU po upadku TRA) wypowiada ją losowemu pozostałemu
+			if = {
+				limit = {
+					has_global_flag = rom_breakup_WAR_MOD
+					NOT = { has_global_flag = ROM_unif_done }
+					is_ROM_cw_warlord = yes
+					has_capitulated = no
+					NOT = { any_enemy_country = { is_ROM_cw_warlord = yes } }
+					any_other_country = { is_ROM_cw_warlord = yes }
+				}
+				random_other_country = {
+					limit = { is_ROM_cw_warlord = yes }
+					ROOT = {
+						declare_war_on = {
+							target = PREV
+							type = annex_everything
+						}
+					}
+				}
+			}
 			if = {
 				limit = {
 					has_global_flag = rom_breakup_WAR_MOD

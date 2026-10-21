@@ -36,6 +36,10 @@ MEX_texas_category = {
 		}
 		ai_will_do = {
 			base = 5 # rzadko: inwazja ma się kończyć porażką, żeby nie psuć wojny domowej
+			modifier = {
+				factor = 0 # bez udanego rzutu w on_weekly_MEX (AI brało każdą dostępną decyzję)
+				NOT = { has_country_flag = MEX_texas_ai_go }
+			}
 		}
 	}
 }
