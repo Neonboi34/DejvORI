@@ -1,5 +1,12 @@
 spriteTypes = {
 
+	# dol okna country eventu: wydluzony event_report_bottom_win z gry (obrazek nad opcjami)
+	spriteType = {
+		name = "GFX_event_report_bottom_win_dv"
+		texturefile = "gfx/interface/event_report_bottom_win_dv.dds"
+		alwaystransparent = yes
+	}
+
 	spriteType = {
 		name = "GFX_event_news_pic_overlay"
 		texturefile = "gfx/interface/event_news_pic_overlay.dds"
