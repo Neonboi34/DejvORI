@@ -82,6 +82,7 @@ ORI_kul_leave_power = {
 
 # nazwa, kolor i nazwa frakcji zależnie od rządu (wołane przy każdej zmianie rządu)
 # start kraju (dawniej w ORI_focus_1): Komi z ORI_bop.1 nie robi fokusu Oritopia (autor 2026-10-22)
+# idee startowe osobno: ORI_ori20 w ORI_focus_1, ORI_komi20 w ORI_bop.1.b
 ORI_country_start = {
 	if = {
 		limit = { NOT = { has_country_flag = ORI_country_started } }
@@ -89,8 +90,6 @@ ORI_country_start = {
 		set_variable = { ORI_war_decision_level = 0 }
 		set_variable = { ORI_progress = 0 }
 		set_variable = { ORI_production_bonus = 0 }
-		add_ideas = ORI_ori20
-		set_rule = { can_send_volunteers = yes }
 	}
 }
 

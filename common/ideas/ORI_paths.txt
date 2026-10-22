@@ -151,6 +151,19 @@ ideas = {
 			}
 		}
 
+		ORI_komi20 = {
+			picture = EST_exploit_the_banks
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = ORI
+			}
+			modifier = {
+				political_power_gain = 0.15
+				industrial_capacity_factory = 0.1
+				production_factory_efficiency_gain_factor = 0.05
+			}
+		}
+
 		ORI_pc_ori_programme_idea = {
 			picture = FIN_socialist_welfare
 			allowed_civil_war = { always = yes }

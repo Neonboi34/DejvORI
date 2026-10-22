@@ -750,6 +750,10 @@ FO.f('ORI_pc_kul_keys', 'GFX_focus_generic_military_dictatorship', 51, 13, pre=[
      ai=KUL_AI, name='Keys on the Table',
      desc='Kulkien\'s people already know where every key in the Voivodeship Office is, including the one for the printer room. Nobody gave them a tour.')
 
+# biurokracja Komi z ORI_bop.1.b: to samo co ORI_ori20 (Oritopian Bureaucracy), bez ochotników (te daje ORI_focus_6)
+ID.idea('ORI_komi20', 'EST_exploit_the_banks', 'political_power_gain = 0.15\nindustrial_capacity_factory = 0.1\nproduction_factory_efficiency_gain_factor = 0.05',
+        'Komigradian Bureaucracy', 'Stamps, forms and a timetable. Every form has a departure time, and the queue moves exactly when the clerk says it will.',
+        allowed='original_tag = ORI')
 ID.idea('ORI_pc_ori_programme_idea', 'FIN_socialist_welfare', 'stability_factor = 0.05\npolitical_power_gain = 0.15',
         'The Oritopia Programme', 'Forty pages, no memes, one cactus.', allowed='original_tag = ORI')
 ID.idea('ORI_pc_komi_shadow_idea', 'generic_train_tracks', 'political_power_gain = 0.20\nproduction_speed_infrastructure_factor = 0.10',
@@ -1309,6 +1313,7 @@ ORI_kul_leave_power = {
 
 # nazwa, kolor i nazwa frakcji zależnie od rządu (wołane przy każdej zmianie rządu)
 # start kraju (dawniej w ORI_focus_1): Komi z ORI_bop.1 nie robi fokusu Oritopia (autor 2026-10-22)
+# idee startowe osobno: ORI_ori20 w ORI_focus_1, ORI_komi20 w ORI_bop.1.b
 ORI_country_start = {
 	if = {
 		limit = { NOT = { has_country_flag = ORI_country_started } }
@@ -1316,8 +1321,6 @@ ORI_country_start = {
 		set_variable = { ORI_war_decision_level = 0 }
 		set_variable = { ORI_progress = 0 }
 		set_variable = { ORI_production_bonus = 0 }
-		add_ideas = ORI_ori20
-		set_rule = { can_send_volunteers = yes }
 	}
 }
 

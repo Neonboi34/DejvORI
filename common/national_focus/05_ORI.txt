@@ -25,8 +25,15 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			# zmienne, Oritopian Bureaucracy i ochotnicy: przeniesione do ORI_country_start (Komi z ORI_bop.1 nie robi tego fokusu, autor 2026-10-22)
+			# zmienne: ORI_country_start (Komi z ORI_bop.1 nie robi tego fokusu, autor 2026-10-22)
 			ORI_country_start = yes
+			# biurokracja Komi (z kampanii) zamienia się na Oritopian Bureaucracy
+			if = {
+				limit = { has_idea = ORI_komi20 }
+				remove_ideas = ORI_komi20
+			}
+			add_ideas = ORI_ori20
+			set_rule = { can_send_volunteers = yes }
 			#add_ideas = POL_cw_volunteers # przeniesione do POL_civil_war.2 (idea dopiero ze startem wojny)
 
 			add_political_power = 100

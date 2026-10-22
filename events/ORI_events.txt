@@ -151,7 +151,8 @@ country_event = {
 		add_political_power = 25
 		#complete_national_focus = ORI_focus_haj1 # wyłączone: gałąź HAJ usunięta, Komi startuje z tego samego drzewka
 		#complete_national_focus = ORI_focus_1 # wyłączone (autor 2026-10-22): Hajnówka nie robi fokusu Oritopia, Ori dostaje go po przejęciu władzy
-		ORI_country_start = yes # start kraju (zmienne, Oritopian Bureaucracy, ochotnicy)
+		ORI_country_start = yes # start kraju (zmienne)
+		add_ideas = ORI_komi20 # zamiast Oritopian Bureaucracy, ochotnicy dopiero z ORI_focus_6 (autor 2026-10-22)
 		set_country_flag = choosed_haj
 		complete_national_focus = ORI_pc_komi_root # różowe drzewko kampanii Komi (autor 2026-10-22)
 		#ai_chance = { base = 20 } # wyłączone: HAJ nie ma jeszcze kontentu, AI zawsze wybiera Ori

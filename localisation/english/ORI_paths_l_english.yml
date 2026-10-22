@@ -253,6 +253,8 @@
  ORI_pc_kul_ready_tt: "If §YKulkien§! takes power, he starts with §G+100§! political power and §YKeys on the Table§! for 180 days."
  ORI_pc_kul_keys: "Keys on the Table"
  ORI_pc_kul_keys_desc: "Kulkien's people already know where every key in the Voivodeship Office is, including the one for the printer room. Nobody gave them a tour."
+ ORI_komi20: "Komigradian Bureaucracy"
+ ORI_komi20_desc: "Stamps, forms and a timetable. Every form has a departure time, and the queue moves exactly when the clerk says it will."
  ORI_pc_ori_programme_idea: "The Oritopia Programme"
  ORI_pc_ori_programme_idea_desc: "Forty pages, no memes, one cactus."
  ORI_pc_komi_shadow_idea: "The Shadow Timetable"
