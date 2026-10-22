@@ -754,6 +754,10 @@ FO.f('ORI_pc_kul_keys', 'GFX_focus_generic_military_dictatorship', 51, 13, pre=[
 ID.idea('ORI_komi20', 'EST_exploit_the_banks', 'political_power_gain = 0.15\nindustrial_capacity_factory = 0.1\nproduction_factory_efficiency_gain_factor = 0.05',
         'Komigradian Bureaucracy', 'Stamps, forms and a timetable. Every form has a departure time, and the queue moves exactly when the clerk says it will.',
         allowed='original_tag = ORI')
+# Kulkien przejmuje władzę: to samo co ORI_ori20, plus mały dryf do bez powiązań
+ID.idea('ORI_kul20', 'EST_exploit_the_banks', 'political_power_gain = 0.15\nindustrial_capacity_factory = 0.1\nproduction_factory_efficiency_gain_factor = 0.05\nneutrality_drift = 0.02',
+        'Podlasian Nationalism', 'The same stamps and the same forms, but now every form has a zubr in the corner and a box for "Podlasian" under nationality. Nobody remembers voting for the box.',
+        allowed='original_tag = ORI')
 ID.idea('ORI_pc_ori_programme_idea', 'FIN_socialist_welfare', 'stability_factor = 0.05\npolitical_power_gain = 0.15',
         'The Oritopia Programme', 'Forty pages, no memes, one cactus.', allowed='original_tag = ORI')
 ID.idea('ORI_pc_komi_shadow_idea', 'generic_train_tracks', 'political_power_gain = 0.20\nproduction_speed_infrastructure_factor = 0.10',
@@ -1259,6 +1263,13 @@ ORI_kul_take_power = {
 	}
 	add_power_balance_modifier = { id = ORI_kul_balance modifier = ORI_kul_opposition_plots }
 	add_ideas = ORI_kul_caretaker_regime
+	# biurokracja Ori albo Komi zamienia się na Podlasian Nationalism (autor 2026-10-22)
+	if = {
+		limit = { OR = { has_idea = ORI_ori20 has_idea = ORI_komi20 } }
+		remove_ideas = ORI_ori20
+		remove_ideas = ORI_komi20
+		add_ideas = ORI_kul20
+	}
 	mark_focus_tree_layout_dirty = yes
 	# neutralność w polskiej wojnie domowej (POL_civil_war_effects.txt)
 	ORI_pol_cw_realign = yes
@@ -1294,6 +1305,11 @@ ORI_kul_leave_power = {
 	clr_country_flag = ORI_elections_suspended
 	remove_ideas = ORI_kul_caretaker_regime
 	remove_ideas = ORI_kul_unity_regime
+	# po Kulkienie wraca Oritopian Bureaucracy
+	if = {
+		limit = { has_idea = ORI_kul20 }
+		swap_ideas = { remove_idea = ORI_kul20 add_idea = ORI_ori20 }
+	}
 	remove_all_power_balance_modifiers = { id = ORI_kul_balance }
 	remove_power_balance = { id = ORI_kul_balance }
 	set_power_balance = {

@@ -28,6 +28,13 @@ ORI_kul_take_power = {
 	}
 	add_power_balance_modifier = { id = ORI_kul_balance modifier = ORI_kul_opposition_plots }
 	add_ideas = ORI_kul_caretaker_regime
+	# biurokracja Ori albo Komi zamienia się na Podlasian Nationalism (autor 2026-10-22)
+	if = {
+		limit = { OR = { has_idea = ORI_ori20 has_idea = ORI_komi20 } }
+		remove_ideas = ORI_ori20
+		remove_ideas = ORI_komi20
+		add_ideas = ORI_kul20
+	}
 	mark_focus_tree_layout_dirty = yes
 	# neutralność w polskiej wojnie domowej (POL_civil_war_effects.txt)
 	ORI_pol_cw_realign = yes
@@ -63,6 +70,11 @@ ORI_kul_leave_power = {
 	clr_country_flag = ORI_elections_suspended
 	remove_ideas = ORI_kul_caretaker_regime
 	remove_ideas = ORI_kul_unity_regime
+	# po Kulkienie wraca Oritopian Bureaucracy
+	if = {
+		limit = { has_idea = ORI_kul20 }
+		swap_ideas = { remove_idea = ORI_kul20 add_idea = ORI_ori20 }
+	}
 	remove_all_power_balance_modifiers = { id = ORI_kul_balance }
 	remove_power_balance = { id = ORI_kul_balance }
 	set_power_balance = {
