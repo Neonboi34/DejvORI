@@ -151,6 +151,42 @@ ideas = {
 			}
 		}
 
+		ORI_pc_ori_programme_idea = {
+			picture = FIN_socialist_welfare
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = ORI
+			}
+			modifier = {
+				stability_factor = 0.05
+				political_power_gain = 0.15
+			}
+		}
+
+		ORI_pc_komi_shadow_idea = {
+			picture = generic_train_tracks
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = ORI
+			}
+			modifier = {
+				political_power_gain = 0.20
+				production_speed_infrastructure_factor = 0.10
+			}
+		}
+
+		ORI_pc_kul_keys_idea = {
+			picture = citizen_militia_1
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = ORI
+			}
+			modifier = {
+				political_power_gain = 0.15
+				war_support_factor = 0.05
+			}
+		}
+
 		ORI_red_tram_promise_idea = {
 			picture = generic_train_tracks
 			allowed_civil_war = { always = yes }

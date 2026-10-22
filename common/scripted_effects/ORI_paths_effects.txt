@@ -82,6 +82,25 @@ ORI_kul_leave_power = {
 
 # nazwa, kolor i nazwa frakcji zależnie od rządu (wołane przy każdej zmianie rządu)
 ORI_apply_gov_identity = {
+	# różowe drzewko kampanii: nagroda, gdy kandydat przejmuje władzę
+	if = {
+		limit = { has_country_flag = ORI_pc_ori_ready has_country_flag = ORI_gov_ori }
+		clr_country_flag = ORI_pc_ori_ready
+		add_political_power = 100
+		add_timed_idea = { idea = ORI_pc_ori_programme_idea days = 180 }
+	}
+	if = {
+		limit = { has_country_flag = ORI_pc_komi_ready has_country_flag = ORI_gov_haj }
+		clr_country_flag = ORI_pc_komi_ready
+		add_political_power = 100
+		add_timed_idea = { idea = ORI_pc_komi_shadow_idea days = 180 }
+	}
+	if = {
+		limit = { has_country_flag = ORI_pc_kul_ready has_country_flag = ORI_gov_kul }
+		clr_country_flag = ORI_pc_kul_ready
+		add_political_power = 100
+		add_timed_idea = { idea = ORI_pc_kul_keys_idea days = 180 }
+	}
 	# MEGA BUFF: duch rządu Komi albo Kulkiena (zdejmowany przy zmianie władzy)
 	if = { limit = { has_idea = ORI_komi_mega_mandate NOT = { has_country_flag = ORI_gov_haj } } remove_ideas = ORI_komi_mega_mandate }
 	if = { limit = { has_idea = ORI_kul_mega_will NOT = { has_country_flag = ORI_gov_kul } } remove_ideas = ORI_kul_mega_will }

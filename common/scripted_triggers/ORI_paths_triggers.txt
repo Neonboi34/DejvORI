@@ -25,7 +25,51 @@ ORI_not_kul = {
 		NOT = { has_country_flag = ORI_gov_kul }
 	}
 }
-# różowe drzewko (wojna z DEJ): po finale ścieżki dowolnego lidera albo w wojnie
+# drzewko Ori (zielone): rządzi Ori, ale nie przed pierwszymi wyborami, gdy gracz prowadzi kampanię Komi
+ORI_ori_tree_open = {
+	custom_trigger_tooltip = {
+		tooltip = ORI_ori_tree_open_tt
+		NOT = { has_country_flag = ORI_gov_haj }
+		NOT = { has_country_flag = ORI_gov_kul }
+		NOT = {
+			has_country_flag = choosed_haj
+			NOT = { has_country_flag = ORI_gov_ori }
+		}
+	}
+}
+# różowe drzewko kampanii: kandydat wybrany, ale jeszcze nie rządzi (pierwsza kampania albo kampania w trakcie)
+ORI_pc_ori_open = {
+	custom_trigger_tooltip = {
+		tooltip = ORI_pc_ori_open_tt
+		has_country_flag = choosed_ori
+		NOT = { has_country_flag = ORI_gov_ori }
+		NOT = { has_country_flag = ORI_gov_kul }
+		OR = {
+			has_country_flag = ORI_campaign_active
+			NOT = { has_country_flag = ORI_elections_done }
+		}
+	}
+}
+ORI_pc_komi_open = {
+	custom_trigger_tooltip = {
+		tooltip = ORI_pc_komi_open_tt
+		has_country_flag = choosed_haj
+		NOT = { has_country_flag = ORI_gov_haj }
+		NOT = { has_country_flag = ORI_gov_kul }
+		OR = {
+			has_country_flag = ORI_campaign_active
+			NOT = { has_country_flag = ORI_elections_done }
+		}
+	}
+}
+ORI_pc_kul_open = {
+	custom_trigger_tooltip = {
+		tooltip = ORI_pc_kul_open_tt
+		has_country_flag = ORI_kul_window
+		NOT = { has_country_flag = ORI_gov_kul }
+	}
+}
+# czerwone drzewko (wojna z DEJ, dawniej różowe): po finale ścieżki dowolnego lidera albo w wojnie
 ORI_pink_unlocked = {
 	custom_trigger_tooltip = {
 		tooltip = ORI_pink_unlocked_tt

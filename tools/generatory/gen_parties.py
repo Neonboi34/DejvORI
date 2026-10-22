@@ -545,7 +545,7 @@ DYN = HDR + ('ORI_pty_costs_mod = {\n\ticon = GFX_idea_generic_pp_unity_bonus\n\
 loc.add('ORI_pty_costs_mod', 'Party Operations')
 
 # =====================================================================
-# PODDRZEWKO SEJMIKU (05_ORI.txt, wolne miejsce x 42-52, y 10-14 obok wojska)
+# PODDRZEWKO SEJMIKU (05_ORI.txt, żółta strefa: x 7-15, y 13-17, przesunięcie SEJM_DX/DY niżej)
 # =====================================================================
 def need(key, text, trig):
     if key not in loc.keys:
@@ -655,6 +655,12 @@ FO.f('ORI_sejm_mandate', 'GFX_focus_GER_defender_of_democracy', 47, 14, pre=[['O
      reward=J('set_country_flag = ORI_pty_mandate', 'custom_effect_tooltip = ORI_sejm_mandate_tt', 'add_political_power = 100', 'add_stability = 0.05'),
      ai=SEJM_AI, name='Mandate of Bialystok',
      desc='The voters of Bialystok, a metropole where millions live, have spoken twice and said the same thing both times. The government stops asking the Sejmik for permission and starts asking it for opinions. It answers anyway.')
+# układ drzewka ORI (autor 2026-10-22): Sejmik w żółtej strefie pod drzewkiem Ori (było x 43-51, y 10-14)
+SEJM_DX, SEJM_DY = -36, 3
+for d in FO.F:
+    if d['id'].startswith('ORI_sejm_'):
+        d['x'] += SEJM_DX
+        d['y'] += SEJM_DY
 loc.add('ORI_sejm_mandate_tt', 'Every partner party gains §G+0.5%§! support every month.')
 ID.idea('ORI_sejm_palikot_idea', 'JAP_press_association_idea', 'stability_factor = 0.04\nconsumer_goods_factor = -0.02', 'The Palikot Show',
         'Two hours of prime time every week. Nobody admits to watching it, everybody quotes it on Monday.')

@@ -11,7 +11,7 @@ MOD = sys.argv[1]
 gfx = Gfx(MOD)
 loc = Loc()
 FO = Focuses(gfx, loc)
-OV = Focuses(gfx, loc)  # bezdomni: wersje Komi i Kulkiena leżą na tym samym miejscu co wersja Ori (allow_branch)
+OV = Focuses(gfx, loc)  # bezdomni: wersje Komi i Kulkiena (allow_branch), od 2026-10-22 w strefach Komi i Kulkiena
 EV = Events(gfx, loc)
 DE = Decisions(gfx, loc)
 ID = Ideas(gfx, loc)
@@ -84,7 +84,7 @@ def front_members(eff):
     return f'every_country = {{\n\tlimit = {{ is_in_faction_with = ROOT NOT = {{ tag = ROOT }} }}\n{ind(eff, 1)}\n}}'
 
 
-ORI_GATE = 'ORI_ori_in_charge = yes'
+ORI_GATE = 'ORI_ori_tree_open = yes'  # było ORI_ori_in_charge: kampania Komi przed wyborami nie robi drzewka Ori
 KOMI_GATE = 'ORI_komi_in_charge = yes'
 KUL_GATE = 'ORI_kul_in_charge = yes'
 
@@ -184,35 +184,35 @@ FO.f('ORI_menacing', 'GFX_goal_generic_propaganda', 2, 8, pre=[['ORI_kamurocho_f
 # =====================================================================
 HL_KOMI = 'has_country_flag = ORI_gov_haj'
 HL_KUL = 'has_country_flag = ORI_gov_kul'
-OV.f('ORI_hl_komi_root', 'GFX_focus_AST_abolition_of_private_property', 18, 1, allow_branch=HL_KOMI, avail='has_country_flag = ORI_elections_done', cost=3,
+OV.f('ORI_hl_komi_root', 'GFX_focus_AST_abolition_of_private_property', 32, 1, allow_branch=HL_KOMI, avail='has_country_flag = ORI_elections_done', cost=3,
      reward='add_political_power = 25\nadd_stability = 0.02',
      ai=ai(60), name='The Homeless: Komi Edition',
      desc='Komi looked at the homeless problem and saw a transport problem. She is not entirely wrong.')
-OV.f('ORI_hl_komi_stops', 'GFX_focus_generic_railroad', 17, 2, pre=[['ORI_hl_komi_root']], cost=3,
+OV.f('ORI_hl_komi_stops', 'GFX_focus_generic_railroad', 31, 2, pre=[['ORI_hl_komi_root']], cost=3,
      reward='add_ideas = ORI_hl_komi_shelters',
      ai=ai(60), name='Heated Tram Stops',
      desc='Every stop on the future tram line gets a heated, roofed shelter. The trams are still in the future. The shelters are already full.')
-OV.f('ORI_hl_komi_ticket', 'GFX_focus_generic_truck', 19, 2, pre=[['ORI_hl_komi_root']], cost=3,
+OV.f('ORI_hl_komi_ticket', 'GFX_focus_generic_truck', 33, 2, pre=[['ORI_hl_komi_root']], cost=3,
      reward='add_manpower = 1500\nadd_political_power = 30',
      ai=ai(60), name='A Monthly Ticket for Everyone',
      desc='Anyone without an address gets a free monthly ticket. Half of them ride to the job centre, the other half ride to the recruitment office, and both offices are on the same bus line.')
-OV.f('ORI_hl_komi_night_bus', 'GFX_focus_generic_diverse_army', 18, 3, pre=[['ORI_hl_komi_stops'], ['ORI_hl_komi_ticket']], cost=7,
+OV.f('ORI_hl_komi_night_bus', 'GFX_focus_generic_diverse_army', 32, 3, pre=[['ORI_hl_komi_stops'], ['ORI_hl_komi_ticket']], cost=7,
      reward='add_stability = 0.08\nadd_war_support = 0.05',
      ai=ai(60), name='A Seat on Every Night Bus',
      desc='The N-lines now run all night with heating and a driver who knows everyone by name. Nobody in Bialystok has to sleep outside. Some choose the N12 anyway, for the view.')
-OV.f('ORI_hl_kul_root', 'GFX_focus_AST_abolition_of_private_property', 18, 1, allow_branch=HL_KUL, avail='has_country_flag = ORI_elections_done', cost=3,
+OV.f('ORI_hl_kul_root', 'GFX_focus_AST_abolition_of_private_property', 79, 6, allow_branch=HL_KUL, avail='has_country_flag = ORI_elections_done', cost=3,
      reward=J('add_political_power = 25', KB(0.03)),
      ai=ai(60), name='The Homeless of Podlasie',
      desc='Kulkien says that Podlasie takes care of its own. Now he has to prove it, preferably before the opposition streams about it.')
-OV.f('ORI_hl_kul_villages', 'GFX_focus_generic_farmland', 17, 2, pre=[['ORI_hl_kul_root']], cost=3,
+OV.f('ORI_hl_kul_villages', 'GFX_focus_generic_farmland', 78, 7, pre=[['ORI_hl_kul_root']], cost=3,
      reward=J('add_manpower = 2000', 'add_stability = 0.02', KB(0.03)),
      ai=ai(60), name='Empty Villages, Open Doors',
      desc='Podlasie has hundreds of empty wooden houses in villages where the last resident moved to Bialystok in 1998. Now they have residents again, and a goat each.')
-OV.f('ORI_hl_kul_kitchens', 'GFX_focus_generic_coffee', 19, 2, pre=[['ORI_hl_kul_root']], cost=3,
+OV.f('ORI_hl_kul_kitchens', 'GFX_focus_generic_coffee', 80, 7, pre=[['ORI_hl_kul_root']], cost=3,
      reward=J('add_ideas = ORI_hl_kul_kitchens_idea', KB(0.03)),
      ai=ai(60), name='Home Guard Field Kitchens',
      desc='The Home Guard opens field kitchens in every powiat. The menu is kartacze, babka ziemniaczana and more kartacze.')
-OV.f('ORI_hl_kul_nobody', 'GFX_focus_generic_diverse_army', 18, 3, pre=[['ORI_hl_kul_villages'], ['ORI_hl_kul_kitchens']], cost=7,
+OV.f('ORI_hl_kul_nobody', 'GFX_focus_generic_diverse_army', 79, 8, pre=[['ORI_hl_kul_villages'], ['ORI_hl_kul_kitchens']], cost=7,
      reward=J('add_stability = 0.06', 'add_war_support = 0.05', KB(0.05)),
      ai=ai(60), name='Nobody Sleeps Outside in Podlasie',
      desc='The opposition hates to admit it, but it worked. Kulkien posts the statistics every morning, with a flag emoji.')
@@ -666,6 +666,98 @@ for d in FO.F:
 assert all(any(d['id'] == k for d in FO.F) for k in KOMI_KUL_EXTRA), 'brak fokusu z KOMI_KUL_EXTRA'
 
 # =====================================================================
+# 10. RÓŻOWE (autor 2026-10-22): kampania kandydata, który jeszcze nie rządzi
+#     Komi z pierwszego eventu nie robi już drzewka Ori (ORI_ori_tree_open), Kulkien ma swoje okno po remisie
+#     ostatni fokus gałęzi daje nagrodę, gdy kandydat przejmie władzę (ORI_apply_gov_identity)
+# =====================================================================
+PC_ORI = 'ORI_pc_ori_open = yes'
+PC_KOMI = 'ORI_pc_komi_open = yes'
+PC_KUL = 'ORI_pc_kul_open = yes'
+KUL_AI = 'base = 5\nmodifier = { factor = 20 has_country_flag = DV_ori_elect_TIE }'
+
+
+def momentum(n=1):
+    return J(f'add_to_variable = {{ ORI_kul_momentum = {n} }}', 'custom_effect_tooltip = ORI_kul_momentum_up_tt')
+
+
+# --- Ori: kampania Choroszczy ---
+FO.f('ORI_pc_ori_root', 'GFX_focus_generic_support_the_left_right', 39, 11, avail=PC_ORI, cost=3,
+     reward=J('add_political_power = 25', BL(0.05)),
+     ai=ai(40), name='Ori for Bialystok',
+     desc='The campaign office is Ori\'s living room, the campaign manager is a cat and the slogan was chosen by a poll in Chat Oritopka. It won by four votes over "please just vote".')
+FO.f('ORI_pc_ori_cactus', 'GFX_goal_generic_propaganda', 38, 12, pre=[['ORI_pc_ori_root']], avail=PC_ORI, cost=3,
+     reward=J(BL(0.05), mood(5)),
+     ai=ai(40), name='A Cactus on Every Poster',
+     desc='Every poster has a small cactus in the corner. Nobody in the campaign can explain why. Turnout among people who own a cactus goes up by eleven percent.')
+FO.f('ORI_pc_ori_fox', 'GFX_focus_generic_conspiracy', 40, 12, pre=[['ORI_pc_ori_root']], avail=PC_ORI, cost=3,
+     reward=J(BL(0.05), 'add_political_power = 25'),
+     ai=ai(40), name='Fox Runs the Campaign Server',
+     desc='Fox volunteers to host the campaign site. It never goes down. It also never tells anyone where it is hosted, and the invoice says "favour, see chat".')
+FO.f('ORI_pc_ori_town_hall', 'GFX_focus_generic_improve_the_administration', 39, 13, pre=[['ORI_pc_ori_cactus', 'ORI_pc_ori_fox']], avail=PC_ORI, cost=4,
+     reward=J(BL(0.08), 'add_stability = 0.02'),
+     ai=ai(40), name='Town Hall in Choroszcz',
+     desc='Ori answers questions for three hours. One man asks about trams. She says "next question" and gets a standing ovation from Choroszcz, which has never had trams and does not want any.')
+FO.f('ORI_pc_ori_programme', 'GFX_focus_ARG_defense_and_democracy', 39, 14, pre=[['ORI_pc_ori_town_hall']], avail=PC_ORI, cost=5,
+     reward=J(BL(0.08), 'set_country_flag = ORI_pc_ori_ready',
+              TT('ORI_pc_ori_ready_tt', 'If §YOri§! wins the election, her government starts with §G+100§! political power and §YThe Oritopia Programme§! for 180 days.')),
+     ai=ai(40), name='The Oritopia Programme',
+     desc='Forty pages, no memes, one cactus. The programme is printed, stapled and handed out at every bus stop in Bialystok. Most of it ends up in recycling, which the programme also covers.')
+
+# --- Komi: kampania Hajnówki ---
+FO.f('ORI_pc_komi_root', 'GFX_focus_generic_railroad', 45, 11, avail=PC_KOMI, cost=3,
+     reward=J('add_political_power = 25', BR(0.05)),
+     ai=ai(60), name='Komi for Bialystok',
+     desc='Komi launches her campaign at the Hajnowka station, on the platform where no train has stopped since 2008. The press asks where the train is. "Exactly," says Komi.')
+FO.f('ORI_pc_komi_night_bus', 'GFX_focus_generic_truck', 44, 12, pre=[['ORI_pc_komi_root']], avail=PC_KOMI, cost=3,
+     reward=J(BR(0.05), 'add_stability = 0.01'),
+     ai=ai(60), name='The N4 Campaign Tour',
+     desc='The campaign rents a night bus and rides line N4 for a week. Every stop is a rally. Most of the voters are asleep, but the ones who are awake are very, very committed.')
+FO.f('ORI_pc_komi_thread', 'GFX_focus_JAP_propaganda', 46, 12, pre=[['ORI_pc_komi_root']], avail=PC_KOMI, cost=3,
+     reward=J(TT('ORI_pc_komi_thread_tt', 'The thread can go viral (§Gbig shift towards Komi§!), do fine, or get ratioed (§Rsmall shift towards Ori§!).'),
+              'hidden_effect = {\n\trandom_list = {\n\t\t50 = { ' + BR(0.10) + ' }\n\t\t30 = { ' + BR(0.05) + ' }\n\t\t20 = { ' + BL(0.03) + ' }\n\t}\n}'),
+     ai=ai(60), name='The Campaign Thread',
+     desc='KomiBleh posts the campaign programme as a thread: 48 tweets, a map of tram lines that do not exist and a photo of a bus at sunset. Nobody knows yet whether it will land.')
+FO.f('ORI_pc_komi_tram_map', 'GFX_focus_generic_improve_roads', 44, 13, pre=[['ORI_pc_komi_night_bus']], avail=PC_KOMI, cost=4,
+     reward=J(BR(0.08), 'add_tech_bonus = { name = ORI_pc_komi_tram_map bonus = 0.5 uses = 1 category = construction_tech }'),
+     ai=ai(60), name='The Tram Map',
+     desc='The campaign prints a map of the future Bialystok tram network. It has nine lines and one of them goes to Hajnowka. Engineers call it a fantasy. Voters put it on their fridges.')
+FO.f('ORI_pc_komi_soyuz', 'GFX_goal_generic_improve_relations', 46, 13, pre=[['ORI_pc_komi_thread']], avail=PC_KOMI, cost=4,
+     reward=J(BR(0.05), IF('country_exists = SUW', 'SUW = { add_opinion_modifier = { target = ORI modifier = small_increase } }')),
+     ai=ai(60), name='Soyuz Endorses Komi',
+     desc='Maksymilian films Soyuz the plush dinosaur sitting next to a Komi poster. Soyuz does not say anything, because he is a plush dinosaur, but the message is clear and the video has 80 thousand views.')
+FO.f('ORI_pc_komi_shadow', 'GFX_focus_SOV_south_manchuria_railway', 45, 14, pre=[['ORI_pc_komi_tram_map'], ['ORI_pc_komi_soyuz']], avail=PC_KOMI, cost=5,
+     reward=J(BR(0.08), 'set_country_flag = ORI_pc_komi_ready',
+              TT('ORI_pc_komi_ready_tt', 'If §YKomi§! wins the election, her cabinet starts with §G+100§! political power and §YThe Shadow Timetable§! for 180 days.')),
+     ai=ai(60), name='The Shadow Timetable',
+     desc='Komi already has a cabinet. It meets every Thursday on the last bus to Bacieczki and it has a plan for the first hundred days. The plan is accurate to the minute, which is more than the actual buses can say.')
+
+# --- Kulkien: okno po remisie (ORI_kul_window, ok. 100 dni) ---
+FO.f('ORI_pc_kul_stream', 'GFX_focus_generic_conspiracy', 51, 11, avail=PC_KUL, cost=2,
+     reward=momentum(),
+     ai=KUL_AI, name='Watch the Stream',
+     desc='Kulkien streams every evening from a room with a Podlasie flag and a thermos. The chat is full of zubr emojis. Somebody in the ministry has started watching too, from a work computer.')
+FO.f('ORI_pc_kul_band', 'GFX_focus_generic_blue_flags', 50, 12, pre=[['ORI_pc_kul_stream']], avail=PC_KUL, cost=2,
+     reward=J(momentum(), 'add_stability = -0.02'),
+     ai=KUL_AI, name='The Brass Band from Sokolka',
+     desc='The Podlasie movement marches with a brass band from Sokolka. The band knows four songs, but it plays them with total conviction, and by the third lap of the Market Square people are singing along.')
+FO.f('ORI_pc_kul_letters', 'GFX_focus_generic_treaty', 52, 12, pre=[['ORI_pc_kul_stream']], avail=PC_KUL, cost=2,
+     reward=J(momentum(), 'add_political_power = -25'),
+     ai=KUL_AI, name='Letters to the Ministry',
+     desc='Every gmina council in Podlasie sends the ministry the same letter, word for word, asking for "a caretaker who is neither Choroszcz nor Hajnowka". The ministry pretends not to notice that they all have the same typo.')
+FO.f('ORI_pc_kul_keys', 'GFX_focus_generic_military_dictatorship', 51, 13, pre=[['ORI_pc_kul_band'], ['ORI_pc_kul_letters']], avail=PC_KUL, cost=3,
+     reward=J(momentum(), 'set_country_flag = ORI_pc_kul_ready',
+              TT('ORI_pc_kul_ready_tt', 'If §YKulkien§! takes power, he starts with §G+100§! political power and §YKeys on the Table§! for 180 days.')),
+     ai=KUL_AI, name='Keys on the Table',
+     desc='Kulkien\'s people already know where every key in the Voivodeship Office is, including the one for the printer room. Nobody gave them a tour.')
+
+ID.idea('ORI_pc_ori_programme_idea', 'FIN_socialist_welfare', 'stability_factor = 0.05\npolitical_power_gain = 0.15',
+        'The Oritopia Programme', 'Forty pages, no memes, one cactus.', allowed='original_tag = ORI')
+ID.idea('ORI_pc_komi_shadow_idea', 'generic_train_tracks', 'political_power_gain = 0.20\nproduction_speed_infrastructure_factor = 0.10',
+        'The Shadow Timetable', 'The first hundred days, accurate to the minute.', allowed='original_tag = ORI')
+ID.idea('ORI_pc_kul_keys_idea', 'citizen_militia_1', 'political_power_gain = 0.15\nwar_support_factor = 0.05',
+        'Keys on the Table', 'Including the one for the printer room.', allowed='original_tag = ORI')
+
+# =====================================================================
 # IDEE
 # =====================================================================
 I = ID.idea
@@ -1002,6 +1094,10 @@ DE.d('ORI_bop', 'ORI_kul_denounce', 'Denounce the Podlasie Movement',
 # =====================================================================
 for k, v in [
     ('ORI_ori_in_charge_tt', '§YOri§! leads the government'),
+    ('ORI_ori_tree_open_tt', '§YOri§! leads the government (not while we campaign for §YKomi§! before she is elected)'),
+    ('ORI_pc_ori_open_tt', 'We campaign for §YOri§! and she has not won an election yet'),
+    ('ORI_pc_komi_open_tt', 'We campaign for §YKomi§! and she does not lead the government yet'),
+    ('ORI_pc_kul_open_tt', '§YKulkien§! is reaching for power after the tied election'),
     ('ORI_komi_in_charge_tt', '§YKomi§! leads the government'),
     ('ORI_kul_in_charge_tt', '§YKulkien§! leads the government'),
     ('ORI_not_kul_tt', '§YKulkien§! does not lead the government'),
@@ -1072,7 +1168,51 @@ ORI_not_kul = {
 		NOT = { has_country_flag = ORI_gov_kul }
 	}
 }
-# różowe drzewko (wojna z DEJ): po finale ścieżki dowolnego lidera albo w wojnie
+# drzewko Ori (zielone): rządzi Ori, ale nie przed pierwszymi wyborami, gdy gracz prowadzi kampanię Komi
+ORI_ori_tree_open = {
+	custom_trigger_tooltip = {
+		tooltip = ORI_ori_tree_open_tt
+		NOT = { has_country_flag = ORI_gov_haj }
+		NOT = { has_country_flag = ORI_gov_kul }
+		NOT = {
+			has_country_flag = choosed_haj
+			NOT = { has_country_flag = ORI_gov_ori }
+		}
+	}
+}
+# różowe drzewko kampanii: kandydat wybrany, ale jeszcze nie rządzi (pierwsza kampania albo kampania w trakcie)
+ORI_pc_ori_open = {
+	custom_trigger_tooltip = {
+		tooltip = ORI_pc_ori_open_tt
+		has_country_flag = choosed_ori
+		NOT = { has_country_flag = ORI_gov_ori }
+		NOT = { has_country_flag = ORI_gov_kul }
+		OR = {
+			has_country_flag = ORI_campaign_active
+			NOT = { has_country_flag = ORI_elections_done }
+		}
+	}
+}
+ORI_pc_komi_open = {
+	custom_trigger_tooltip = {
+		tooltip = ORI_pc_komi_open_tt
+		has_country_flag = choosed_haj
+		NOT = { has_country_flag = ORI_gov_haj }
+		NOT = { has_country_flag = ORI_gov_kul }
+		OR = {
+			has_country_flag = ORI_campaign_active
+			NOT = { has_country_flag = ORI_elections_done }
+		}
+	}
+}
+ORI_pc_kul_open = {
+	custom_trigger_tooltip = {
+		tooltip = ORI_pc_kul_open_tt
+		has_country_flag = ORI_kul_window
+		NOT = { has_country_flag = ORI_gov_kul }
+	}
+}
+# czerwone drzewko (wojna z DEJ, dawniej różowe): po finale ścieżki dowolnego lidera albo w wojnie
 ORI_pink_unlocked = {
 	custom_trigger_tooltip = {
 		tooltip = ORI_pink_unlocked_tt
@@ -1169,6 +1309,25 @@ ORI_kul_leave_power = {
 
 # nazwa, kolor i nazwa frakcji zależnie od rządu (wołane przy każdej zmianie rządu)
 ORI_apply_gov_identity = {
+	# różowe drzewko kampanii: nagroda, gdy kandydat przejmuje władzę
+	if = {
+		limit = { has_country_flag = ORI_pc_ori_ready has_country_flag = ORI_gov_ori }
+		clr_country_flag = ORI_pc_ori_ready
+		add_political_power = 100
+		add_timed_idea = { idea = ORI_pc_ori_programme_idea days = 180 }
+	}
+	if = {
+		limit = { has_country_flag = ORI_pc_komi_ready has_country_flag = ORI_gov_haj }
+		clr_country_flag = ORI_pc_komi_ready
+		add_political_power = 100
+		add_timed_idea = { idea = ORI_pc_komi_shadow_idea days = 180 }
+	}
+	if = {
+		limit = { has_country_flag = ORI_pc_kul_ready has_country_flag = ORI_gov_kul }
+		clr_country_flag = ORI_pc_kul_ready
+		add_political_power = 100
+		add_timed_idea = { idea = ORI_pc_kul_keys_idea days = 180 }
+	}
 	# MEGA BUFF: duch rządu Komi albo Kulkiena (zdejmowany przy zmianie władzy)
 	if = { limit = { has_idea = ORI_komi_mega_mandate NOT = { has_country_flag = ORI_gov_haj } } remove_ideas = ORI_komi_mega_mandate }
 	if = { limit = { has_idea = ORI_kul_mega_will NOT = { has_country_flag = ORI_gov_kul } } remove_ideas = ORI_kul_mega_will }
@@ -1370,6 +1529,14 @@ for rel, txt in [('common/scripted_triggers/ORI_paths_triggers.txt', TRIG), ('co
 # =====================================================================
 # 05_ORI.txt: przesunięcia, blokady, komentowanie starych gałęzi, wstawka
 # =====================================================================
+# strefy (autor 2026-10-22, przerobka ori focus tree.png): zielone Ori x 0-20, fioletowe Komi x 31-60, białe Kulkien x 65-84,
+# żółte (y 13-21) Sejmik (gen_parties.py), radykałowie i ogólne drzewko, różowe (y 11-14) kampania, czerwone (y 12-17) front, ADF, wojsko, wojna z DEJ
+SHIFT = {'ORI_red_': (0, 12), 'ORI_fd_': (65, -1), 'ORI_mil_': (41, 1)}
+for d in FO.F:
+    for pre, (dx, dy) in SHIFT.items():
+        if d['id'].startswith(pre):
+            d['x'] += dx
+            d['y'] += dy
 MOVES = {
     # pomarańczowe (Ori) x -3
     'ORI_focus_1': (9, 1), 'ORI_focus_2': (8, 2), 'ORI_focus_3': (8, 3), 'ORI_focus_4': (8, 4), 'ORI_focus_soj': (8, 5),
@@ -1386,12 +1553,18 @@ MOVES = {
     'ORI_focus_33': (18, 5), 'ORI_focus_34': (17, 6), 'ORI_focus_35': (19, 6), 'ORI_focus_36': (20, 7), 'ORI_focus_37': (16, 7),
     'ORI_focus_38': (18, 7), 'ORI_focus_39': (18, 8),
     'ORI_focus_40': (18, 1), 'ORI_focus_41': (17, 2), 'ORI_focus_42': (18, 3), 'ORI_focus_43': (19, 2),
-    # różowe (wojna z DEJ) x +7, y +1
-    'ORI_focus_52': (25, 11), 'ORI_focus_53': (29, 11), 'ORI_focus_54': (30, 12), 'ORI_focus_55': (28, 12), 'ORI_focus_56': (24, 12),
-    'ORI_focus_57': (26, 12), 'ORI_focus_58': (27, 13),
-    'ORI_counter_operation_lipowa': (25, 14), 'ORI_counter_every_bus': (27, 14), 'ORI_counter_road_to_olecko': (29, 14),
-    # radykalna ścieżka po przegranych wyborach
-    'ORI_rad_we_count_again': (18, 11), 'ORI_rad_admin_override': (17, 12), 'ORI_rad_grand_coalition': (19, 12), 'ORI_rad_restore_elections': (17, 13),
+    # wojna z DEJ: czerwona strefa obok wojska (2026-10-22, było x 24-30, y 11-14)
+    'ORI_focus_52': (83, 12), 'ORI_focus_53': (87, 12), 'ORI_focus_54': (88, 13), 'ORI_focus_55': (86, 13), 'ORI_focus_56': (82, 13),
+    'ORI_focus_57': (84, 13), 'ORI_focus_58': (85, 14),
+    'ORI_counter_operation_lipowa': (83, 15), 'ORI_counter_every_bus': (85, 15), 'ORI_counter_road_to_olecko': (87, 15),
+    # radykalna ścieżka po przegranych wyborach: żółta strefa (było y 11-13)
+    'ORI_rad_we_count_again': (18, 13), 'ORI_rad_admin_override': (17, 14), 'ORI_rad_grand_coalition': (19, 14), 'ORI_rad_restore_elections': (17, 15),
+    # ogólne drzewko (dawne czerwone): żółta strefa, y +12 (2026-10-22)
+    'ORI_focus_8': (25, 13), 'ORI_focus_7': (27, 13), 'ORI_focus_6': (29, 13), 'ORI_focus_5': (31, 13),
+    'ORI_focus_11': (26, 14), 'ORI_focus_10': (28, 14), 'ORI_focus_9': (30, 14),
+    'ORI_focus_15': (25, 15), 'ORI_focus_14': (27, 15), 'ORI_focus_13': (29, 15), 'ORI_focus_12': (31, 15),
+    'ORI_focus_16': (28, 16), 'ORI_focus_17': (28, 17), 'ORI_focus_20': (26, 18), 'ORI_focus_19': (28, 18), 'ORI_focus_18': (30, 18),
+    'ORI_focus_21': (25, 19), 'ORI_focus_22': (27, 19), 'ORI_focus_23': (29, 19), 'ORI_focus_24': (31, 19), 'ORI_focus_25': (28, 20),
 }
 # tylko dla Ori: pomarańczowe, białe, fioletowe
 ORI_ONLY = [k for k in MOVES if k.startswith('ORI_focus_') and k not in ('ORI_focus_1',) and
@@ -1447,11 +1620,14 @@ for fid, (x, y) in MOVES.items():
 
 for fid in ORI_ONLY:
     def gate(b):
-        if 'ORI_ori_in_charge' in b:
+        # 2026-10-22: ORI_ori_tree_open (kampania Komi przed wyborami nie robi drzewka Ori)
+        b = b.replace('ORI_ori_in_charge = yes # tylko Ori (rework 2026-10-20)', 'ORI_ori_tree_open = yes # tylko Ori (rework 2026-10-20)')
+        b = b.replace('ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)', 'ORI_ori_tree_open = yes } # tylko Ori (rework 2026-10-20)')
+        if 'ORI_ori_tree_open' in b or 'ORI_ori_in_charge' in b:
             return b
         if '\n\t\tavailable = {' in b:
-            return b.replace('\n\t\tavailable = {', '\n\t\tavailable = {\n\t\t\tORI_ori_in_charge = yes # tylko Ori (rework 2026-10-20)', 1)
-        return re.sub(r'(\n\t\tcost = [^\n]*)', r'\1\n\t\tavailable = { ORI_ori_in_charge = yes } # tylko Ori (rework 2026-10-20)', b, count=1)
+            return b.replace('\n\t\tavailable = {', '\n\t\tavailable = {\n\t\t\tORI_ori_tree_open = yes # tylko Ori (rework 2026-10-20)', 1)
+        return re.sub(r'(\n\t\tcost = [^\n]*)', r'\1\n\t\tavailable = { ORI_ori_tree_open = yes } # tylko Ori (rework 2026-10-20)', b, count=1)
     t = edit(t, fid, gate)
 
 # bezdomni Ori: widoczni, gdy nie rządzi Komi ani Kulkien
