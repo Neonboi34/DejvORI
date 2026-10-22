@@ -78,9 +78,13 @@ focus_tree = {
 			give_guarantee = SUW
 			give_guarantee = RYP
 
-			swap_ideas = {
-				remove_idea = ORI_ori12
-				add_idea = ORI_ori1
+			#swap_ideas = { remove_idea = ORI_ori12 add_idea = ORI_ori1 } # zastąpione wspólnym ORI_budget_upgrade (nie cofa budżetu po Komi/Kulkienie)
+			custom_effect_tooltip = ORI_budget_step_tt
+			show_ideas_tooltip = ORI_ori1
+			hidden_effect = {
+				set_temp_variable = { ori_bud_target = 1 }
+				set_temp_variable = { ori_bud_flavor = 1 }
+				ORI_budget_upgrade = yes
 			}
 			add_power_balance_value = {
 				id = ORI_political_balance
@@ -111,9 +115,13 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			swap_ideas = {
-				remove_idea = ORI_ori1
-				add_idea = ORI_ori2
+			#swap_ideas = { remove_idea = ORI_ori1 add_idea = ORI_ori2 } # zastąpione wspólnym ORI_budget_upgrade (nie cofa budżetu po Komi/Kulkienie)
+			custom_effect_tooltip = ORI_budget_step_tt
+			show_ideas_tooltip = ORI_ori2
+			hidden_effect = {
+				set_temp_variable = { ori_bud_target = 2 }
+				set_temp_variable = { ori_bud_flavor = 1 }
+				ORI_budget_upgrade = yes
 			}
 			add_to_tech_sharing_group = ori_research
 
@@ -153,9 +161,13 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			swap_ideas = {
-				remove_idea = ORI_ori2
-				add_idea = ORI_ori3
+			#swap_ideas = { remove_idea = ORI_ori2 add_idea = ORI_ori3 } # zastąpione wspólnym ORI_budget_upgrade (nie cofa budżetu po Komi/Kulkienie)
+			custom_effect_tooltip = ORI_budget_step_tt
+			show_ideas_tooltip = ORI_ori3
+			hidden_effect = {
+				set_temp_variable = { ori_bud_target = 3 }
+				set_temp_variable = { ori_bud_flavor = 1 }
+				ORI_budget_upgrade = yes
 			}
 			add_power_balance_value = {
 				id = ORI_political_balance
@@ -622,7 +634,7 @@ focus_tree = {
 		x = 29
 		y = 3
 		cost = 5
-		prerequisite = { focus = ORI_focus_10 }
+		#prerequisite = { focus = ORI_focus_10 } # wyłączone: ORI_focus_10 nieobowiązkowy (autor 2026-10-22)
 		prerequisite = { focus = ORI_focus_9 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -648,7 +660,7 @@ focus_tree = {
 		y = 3
 		cost = 5
 		prerequisite = { focus = ORI_focus_11 }
-		prerequisite = { focus = ORI_focus_10 }
+		#prerequisite = { focus = ORI_focus_10 } # wyłączone: ORI_focus_10 nieobowiązkowy (autor 2026-10-22)
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			SUW = {
@@ -5151,6 +5163,174 @@ focus_tree = {
 			base = 10
 			modifier = { factor = 10 DV_ai_ori_kul = yes }
 			modifier = { factor = 0 DV_ai_ori_no_kul = yes }
+		}
+	}
+
+	focus = {
+		id = ORI_komi_budget_tickets
+		icon = GFX_focus_ETH_boarding_the_train
+		x = 60
+		y = 2
+		cost = 5
+		prerequisite = { focus = ORI_komi_cabinet }
+		available = {
+			ORI_komi_in_charge = yes
+			custom_trigger_tooltip = {
+				tooltip = ORI_komi_lines_1_tt
+				check_variable = { ORI_komi_lines > 0 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			custom_effect_tooltip = ORI_budget_step_tt
+			show_ideas_tooltip = ORI_komi_budget_1
+			hidden_effect = {
+				set_temp_variable = { ori_bud_target = 1 }
+				set_temp_variable = { ori_bud_flavor = 2 }
+				ORI_budget_upgrade = yes
+			}
+		}
+		ai_will_do = {
+			base = 500
+		}
+	}
+
+	focus = {
+		id = ORI_komi_budget_freight
+		icon = GFX_focus_BRA_pro_business_taxes
+		x = 60
+		y = 3
+		cost = 7
+		prerequisite = { focus = ORI_komi_budget_tickets }
+		available = {
+			ORI_komi_in_charge = yes
+			custom_trigger_tooltip = {
+				tooltip = ORI_komi_lines_2_tt
+				check_variable = { ORI_komi_lines > 1 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			custom_effect_tooltip = ORI_budget_step_tt
+			show_ideas_tooltip = ORI_komi_budget_2
+			hidden_effect = {
+				set_temp_variable = { ori_bud_target = 2 }
+				set_temp_variable = { ori_bud_flavor = 2 }
+				ORI_budget_upgrade = yes
+			}
+		}
+		ai_will_do = {
+			base = 500
+		}
+	}
+
+	focus = {
+		id = ORI_komi_budget_on_time
+		icon = GFX_focus_AST_new_south_wales_government_railways
+		x = 60
+		y = 4
+		cost = 7
+		prerequisite = { focus = ORI_komi_budget_freight }
+		available = {
+			ORI_komi_in_charge = yes
+			custom_trigger_tooltip = {
+				tooltip = ORI_komi_lines_3_tt
+				check_variable = { ORI_komi_lines > 2 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			custom_effect_tooltip = ORI_budget_step_tt
+			show_ideas_tooltip = ORI_komi_budget_3
+			hidden_effect = {
+				set_temp_variable = { ori_bud_target = 3 }
+				set_temp_variable = { ori_bud_flavor = 2 }
+				ORI_budget_upgrade = yes
+			}
+		}
+		ai_will_do = {
+			base = 500
+		}
+	}
+
+	focus = {
+		id = ORI_kul_budget_barracks
+		icon = GFX_focus_AST_permanent_military_forces
+		x = 84
+		y = 2
+		cost = 5
+		prerequisite = { focus = ORI_kul_hour }
+		available = {
+			ORI_kul_in_charge = yes
+			has_army_size = { size > 10 }
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			custom_effect_tooltip = ORI_budget_step_tt
+			show_ideas_tooltip = ORI_kul_budget_1
+			hidden_effect = {
+				set_temp_variable = { ori_bud_target = 1 }
+				set_temp_variable = { ori_bud_flavor = 3 }
+				ORI_budget_upgrade = yes
+			}
+			add_power_balance_value = { id = ORI_kul_balance value = 0.02 tooltip_side = ORI_kul_podlasie_side }
+		}
+		ai_will_do = {
+			base = 500
+		}
+	}
+
+	focus = {
+		id = ORI_kul_budget_bonds
+		icon = GFX_focus_FIN_increase_military_budget
+		x = 84
+		y = 3
+		cost = 7
+		prerequisite = { focus = ORI_kul_budget_barracks }
+		available = {
+			ORI_kul_in_charge = yes
+			has_army_size = { size > 16 }
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			custom_effect_tooltip = ORI_budget_step_tt
+			show_ideas_tooltip = ORI_kul_budget_2
+			hidden_effect = {
+				set_temp_variable = { ori_bud_target = 2 }
+				set_temp_variable = { ori_bud_flavor = 3 }
+				ORI_budget_upgrade = yes
+			}
+			add_power_balance_value = { id = ORI_kul_balance value = 0.02 tooltip_side = ORI_kul_podlasie_side }
+		}
+		ai_will_do = {
+			base = 500
+		}
+	}
+
+	focus = {
+		id = ORI_kul_budget_garrison
+		icon = GFX_focus_AST_australian_military_forces
+		x = 84
+		y = 4
+		cost = 7
+		prerequisite = { focus = ORI_kul_budget_bonds }
+		available = {
+			ORI_kul_in_charge = yes
+			has_army_size = { size > 22 }
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			custom_effect_tooltip = ORI_budget_step_tt
+			show_ideas_tooltip = ORI_kul_budget_3
+			hidden_effect = {
+				set_temp_variable = { ori_bud_target = 3 }
+				set_temp_variable = { ori_bud_flavor = 3 }
+				ORI_budget_upgrade = yes
+			}
+			add_power_balance_value = { id = ORI_kul_balance value = 0.03 tooltip_side = ORI_kul_podlasie_side }
+		}
+		ai_will_do = {
+			base = 500
 		}
 	}
 

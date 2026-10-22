@@ -561,6 +561,103 @@ FO.f('ORI_kul_forever', 'GFX_focus_ARG_argentine_nationalism', 74, 8, pre=[['ORI
      ai=ai(10) + '\nmodifier = { factor = 10 DV_ai_ori_kul = yes }\nmodifier = { factor = 0 DV_ai_ori_no_kul = yes }', name='Podlasie Forever',
      desc='Elections are a Warsaw invention anyway. Kulkien declares the Free State of Podlasie. The zubr on the flag looks very satisfied.')
 
+# =====================================================================
+# 9. BROKEN BUDGET dla Komi i Kulkiena (autor 2026-10-22): Ori naprawia go armią (ORI_focus_2-4),
+#    Komi koleją (linie z decyzji, ORI_komi_lines), Kulkien rozbudową armii
+#    wspólny efekt ORI_budget_upgrade nie cofa budżetu naprawionego przez poprzedni rząd
+# =====================================================================
+BUD_IDEAS = ((1, ('ORI_ori1', 'ORI_ori2', 'ORI_ori3')), (2, ('ORI_komi_budget_1', 'ORI_komi_budget_2', 'ORI_komi_budget_3')),
+             (3, ('ORI_kul_budget_1', 'ORI_kul_budget_2', 'ORI_kul_budget_3')))
+BUDGET_EFF = """
+# Broken Budget: krok naprawy (wspólny dla Ori, Komi i Kulkiena)
+# wejście: ori_bud_target (1-3), ori_bud_flavor (1 Ori, 2 Komi, 3 Kulkien)
+ORI_budget_upgrade = {
+	set_temp_variable = { ori_bud_tier = 3 }
+	if = {
+		limit = { has_idea = ORI_ori12 }
+		set_temp_variable = { ori_bud_tier = 0 }
+	}
+	else_if = {
+		limit = { OR = { has_idea = ORI_ori1 has_idea = ORI_komi_budget_1 has_idea = ORI_kul_budget_1 } }
+		set_temp_variable = { ori_bud_tier = 1 }
+	}
+	else_if = {
+		limit = { OR = { has_idea = ORI_ori2 has_idea = ORI_komi_budget_2 has_idea = ORI_kul_budget_2 } }
+		set_temp_variable = { ori_bud_tier = 2 }
+	}
+	if = {
+		limit = { check_variable = { ori_bud_tier < ori_bud_target } }
+		remove_ideas = ORI_ori12
+		remove_ideas = ORI_ori1
+		remove_ideas = ORI_ori2
+		remove_ideas = ORI_komi_budget_1
+		remove_ideas = ORI_komi_budget_2
+		remove_ideas = ORI_kul_budget_1
+		remove_ideas = ORI_kul_budget_2
+""" + ''.join(f"""		if = {{
+			limit = {{ check_variable = {{ ori_bud_flavor = {fl} }} check_variable = {{ ori_bud_target = {n} }} }}
+			add_ideas = {ids[n - 1]}
+		}}
+""" for fl, ids in BUD_IDEAS for n in (1, 2, 3)) + """	}
+	else = {
+		add_political_power = 50
+	}
+}
+"""
+
+
+def budget(n, flavor, idea):
+    return J(TT('ORI_budget_step_tt', 'The state budget climbs one step out of the red. If an earlier government already fixed it further, we get §G+50§! political power instead.'),
+             f'show_ideas_tooltip = {idea}',
+             f'hidden_effect = {{\n\tset_temp_variable = {{ ori_bud_target = {n} }}\n\tset_temp_variable = {{ ori_bud_flavor = {flavor} }}\n\tORI_budget_upgrade = yes\n}}')
+
+
+def lines_req(n):
+    loc.add(f'ORI_komi_lines_{n}_tt', f'At least §Y{n}§! railway line{"s" if n > 1 else ""} opened from §YBialystok§! (Komi\'s Timetable decisions)')
+    return f'custom_trigger_tooltip = {{\n\ttooltip = ORI_komi_lines_{n}_tt\n\tcheck_variable = {{ ORI_komi_lines > {n - 1} }}\n}}'
+
+
+# --- Komi: kolej ---
+FO.f('ORI_komi_budget_tickets', 'GFX_focus_ETH_boarding_the_train', 60, 2, pre=[['ORI_komi_cabinet']], cost=5, filt='FOCUS_FILTER_INDUSTRY',
+     avail=J(KOMI_GATE, lines_req(1)), reward=budget(1, 2, 'ORI_komi_budget_1'),
+     ai=ai(500), name='The Treasury Buys a Monthly Ticket',
+     desc='The ministry of finance found the budget in a drawer, under the receipts. Komi has a plan: every new line pays for the next one, and every minister commutes by train, so the ministry car can be sold. The ministers have been informed. Some of them cried.')
+FO.f('ORI_komi_budget_freight', 'GFX_focus_BRA_pro_business_taxes', 60, 3, pre=[['ORI_komi_budget_tickets']], cost=7, filt='FOCUS_FILTER_INDUSTRY',
+     avail=J(KOMI_GATE, lines_req(2)), reward=budget(2, 2, 'ORI_komi_budget_2'),
+     ai=ai(500), name='Freight Pays the Bills',
+     desc='Pickles to Lomza, timber from Hajnowka, a suspicious amount of Krupnik to Suwalki. Every wagon pays a fee, and the fee goes straight to the treasury instead of somebody\'s cousin. Accounting calls it a revolution. Komi calls it a timetable.')
+FO.f('ORI_komi_budget_on_time', 'GFX_focus_AST_new_south_wales_government_railways', 60, 4, pre=[['ORI_komi_budget_freight']], cost=7, filt='FOCUS_FILTER_INDUSTRY',
+     avail=J(KOMI_GATE, lines_req(3)), reward=budget(3, 2, 'ORI_komi_budget_3'),
+     ai=ai(500), name='A Budget That Runs on Time',
+     desc='For the first time since anyone remembers, the Oritopian budget arrived on time, on the right platform and with all its wagons. Komi framed the spreadsheet and hung it in the ticket hall in Hajnowka, next to the plush dinosaur.')
+
+# --- Kulkien: armia ---
+FO.f('ORI_kul_budget_barracks', 'GFX_focus_AST_permanent_military_forces', 84, 2, pre=[['ORI_kul_hour']], cost=5, filt='FOCUS_FILTER_MANPOWER',
+     avail=J(KUL_GATE, 'has_army_size = { size > 10 }'), reward=J(budget(1, 3, 'ORI_kul_budget_1'), KB(0.02)),
+     ai=ai(500), name='Barracks Before Bakeries',
+     desc='Kulkien looked at the budget for about four seconds and then closed it. Podlasie does not need accountants, it needs regiments, and regiments need boots, and boots need factories. Somewhere in this chain, he says, the money will appear on its own.')
+FO.f('ORI_kul_budget_bonds', 'GFX_focus_FIN_increase_military_budget', 84, 3, pre=[['ORI_kul_budget_barracks']], cost=7, filt='FOCUS_FILTER_MANPOWER',
+     avail=J(KUL_GATE, 'has_army_size = { size > 16 }'), reward=J(budget(2, 3, 'ORI_kul_budget_2'), KB(0.02)),
+     ai=ai(500), name='Podlasie War Bonds',
+     desc='Every grandmother in Sokolka now owns a piece of the Podlasie army. The bonds have a zubr on them and pay interest "after the victory". Nobody asked which victory. Sales are excellent.')
+FO.f('ORI_kul_budget_garrison', 'GFX_focus_AST_australian_military_forces', 84, 4, pre=[['ORI_kul_budget_bonds']], cost=7, filt='FOCUS_FILTER_MANPOWER',
+     avail=J(KUL_GATE, 'has_army_size = { size > 22 }'), reward=J(budget(3, 3, 'ORI_kul_budget_3'), KB(0.03)),
+     ai=ai(500), name='The Garrison Economy',
+     desc='The army builds the roads, the army bakes the bread, the army runs the dairy in Grajewo. The budget is suddenly in the black and nobody can explain why, least of all the ministry of finance, which is now also run by a colonel.')
+
+ID.idea('ORI_komi_budget_1', 'generic_train_tracks', 'political_power_gain = -0.3\nconsumer_goods_factor = 0.35\nproduction_speed_rail_way_factor = 0.10', 'Budget on a Monthly Ticket',
+        'Still broken, but at least it knows which train it is on.', allowed='original_tag = ORI')
+ID.idea('ORI_komi_budget_2', 'ARG_invest_in_railways', 'political_power_gain = -0.15\nconsumer_goods_factor = 0.20\nstability_factor = 0.05\nproduction_speed_rail_way_factor = 0.15\nproduction_speed_infrastructure_factor = 0.10',
+        'Freight Pays the Bills', 'Every wagon pays its fee. Most of them, anyway.', allowed='original_tag = ORI')
+ID.idea('ORI_komi_budget_3', 'generic_railroads', 'political_power_gain = 0.05\nstability_factor = 0.08\nproduction_speed_rail_way_factor = 0.25\nproduction_speed_infrastructure_factor = 0.15\nsupply_consumption_factor = -0.05\nindustrial_capacity_factory = 0.05',
+        'A Budget That Runs on Time', 'In the black, on schedule, platform two.', allowed='original_tag = ORI')
+ID.idea('ORI_kul_budget_1', 'citizen_militia_1', 'political_power_gain = -0.3\nconsumer_goods_factor = 0.35\narmy_attack_against_major_factor = 0.05\nconscription_factor = 0.03', 'Barracks Before Bakeries',
+        'The bread is late. The boots are not.', allowed='original_tag = ORI')
+ID.idea('ORI_kul_budget_2', 'citizen_militia_2', 'political_power_gain = -0.15\nconsumer_goods_factor = 0.20\nwar_support_factor = 0.05\narmy_org_factor = 0.03\narmy_attack_against_major_factor = 0.10',
+        'Podlasie War Bonds', 'Interest payable after the victory.', allowed='original_tag = ORI')
+ID.idea('ORI_kul_budget_3', 'generic_fortify_the_borders', 'political_power_gain = 0.05\nconscription_factor = 0.08\nwar_support_factor = 0.08\narmy_morale_factor = 0.10\narmy_core_defence_factor = 0.10\narmy_attack_against_major_factor = 0.15',
+        'The Garrison Economy', 'The colonel in the ministry of finance balanced the books with a bayonet.', allowed='original_tag = ORI')
+
 # --- ulepszenie fokusów Komi i Kulkiena (autor 2026-10-20): dodatkowe nagrody ---
 KOMI_KUL_EXTRA = {'ORI_komi_cabinet': 'add_political_power = 100\nadd_stability = 0.05', 'ORI_haj_tram_line_one': '97 = {\n\tif = {\n\t\tlimit = { is_controlled_by = ROOT }\n\t\tadd_extra_state_shared_building_slots = 1\n\t\tadd_building_construction = { type = industrial_complex level = 1 instant_build = yes }\n\t}\n}', 'ORI_komi_pkp_ours': '1101 = {\n\tif = {\n\t\tlimit = { is_controlled_by = ROOT }\n\t\tadd_extra_state_shared_building_slots = 1\n\t\tadd_building_construction = { type = industrial_complex level = 1 instant_build = yes }\n\t}\n}', 'ORI_komi_armoured_tram': 'add_equipment_to_stockpile = { type = railway_gun_equipment amount = 2 producer = ORI }\narmy_experience = 15', 'ORI_komi_rail_baltica': '97 = {\n\tif = {\n\t\tlimit = { is_controlled_by = ROOT }\n\t\tadd_extra_state_shared_building_slots = 1\n\t\tadd_building_construction = { type = industrial_complex level = 1 instant_build = yes }\n\t}\n}', 'ORI_komi_timetable_state': '97 = {\n\tif = {\n\t\tlimit = { is_controlled_by = ROOT }\n\t\tadd_extra_state_shared_building_slots = 2\n\t\tadd_building_construction = { type = industrial_complex level = 2 instant_build = yes }\n\t}\n}', 'ORI_komi_soyuz_summit': 'add_political_power = 75', 'ORI_komi_bridge_to_minsk': 'add_stability = 0.05', 'ORI_komi_hungarian_stock': 'capital_scope = {\n\tadd_extra_state_shared_building_slots = 1\n\tadd_building_construction = { type = arms_factory level = 1 instant_build = yes }\n}', 'ORI_komi_night_city': 'add_tech_bonus = { name = ORI_komi_night_city bonus = 1 uses = 2 category = industry }', 'ORI_komi_wake_up_samurai': 'add_tech_bonus = { name = ORI_komi_wake_up_samurai bonus = 1 uses = 2 category = electronics }', 'ORI_komi_doctrine': 'capital_scope = {\n\tadd_extra_state_shared_building_slots = 3\n\tadd_building_construction = { type = arms_factory level = 3 instant_build = yes }\n}\narmy_experience = 50\nadd_political_power = 150', 'ORI_kul_caretaker': 'add_stability = 0.05', 'ORI_kul_unity_government': 'add_political_power = 100', 'ORI_kul_kartacze': 'add_stability = 0.05\nadd_manpower = 15000', 'ORI_kul_flag': 'add_political_power = 50', 'ORI_kul_zubr': 'army_experience = 25', 'ORI_kul_kruszyniany': 'add_manpower = 20000', 'ORI_kul_dialect': 'add_tech_bonus = { name = ORI_kul_dialect bonus = 1 uses = 1 category = land_doctrine }', 'ORI_kul_greater_podlasie': 'add_war_support = 0.05\narmy_experience = 25', 'ORI_kul_home_guard': 'army_experience = 15', 'ORI_kul_forest_brothers': 'capital_scope = {\n\tcreate_unit = {\n\t\tdivision = "name = \\"Straz Podlasia\\" division_template = \\"Straz Podlasia\\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = ROOT count = 2\n\t}\n}', 'ORI_kul_fortress': '97 = {\n\tif = {\n\t\tlimit = { is_controlled_by = ROOT }\n\t\tadd_building_construction = { type = anti_air_building level = 2 instant_build = yes }\n\t}\n}', 'ORI_kul_alone': 'capital_scope = {\n\tadd_extra_state_shared_building_slots = 2\n\tadd_building_construction = { type = arms_factory level = 2 instant_build = yes }\n}\narmy_experience = 50', 'ORI_kul_league': 'add_political_power = 100', 'ORI_kul_assembly': '97 = {\n\tif = {\n\t\tlimit = { is_controlled_by = ROOT }\n\t\tadd_extra_state_shared_building_slots = 2\n\t\tadd_building_construction = { type = industrial_complex level = 2 instant_build = yes }\n\t}\n}\nadd_stability = 0.05'}
 for d in FO.F:
@@ -1264,7 +1361,7 @@ ORI_kul_opposition_weakened = {
 	power_balance_daily = -0.0006
 }
 """
-for rel, txt in [('common/scripted_triggers/ORI_paths_triggers.txt', TRIG), ('common/scripted_effects/ORI_paths_effects.txt', EFF),
+for rel, txt in [('common/scripted_triggers/ORI_paths_triggers.txt', TRIG), ('common/scripted_effects/ORI_paths_effects.txt', EFF + BUDGET_EFF),
                  ('common/on_actions/ORI_paths_on_actions.txt', ONA), ('common/bop/ORI_kul.txt', BOP),
                  ('common/modifiers/ORI_paths_modifiers.txt', MODS)]:
     os.makedirs(os.path.dirname(f'{MOD}/{rel}'), exist_ok=True)

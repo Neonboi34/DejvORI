@@ -172,3 +172,70 @@ ORI_blr_annex_panic = {
 		}
 	}
 }
+
+# Broken Budget: krok naprawy (wspólny dla Ori, Komi i Kulkiena)
+# wejście: ori_bud_target (1-3), ori_bud_flavor (1 Ori, 2 Komi, 3 Kulkien)
+ORI_budget_upgrade = {
+	set_temp_variable = { ori_bud_tier = 3 }
+	if = {
+		limit = { has_idea = ORI_ori12 }
+		set_temp_variable = { ori_bud_tier = 0 }
+	}
+	else_if = {
+		limit = { OR = { has_idea = ORI_ori1 has_idea = ORI_komi_budget_1 has_idea = ORI_kul_budget_1 } }
+		set_temp_variable = { ori_bud_tier = 1 }
+	}
+	else_if = {
+		limit = { OR = { has_idea = ORI_ori2 has_idea = ORI_komi_budget_2 has_idea = ORI_kul_budget_2 } }
+		set_temp_variable = { ori_bud_tier = 2 }
+	}
+	if = {
+		limit = { check_variable = { ori_bud_tier < ori_bud_target } }
+		remove_ideas = ORI_ori12
+		remove_ideas = ORI_ori1
+		remove_ideas = ORI_ori2
+		remove_ideas = ORI_komi_budget_1
+		remove_ideas = ORI_komi_budget_2
+		remove_ideas = ORI_kul_budget_1
+		remove_ideas = ORI_kul_budget_2
+		if = {
+			limit = { check_variable = { ori_bud_flavor = 1 } check_variable = { ori_bud_target = 1 } }
+			add_ideas = ORI_ori1
+		}
+		if = {
+			limit = { check_variable = { ori_bud_flavor = 1 } check_variable = { ori_bud_target = 2 } }
+			add_ideas = ORI_ori2
+		}
+		if = {
+			limit = { check_variable = { ori_bud_flavor = 1 } check_variable = { ori_bud_target = 3 } }
+			add_ideas = ORI_ori3
+		}
+		if = {
+			limit = { check_variable = { ori_bud_flavor = 2 } check_variable = { ori_bud_target = 1 } }
+			add_ideas = ORI_komi_budget_1
+		}
+		if = {
+			limit = { check_variable = { ori_bud_flavor = 2 } check_variable = { ori_bud_target = 2 } }
+			add_ideas = ORI_komi_budget_2
+		}
+		if = {
+			limit = { check_variable = { ori_bud_flavor = 2 } check_variable = { ori_bud_target = 3 } }
+			add_ideas = ORI_komi_budget_3
+		}
+		if = {
+			limit = { check_variable = { ori_bud_flavor = 3 } check_variable = { ori_bud_target = 1 } }
+			add_ideas = ORI_kul_budget_1
+		}
+		if = {
+			limit = { check_variable = { ori_bud_flavor = 3 } check_variable = { ori_bud_target = 2 } }
+			add_ideas = ORI_kul_budget_2
+		}
+		if = {
+			limit = { check_variable = { ori_bud_flavor = 3 } check_variable = { ori_bud_target = 3 } }
+			add_ideas = ORI_kul_budget_3
+		}
+	}
+	else = {
+		add_political_power = 50
+	}
+}

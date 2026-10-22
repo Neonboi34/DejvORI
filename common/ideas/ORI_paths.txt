@@ -62,6 +62,95 @@ ideas = {
 			}
 		}
 
+		ORI_komi_budget_1 = {
+			picture = generic_train_tracks
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = ORI
+			}
+			modifier = {
+				political_power_gain = -0.3
+				consumer_goods_factor = 0.35
+				production_speed_rail_way_factor = 0.10
+			}
+		}
+
+		ORI_komi_budget_2 = {
+			picture = ARG_invest_in_railways
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = ORI
+			}
+			modifier = {
+				political_power_gain = -0.15
+				consumer_goods_factor = 0.20
+				stability_factor = 0.05
+				production_speed_rail_way_factor = 0.15
+				production_speed_infrastructure_factor = 0.10
+			}
+		}
+
+		ORI_komi_budget_3 = {
+			picture = generic_railroads
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = ORI
+			}
+			modifier = {
+				political_power_gain = 0.05
+				stability_factor = 0.08
+				production_speed_rail_way_factor = 0.25
+				production_speed_infrastructure_factor = 0.15
+				supply_consumption_factor = -0.05
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		ORI_kul_budget_1 = {
+			picture = citizen_militia_1
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = ORI
+			}
+			modifier = {
+				political_power_gain = -0.3
+				consumer_goods_factor = 0.35
+				army_attack_against_major_factor = 0.05
+				conscription_factor = 0.03
+			}
+		}
+
+		ORI_kul_budget_2 = {
+			picture = citizen_militia_2
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = ORI
+			}
+			modifier = {
+				political_power_gain = -0.15
+				consumer_goods_factor = 0.20
+				war_support_factor = 0.05
+				army_org_factor = 0.03
+				army_attack_against_major_factor = 0.10
+			}
+		}
+
+		ORI_kul_budget_3 = {
+			picture = generic_fortify_the_borders
+			allowed_civil_war = { always = yes }
+			allowed = {
+				original_tag = ORI
+			}
+			modifier = {
+				political_power_gain = 0.05
+				conscription_factor = 0.08
+				war_support_factor = 0.08
+				army_morale_factor = 0.10
+				army_core_defence_factor = 0.10
+				army_attack_against_major_factor = 0.15
+			}
+		}
+
 		ORI_red_tram_promise_idea = {
 			picture = generic_train_tracks
 			allowed_civil_war = { always = yes }
