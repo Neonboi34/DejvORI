@@ -279,44 +279,44 @@ guiTypes = {
 
 		#verticalScrollbar = "right_vertical_slider"
 
+		# News: naglowek + jeden przewijany tekst, uklad jak w zakladce Paths
 		instantTextboxType = {
 			name = "DEJ_intro_screen_tab_4_upper_header"
 			text = "DEJ_intro_screen_tab_4_upper_header"
-			position = { x = -320 y = 32 }
-			orientation = center_up
-			format = centre
+			position = { x = 0 y = 6 }
 			font = "hoi_20bs"
-			maxWidth = 640
+			maxWidth = 642
 		}
 
 		instantTextboxType = {
 			name = "DEJ_intro_screen_tab_4_content_0"
 			text = "DEJ_intro_screen_tab_4_content_0"
-			position = { x = -320 y = 54 }
-			orientation = center_up
-			format = centre
+			position = { x = 0 y = 28 }
 			font = "hoi_18b"
-			maxWidth = 640
+			maxWidth = 642
+			maxHeight = 325
+			scrollbartype = "standardtext_slider"
 		}
 
-		instantTextboxType = {
-			name = "DEJ_intro_screen_tab_4_lower_header"
-			text = "DEJ_intro_screen_tab_4_lower_header"
-			position = { x = -320 y = 146 }
-			orientation = center_up
-			format = centre
-			font = "hoi_20bs"
-			maxWidth = 640
-		}
+		# stara dolna sekcja (Map Modes), wylaczona przy zmianie na News
+		#instantTextboxType = {
+		#	name = "DEJ_intro_screen_tab_4_lower_header"
+		#	text = "DEJ_intro_screen_tab_4_lower_header"
+		#	position = { x = -320 y = 146 }
+		#	orientation = center_up
+		#	format = centre
+		#	font = "hoi_20bs"
+		#	maxWidth = 640
+		#}
 
-		instantTextboxType = {
-			name = "DEJ_intro_screen_tab_4_content"
-			text = "DEJ_intro_screen_tab_4_content"
-			position = { x = -320 y = 168 }
-			orientation = center_up
-			format = centre
-			font = "hoi_18b"
-			maxWidth = 640
-		}
+		#instantTextboxType = {
+		#	name = "DEJ_intro_screen_tab_4_content"
+		#	text = "DEJ_intro_screen_tab_4_content"
+		#	position = { x = -320 y = 168 }
+		#	orientation = center_up
+		#	format = centre
+		#	font = "hoi_18b"
+		#	maxWidth = 640
+		#}
 	}
 }

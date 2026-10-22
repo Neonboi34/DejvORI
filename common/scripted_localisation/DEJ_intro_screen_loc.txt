@@ -1,0 +1,81 @@
+# okno Country Introduction (Ctrl+I): teksty dla DEJ i ORI, reszta dostaje ogólny
+# strony lore: curr_page_country 0..country_intro_page_count (ustawiane w DEJ_intro_screen_on_actions.txt)
+
+defined_text = {
+	name = GetDEJIntroSituationHeader
+	text = {
+		trigger = { original_tag = DEJ check_variable = { curr_page_country = 0 } }
+		localization_key = DEJ_intro_DEJ_header_0
+	}
+	text = {
+		trigger = { original_tag = DEJ }
+		localization_key = DEJ_intro_DEJ_header_1
+	}
+	text = {
+		trigger = { original_tag = ORI check_variable = { curr_page_country = 0 } }
+		localization_key = DEJ_intro_ORI_header_0
+	}
+	text = {
+		trigger = { original_tag = ORI }
+		localization_key = DEJ_intro_ORI_header_1
+	}
+	text = {
+		localization_key = DEJ_intro_generic_header
+	}
+}
+
+defined_text = {
+	name = GetDEJIntroSituation
+	text = {
+		trigger = { original_tag = DEJ check_variable = { curr_page_country = 0 } }
+		localization_key = DEJ_intro_DEJ_lore_0
+	}
+	text = {
+		trigger = { original_tag = DEJ }
+		localization_key = DEJ_intro_DEJ_lore_1
+	}
+	text = {
+		trigger = { original_tag = ORI check_variable = { curr_page_country = 0 } }
+		localization_key = DEJ_intro_ORI_lore_0
+	}
+	text = {
+		trigger = { original_tag = ORI }
+		localization_key = DEJ_intro_ORI_lore_1
+	}
+	text = {
+		localization_key = DEJ_intro_generic_lore
+	}
+}
+
+defined_text = {
+	name = GetDEJIntroPage
+	text = {
+		trigger = { check_variable = { curr_page_country = 0 } }
+		localization_key = DEJ_intro_page_1
+	}
+	text = {
+		localization_key = DEJ_intro_page_2
+	}
+}
+
+defined_text = {
+	name = GetDEJIntroPaths
+	text = {
+		trigger = { original_tag = DEJ }
+		localization_key = DEJ_intro_DEJ_paths_text
+	}
+	text = {
+		trigger = { original_tag = ORI }
+		localization_key = DEJ_intro_ORI_paths_text
+	}
+	text = {
+		localization_key = DEJ_intro_generic_paths_text
+	}
+}
+
+defined_text = {
+	name = GetDEJIntroBackground
+	text = {
+		localization_key = DEJ_intro_background_default
+	}
+}
