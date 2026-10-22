@@ -140,6 +140,11 @@ ORI_apply_election_tie = {
 			NOT = { has_country_flag = ORI_gov_haj }
 		}
 		set_country_flag = ORI_gov_ori
+		# kampania Komi: Ori jako p.o. dostaje fokus Oritopia, żeby otworzyć swoje drzewko
+		if = {
+			limit = { NOT = { has_completed_focus = ORI_focus_1 } }
+			complete_national_focus = ORI_focus_1
+		}
 	}
 	country_event = { id = ORI_elections.5 hours = 6 }
 	# nikt nie wygrał: na scenę wchodzi Kulkien (gen_ori.py, ORI_kul.1-3)

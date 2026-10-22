@@ -25,22 +25,9 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			set_variable = {
-				ORI_war_decision_level = 0
-			}
-			add_ideas = ORI_ori20
-			set_rule = { can_send_volunteers = yes }
+			# zmienne, Oritopian Bureaucracy i ochotnicy: przeniesione do ORI_country_start (Komi z ORI_bop.1 nie robi tego fokusu, autor 2026-10-22)
+			ORI_country_start = yes
 			#add_ideas = POL_cw_volunteers # przeniesione do POL_civil_war.2 (idea dopiero ze startem wojny)
-
-			set_variable = {
-				var = ORI_progress
-				value = 0
-			}
-
-			set_variable = {
-				var = ORI_production_bonus
-				value = 0
-			}
 
 			add_political_power = 100
 			add_popularity = {

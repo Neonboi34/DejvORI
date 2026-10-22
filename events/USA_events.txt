@@ -1652,5 +1652,26 @@ country_event = {
 				type = annex_everything
 			}
 		}
+
+		# Legion bije się też z Kaskadią i San Andreas (autor 2026-10-22)
+		if = {
+			limit = { country_exists = LEG country_exists = CAS NOT = { LEG = { has_war_with = CAS } } }
+			LEG = {
+				declare_war_on = {
+					target = CAS
+					type = annex_everything
+				}
+			}
+		}
+
+		if = {
+			limit = { country_exists = LEG country_exists = SAN NOT = { LEG = { has_war_with = SAN } } }
+			LEG = {
+				declare_war_on = {
+					target = SAN
+					type = annex_everything
+				}
+			}
+		}
 	}
 }

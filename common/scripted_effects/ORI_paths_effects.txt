@@ -81,7 +81,25 @@ ORI_kul_leave_power = {
 }
 
 # nazwa, kolor i nazwa frakcji zależnie od rządu (wołane przy każdej zmianie rządu)
+# start kraju (dawniej w ORI_focus_1): Komi z ORI_bop.1 nie robi fokusu Oritopia (autor 2026-10-22)
+ORI_country_start = {
+	if = {
+		limit = { NOT = { has_country_flag = ORI_country_started } }
+		set_country_flag = ORI_country_started
+		set_variable = { ORI_war_decision_level = 0 }
+		set_variable = { ORI_progress = 0 }
+		set_variable = { ORI_production_bonus = 0 }
+		add_ideas = ORI_ori20
+		set_rule = { can_send_volunteers = yes }
+	}
+}
+
 ORI_apply_gov_identity = {
+	# Ori przejmuje władzę po kampanii Komi: fokus Oritopia otwiera jej drzewko
+	if = {
+		limit = { has_country_flag = ORI_gov_ori NOT = { has_completed_focus = ORI_focus_1 } }
+		complete_national_focus = ORI_focus_1
+	}
 	# różowe drzewko kampanii: nagroda, gdy kandydat przejmuje władzę
 	if = {
 		limit = { has_country_flag = ORI_pc_ori_ready has_country_flag = ORI_gov_ori }
