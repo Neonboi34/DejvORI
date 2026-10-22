@@ -280,7 +280,7 @@ focus_tree = {
 		id = ORI_focus_5
 		icon = GFX_focus_IRQ_attempted_assasination_of_sidqi
 		x = 31
-		y = 13
+		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -320,7 +320,7 @@ focus_tree = {
 		id = ORI_focus_6
 		icon = GFX_focus_RAJ_seek_allies_with_the_muslim_league
 		x = 29
-		y = 13
+		y = 1
 		cost = 5
 		mutually_exclusive = { focus = ORI_focus_7 }
 		#available = { has_country_flag = choosed_haj } # wyłączone: czerwone drzewko jest dla każdego, płaci się przesunięciem BoP
@@ -371,7 +371,7 @@ focus_tree = {
 		id = ORI_focus_7
 		icon = GFX_focus_generic_democratic_europe
 		x = 27
-		y = 13
+		y = 1
 		cost = 5
 		#available = { has_country_flag = choosed_ori } # wyłączone: czerwone drzewko jest dla każdego, płaci się przesunięciem BoP
 		mutually_exclusive = { focus = ORI_focus_6 }
@@ -425,7 +425,7 @@ focus_tree = {
 		id = ORI_focus_8
 		icon = GFX_focus_generic_currency_reforms
 		x = 25
-		y = 13
+		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -480,7 +480,7 @@ focus_tree = {
 		id = ORI_focus_9
 		icon = GFX_focus_PRC_equipment_from_copper_coins
 		x = 30
-		y = 14
+		y = 2
 		cost = 5
 		prerequisite = { focus = ORI_focus_5 focus = ORI_focus_6 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -517,7 +517,7 @@ focus_tree = {
 		id = ORI_focus_10
 		icon = GFX_focus_SMB_purchase_aircraft
 		x = 28
-		y = 14
+		y = 2
 		cost = 5
 		prerequisite = { focus = ORI_focus_7 focus = ORI_focus_6 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -568,7 +568,7 @@ focus_tree = {
 		id = ORI_focus_11
 		icon = GFX_focus_RAJ_special_economic_zones
 		x = 26
-		y = 14
+		y = 2
 		cost = 5
 		prerequisite = { focus = ORI_focus_8 focus = ORI_focus_7 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -608,7 +608,7 @@ focus_tree = {
 		id = ORI_focus_12
 		icon = GFX_focus_PHI_utang_na_loob
 		x = 31
-		y = 15
+		y = 3
 		cost = 5
 		prerequisite = { focus = ORI_focus_9 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -632,7 +632,7 @@ focus_tree = {
 		id = ORI_focus_13
 		icon = GFX_focus_generic_arms_trade
 		x = 29
-		y = 15
+		y = 3
 		cost = 5
 		#prerequisite = { focus = ORI_focus_10 } # wyłączone: ORI_focus_10 nieobowiązkowy (autor 2026-10-22)
 		prerequisite = { focus = ORI_focus_9 }
@@ -657,7 +657,7 @@ focus_tree = {
 		id = ORI_focus_14
 		icon = GFX_focus_RAJ_mountain_guns
 		x = 27
-		y = 15
+		y = 3
 		cost = 5
 		prerequisite = { focus = ORI_focus_11 }
 		#prerequisite = { focus = ORI_focus_10 } # wyłączone: ORI_focus_10 nieobowiązkowy (autor 2026-10-22)
@@ -690,7 +690,7 @@ focus_tree = {
 		id = ORI_focus_15
 		icon = GFX_focus_POL_nationalist_education
 		x = 25
-		y = 15
+		y = 3
 		cost = 5
 		prerequisite = { focus = ORI_focus_11 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -721,7 +721,7 @@ focus_tree = {
 		id = ORI_focus_16
 		icon = GFX_focus_generic_monetary_union
 		x = 28
-		y = 16
+		y = 4
 		cost = 5
 		prerequisite = { focus = ORI_focus_15 focus = ORI_focus_12 }
 		prerequisite = { focus = ORI_focus_13 focus = ORI_focus_14 }
@@ -742,7 +742,7 @@ focus_tree = {
 		id = ORI_focus_17
 		icon = GFX_focus_RAJ_bathe_in_hellfire
 		x = 28
-		y = 17
+		y = 5
 		cost = 1 # tydzień (było 5)
 		available = {
 			date > 2026.07.30
@@ -770,7 +770,7 @@ focus_tree = {
 		id = ORI_focus_18
 		icon = GFX_focus_generic_jungle_troops
 		x = 30
-		y = 18
+		y = 6
 		cost = 5
 		prerequisite = { focus = ORI_focus_17 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -786,7 +786,7 @@ focus_tree = {
 		id = ORI_focus_19
 		icon = GFX_focus_generic_education
 		x = 28
-		y = 18
+		y = 6
 		cost = 5
 		prerequisite = { focus = ORI_focus_17 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -802,7 +802,7 @@ focus_tree = {
 		id = ORI_focus_20
 		icon = GFX_focus_PRC_stoke_the_flames
 		x = 26
-		y = 18
+		y = 6
 		cost = 5
 		prerequisite = { focus = ORI_focus_17 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -818,7 +818,7 @@ focus_tree = {
 		id = ORI_focus_21
 		icon = GFX_focus_SIA_built_to_withstand_every_flame
 		x = 25
-		y = 19
+		y = 7
 		cost = 5
 		prerequisite = { focus = ORI_focus_20 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -834,7 +834,7 @@ focus_tree = {
 		id = ORI_focus_22
 		icon = GFX_focus_RAJ_war_taxes
 		x = 27
-		y = 19
+		y = 7
 		cost = 5
 		prerequisite = { focus = ORI_focus_20 }
 		prerequisite = { focus = ORI_focus_19 }
@@ -865,7 +865,7 @@ focus_tree = {
 		id = ORI_focus_23
 		icon = GFX_focus_generic_modernizing_agriculture
 		x = 29
-		y = 19
+		y = 7
 		cost = 7
 		prerequisite = { focus = ORI_focus_19 }
 		prerequisite = { focus = ORI_focus_18 }
@@ -1019,7 +1019,7 @@ focus_tree = {
 		id = ORI_focus_24
 		icon = GFX_focus_SOV_free_Rutenia
 		x = 31
-		y = 19
+		y = 7
 		cost = 5
 		prerequisite = { focus = ORI_focus_18 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1056,7 +1056,7 @@ focus_tree = {
 		id = ORI_focus_25
 		icon = GFX_focus_PER_communist_afghanistan_intervention
 		x = 28
-		y = 20
+		y = 8
 		cost = 5
 		prerequisite = { focus = ORI_focus_19 }
 		prerequisite = { focus = ORI_focus_21 }
@@ -3393,7 +3393,7 @@ focus_tree = {
 		id = ORI_red_choroszcz_rally
 		icon = GFX_focus_generic_support_the_left_right
 		x = 23
-		y = 13
+		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -3412,7 +3412,7 @@ focus_tree = {
 		id = ORI_red_starobojary_doors
 		icon = GFX_focus_PRC_petition_for_freedom
 		x = 23
-		y = 14
+		y = 2
 		cost = 5
 		prerequisite = { focus = ORI_red_choroszcz_rally }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -3429,7 +3429,7 @@ focus_tree = {
 		id = ORI_red_serious_debate
 		icon = GFX_focus_generic_improve_the_administration
 		x = 23
-		y = 15
+		y = 3
 		cost = 5
 		prerequisite = { focus = ORI_red_starobojary_doors }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -3449,7 +3449,7 @@ focus_tree = {
 		id = ORI_red_hajnowka_rally
 		icon = GFX_focus_generic_railroad
 		x = 33
-		y = 13
+		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -3471,7 +3471,7 @@ focus_tree = {
 		id = ORI_red_hashtag_front
 		icon = GFX_goal_generic_propaganda
 		x = 33
-		y = 14
+		y = 2
 		cost = 5
 		prerequisite = { focus = ORI_red_hajnowka_rally }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -3488,7 +3488,7 @@ focus_tree = {
 		id = ORI_red_tram_promise
 		icon = GFX_focus_generic_truck
 		x = 33
-		y = 15
+		y = 3
 		cost = 5
 		prerequisite = { focus = ORI_red_hashtag_front }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -3505,7 +3505,7 @@ focus_tree = {
 		id = ORI_red_civil_defence
 		icon = GFX_goal_generic_fortify_city
 		x = 23
-		y = 19
+		y = 7
 		cost = 5
 		prerequisite = { focus = ORI_focus_20 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -3533,7 +3533,7 @@ focus_tree = {
 		id = ORI_red_pks_requisition
 		icon = GFX_focus_generic_truck
 		x = 33
-		y = 19
+		y = 7
 		cost = 5
 		prerequisite = { focus = ORI_focus_18 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -3550,7 +3550,7 @@ focus_tree = {
 		id = ORI_red_oritopia_stands
 		icon = GFX_goal_generic_national_unity
 		x = 28
-		y = 21
+		y = 9
 		cost = 10
 		prerequisite = { focus = ORI_focus_25 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -5658,8 +5658,8 @@ focus_tree = {
 	focus = {
 		id = ORI_hl_komi_root
 		icon = GFX_focus_AST_abolition_of_private_property
-		x = 32
-		y = 1
+		x = 58
+		y = 6
 		cost = 3
 		allow_branch = {
 			has_country_flag = ORI_gov_haj
@@ -5680,8 +5680,8 @@ focus_tree = {
 	focus = {
 		id = ORI_hl_komi_stops
 		icon = GFX_focus_generic_railroad
-		x = 31
-		y = 2
+		x = 57
+		y = 7
 		cost = 3
 		prerequisite = { focus = ORI_hl_komi_root }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -5696,8 +5696,8 @@ focus_tree = {
 	focus = {
 		id = ORI_hl_komi_ticket
 		icon = GFX_focus_generic_truck
-		x = 33
-		y = 2
+		x = 59
+		y = 7
 		cost = 3
 		prerequisite = { focus = ORI_hl_komi_root }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -5713,8 +5713,8 @@ focus_tree = {
 	focus = {
 		id = ORI_hl_komi_night_bus
 		icon = GFX_focus_generic_diverse_army
-		x = 32
-		y = 3
+		x = 58
+		y = 8
 		cost = 7
 		prerequisite = { focus = ORI_hl_komi_stops }
 		prerequisite = { focus = ORI_hl_komi_ticket }

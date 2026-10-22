@@ -184,19 +184,19 @@ FO.f('ORI_menacing', 'GFX_goal_generic_propaganda', 2, 8, pre=[['ORI_kamurocho_f
 # =====================================================================
 HL_KOMI = 'has_country_flag = ORI_gov_haj'
 HL_KUL = 'has_country_flag = ORI_gov_kul'
-OV.f('ORI_hl_komi_root', 'GFX_focus_AST_abolition_of_private_property', 32, 1, allow_branch=HL_KOMI, avail='has_country_flag = ORI_elections_done', cost=3,
+OV.f('ORI_hl_komi_root', 'GFX_focus_AST_abolition_of_private_property', 58, 6, allow_branch=HL_KOMI, avail='has_country_flag = ORI_elections_done', cost=3,
      reward='add_political_power = 25\nadd_stability = 0.02',
      ai=ai(60), name='The Homeless: Komi Edition',
      desc='Komi looked at the homeless problem and saw a transport problem. She is not entirely wrong.')
-OV.f('ORI_hl_komi_stops', 'GFX_focus_generic_railroad', 31, 2, pre=[['ORI_hl_komi_root']], cost=3,
+OV.f('ORI_hl_komi_stops', 'GFX_focus_generic_railroad', 57, 7, pre=[['ORI_hl_komi_root']], cost=3,
      reward='add_ideas = ORI_hl_komi_shelters',
      ai=ai(60), name='Heated Tram Stops',
      desc='Every stop on the future tram line gets a heated, roofed shelter. The trams are still in the future. The shelters are already full.')
-OV.f('ORI_hl_komi_ticket', 'GFX_focus_generic_truck', 33, 2, pre=[['ORI_hl_komi_root']], cost=3,
+OV.f('ORI_hl_komi_ticket', 'GFX_focus_generic_truck', 59, 7, pre=[['ORI_hl_komi_root']], cost=3,
      reward='add_manpower = 1500\nadd_political_power = 30',
      ai=ai(60), name='A Monthly Ticket for Everyone',
      desc='Anyone without an address gets a free monthly ticket. Half of them ride to the job centre, the other half ride to the recruitment office, and both offices are on the same bus line.')
-OV.f('ORI_hl_komi_night_bus', 'GFX_focus_generic_diverse_army', 32, 3, pre=[['ORI_hl_komi_stops'], ['ORI_hl_komi_ticket']], cost=7,
+OV.f('ORI_hl_komi_night_bus', 'GFX_focus_generic_diverse_army', 58, 8, pre=[['ORI_hl_komi_stops'], ['ORI_hl_komi_ticket']], cost=7,
      reward='add_stability = 0.08\nadd_war_support = 0.05',
      ai=ai(60), name='A Seat on Every Night Bus',
      desc='The N-lines now run all night with heating and a driver who knows everyone by name. Nobody in Bialystok has to sleep outside. Some choose the N12 anyway, for the view.')
@@ -1529,9 +1529,9 @@ for rel, txt in [('common/scripted_triggers/ORI_paths_triggers.txt', TRIG), ('co
 # =====================================================================
 # 05_ORI.txt: przesunięcia, blokady, komentowanie starych gałęzi, wstawka
 # =====================================================================
-# strefy (autor 2026-10-22, przerobka ori focus tree.png): zielone Ori x 0-20, fioletowe Komi x 31-60, białe Kulkien x 65-84,
-# żółte (y 13-21) Sejmik (gen_parties.py), radykałowie i ogólne drzewko, różowe (y 11-14) kampania, czerwone (y 12-17) front, ADF, wojsko, wojna z DEJ
-SHIFT = {'ORI_red_': (0, 12), 'ORI_fd_': (65, -1), 'ORI_mil_': (41, 1)}
+# strefy (autor 2026-10-22, przerobka ori focus tree.png): zielone Ori x 0-20, ogólne x 23-33 (góra), fioletowe Komi x 37-60, białe Kulkien x 65-84,
+# żółte (y 13-17) Sejmik (gen_parties.py) i radykałowie, różowe (y 11-14) kampania, czerwone (y 12-17) front, ADF, wojsko, wojna z DEJ
+SHIFT = {'ORI_fd_': (65, -1), 'ORI_mil_': (41, 1)}  # ORI_red_ wróciło na górę (autor 2026-10-22)
 for d in FO.F:
     for pre, (dx, dy) in SHIFT.items():
         if d['id'].startswith(pre):
@@ -1559,12 +1559,12 @@ MOVES = {
     'ORI_counter_operation_lipowa': (83, 15), 'ORI_counter_every_bus': (85, 15), 'ORI_counter_road_to_olecko': (87, 15),
     # radykalna ścieżka po przegranych wyborach: żółta strefa (było y 11-13)
     'ORI_rad_we_count_again': (18, 13), 'ORI_rad_admin_override': (17, 14), 'ORI_rad_grand_coalition': (19, 14), 'ORI_rad_restore_elections': (17, 15),
-    # ogólne drzewko (dawne czerwone): żółta strefa, y +12 (2026-10-22)
-    'ORI_focus_8': (25, 13), 'ORI_focus_7': (27, 13), 'ORI_focus_6': (29, 13), 'ORI_focus_5': (31, 13),
-    'ORI_focus_11': (26, 14), 'ORI_focus_10': (28, 14), 'ORI_focus_9': (30, 14),
-    'ORI_focus_15': (25, 15), 'ORI_focus_14': (27, 15), 'ORI_focus_13': (29, 15), 'ORI_focus_12': (31, 15),
-    'ORI_focus_16': (28, 16), 'ORI_focus_17': (28, 17), 'ORI_focus_20': (26, 18), 'ORI_focus_19': (28, 18), 'ORI_focus_18': (30, 18),
-    'ORI_focus_21': (25, 19), 'ORI_focus_22': (27, 19), 'ORI_focus_23': (29, 19), 'ORI_focus_24': (31, 19), 'ORI_focus_25': (28, 20),
+    # ogólne drzewko (dawne czerwone): na górze między Ori i Komi (autor 2026-10-22, przez chwilę było w żółtej strefie)
+    'ORI_focus_8': (25, 1), 'ORI_focus_7': (27, 1), 'ORI_focus_6': (29, 1), 'ORI_focus_5': (31, 1),
+    'ORI_focus_11': (26, 2), 'ORI_focus_10': (28, 2), 'ORI_focus_9': (30, 2),
+    'ORI_focus_15': (25, 3), 'ORI_focus_14': (27, 3), 'ORI_focus_13': (29, 3), 'ORI_focus_12': (31, 3),
+    'ORI_focus_16': (28, 4), 'ORI_focus_17': (28, 5), 'ORI_focus_20': (26, 6), 'ORI_focus_19': (28, 6), 'ORI_focus_18': (30, 6),
+    'ORI_focus_21': (25, 7), 'ORI_focus_22': (27, 7), 'ORI_focus_23': (29, 7), 'ORI_focus_24': (31, 7), 'ORI_focus_25': (28, 8),
 }
 # tylko dla Ori: pomarańczowe, białe, fioletowe
 ORI_ONLY = [k for k in MOVES if k.startswith('ORI_focus_') and k not in ('ORI_focus_1',) and

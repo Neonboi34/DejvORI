@@ -150,8 +150,9 @@ country_event = {
 		name = ORI_bop.1.b
 		add_political_power = 25
 		#complete_national_focus = ORI_focus_haj1 # wyłączone: gałąź HAJ usunięta, Komi startuje z tego samego drzewka
-		complete_national_focus = ORI_focus_1
+		complete_national_focus = ORI_focus_1 # start kraju (zmienne, idee)
 		set_country_flag = choosed_haj
+		complete_national_focus = ORI_pc_komi_root # różowe drzewko kampanii Komi (autor 2026-10-22)
 		#ai_chance = { base = 20 } # wyłączone: HAJ nie ma jeszcze kontentu, AI zawsze wybiera Ori
 		ai_chance = {
 			base = 0
