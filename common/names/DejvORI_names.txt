@@ -4312,7 +4312,7 @@ CHW = {  # jak SOV (Cyberian Highway Administration nie miała imion: error.log 
 	}
 	callsigns = { Router Toll Vignette Boiler Asphalt Exit Ramp Pothole }
 	#car_names = { } # wyłączone: gra nie zna tego pola w names
-	war_ship_names = { }
+	#war_ship_names = { } # wyłączone: gra nie zna tego pola w names (error.log 2026-10-22)
 }
 # >>> gen_usa_south.py: teatr CSA
 CST = {  # jak USA
