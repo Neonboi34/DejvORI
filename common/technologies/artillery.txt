@@ -97,7 +97,7 @@ technologies = {
 			soft_attack = 0.1
 		}
 		category_self_propelled_artillery = {
-			soft_attack = 0.15
+			soft_attack = 0.05
 		}
 		field_guns = {
 			soft_attack = 0.05
@@ -194,7 +194,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2031
+		start_year = 2028
 
 		folder = {
 			name = artillery_folder
@@ -240,7 +240,7 @@ technologies = {
 			soft_attack = 0.1
 		}
 		category_self_propelled_artillery = {
-			soft_attack = 0.1
+			soft_attack = 0.05
 		}
 		field_guns = {
 			soft_attack = 0.05
@@ -258,7 +258,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2033
+		start_year = 2029
 
 		folder = {
 			name = artillery_folder
@@ -304,7 +304,7 @@ technologies = {
 			soft_attack = 0.1
 		}
 		category_self_propelled_artillery = {
-			soft_attack = 0.05
+			soft_attack = 0.025
 		}
 		field_guns = {
 			soft_attack = 0.05
@@ -320,7 +320,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2035
+		start_year = 2031
 
 		folder = {
 			name = artillery_folder
@@ -370,7 +370,7 @@ technologies = {
 
 		research_cost = 2
 
-		start_year = 2036
+		start_year = 2032
 
 		folder = {
 			name = artillery_folder
@@ -416,7 +416,7 @@ technologies = {
 			soft_attack = 0.1
 		}
 		category_self_propelled_artillery = {
-			soft_attack = 0.05
+			soft_attack = 0.025
 		}
 		field_guns = {
 			soft_attack = 0.05
@@ -428,7 +428,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2038
+		start_year = 2033
 
 		folder = {
 			name = artillery_folder
@@ -510,7 +510,7 @@ technologies = {
 
 		research_cost = 2
 
-		start_year = 2033
+		start_year = 2029
 
 		folder = {
 			name = artillery_folder
@@ -556,7 +556,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2035
+		start_year = 2031
 
 		folder = {
 			name = artillery_folder
@@ -595,7 +595,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2036
+		start_year = 2032
 
 		folder = {
 			name = artillery_folder
@@ -631,7 +631,7 @@ technologies = {
 		}
 		research_cost = 1
 
-		start_year = 2038
+		start_year = 2033
 
 		folder = {
 			name = artillery_folder
@@ -768,7 +768,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2031
+		start_year = 2028
 
 		folder = {
 			name = artillery_folder
@@ -829,7 +829,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2033
+		start_year = 2029
 
 		folder = {
 			name = artillery_folder
@@ -898,7 +898,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2035
+		start_year = 2031
 
 		folder = {
 			name = artillery_folder
@@ -964,7 +964,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2036
+		start_year = 2032
 
 		folder = {
 			name = artillery_folder
@@ -1016,7 +1016,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2038
+		start_year = 2033
 
 		folder = {
 			name = artillery_folder
@@ -1168,11 +1168,11 @@ technologies = {
 		}
 
 		category_tank_destroyers = {
-			hard_attack = 0.15
+			hard_attack = 0.05
 			ap_attack = 0.05
 		}
 		category_tank_destroyer_regimental_support = {
-			hard_attack = 0.05
+			hard_attack = 0.025
 			ap_attack = 0.05
 		}
 
@@ -1187,7 +1187,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2031
+		start_year = 2028
 
 		folder = {
 			name = artillery_folder
@@ -1259,7 +1259,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2033
+		start_year = 2029
 
 		folder = {
 			name = artillery_folder
@@ -1328,11 +1328,11 @@ technologies = {
 		}
 
 		category_tank_destroyers = {
-			hard_attack = 0.1
+			hard_attack = 0.05
 			ap_attack = 0.05
 		}
 		category_tank_destroyer_regimental_support = {
-			hard_attack = 0.05
+			hard_attack = 0.025
 			ap_attack = 0.05
 		}
 
@@ -1348,7 +1348,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2035
+		start_year = 2031
 
 		folder = {
 			name = artillery_folder
@@ -1424,7 +1424,7 @@ technologies = {
 		}
 
 		category_tank_destroyer_regimental_support = {
-			hard_attack = 0.05
+			hard_attack = 0.025
 			ap_attack = 0.05
 		}
 
@@ -1435,7 +1435,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2036
+		start_year = 2032
 
 		folder = {
 			name = artillery_folder
@@ -1501,7 +1501,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2038
+		start_year = 2033
 
 		folder = {
 			name = artillery_folder
@@ -1569,12 +1569,12 @@ technologies = {
 			ap_attack = 0.1
 		}
 		category_tank_destroyers = {
-			hard_attack = 0.1
-			ap_attack = 0.1
+			hard_attack = 0.05
+			ap_attack = 0.05
 		}
 		category_tank_destroyer_regimental_support = {
-			hard_attack = 0.05
-			ap_attack = 0.1
+			hard_attack = 0.025
+			ap_attack = 0.05
 		}
 		#anti_tank = {
 		#	hard_attack = 0.1
@@ -1644,7 +1644,7 @@ technologies = {
 
 		research_cost = 1.5
 
-		start_year = 2033
+		start_year = 2029
 
 		folder = {
 			name = artillery_folder
@@ -1698,7 +1698,7 @@ technologies = {
 
 		research_cost = 1.5
 
-		start_year = 2033
+		start_year = 2029
 
 		folder = {
 			name = artillery_folder
@@ -1748,7 +1748,7 @@ technologies = {
         force_use_small_tech_layout = yes		
 		is_special_project_tech = yes	
 		research_cost = 1.5
-		start_year = 2035
+		start_year = 2031
 		folder = {
 			name = artillery_folder
 			position = { x = -9 y = 8 }
@@ -1784,7 +1784,7 @@ technologies = {
 			soft_attack = 0.2
 		}
 		category_self_propelled_artillery = {
-			soft_attack = 0.1
+			soft_attack = 0.05
 		}
 		field_guns = {
 			soft_attack = 0.05
@@ -1792,7 +1792,7 @@ technologies = {
 
 		force_use_small_tech_layout = yes
 		research_cost = 1.5
-		start_year = 2036
+		start_year = 2032
 		is_special_project_tech = yes
 			
 		folder = {
@@ -1953,7 +1953,7 @@ technologies = {
 
 		force_use_small_tech_layout = yes
 		research_cost = 1.5
-		start_year = 2036
+		start_year = 2032
 		is_special_project_tech = yes
 			
 		folder = {

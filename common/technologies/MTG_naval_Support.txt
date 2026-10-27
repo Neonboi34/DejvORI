@@ -11,7 +11,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2002
+		start_year = 2012
 
 		path = {
 			leads_to_tech = basic_light_battery
@@ -212,7 +212,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2031
+		start_year = 2028
 
 		path = {
 			leads_to_tech = improved_light_shell
@@ -284,7 +284,7 @@ technologies = {
 
 		research_cost = 0.5
 
-		start_year = 2036
+		start_year = 2032
 
 		path = {
 			leads_to_tech = advanced_light_battery
@@ -362,7 +362,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2040
+		start_year = 2035
 
 		enable_equipment_modules = {
 			ship_light_battery_4
@@ -454,7 +454,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2031
+		start_year = 2028
 
 		path = {
 			leads_to_tech = improved_heavy_shell
@@ -522,7 +522,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2040
+		start_year = 2035
 
 		enable_equipment_modules = {
 			ship_heavy_battery_4
@@ -633,7 +633,7 @@ technologies = {
 
 		research_cost = 0.5
 
-		start_year = 2036
+		start_year = 2032
 
 		path = {
 			leads_to_tech = advanced_heavy_battery
@@ -678,7 +678,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2031
+		start_year = 2028
 
 		enable_equipment_modules = {
 			dp_light_battery_2
@@ -730,7 +730,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2033
+		start_year = 2029
 
 		enable_equipment_modules = {
 			dp_light_battery_3
@@ -780,7 +780,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2040
+		start_year = 2035
 
 		enable_equipment_modules = {
 			dp_light_battery_4
@@ -833,7 +833,7 @@ technologies = {
 
 		research_cost = 2.0
 
-		start_year = 2002
+		start_year = 2012
 
 
 
@@ -970,7 +970,7 @@ technologies = {
 			leads_to_tech = modern_ship_torpedo_launcher
 			research_cost_coeff = 1
 		}
-		start_year = 2036
+		start_year = 2032
 		destroyer = {
 			naval_torpedo_hit_chance_factor = 0.1
 		}
@@ -1081,7 +1081,7 @@ technologies = {
 
 		research_cost = 1.5
 
-		start_year = 2033
+		start_year = 2029
 
 
 		path = {
@@ -1138,7 +1138,7 @@ technologies = {
 
 		research_cost = 1.5
 
-		start_year = 2040
+		start_year = 2035
 
 		enable_equipment_modules = {
 			ship_torpedo_4
@@ -1557,7 +1557,7 @@ technologies = {
 
 		research_cost = 2
 
-		start_year = 2002
+		start_year = 2012
 
 		path = {
 			leads_to_tech = improved_naval_mines
@@ -1618,7 +1618,7 @@ technologies = {
 
 		research_cost = 2
 
-		start_year = 2002
+		start_year = 2012
 
 		path = {
 			leads_to_tech = improved_submarine_mine_laying
@@ -1661,7 +1661,7 @@ technologies = {
 
 		research_cost = 2
 
-		start_year = 2033
+		start_year = 2029
 
 		submarine = {
 			mines_planting = 0.2
@@ -1755,7 +1755,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2029
+		start_year = 2028
 
 		naval_mines_effect_reduction = 0.5
 
@@ -1806,7 +1806,7 @@ technologies = {
 
 		research_cost = 2
 
-		start_year = 2033
+		start_year = 2029
 
 		#path = {
 		#	leads_to_tech = modern_naval_mines
@@ -1865,7 +1865,7 @@ technologies = {
 
 		research_cost = 2
 
-		start_year = 2036
+		start_year = 2032
 
 		category_nav_bomber = {
 			mines_planting = 0.05
@@ -1910,7 +1910,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2036
+		start_year = 2032
 
 		enable_equipment_modules = {
 			airdropped_mines
@@ -1945,7 +1945,7 @@ technologies = {
 
 	#	research_cost = 2
 
-	#	start_year = 2041
+	#	start_year = 2036
 
 	#	path = {
 	#		leads_to_tech = airsweep_mines
@@ -1988,7 +1988,7 @@ technologies = {
 
 		research_cost = 2
 
-		start_year = 2036
+		start_year = 2032
 
 		category_nav_bomber = {
 			mines_sweeping = 0.1
@@ -2022,7 +2022,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2036
+		start_year = 2032
 
 		enable_equipment_modules = {
 			demining_coil
@@ -2070,7 +2070,7 @@ technologies = {
 		}	
 
 		research_cost = 1.5
-		start_year = 2002
+		start_year = 2012
 
 		folder = {
 			name = mtgnavalsupportfolder
@@ -2138,7 +2138,7 @@ technologies = {
 		show_equipment_icon = yes
 
 		research_cost = 2
-		start_year = 2033
+		start_year = 2029
 
 		folder = {
 			name = mtgnavalsupportfolder
@@ -2186,7 +2186,7 @@ technologies = {
 		#naval_invasion_capacity = 100
 
 		research_cost = 2
-		start_year = 2040
+		start_year = 2035
 		folder = {
 			name = mtgnavalsupportfolder
 			position = { x = 0 y = 19 }
@@ -2253,7 +2253,7 @@ technologies = {
 		xp_boost_cost = 75
 		xp_research_bonus = 1.75
 		research_cost = 2.0
-		start_year = 2029
+		start_year = 2028
 		folder = {
 			name = mtgnavalsupportfolder
 			position = { x = 1 y = 10 }
@@ -2289,7 +2289,7 @@ technologies = {
 		xp_boost_cost = 75
 		xp_research_bonus = 1.5
 		research_cost = 2.5
-		start_year = 2038
+		start_year = 2033
 		folder = {
 			name = mtgnavalsupportfolder
 			position = { x = 1 y = 17 }
@@ -2329,7 +2329,7 @@ technologies = {
 		xp_boost_cost = 75
 		xp_research_bonus = 1
 		research_cost = 2
-		start_year = 2036
+		start_year = 2032
 
 		folder = {
 			name = mtgnavalsupportfolder
@@ -2363,7 +2363,7 @@ technologies = {
 		xp_boost_cost = 75
 		xp_research_bonus = 1
 		research_cost = 2
-		start_year = 2036
+		start_year = 2032
 
 		folder = {
 			name = mtgnavalsupportfolder

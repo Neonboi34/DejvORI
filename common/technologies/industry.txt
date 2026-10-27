@@ -54,7 +54,7 @@ technologies = {
 		}
 		
 		research_cost = 1.5
-		start_year = 2028
+		start_year = 2027
 		
 		folder = {
 			name = industry_folder
@@ -87,7 +87,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2031
+		start_year = 2028
 		
 		folder = {
 			name = industry_folder
@@ -126,7 +126,7 @@ technologies = {
 		
 		
 		research_cost = 2
-		start_year = 2035
+		start_year = 2031
 		
 		folder = {
 			name = industry_folder
@@ -154,7 +154,7 @@ technologies = {
 		line_change_production_efficiency_factor = 0.2
 		
 		research_cost = 2.5
-		start_year = 2038
+		start_year = 2033
 		
 		XOR = {
 			streamlined_line
@@ -186,7 +186,7 @@ technologies = {
 		production_factory_efficiency_gain_factor = 0.1
 			
 		research_cost = 2.5
-		start_year = 2038
+		start_year = 2033
 		
 		XOR = {
 			flexible_line
@@ -224,7 +224,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2028
+		start_year = 2027
 		
 		folder = {
 			name = industry_folder
@@ -263,7 +263,7 @@ technologies = {
 		#equipment_conversion_speed = 0.40
 
 		research_cost = 2
-		start_year = 2031
+		start_year = 2028
 		
 		folder = {
 			name = industry_folder
@@ -385,7 +385,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2028
+		start_year = 2027
 		
 		folder = {
 			name = industry_folder
@@ -426,7 +426,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2031
+		start_year = 2028
 		
 		folder = {
 			name = industry_folder
@@ -466,7 +466,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2035
+		start_year = 2031
 		
 		folder = {
 			name = industry_folder
@@ -501,7 +501,7 @@ technologies = {
 		global_building_slots_factor = 0.20
 		
 		research_cost = 2
-		start_year = 2038
+		start_year = 2033
 		
 		folder = {
 			name = industry_folder
@@ -625,7 +625,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2028
+		start_year = 2027
 		
 		folder = {
 			name = industry_folder
@@ -668,7 +668,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2031
+		start_year = 2028
 		
 		folder = {
 			name = industry_folder
@@ -711,7 +711,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2035
+		start_year = 2031
 		
 		folder = {
 			name = industry_folder
@@ -750,7 +750,7 @@ technologies = {
 		
 		
 		research_cost = 2
-		start_year = 2038
+		start_year = 2033
 		
 		folder = {
 			name = industry_folder
@@ -949,7 +949,7 @@ technologies = {
 		}
 		
 		research_cost = 3
-		start_year = 2028
+		start_year = 2027
 		folder = {
 			name = industry_folder
 			position = { x = 3 y = 4 }
@@ -1005,7 +1005,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		research_cost = 3
-		start_year = 2031
+		start_year = 2028
 		folder = {
 			name = industry_folder
 			position = { x = 3 y = 6 }
@@ -1052,7 +1052,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		research_cost = 3
-		start_year = 2035
+		start_year = 2031
 		folder = {
 			name = industry_folder
 			position = { x = 3 y = 8 }
@@ -1095,7 +1095,7 @@ technologies = {
 		fuel_gain_factor_from_states = 0.1
 
 		research_cost = 3
-		start_year = 2038
+		start_year = 2033
 		folder = {
 			name = industry_folder
 			position = { x = 3 y = 10 }
@@ -1207,7 +1207,7 @@ technologies = {
 		
 		fuel_gain_factor_from_states = 0.5
 
-		start_year = 2028
+		start_year = 2027
 
 		path = {
 			leads_to_tech = improved_oil_processing
@@ -1274,7 +1274,7 @@ technologies = {
 		}
 		
 		research_cost = 1.5
-		start_year = 2031
+		start_year = 2028
 		
 		folder = {
 			name = industry_folder
@@ -1334,7 +1334,7 @@ technologies = {
 		}
 		
 		research_cost = 1.5
-		start_year = 2035
+		start_year = 2031
 		
 		folder = {
 			name = industry_folder
@@ -1384,7 +1384,7 @@ technologies = {
 		fuel_gain_factor_from_states = 0.5
 		
 		research_cost = 1.5
-		start_year = 2038
+		start_year = 2033
 		
 		folder = {
 			name = industry_folder
@@ -1437,7 +1437,7 @@ technologies = {
 		}
 		
 		research_cost = 1.5
-		start_year = 2028
+		start_year = 2027
 		
 		folder = {
 			name = industry_folder
@@ -1502,7 +1502,7 @@ technologies = {
 		}
 		
 		research_cost = 1.5
-		start_year = 2031
+		start_year = 2028
 		
 		folder = {
 			name = industry_folder
@@ -1562,7 +1562,7 @@ technologies = {
 		}
 		
 		research_cost = 1.5
-		start_year = 2035
+		start_year = 2031
 		
 		folder = {
 			name = industry_folder
@@ -1617,7 +1617,7 @@ technologies = {
 		}
 		
 		research_cost = 1.5
-		start_year = 2038
+		start_year = 2033
 		
 		folder = {
 			name = industry_folder
@@ -1760,7 +1760,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2028
+		start_year = 2027
 		
 		categories = {
 			industry
@@ -1792,7 +1792,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2028
+		start_year = 2027
 		
 		categories = {
 			industry
@@ -1853,7 +1853,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2031
+		start_year = 2028
 		
 		categories = {
 			industry
@@ -1896,7 +1896,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2031
+		start_year = 2028
 		
 		categories = {
 			industry
@@ -1963,7 +1963,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2035
+		start_year = 2031
 		
 		categories = {
 			industry
@@ -1995,7 +1995,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2035
+		start_year = 2031
 		
 		categories = {
 			industry
@@ -2052,7 +2052,7 @@ technologies = {
 
 		
 		research_cost = 2
-		start_year = 2038
+		start_year = 2033
 		
 		categories = {
 			industry
@@ -2085,7 +2085,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2038
+		start_year = 2033
 		
 		categories = {
 			industry

@@ -17,7 +17,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2021
+		start_year = 2023
 
 		folder = {
 			name = bba_air_techs_folder
@@ -51,7 +51,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2033
+		start_year = 2029
 		
 		folder = {
 			name = bba_air_techs_folder
@@ -80,7 +80,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2041
+		start_year = 2036
 		
 		folder = {
 			name = bba_air_techs_folder
@@ -123,7 +123,7 @@ technologies = {
 		
 		
 		research_cost = 2
-		start_year = 2009
+		start_year = 2016
 		folder = {
 			name = bba_air_techs_folder
 			position = { x = 0 y = 2 }
@@ -260,7 +260,7 @@ technologies = {
 		}				
 
 		research_cost = 2
-		start_year = 2033
+		start_year = 2029
 		folder = {
 			name = bba_air_techs_folder
 			position = { x = 0 y = 6 }
@@ -340,7 +340,7 @@ technologies = {
 			}
 		}		
 		research_cost = 2
-		start_year = 2040
+		start_year = 2035
 
 		folder = {
 			name = bba_air_techs_folder
@@ -413,7 +413,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2041
+		start_year = 2036
 
 		folder = {
 			name = bba_air_techs_folder
@@ -457,7 +457,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2050
+		start_year = 2046
 		
 		categories = {
 			light_air
@@ -484,7 +484,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2009
+		start_year = 2016
 		folder = {
 			name = bba_air_techs_folder
 			position = { x = 2 y = 2 }
@@ -587,7 +587,7 @@ technologies = {
 			}
 		}		
 		research_cost = 2
-		start_year = 2033
+		start_year = 2029
 		folder = {
 			name = bba_air_techs_folder
 			position = { x = 2 y = 6 }
@@ -650,7 +650,7 @@ technologies = {
 			}
 		}
 		research_cost = 2
-		start_year = 2040
+		start_year = 2035
 		folder = {
 			name = bba_air_techs_folder
 			position = { x = 2 y = 8 }
@@ -705,7 +705,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2041
+		start_year = 2036
 		
 		folder = {
 			name = bba_air_techs_folder
@@ -743,7 +743,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2009
+		start_year = 2016
 		folder = {
 			name = bba_air_techs_folder
 			position = { x = 0 y = 2 }
@@ -853,7 +853,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2033
+		start_year = 2029
 		folder = {
 			name = bba_air_techs_folder
 			position = { x = 0 y = 6 }
@@ -896,7 +896,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2040
+		start_year = 2035
 		folder = {
 			name = bba_air_techs_folder
 			position = { x = 0 y = 8 }
@@ -942,7 +942,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2041
+		start_year = 2036
 
 		folder = {
 			name = bba_air_techs_folder
@@ -979,7 +979,7 @@ technologies = {
 		}
 			
 		research_cost = 1
-		start_year = 2002
+		start_year = 2012
 
 		folder = {
 			name = bba_air_techs_folder
@@ -1042,7 +1042,7 @@ technologies = {
 		}
 			
 		research_cost = 1
-		start_year = 2033
+		start_year = 2029
 
 		folder = {
 			name = bba_air_techs_folder
@@ -1115,7 +1115,7 @@ technologies = {
 		}
 		
 		research_cost = 1
-		start_year = 2002
+		start_year = 2012
 
 		folder = {
 			name = bba_air_techs_folder
@@ -1191,7 +1191,7 @@ technologies = {
 		}
 			
 		research_cost = 1
-		start_year = 2033
+		start_year = 2029
 
 		folder = {
 			name = bba_air_techs_folder
@@ -1234,7 +1234,7 @@ technologies = {
 		}
 			
 		research_cost = 1
-		start_year = 2040
+		start_year = 2035
 
 		folder = {
 			name = bba_air_techs_folder
@@ -1276,7 +1276,7 @@ technologies = {
 		}
 		
 		research_cost = 1
-		start_year = 2002
+		start_year = 2012
 
 		folder = {
 			name = bba_air_techs_folder
@@ -1334,7 +1334,7 @@ technologies = {
 		}
 		
 		research_cost = 1
-		start_year = 2031
+		start_year = 2028
 
 		folder = {
 			name = bba_air_techs_folder
@@ -1382,7 +1382,7 @@ technologies = {
 		}
 		
 		research_cost = 1
-		start_year = 2031
+		start_year = 2028
 
 		folder = {
 			name = bba_air_techs_folder
@@ -1428,7 +1428,7 @@ technologies = {
 		}
 		
 		research_cost = 1
-		start_year = 2031
+		start_year = 2028
 
 		folder = {
 			name = bba_air_techs_folder
@@ -1486,7 +1486,7 @@ technologies = {
 		}
 		
 		research_cost = 1.5
-		start_year = 2038
+		start_year = 2033
 
 		folder = {
 			name = bba_air_techs_folder
@@ -1535,7 +1535,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2041
+		start_year = 2036
 
 		folder = {
 			name = bba_air_techs_folder
@@ -1585,7 +1585,7 @@ technologies = {
 		}
 		
 		research_cost = 1
-		start_year = 2002
+		start_year = 2012
 
 		folder = {
 			name = bba_air_techs_folder
@@ -1735,7 +1735,7 @@ technologies = {
 			}
 		}		
 		research_cost = 1.5
-		start_year = 2033
+		start_year = 2029
 
 		folder = {
 			name = bba_air_techs_folder
@@ -1803,7 +1803,7 @@ technologies = {
 		}
 		
 		research_cost = 1.5
-		start_year = 2040
+		start_year = 2035
 
 		folder = {
 			name = bba_air_techs_folder
@@ -1958,7 +1958,7 @@ technologies = {
 		}
 				
 		research_cost = 1.5 #Carrier Variant
-		start_year = 2040
+		start_year = 2035
 
 		# only from focus!!! #####
 		allow = {
@@ -1994,7 +1994,7 @@ technologies = {
 		is_special_project_tech = yes
 
 		research_cost = 2
-		start_year = 2041
+		start_year = 2036
 		
 		folder = {
 			name = bba_air_techs_folder
@@ -2047,7 +2047,7 @@ technologies = {
 			research_cost_coeff = 1
 		}	
 		research_cost = 1.75
-		start_year = 2036
+		start_year = 2032
 
 		folder = {
 			name = bba_air_techs_folder
@@ -2089,7 +2089,7 @@ technologies = {
 		}	
 
 		research_cost = 1.5
-		start_year = 2040
+		start_year = 2035
 
 		folder = {
 			name = bba_air_techs_folder
@@ -2129,7 +2129,7 @@ technologies = {
 		is_special_project_tech = yes
 
 		research_cost = 1.75
-		start_year = 2043
+		start_year = 2038
 
 		folder = {
 			name = bba_air_techs_folder

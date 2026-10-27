@@ -62,7 +62,7 @@ technologies = {
 
 	isotope_separation_centrifugal = {
 		# boosts nuclear production		
-		start_year = 2038
+		start_year = 2033
 		research_cost = 5
 		categories = {
 			nuclear
@@ -74,7 +74,7 @@ technologies = {
 
 	thermonuclear_bombs = {
 	
-		start_year = 2050
+		start_year = 2046
 		research_cost = 5
 		
 		ai_will_do = {

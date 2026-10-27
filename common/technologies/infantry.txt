@@ -35,7 +35,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 1995
+		start_year = 2008
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = -1 }
@@ -114,7 +114,7 @@ technologies = {
 		}
 
 		category_vehicle_infantry = {
-			soft_attack = 0.05
+			soft_attack = 0.1
 		}
 
 		path = {
@@ -123,7 +123,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2029
+		start_year = 2028
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = @1938 }
@@ -185,7 +185,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2031
+		start_year = 2028
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = @1939 }
@@ -235,7 +235,7 @@ technologies = {
 		}
 
 		category_vehicle_infantry = {
-			soft_attack = 0.05
+			soft_attack = 0.1
 		}
 
 		path = {
@@ -244,7 +244,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2033
+		start_year = 2029
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = @1940 }
@@ -301,7 +301,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2036
+		start_year = 2032
 		folder = {
 			name = infantry_folder
 			position = { x = 2 y = @1942 }
@@ -351,7 +351,7 @@ technologies = {
 			ap_attack = 0.5
 		}
 		research_cost = 1.5
-		start_year = 2038
+		start_year = 2033
 		folder = {
 			name = infantry_folder
 			position = { x = 2 y = @1943 }
@@ -393,7 +393,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2036
+		start_year = 2032
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = @1942 }
@@ -447,7 +447,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2040
+		start_year = 2035
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = @1944 }
@@ -577,7 +577,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2031
+		start_year = 2028
 		folder = {
 			name = infantry_folder
 			position = { x = 3 y = @1939 }
@@ -621,7 +621,7 @@ technologies = {
 
 
 		research_cost = 2.0
-		start_year = 2038
+		start_year = 2033
 		folder = {
 			name = infantry_folder
 			position = { x = 3 y = @1943 }
@@ -719,7 +719,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2031
+		start_year = 2028
 		folder = {
 			name = infantry_folder
 			position = { x = 3 y = @1939 }
@@ -752,7 +752,7 @@ technologies = {
 		}
 
 		research_cost = 2.0
-		start_year = 2038
+		start_year = 2033
 		folder = {
 			name = infantry_folder
 			position = { x = 3 y = @1943 }
@@ -831,7 +831,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2031
+		start_year = 2028
 		folder = {
 			name = infantry_folder
 			position = { x = 3 y = @1939 }
@@ -854,7 +854,7 @@ technologies = {
 		}
 
 		research_cost = 2.0
-		start_year = 2038
+		start_year = 2033
 		folder = {
 			name = infantry_folder
 			position = { x = 3 y = @1943 }
@@ -948,7 +948,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2031
+		start_year = 2028
 		folder = {
 			name = infantry_folder
 			position = { x = 3 y = @1939 }
@@ -972,7 +972,7 @@ technologies = {
 		}
 		
 		research_cost = 1.5
-		start_year = 2038
+		start_year = 2033
 		folder = {
 			name = infantry_folder
 			position = { x = 3 y = @1943 }
@@ -1017,7 +1017,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2029
+		start_year = 2028
 		folder = {
 			name = infantry_folder
 			position = { x = 6 y = @1938 }
@@ -1054,7 +1054,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2033
+		start_year = 2029
 		folder = {
 			name = infantry_folder
 			position = { x = 5 y = @1940 }
@@ -1086,7 +1086,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2033
+		start_year = 2029
 		folder = {
 			name = infantry_folder
 			position = { x = 7 y = @1940 }
@@ -1121,7 +1121,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2036
+		start_year = 2032
 		folder = {
 			name = infantry_folder
 			position = { x = 5 y = @1942 }
@@ -1155,7 +1155,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2036
+		start_year = 2032
 		folder = {
 			name = infantry_folder
 			position = { x = 7 y = @1942 }
@@ -1183,7 +1183,7 @@ technologies = {
 		special_forces_no_supply_grace = 24
 
 		research_cost = 2
-		start_year = 2040
+		start_year = 2035
 		folder = {
 			name = infantry_folder
 			position = { x = 6 y = @1944 }
@@ -1495,7 +1495,7 @@ technologies = {
 		}
 
 		research_cost = 2.5
-		start_year = 2038
+		start_year = 2033
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = @1943 }
@@ -1535,7 +1535,7 @@ technologies = {
 		land_night_attack = 0.15
 
 		research_cost = 2
-		start_year = 2043
+		start_year = 2038
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = @1946 }
@@ -1595,7 +1595,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 1995
+		start_year = 2008
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = @1918 }
@@ -1690,7 +1690,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2029
+		start_year = 2028
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = @1938 }
@@ -1779,7 +1779,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2033
+		start_year = 2029
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = @1940 }
@@ -1850,7 +1850,7 @@ technologies = {
 		#}
 
 		research_cost = 1.5
-		start_year = 2036
+		start_year = 2032
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = @1942 }
@@ -2056,7 +2056,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2031
+		start_year = 2028
 
 		ai_will_do = {
 			factor = 1
@@ -2090,7 +2090,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 1988
+		start_year = 2004
 		folder = {
 			name = infantry_folder
 			position = { x = 4 y = @1924 }
@@ -2139,7 +2139,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2033
+		start_year = 2029
 		folder = {
 			name = infantry_folder
 			position = { x = 4 y = @1940 }
@@ -2183,7 +2183,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2036
+		start_year = 2032
 		folder = {
 			name = infantry_folder
 			position = { x = 4 y = @1942 }
@@ -2232,7 +2232,7 @@ technologies = {
 		special_project_specialization = { specialization_land }
 
 		research_cost = 1
-		start_year = 2036
+		start_year = 2032
 		sub_tech_index = 1
 
 		categories = {
@@ -2274,7 +2274,7 @@ technologies = {
 		}
 
 		research_cost = 1
-		start_year = 2036
+		start_year = 2032
 		sub_tech_index = 1
 
 		categories = {
@@ -2371,7 +2371,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2033
+		start_year = 2029
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = @1940 }
@@ -2442,7 +2442,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2035
+		start_year = 2031
 		folder = {
 			name = infantry_folder
 			position = { x = 2 y = @1941 }
@@ -2473,7 +2473,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2038
+		start_year = 2033
 		folder = {
 			name = infantry_folder
 			position = { x = 2 y = @1943 }
@@ -2511,7 +2511,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2036
+		start_year = 2032
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = @1942 }
@@ -2551,7 +2551,7 @@ technologies = {
 		}
 
 		research_cost = 3
-		start_year = 2040
+		start_year = 2035
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = @1944 }
@@ -2986,7 +2986,7 @@ technologies = {
 		}
 
 		research_cost = 1
-		start_year = 2045
+		start_year = 2040
 
 		category_all_infantry = {
 			hard_attack = 0.25

@@ -135,7 +135,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2029
+		start_year = 2028
 		folder = {
 			name = electronics_folder
 			position = { x = @radio y = 6 }
@@ -177,7 +177,7 @@ technologies = {
 		land_reinforce_rate = 0.01
 		coordination_bonus = 0.02
 		
-		start_year = 2035
+		start_year = 2031
 		
 		research_cost = 2
 		
@@ -266,7 +266,7 @@ technologies = {
 		
 		coordination_bonus = 0.01
 		research_cost = 1.25
-		start_year = 2029
+		start_year = 2028
 		enable_equipment_modules = { 
 			ship_radar_2
 			
@@ -342,7 +342,7 @@ technologies = {
 	#	}
 	#	
 	#	research_cost = 1.25
-	#	start_year = 2031
+	#	start_year = 2028
 	#	
 	#	folder = {
 	#		name = electronics_folder
@@ -398,7 +398,7 @@ technologies = {
 		}
 		
 		research_cost = 1.25
-		start_year = 2033
+		start_year = 2029
 		
 		folder = {
 			name = electronics_folder
@@ -454,7 +454,7 @@ technologies = {
 		}
 		
 		research_cost = 1.25
-		start_year = 2035
+		start_year = 2031
 		
 		folder = {
 			name = electronics_folder
@@ -505,7 +505,7 @@ technologies = {
 		static_anti_air_hit_chance_factor = 0.2
 		
 		research_cost = 1.25
-		start_year = 2036
+		start_year = 2032
 		
 		folder = {
 			name = electronics_folder
@@ -588,7 +588,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		research_cost = 2.5
-		start_year = 2029
+		start_year = 2028
 		
 		folder = {
 			name = electronics_folder
@@ -645,7 +645,7 @@ technologies = {
 		}
 		
 		research_cost = 2.5
-		start_year = 2033
+		start_year = 2029
 		
 		folder = {
 			name = electronics_folder
@@ -695,7 +695,7 @@ technologies = {
 		}
 		
 		research_cost = 2.5
-		start_year = 2036
+		start_year = 2032
 		
 		folder = {
 			name = electronics_folder
@@ -731,7 +731,7 @@ technologies = {
 		encryption = 1
 		
 		research_cost = 1
-		start_year = 2029
+		start_year = 2028
 		allow_branch = {
 			NOT = { has_dlc = "La Resistance" }
 		}
@@ -776,7 +776,7 @@ technologies = {
 			NOT = { has_dlc = "La Resistance" }
 		}
 		research_cost = 1
-		start_year = 2033
+		start_year = 2029
 		
 		folder = {
 			name = electronics_folder
@@ -819,7 +819,7 @@ technologies = {
 			NOT = { has_dlc = "La Resistance" }
 		}
 		research_cost = 1
-		start_year = 2036
+		start_year = 2032
 		
 		folder = {
 			name = electronics_folder
@@ -862,7 +862,7 @@ technologies = {
 			NOT = { has_dlc = "La Resistance" }
 		}
 		research_cost = 1.5
-		start_year = 2029
+		start_year = 2028
 		
 		folder = {
 			name = electronics_folder
@@ -901,7 +901,7 @@ technologies = {
 			NOT = { has_dlc = "La Resistance" }
 		}
 		research_cost = 1.5
-		start_year = 2033
+		start_year = 2029
 		
 		folder = {
 			name = electronics_folder
@@ -940,7 +940,7 @@ technologies = {
 			NOT = { has_dlc = "La Resistance" }
 		}
 		research_cost = 1.5
-		start_year = 2036
+		start_year = 2032
 		
 		folder = {
 			name = electronics_folder
@@ -1021,6 +1021,7 @@ technologies = {
 		}
 		
 		research_cost = 1
+		start_year = 2028
 		allow_branch = {
 			has_dlc = "Man the Guns"
 		}
@@ -1065,7 +1066,7 @@ technologies = {
 		}
 		
 		research_cost = 1
-		
+		start_year = 2031
 		folder = {
 			name = electronics_folder
 			position = { x = @firecontrol y = 12 }
@@ -1156,7 +1157,7 @@ technologies = {
 		bunker_max_level_terrain_limit = 1
 		
 		research_cost = 1.5
-		start_year = 2029
+		start_year = 2028
 		folder = {
 			name = electronics_folder
 			position = { x = 0 y = 6 }
@@ -1178,7 +1179,7 @@ technologies = {
 		bunker_max_level_terrain_limit = 1
 		
 		research_cost = 1.5
-		start_year = 2033
+		start_year = 2029
 		folder = {
 			name = electronics_folder
 			position = { x = 0 y = 10 }
@@ -1229,7 +1230,7 @@ technologies = {
 		coastal_bunker_max_level_terrain_limit = 2
 		
 		research_cost = 1.5
-		start_year = 2033
+		start_year = 2029
 		folder = {
 			name = electronics_folder
 			position = { x = 2 y = 10 }
@@ -1279,7 +1280,7 @@ technologies = {
 		}
 		
 		research_cost = 1.5
-		start_year = 2036
+		start_year = 2032
 		
 		folder = {
 			name = electronics_folder
@@ -1363,7 +1364,7 @@ technologies = {
 	#	}
 		
 		research_cost = 2
-		start_year = 2040
+		start_year = 2035
 		
 	#	folder = {
 	#		name = electronics_folder
@@ -1422,7 +1423,7 @@ technologies = {
 		}
 
 		research_cost = 1
-		start_year = 2038
+		start_year = 2033
 		
 		folder = {
 			name = electronics_folder
@@ -1462,7 +1463,7 @@ technologies = {
 		}
 		
 		research_cost = 1
-		start_year = 2040
+		start_year = 2035
 		
 		folder = {
 			name = electronics_folder
@@ -1494,7 +1495,7 @@ technologies = {
 		}
 		
 		research_cost = 1
-		start_year = 2041
+		start_year = 2036
 		
 		folder = {
 			name = electronics_folder
@@ -1549,7 +1550,7 @@ technologies = {
 	#	}
 		
 		research_cost = 1.5
-		start_year = 2041
+		start_year = 2036
 		
 	#	folder = {
 	#		name = electronics_folder
@@ -1597,7 +1598,7 @@ technologies = {
 		}
 		
 		research_cost = 1.5
-		start_year = 2043
+		start_year = 2038
 		
 	#	folder = {
 	#		name = electronics_folder
@@ -1620,7 +1621,7 @@ technologies = {
 	#		position = { x = 2 y = 2 }
 	#	}
 	#	
-		start_year = 2040
+		start_year = 2035
 		research_cost = 2
 		enable_equipment_modules = {
 			tank_gas_turbine_engine
@@ -1665,7 +1666,7 @@ technologies = {
 		#	research_cost_coeff = 1
 		#}
 		
-		start_year = 2033
+		start_year = 2029
 		research_cost = 5
 		
 		folder = {
@@ -1765,7 +1766,7 @@ technologies = {
 
 		# can build reactors
 		
-		start_year = 2038
+		start_year = 2033
 		research_cost = 5
 		
 		#folder = {
@@ -1802,7 +1803,7 @@ technologies = {
 
 		# can build reactors
 		
-		start_year = 2038
+		start_year = 2033
 		research_cost = 5
 		
 		#folder = {
@@ -1833,7 +1834,7 @@ technologies = {
 
 	nukes = {
 	
-		start_year = 2041
+		start_year = 2036
 		research_cost = 5
 		
 		#folder = {
@@ -1864,7 +1865,7 @@ technologies = {
 	lar_decryption_bonus_tech = {
 				
 		research_cost = 1.5 #Carrier Variant
-		start_year = 2040
+		start_year = 2035
 
 		# only from focus!!! #####
 		allow = {
@@ -1915,7 +1916,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2040
+		start_year = 2035
 		
 		folder = {
 			name = electronics_folder
@@ -1955,7 +1956,7 @@ technologies = {
 		}		
 		
 		research_cost = 1.5
-		start_year = 2043
+		start_year = 2038
 		
 		folder = {
 			name = electronics_folder
