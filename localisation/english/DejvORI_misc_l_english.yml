@@ -1,11 +1,11 @@
 ﻿l_english:
  # Serbia skapitulowala, Unia zamknieta
- YUG_civil_war_news.10.t: "Serbia Rejoins Yugoslavia"
- YUG_civil_war_news.10.d: "The Serbian rebellion is over. The last Discord server of the revolution has been archived, the border fortifications are being sold as scrap and Belgrade is once again run from Belgrade.\n\nThe rebels say they lost because of lag. Yugoslavia says they lost because of Yugoslavia."
- YUG_civil_war_news.10.a: "Balkania stays Balkania"
- YUG_civil_war_news.11.t: "Serbia Wins the Yugoslav War"
- YUG_civil_war_news.11.d: "Yugoslavia is gone. The Serbian rebels marched into Zagreb, renamed every street after a streamer and declared the war over. What was left in the north, Slovenia and a strip of the Adriatic coast, did not wait to be asked. Austria arrived with a convoy of trucks, a stack of forms and a very polite annexation.\n\nVienna calls it a humanitarian operation. Belgrade calls it theft. Ljubljana calls it Tuesday."
- YUG_civil_war_news.11.a: "The Balkans, as usual"
+ YUG_civil_war_news.10.t: "W.I.P"
+ YUG_civil_war_news.10.d: "W.I.P"
+ YUG_civil_war_news.10.a: "W.I.P"
+ YUG_civil_war_news.11.t: "W.I.P"
+ YUG_civil_war_news.11.d: "W.I.P"
+ YUG_civil_war_news.11.a: "W.I.P"
  joining_rule_unia_closed: "Closed Union"
  joining_rule_unia_closed_desc: "Only the original members and subjects of the Union can join. Brussels does not do walk-ins."
  joining_rule_dejvori_scripted_only: "Invitation Only (By Script)"

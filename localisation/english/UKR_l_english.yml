@@ -72,19 +72,19 @@
  UKR_one_ukraine_idea_desc: "The village that would not fall became a nation that cannot be conquered."
 
  # Eventy: Bukowina
- UKR.1.t: "A Letter from Lviv"
- UKR.1.d: "An envelope arrived from the Ukrainian government in exile. Inside: a polite invitation to join Ukraine, a box of Lviv chocolate and a photo of a very large army standing very politely next to our border.\n\nWe have been neutral for years. Neutral is comfortable. But the chocolate is really good."
- UKR.1.a: "fine, we're coming home"
- UKR.1.a_tt: "[FROM.GetName] §Yannexes§! us together with our army."
- UKR.1.a_tt2: "[FROM.GetName] takes §YBukovina§!."
- UKR.1.b: "we like being alone on our hill"
- UKR.2.t: "Bukovina Comes Home"
- UKR.2.d: "[FROM.GetName] has accepted our invitation. Chernivtsi is Ukrainian again, and its university, the prettiest building in the country, now hosts the Ministry of Coffee."
- UKR.2.a: "welcome back, Bukovina"
- UKR.3.t: "Bukovina Says No"
- UKR.3.d: "[FROM.GetName] returned our chocolate unopened, with a note: 'Thanks, but no thanks.' The note was written in very good Ukrainian, which somehow makes it worse."
- UKR.3.a: "then we'll come and get them"
- UKR.3.b: "leave them alone on their hill"
+ UKR.1.t: "W.I.P"
+ UKR.1.d: "W.I.P"
+ UKR.1.a: "W.I.P"
+ UKR.1.a_tt: "W.I.P"
+ UKR.1.a_tt2: "W.I.P"
+ UKR.1.b: "W.I.P"
+ UKR.2.t: "W.I.P"
+ UKR.2.d: "W.I.P"
+ UKR.2.a: "W.I.P"
+ UKR.3.t: "W.I.P"
+ UKR.3.d: "W.I.P"
+ UKR.3.a: "W.I.P"
+ UKR.3.b: "W.I.P"
 
  # Przygotowania do wojny z Cyberentropia
  UKR_espresso_war_economy: "Espresso War Economy"
@@ -146,18 +146,18 @@
  UKR_victory_in_the_east_tt: "We §Yannex§! the Ukrainian Cyber Republic. If §YCyberentropia§! is at war with us, it signs a §Ywhite peace§!.\nThe §YRebuild the East§! branch of our focus tree becomes available.\nThe veterans of the east get their own template: §YZaporizhian Rifles§! and §YSteam Tank Hunters§!."
 
  # News: Ukraina wygrywa
- UKR.10.t: "Ukraine Takes Back Kyiv"
- UKR.10.d: "The Ukrainian Cyber Republic is no more. Ukrainian troops entered Kyiv this morning to find the puppet government's offices empty, the servers still warm and a sticky note on the main router reading 'brb'. Cyberentropia, which joined the war to save its republic, quietly pulled its steam tanks back over the border and announced that the operation achieved all its goals, without specifying which.\n\nThe village that would not fall has become a country again. In Lviv the coffee is free today. Tomorrow too, probably."
- UKR.10.a: "Slava Ukraini!"
- UKR.10.b: "the operation achieved all its goals"
- UKR.10.c: "the village did not fall after all"
+ UKR.10.t: "W.I.P"
+ UKR.10.d: "W.I.P"
+ UKR.10.a: "W.I.P"
+ UKR.10.b: "W.I.P"
+ UKR.10.c: "W.I.P"
 
  # News: Ukraina rusza na wschod
- UKR.11.t: "Ukraine Marches on Kyiv"
- UKR.11.d: "This morning Ukrainian troops crossed the line into the Ukrainian Cyber Republic. The official reason is 'liberation of the East'. The unofficial reason is that Kyiv has not answered a single phone call since Cyberentropia installed its update, and somebody has to go and check.\n\nThe puppet government in Kyiv called the attack an unprovoked act of aggression, then asked Moscow for help, then asked it again because the first request got stuck in the steam pipes. Cyberentropia says it is 'monitoring the situation'. Its boilers are already warming up."
- UKR.11.a: "Kyiv, we are coming home"
- UKR.11.b: "restart the servers, they are coming"
- UKR.11.c: "here we go again"
+ UKR.11.t: "W.I.P"
+ UKR.11.d: "W.I.P"
+ UKR.11.a: "W.I.P"
+ UKR.11.b: "W.I.P"
+ UKR.11.c: "W.I.P"
 
  # Decyzje: odbudowa wschodu
  UKR_unlock_rebuild_decisions_tt: "Unlocks §YRebuild the East§! decisions for the liberated regions."

@@ -56,7 +56,7 @@
  POL_cw_SOV_PLA_guns_desc: "Five hundred rifles for our chosen side. What could go wrong?"
 
  POL_cw_proxy.1.t: "Pick a Side"
- POL_cw_proxy.1.d: "Poland is tearing itself apart and every warlord between Olecko and Wroclaw is begging for rifles. Our generals have printed out a map, circled the factions with a crayon and are now staring at us, waiting.\n\n§gIn development.§!"
+ POL_cw_proxy.1.d: "Poland is tearing itself apart and every warlord between Olecko and Wrocław is begging for rifles. Our generals have printed out a map, circled the factions with a crayon and are now staring at us, waiting.\n\n§gIn development.§!"
  POL_cw_proxy.1.a: "[WSC.GetName], obviously"
  POL_cw_proxy.1.b: "[PKP.GetName], the trains must run"
  POL_cw_proxy.1.c: "[BOR.GetName], why not"
