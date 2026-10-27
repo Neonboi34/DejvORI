@@ -56,6 +56,25 @@ NEW_TAGS = [n[0] for n in NEW]
 FIGHTERS = ['KRS', 'EUR', 'SIL', 'DNZ', 'PND', 'NSM', 'DYN']
 PROV = {63: 6309, 1117: 6282, 68: 444, 1120: 3572}
 IDEOS = ['democratic', 'communism', 'fascism', 'neutrality']
+# Śląsk i Gdańsk też dostają armię na start wojny (autor 2026-10-27): (tag, nazwa, przym., prowincja stolicy, dywizje, manpower)
+OLD = [('SIL', 'Silesia', 'Silesian', 11467, 6, 120000), ('DNZ', 'Danzig', 'Danzig', 362, 6, 120000)]
+
+
+def write_oob(tag, name, adj, prov, divs):
+    u = [HDR + f'# {name}: siły na start wojny domowej (load_oob w EUR_cw_start)',
+         'division_template = {\n\tname = "' + f'{adj} Militia' + '"\n\tdivision_names_group = GER_Inf_01\n\tregiments = {\n'
+         '\t\tinfantry = { x = 0 y = 0 }\n\t\tinfantry = { x = 0 y = 1 }\n\t\tinfantry = { x = 0 y = 2 }\n'
+         '\t\tinfantry = { x = 1 y = 0 }\n\t\tinfantry = { x = 1 y = 1 }\n\t\tinfantry = { x = 1 y = 2 }\n\t}\n\tsupport = {\n\t\tartillery = { x = 0 y = 0 }\n\t}\n}',
+         'units = {']
+    for i in range(divs):
+        u.append(f'\tdivision = {{\n\t\tdivision_name = {{\n\t\t\tis_name_ordered = yes\n\t\t\tname_order = {i + 1}\n\t\t}}\n'
+                 f'\t\tlocation = {prov}\n\t\tdivision_template = "{adj} Militia"\n\t\tstart_experience_factor = 0.4\n\t}}')
+    u.append('}')
+    write_script(M('history', 'units', f'{tag}_2026.txt'), '\n'.join(u) + '\n')
+
+
+for tag, name, adj, prov, divs, mp in OLD:
+    write_oob(tag, name, adj, prov, divs)
 
 for tag, fname, name, adj, st, col, party, sub, leader, lname, port, divs, mp in NEW:
     # common/countries
@@ -70,17 +89,7 @@ for tag, fname, name, adj, st, col, party, sub, leader, lname, port, divs, mp in
          'set_popularities = {\n' + ind('\n'.join(f'{i} = {70 if i == party else 10}' for i in IDEOS), 1) + '\n}', '',
          f'recruit_character = {leader}']
     write_script(M('history', 'countries', f'{tag} - {name}.txt'), '\n'.join(h) + '\n')
-    # OOB
-    u = [HDR + f'# {name}: siły na start wojny domowej (load_oob w EUR_cw_start)',
-         'division_template = {\n\tname = "' + f'{adj} Militia' + '"\n\tdivision_names_group = GER_Inf_01\n\tregiments = {\n'
-         '\t\tinfantry = { x = 0 y = 0 }\n\t\tinfantry = { x = 0 y = 1 }\n\t\tinfantry = { x = 0 y = 2 }\n'
-         '\t\tinfantry = { x = 1 y = 0 }\n\t\tinfantry = { x = 1 y = 1 }\n\t\tinfantry = { x = 1 y = 2 }\n\t}\n\tsupport = {\n\t\tartillery = { x = 0 y = 0 }\n\t}\n}',
-         'units = {']
-    for i in range(divs):
-        u.append(f'\tdivision = {{\n\t\tdivision_name = {{\n\t\t\tis_name_ordered = yes\n\t\t\tname_order = {i + 1}\n\t\t}}\n'
-                 f'\t\tlocation = {PROV[st]}\n\t\tdivision_template = "{adj} Militia"\n\t\tstart_experience_factor = 0.4\n\t}}')
-    u.append('}')
-    write_script(M('history', 'units', f'{tag}_2026.txt'), '\n'.join(u) + '\n')
+    write_oob(tag, name, adj, PROV[st], divs)
     loc.add(tag, name)
     loc.add(tag + '_ADJ', adj)
     loc.add(tag + '_DEF', name if tag != 'NSM' else 'the Nowosolna Militia')
@@ -214,6 +223,8 @@ eff = ['# scope EUR: start wojny domowej (zamiast EUR_krolis_takeover)', 'EUR_cw
        '\tif = {\n\t\tlimit = { country_exists = SIL }\n\t\tSIL = {\n\t\t\ttransfer_state = 1121\n\t\t\ttransfer_state = 1122\n\t\t\ttransfer_state = 1123\n\t\t\ttransfer_state = 66\n\t\t}\n\t}']
 for tag, fname, name, adj, st, col, party, sub, leader, lname, port, divs, mp in NEW:
     eff.append(f'\t{tag} = {{\n\t\tload_oob = "{tag}_2026"\n\t\tadd_manpower = {mp}\n\t}}')
+for tag, name, adj, prov, divs, mp in OLD:
+    eff.append(f'\tif = {{\n\t\tlimit = {{ country_exists = {tag} }}\n\t\t{tag} = {{\n\t\t\tload_oob = "{tag}_2026"\n\t\t\tadd_manpower = {mp}\n\t\t}}\n\t}}')
 eff.append('\t# wszyscy walczą: flaga, idea, claimy na cały Aurelistan')
 eff.append('\tevery_country = {\n\t\tlimit = {\n\t\t\tOR = {\n' + '\n'.join(f'\t\t\t\ttag = {t}' for t in FIGHTERS) +
            '\n\t\t\t}\n\t\t}\n\t\tset_country_flag = EUR_cw_fighter\n\t\tadd_ideas = EUR_cw_chaos\n\t\tadd_ideas = EUR_cw_war\n'

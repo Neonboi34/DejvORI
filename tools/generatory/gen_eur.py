@@ -359,7 +359,7 @@ CHAR = HDR + '''characters = {
 		}
 		country_leader = {
 			ideology = fascism_ideology
-			traits = { }
+			traits = { dictator }
 			expire = "2150.1.1"
 		}
 	}

@@ -335,7 +335,13 @@ if = {
 	if = { limit = { has_idea = DEJ_fas1 } remove_ideas = DEJ_fas1 }
 	if = { limit = { has_idea = DEJ_r_panic } remove_ideas = DEJ_r_panic }
 	add_ideas = DEJ_r_rump
-	complete_national_focus = DEJ_alt1
+	# okupacja NSP (autor 2026-10-27): 14 dni marionetką bez PP, DEJ_alt1 dopiero w DEJ_collapse.3
+	if = {
+		limit = { country_exists = NSP }
+		NSP = { puppet = DEJ }
+	}
+	add_ideas = DEJ_r_nsp_occupation
+	country_event = { id = DEJ_collapse.3 days = 14 }
 	every_country = {
 		limit = { NOT = { tag = ROOT } }
 		news_event = { id = DEJ_collapse.2 days = 1 }

@@ -52,6 +52,20 @@ EUR_cw_start = {
 		load_oob = "DYN_2026"
 		add_manpower = 120000
 	}
+	if = {
+		limit = { country_exists = SIL }
+		SIL = {
+			load_oob = "SIL_2026"
+			add_manpower = 120000
+		}
+	}
+	if = {
+		limit = { country_exists = DNZ }
+		DNZ = {
+			load_oob = "DNZ_2026"
+			add_manpower = 120000
+		}
+	}
 	# wszyscy walczą: flaga, idea, claimy na cały Aurelistan
 	every_country = {
 		limit = {
