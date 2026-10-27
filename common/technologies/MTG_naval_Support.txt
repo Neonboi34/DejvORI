@@ -212,7 +212,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2028
+		start_year = 2029
 
 		path = {
 			leads_to_tech = improved_light_shell
@@ -362,7 +362,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2035
+		start_year = 2034
 
 		enable_equipment_modules = {
 			ship_light_battery_4
@@ -454,7 +454,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2028
+		start_year = 2029
 
 		path = {
 			leads_to_tech = improved_heavy_shell
@@ -522,7 +522,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2035
+		start_year = 2034
 
 		enable_equipment_modules = {
 			ship_heavy_battery_4
@@ -678,7 +678,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2028
+		start_year = 2029
 
 		enable_equipment_modules = {
 			dp_light_battery_2
@@ -730,7 +730,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2029
+		start_year = 2030
 
 		enable_equipment_modules = {
 			dp_light_battery_3
@@ -780,7 +780,7 @@ technologies = {
 
 		research_cost = 1
 
-		start_year = 2035
+		start_year = 2034
 
 		enable_equipment_modules = {
 			dp_light_battery_4
@@ -1081,7 +1081,7 @@ technologies = {
 
 		research_cost = 1.5
 
-		start_year = 2029
+		start_year = 2030
 
 
 		path = {
@@ -1138,7 +1138,7 @@ technologies = {
 
 		research_cost = 1.5
 
-		start_year = 2035
+		start_year = 2034
 
 		enable_equipment_modules = {
 			ship_torpedo_4
@@ -1661,7 +1661,7 @@ technologies = {
 
 		research_cost = 2
 
-		start_year = 2029
+		start_year = 2030
 
 		submarine = {
 			mines_planting = 0.2
@@ -1806,7 +1806,7 @@ technologies = {
 
 		research_cost = 2
 
-		start_year = 2029
+		start_year = 2030
 
 		#path = {
 		#	leads_to_tech = modern_naval_mines
@@ -1945,7 +1945,7 @@ technologies = {
 
 	#	research_cost = 2
 
-	#	start_year = 2036
+	#	start_year = 2035
 
 	#	path = {
 	#		leads_to_tech = airsweep_mines
@@ -2138,7 +2138,7 @@ technologies = {
 		show_equipment_icon = yes
 
 		research_cost = 2
-		start_year = 2029
+		start_year = 2030
 
 		folder = {
 			name = mtgnavalsupportfolder
@@ -2186,7 +2186,7 @@ technologies = {
 		#naval_invasion_capacity = 100
 
 		research_cost = 2
-		start_year = 2035
+		start_year = 2034
 		folder = {
 			name = mtgnavalsupportfolder
 			position = { x = 0 y = 19 }

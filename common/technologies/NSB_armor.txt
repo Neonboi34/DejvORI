@@ -706,7 +706,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2029
+		start_year = 2030
 
 		folder = {
 			name = nsb_armour_folder
@@ -986,7 +986,7 @@ technologies = {
 		}
 
 		research_cost = 2.5
-		start_year = 2036
+		start_year = 2035
 
 		folder = {
 			name = nsb_armour_folder
@@ -1142,7 +1142,7 @@ technologies = {
 		}
 
 		research_cost = 2.5
-		start_year = 2029
+		start_year = 2030
 
 		folder = {
 			name = nsb_armour_folder
@@ -1603,7 +1603,7 @@ technologies = {
 	armor_tech_4 = {
 
 		research_cost = 1
-		start_year = 2035
+		start_year = 2034
 		folder = {
 			name = nsb_armour_folder
 			position = { x = 3 y = @1944 }
@@ -1825,7 +1825,7 @@ technologies = {
 	engine_tech_4 = {
 
 		research_cost = 1
-		start_year = 2035
+		start_year = 2034
 		folder = {
 			name = nsb_armour_folder
 			position = { x = 2 y = @1944 }
@@ -2276,7 +2276,7 @@ technologies = {
 		}
 
 		research_cost = 1
-		start_year = 2036
+		start_year = 2035
 
 		folder = {
 			name = nsb_armour_folder

@@ -45,7 +45,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2029
+		start_year = 2030
 		folder = {
 			name = air_techs_folder
 			position = { x = 1 y = 6 } 
@@ -73,7 +73,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2036
+		start_year = 2035
 		folder = {
 			name = air_techs_folder
 			position = { x = 1 y = 12 } 
@@ -312,7 +312,7 @@ technologies = {
 				
 
 		research_cost = 2
-		start_year = 2029
+		start_year = 2030
 		folder = {
 			name = air_techs_folder
 			position = { x = 0 y = 6 }
@@ -374,7 +374,7 @@ technologies = {
 		}
 	
 		research_cost = 1.0 #Carrier Variant
-		start_year = 2029
+		start_year = 2030
 		
 		categories = {
 			naval_air
@@ -439,7 +439,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2035
+		start_year = 2034
 
 		folder = {
 			name = air_techs_folder
@@ -496,7 +496,7 @@ technologies = {
 		}
 	
 		research_cost = 1.0 #Carrier Variant
-		start_year = 2035
+		start_year = 2034
 		
 		categories = {
 			naval_air
@@ -561,7 +561,7 @@ technologies = {
 
 		is_special_project_tech = yes
 		research_cost = 2
-		start_year = 2036
+		start_year = 2035
 
 		folder = {
 			name = air_techs_folder
@@ -768,7 +768,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2029
+		start_year = 2030
 
 		folder = {
 			name = air_techs_folder
@@ -825,7 +825,7 @@ technologies = {
 		}
 	
 		research_cost = 1.0 #Carrier Variant
-		start_year = 2029
+		start_year = 2030
 		
 		categories = {
 			naval_air
@@ -881,7 +881,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2035
+		start_year = 2034
 		folder = {
 			name = air_techs_folder
 			position = { x = -4 y = 8 }
@@ -935,7 +935,7 @@ technologies = {
 		}
 	
 		research_cost = 1.0 #Carrier Variant
-		start_year = 2035
+		start_year = 2034
 		
 		categories = {
 			naval_air
@@ -1088,7 +1088,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2029
+		start_year = 2030
 		folder = {
 			name = air_techs_folder
 			position = { x = 4 y = 6 }
@@ -1143,7 +1143,7 @@ technologies = {
 		}
 	
 		research_cost = 1.0 #Carrier Variant
-		start_year = 2029
+		start_year = 2030
 		
 		categories = {
 			naval_air
@@ -1200,7 +1200,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2035
+		start_year = 2034
 		folder = {
 			name = air_techs_folder
 			position = { x = 4 y = 8 }
@@ -1256,7 +1256,7 @@ technologies = {
 		}
 	
 		research_cost = 1.0 #Carrier Variant
-		start_year = 2035
+		start_year = 2034
 		
 		categories = {
 			naval_air
@@ -1374,7 +1374,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2029
+		start_year = 2030
 		folder = {
 			name = air_techs_folder
 			position = { x = -2 y = 6 }
@@ -1405,7 +1405,7 @@ technologies = {
 		#}
 
 		research_cost = 2
-		start_year = 2035
+		start_year = 2034
 		folder = {
 			name = air_techs_folder
 			position = { x = -2 y = 8 }
@@ -1480,7 +1480,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2029
+		start_year = 2030
 		folder = {
 			name = air_techs_folder
 			position = { x = 10 y = 6 }
@@ -1598,7 +1598,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2029
+		start_year = 2030
 		folder = {
 			name = air_techs_folder
 			position = { x = 2 y = 6 }
@@ -1653,7 +1653,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2035
+		start_year = 2034
 		folder = {
 			name = air_techs_folder
 			position = { x = 2 y = 8 }
@@ -1713,7 +1713,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2036
+		start_year = 2035
 		
 		folder = {
 			name = air_techs_folder
@@ -1849,7 +1849,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2029
+		start_year = 2030
 		folder = {
 			name = air_techs_folder
 			position = { x = 0 y = 6 }
@@ -1891,7 +1891,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2035
+		start_year = 2034
 		folder = {
 			name = air_techs_folder
 			position = { x = 0 y = 8 }
@@ -1967,7 +1967,7 @@ technologies = {
 		}
 				
 		research_cost = 1.5 #Carrier Variant
-		start_year = 2035
+		start_year = 2034
 
 		# only from focus!!! #####
 		allow = {

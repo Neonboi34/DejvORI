@@ -135,7 +135,7 @@ technologies = {
 
 		research_cost = 1.5
 
-		start_year = 2028
+		start_year = 2029
 
 		folder = {
 			name = mtgnavalfolder
@@ -419,7 +419,7 @@ technologies = {
 		xp_research_bonus = 1.50
 		research_cost = 1.5
 
-		start_year = 2028
+		start_year = 2029
 
 		folder = {
 			name = mtgnavalfolder
@@ -607,7 +607,7 @@ technologies = {
 		}		
 		research_cost = 1
 
-		start_year = 2028
+		start_year = 2029
 
 		folder = {
 			name = mtgnavalfolder
@@ -810,7 +810,7 @@ technologies = {
 
 		research_cost = 1.5
 
-		start_year = 2028
+		start_year = 2029
 
 		folder = {
 			name = mtgnavalfolder
@@ -1170,7 +1170,7 @@ technologies = {
 
 		research_cost = 1.5
 
-		start_year = 2028
+		start_year = 2029
 
 		folder = {
 			name = mtgnavalfolder
@@ -1512,7 +1512,7 @@ early_ship_hull_carrier = {
 
 		research_cost = 1.5
 
-		start_year = 2028
+		start_year = 2029
 
 		folder = {
 			name = mtgnavalfolder
@@ -1740,7 +1740,7 @@ early_ship_hull_carrier = {
 
 		research_cost = 2.0
 
-		start_year = 2028
+		start_year = 2029
 
 		folder = {
 			name = mtgnavalfolder
@@ -1829,7 +1829,7 @@ early_ship_hull_carrier = {
 		}
 		research_cost = 1
 
-		start_year = 2028
+		start_year = 2029
 
 		folder = {
 			name = mtgnavalfolder
@@ -2018,7 +2018,7 @@ early_ship_hull_carrier = {
 		force_use_small_tech_layout = yes		
 		is_special_project_tech = yes
 		research_cost = 2
-		start_year = 2028
+		start_year = 2029
 		folder = {
 			name = mtgnavalfolder
 			position = {  x = 1 y = 13 }
@@ -2114,7 +2114,7 @@ early_ship_hull_carrier = {
 		force_use_small_tech_layout = yes
 		is_special_project_tech = yes			
 		research_cost = 1
-		start_year = 2035
+		start_year = 2034
 		folder = {
 			name = mtgnavalfolder
 			position = { x = 0 y = 23 }
@@ -2133,7 +2133,7 @@ early_ship_hull_carrier = {
 		#HIDDEN EFFECT FOR THE PROXIMITY FUZE 
 		navy_anti_air_attack_factor = 0.2
 		research_cost = 1
-		start_year = 2029
+		start_year = 2030
 		
 		allow = {
 			always = no
@@ -2145,7 +2145,7 @@ early_ship_hull_carrier = {
 		underway_replenishment_range = 0.2
 		underway_replenishment_convoy_cost = 0.1
 		research_cost = 1
-		start_year = 2029
+		start_year = 2030
 
 		allow = {
 			always = no
@@ -2156,7 +2156,7 @@ early_ship_hull_carrier = {
 		underway_replenishment_range = -0.1
 		underway_replenishment_convoy_cost = -0.2
 		research_cost = 1
-		start_year = 2029
+		start_year = 2030
 
 		allow = {
 			always = no
@@ -2166,7 +2166,7 @@ early_ship_hull_carrier = {
 	sp_naval_support_ships_pick_a = {
 		#HIDDEN EFFECT FOR REWARD CHOICE
 		research_cost = 1
-		start_year = 2029
+		start_year = 2030
 		naval_general_support_value_factor = 0.25
 		naval_general_support_factor = -0.1
 		allow = {
@@ -2176,7 +2176,7 @@ early_ship_hull_carrier = {
 	sp_naval_support_ships_pick_b = {
 		#HIDDEN EFFECT FOR REWARD CHOICE
 		research_cost = 1
-		start_year = 2029
+		start_year = 2030
 		naval_general_support_value_factor = 0.05
 		allow = {
 			always = no
@@ -2185,7 +2185,7 @@ early_ship_hull_carrier = {
 	sp_naval_support_ships_pick_c = {
 		#HIDDEN EFFECT FOR REWARD CHOICE
 		research_cost = 1
-		start_year = 2029
+		start_year = 2030
 		naval_general_support_factor = 0.25
 		naval_general_support_value_factor = -0.15
 		allow = {
@@ -2195,7 +2195,7 @@ early_ship_hull_carrier = {
 	sp_naval_repair_ships_pick_a = {
 		#HIDDEN EFFECT FOR REWARD CHOICE
 		research_cost = 1
-		start_year = 2029
+		start_year = 2030
 		naval_repair_support_value_factor = 0.25
 		naval_repair_support_factor = -0.1
 		allow = {
@@ -2205,7 +2205,7 @@ early_ship_hull_carrier = {
 	sp_naval_repair_ships_pick_b = {
 		#HIDDEN EFFECT FOR REWARD CHOICE
 		research_cost = 1
-		start_year = 2029
+		start_year = 2030
 		naval_repair_support_value_factor = 0.05
 		allow = {
 			always = no
@@ -2214,7 +2214,7 @@ early_ship_hull_carrier = {
 	sp_naval_repair_ships_pick_c = {
 		#HIDDEN EFFECT FOR REWARD CHOICE
 		research_cost = 1
-		start_year = 2029
+		start_year = 2030
 		naval_repair_support_factor = 0.25
 		naval_repair_support_value_factor = -0.15
 		allow = {

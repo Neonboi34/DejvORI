@@ -529,7 +529,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2029
+		start_year = 2030
 
 		folder = {
 			name = armour_folder
@@ -764,7 +764,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2028
+		start_year = 2029
 
 		folder = {
 			name = armour_folder
@@ -835,7 +835,7 @@ technologies = {
 		}
 
 		research_cost = 0.5
-		start_year = 2028
+		start_year = 2029
 
 
 		ai_will_do = {
@@ -902,7 +902,7 @@ technologies = {
 		}
 
 		research_cost = 0.5
-		start_year = 2028
+		start_year = 2029
 
 		ai_will_do = {
 			base = 1
@@ -956,7 +956,7 @@ technologies = {
 		}
 
 		research_cost = 0.5
-		start_year = 2028
+		start_year = 2029
 
 		ai_will_do = {
 			base = 1
@@ -1429,7 +1429,7 @@ technologies = {
 		}
 
 		research_cost = 2.5
-		start_year = 2036
+		start_year = 2035
 
 		folder = {
 			name = armour_folder
@@ -1481,7 +1481,7 @@ technologies = {
 		}
 
 		research_cost = 0.5
-		start_year = 2036
+		start_year = 2035
 
 		ai_will_do = {
 			base = 1
@@ -1522,7 +1522,7 @@ technologies = {
 		}
 
 		research_cost = 0.5
-		start_year = 2036
+		start_year = 2035
 
 		ai_will_do = {
 			base = 1
@@ -1563,7 +1563,7 @@ technologies = {
 		}
 
 		research_cost = 0.5
-		start_year = 2036
+		start_year = 2035
 
 		ai_will_do = {
 			base = 0

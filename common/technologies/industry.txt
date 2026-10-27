@@ -87,7 +87,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2028
+		start_year = 2029
 		
 		folder = {
 			name = industry_folder
@@ -263,7 +263,7 @@ technologies = {
 		#equipment_conversion_speed = 0.40
 
 		research_cost = 2
-		start_year = 2028
+		start_year = 2029
 		
 		folder = {
 			name = industry_folder
@@ -426,7 +426,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2028
+		start_year = 2029
 		
 		folder = {
 			name = industry_folder
@@ -668,7 +668,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2028
+		start_year = 2029
 		
 		folder = {
 			name = industry_folder
@@ -1005,7 +1005,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		research_cost = 3
-		start_year = 2028
+		start_year = 2029
 		folder = {
 			name = industry_folder
 			position = { x = 3 y = 6 }
@@ -1274,7 +1274,7 @@ technologies = {
 		}
 		
 		research_cost = 1.5
-		start_year = 2028
+		start_year = 2029
 		
 		folder = {
 			name = industry_folder
@@ -1502,7 +1502,7 @@ technologies = {
 		}
 		
 		research_cost = 1.5
-		start_year = 2028
+		start_year = 2029
 		
 		folder = {
 			name = industry_folder
@@ -1853,7 +1853,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2028
+		start_year = 2029
 		
 		categories = {
 			industry
@@ -1896,7 +1896,7 @@ technologies = {
 		}
 		
 		research_cost = 2
-		start_year = 2028
+		start_year = 2029
 		
 		categories = {
 			industry

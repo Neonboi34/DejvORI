@@ -250,7 +250,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2028
+		start_year = 2029
 		folder = {
 			name = support_folder
 			position = { x = 0 y = @1939 }
@@ -432,7 +432,7 @@ technologies = {
 			}
 		}
 		research_cost = 2.0
-		start_year = 2036
+		start_year = 2035
 		folder = {
 			name = support_folder
 			position = { x = 0 y = @1945 }
@@ -549,7 +549,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2028
+		start_year = 2029
 		folder = {
 			name = support_folder
 			position = { x = 2 y = @1939 }
@@ -641,7 +641,7 @@ technologies = {
 		}
 
 		research_cost = 2.0
-		start_year = 2036
+		start_year = 2035
 		folder = {
 			name = support_folder
 			position = { x = 2 y = @1945 }
@@ -797,7 +797,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2028
+		start_year = 2029
 		folder = {
 			name = support_folder
 			position = { x = 4 y = @1939 }
@@ -873,7 +873,7 @@ technologies = {
 		}
 
 		research_cost = 2.0
-		start_year = 2036
+		start_year = 2035
 		folder = {
 			name = support_folder
 			position = { x = 4 y = @1945 }
@@ -1004,7 +1004,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2028
+		start_year = 2029
 		folder = {
 			name = support_folder
 			position = { x = 6 y = @1939 }
@@ -1112,7 +1112,7 @@ technologies = {
 		}
 
 		research_cost = 2.0
-		start_year = 2036
+		start_year = 2035
 		folder = {
 			name = support_folder
 			position = { x = 6 y = @1945 }
@@ -1240,7 +1240,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2028
+		start_year = 2029
 		folder = {
 			name = support_folder
 			position = { x = @field_hospital_x y = @1939 }
@@ -1356,7 +1356,7 @@ technologies = {
 		}
 
 		research_cost = 2.0
-		start_year = 2036
+		start_year = 2035
 		folder = {
 			name = support_folder
 			position = { x = @field_hospital_x y = @1945 }
@@ -1511,7 +1511,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2028
+		start_year = 2029
 		folder = {
 			name = support_folder
 			position = { x = @logistic_x y = @1939 }
@@ -1614,7 +1614,7 @@ technologies = {
 		}
 
 		research_cost = 2.0
-		start_year = 2036
+		start_year = 2035
 		folder = {
 			name = support_folder
 			position = { x = @logistic_x y = @1945 }
@@ -1717,7 +1717,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2028
+		start_year = 2029
 		folder = {
 			name = support_folder
 			position = { x = @signal_x y = @1939 }
@@ -1816,7 +1816,7 @@ technologies = {
 
 
 		research_cost = 2.0
-		start_year = 2036
+		start_year = 2035
 		folder = {
 			name = support_folder
 			position = { x = @signal_x y = @1945 }
@@ -1949,7 +1949,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2028
+		start_year = 2029
 		folder = {
 			name = support_folder
 			position = { x = 0 y = @1939 }
