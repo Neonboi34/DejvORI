@@ -6275,7 +6275,7 @@ add_resource = {
 	focus = {
 		id = DEJ_alt5
 		icon = GFX_focus_generic_piracy
-		x = 66
+		x = 67
 		y = 1
 		cost = 3
 		prerequisite = { focus = DEJ_alt1 }
@@ -6295,7 +6295,7 @@ add_resource = {
 	focus = {
 		id = DEJ_alt5_torrent
 		icon = GFX_goal_generic_scientific_exchange
-		x = 66
+		x = 67
 		y = 2
 		cost = 4
 		prerequisite = { focus = DEJ_alt5 }
@@ -6322,7 +6322,7 @@ add_resource = {
 	focus = {
 		id = DEJ_alt5_wifi
 		icon = GFX_focus_generic_phone
-		x = 65
+		x = 66
 		y = 3
 		cost = 4
 		prerequisite = { focus = DEJ_alt5_torrent }
@@ -6341,7 +6341,7 @@ add_resource = {
 	focus = {
 		id = DEJ_alt5_seed
 		icon = GFX_focus_generic_full_social_mobilization
-		x = 67
+		x = 68
 		y = 3
 		cost = 4
 		prerequisite = { focus = DEJ_alt5_torrent }
@@ -6367,7 +6367,7 @@ add_resource = {
 	focus = {
 		id = DEJ_alt5_backrooms
 		icon = GFX_focus_generic_attack_baltics
-		x = 66
+		x = 67
 		y = 4
 		cost = 5
 		prerequisite = { focus = DEJ_alt5_wifi }
@@ -6418,7 +6418,7 @@ add_resource = {
 	focus = {
 		id = DEJ_alt5_ahoy
 		icon = GFX_focus_generic_naval_invasion
-		x = 66
+		x = 67
 		y = 5
 		cost = 5
 		prerequisite = { focus = DEJ_alt5_backrooms }

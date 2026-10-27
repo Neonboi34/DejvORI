@@ -611,28 +611,28 @@ f('DEJ_alt4_crackhouse', 'GFX_focus_ITA_italian_irredentism', 63, 5, pre=[['DEJ_
   reward=war_on('NSP', 'NSE') + '\n' + tidea('DEJ_r_revenge', 180),
   ai='base = 50', name='Il Duce vs the Crackhouse',
   desc='Two dictators, one castle. Elgorolgo has the walls. Mussolini has experience, a balcony and a king who keeps asking for selfies. The battle for Konigsberg begins.')
-f('DEJ_alt5', 'GFX_focus_generic_piracy', 66, 1, pre=[['DEJ_alt1']], mx=mxalt('DEJ_alt5'), cost=3,
+f('DEJ_alt5', 'GFX_focus_generic_piracy', 67, 1, pre=[['DEJ_alt1']], mx=mxalt('DEJ_alt5'), cost=3,
   reward='recruit_character = DEJ_alt_pirate\nset_politics = { ruling_party = neutrality elections_allowed = no }\npromote_character = DEJ_alt_pirate\nadd_ideas = DEJ_r_seedbox',
   ai='base = 25', name='The Pirate Party Takes Olecko',
   desc='In the chaos after the defeat, the only organisation that still worked was the internet pirate party, which had been running a torrent tracker from the library basement for years. They took over the town hall with a USB stick and a very good VPN.')
-f('DEJ_alt5_torrent', 'GFX_goal_generic_scientific_exchange', 66, 2, pre=[['DEJ_alt5']], cost=4, filt='FOCUS_FILTER_RESEARCH',
+f('DEJ_alt5_torrent', 'GFX_goal_generic_scientific_exchange', 67, 2, pre=[['DEJ_alt5']], cost=4, filt='FOCUS_FILTER_RESEARCH',
   reward=tech('DEJ_alt5_torrent', 0.5, 1, 'industry') + '\n' + tech('DEJ_alt5_torrent_e', 0.5, 1, 'electronics'),
   ai='base = 30', name='Torrent the Economy',
   desc='Why build a factory when you can download one? The new government pirates blueprints, patents and textbooks from every country in Europe. Seeders are national heroes. Leechers are sent to the army.')
-f('DEJ_alt5_wifi', 'GFX_focus_generic_phone', 65, 3, pre=[['DEJ_alt5_torrent']], cost=4,
+f('DEJ_alt5_wifi', 'GFX_focus_generic_phone', 66, 3, pre=[['DEJ_alt5_torrent']], cost=4,
   reward='if = {\n\tlimit = { country_exists = ELK }\n\tELK = { country_event = { id = DEJ_alt.1 days = 2 } }\n}',
   ai='base = 30', name='Free Wi-Fi for Elk',
   desc='The pirates offer Elk free, fast, unlimited Wi-Fi with no logs, if only they would come back to Dejvonia. The router is already installed on the Elk water tower. The password is in the referendum.')
-f('DEJ_alt5_seed', 'GFX_focus_generic_full_social_mobilization', 67, 3, pre=[['DEJ_alt5_torrent']], cost=4,
+f('DEJ_alt5_seed', 'GFX_focus_generic_full_social_mobilization', 68, 3, pre=[['DEJ_alt5_torrent']], cost=4,
   reward='add_manpower = 12000\n' + divs(2, 'Seeder Battalion'),
   ai='base = 30', name='Seed Ratio Conscription',
   desc='Every citizen must keep a seed ratio of at least 1.0. Those who fall below it are drafted. The army has never been so big, or so good at file sharing.')
-f('DEJ_alt5_backrooms', 'GFX_focus_generic_attack_baltics', 66, 4, pre=[['DEJ_alt5_wifi'], ['DEJ_alt5_seed']], cost=5,
+f('DEJ_alt5_backrooms', 'GFX_focus_generic_attack_baltics', 67, 4, pre=[['DEJ_alt5_wifi'], ['DEJ_alt5_seed']], cost=5,
   extra='will_lead_to_war_with = GZY\nwill_lead_to_war_with = BKR',
   reward='add_state_claim = 1084\nadd_state_claim = 1082\nadd_state_claim = 5\n' + war_on('GZY', 'ELK', 'BKR'),
   ai='base = 50', name='Raid the Backrooms',
   desc='The pirates have found a way into the Backrooms: a corrupted save file and a lot of noclipping. The Legio goes in first. Everybody else follows the yellow wallpaper.')
-f('DEJ_alt5_ahoy', 'GFX_focus_generic_naval_invasion', 66, 5, pre=[['DEJ_alt5_backrooms']], cost=5,
+f('DEJ_alt5_ahoy', 'GFX_focus_generic_naval_invasion', 67, 5, pre=[['DEJ_alt5_backrooms']], cost=5,
   avail='NOT = { country_exists = GZY }\nNOT = { country_exists = ELK }\nNOT = { country_exists = BKR }',
   extra='will_lead_to_war_with = NSP\nwill_lead_to_war_with = NSE',
   reward=war_on('NSP', 'NSE') + '\n' + tidea('DEJ_r_revenge', 180),

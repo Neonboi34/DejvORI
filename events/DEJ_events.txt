@@ -509,20 +509,21 @@ country_event = {
 	}
 }
 
-country_event = {
-	id = DEJ_timed_events.1
-	title = DEJ_events.1.t
-	desc = DEJ_events.1.d
-	picture = GFX_report_event_generic_handshake
-	is_triggered_only = yes
-
-	option = {
-		name = DEJ_events.9.a
-		set_country_flag = baltic_pacified
-		add_stability = 0.05
-		ai_chance = { base = 100 }
-	}
-}
+# martwy event: kopia DEJ_events.9, nigdzie nie wywoływany (Ibuki 2026-10-27)
+#country_event = {
+#	id = DEJ_timed_events.1
+#	title = DEJ_events.1.t
+#	desc = DEJ_events.1.d
+#	picture = GFX_report_event_generic_handshake
+#	is_triggered_only = yes
+#
+#	option = {
+#		name = DEJ_events.9.a
+#		set_country_flag = baltic_pacified
+#		add_stability = 0.05
+#		ai_chance = { base = 100 }
+#	}
+#}
 
 country_event = {
 	id = DEJ_economy.1
