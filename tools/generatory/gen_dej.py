@@ -705,7 +705,6 @@ I('NSP_r_zugzwang', 'generic_army_war_college', 'army_defence_factor = -0.15', '
 I('NSP_r_elgorolgo_overdrive', 'generic_infantry_bonus', 'army_attack_factor = 0.35\narmy_defence_factor = 0.35\narmy_org_factor = 0.2\nweekly_manpower = 1500\nsupply_consumption_factor = -0.2', 'Elgorolgo Last Trip', 'Nobody knows what Elgorolgo found in the basement of the Crackhouse. Since that night the NSP army fights like a raid boss on hard mode.')
 I('NSE_r_warmian_fury', 'generic_infantry_bonus', 'army_attack_factor = 0.2\narmy_defence_factor = 0.2', 'Fury of the Warmian Forest', 'The trees themselves seem to fight for NSE.')
 I('DEJ_r_rump', 'generic_disjointed_gov', 'stability_factor = -0.1\nwar_support_factor = 0.15\nindustrial_capacity_factory = -0.1\npolitical_power_gain = 0.25', 'The Olecko Rump', 'One town, one king and a lot of unfinished business.')
-I('DEJ_r_nsp_occupation', 'generic_disjointed_gov', 'political_power_factor = -1\nresearch_speed_factor = -0.5\nproduction_speed_buildings_factor = -0.5', 'NSP Occupation', 'NSP officers sit in the throne room of Olecko and eat the royal pierogi. King Dejv is allowed to watch.')
 I('DEJ_r_revanche', 'generic_army_war_college', 'army_attack_factor = 0.1\nwar_support_factor = 0.1\nconscription_factor = 0.15', 'Revanche', 'We lost a war, not Dejvonia.')
 I('DEJ_r_revenge', 'generic_infantry_bonus', 'army_attack_factor = 0.15\narmy_core_attack_factor = 0.1', 'Revenge on the Crackhouse', 'This time we know the system.')
 I('DEJ_r_brussels_grants', 'generic_foreign_capital', 'consumer_goods_factor = -0.03\nproduction_speed_buildings_factor = 0.1\nstability_factor = 0.05', 'Brussels Grants', 'Funded by the European Union. It says so on every pothole.')
@@ -771,7 +770,6 @@ e('DEJ_nsp.5', 'A Letter from King Dejv', 'A messenger from Olecko delivered a l
 COLLAPSE_EFF = 'DEJ_nsp_collapse = yes'
 e('DEJ_collapse.1', 'Dejvonia Falls Apart', 'It is over. The Legio broke on the road to Olecko, NSP banners fly over Tylza and Warmia, and the forest lords have taken Ilawa. In the confusion Gizycko and Elk declared independence, and something called the Backrooms Area took control of the old Masurian province. Nobody knows who runs it. Nobody who went to ask has come back.' + NL + NL + 'King Dejv stands on the balcony of the town hall of Olecko, the last town of his empire. He takes the microphone. The crowd waits.', [('We lost a war, not Dejvonia', '')], immediate=COLLAPSE_EFF, pic='GFX_report_event_dead_soldiers', major=False)
 e('DEJ_collapse.2', 'The Fall of Dejvonia', 'The empire of King Dejv has collapsed after a disastrous war with NSP. Olecko holds out alone. Gizycko, Elk and the mysterious Backrooms Area are now independent, while NSP and the forest lords of NSE divide the north. Analysts say Dejvonia is finished. Analysts have said that before.', [('Joever', '')], kind='news_event', pic='GFX_news_event_dv_dej_collapse_2')
-e('DEJ_collapse.3', 'W.I.P', 'W.I.P', [('W.I.P', '')], immediate='if = {\n\tlimit = { country_exists = NSP is_subject_of = NSP }\n\tNSP = { end_puppet = DEJ }\n}\nremove_ideas = DEJ_r_nsp_occupation\ncomplete_national_focus = DEJ_alt1', pic='GFX_report_event_dead_soldiers')
 
 e('DEJ_verse.1', 'Herobrine Spotted?', 'The night patrol near Gizycko confirms it: a figure with white eyes, perfect tunnels and torches placed in strange patterns. He did not attack. He just stood there, watching our men. The general staff has two ideas. Hire him, or remove him from the game once and for all.', [
     ('Hire him. White eyes, great vision', 'recruit_character = DEJ_herobrine', 'base = 50'),
@@ -1045,13 +1043,7 @@ DEJ_nsp_collapse = {{
 	if = {{ limit = {{ has_idea = DEJ_fas1 }} remove_ideas = DEJ_fas1 }}
 	if = {{ limit = {{ has_idea = DEJ_r_panic }} remove_ideas = DEJ_r_panic }}
 	add_ideas = DEJ_r_rump
-	# okupacja NSP (autor 2026-10-27): 14 dni marionetką bez PP, DEJ_alt1 dopiero w DEJ_collapse.3
-	if = {{
-		limit = {{ country_exists = NSP }}
-		NSP = {{ puppet = DEJ }}
-	}}
-	add_ideas = DEJ_r_nsp_occupation
-	country_event = {{ id = DEJ_collapse.3 days = 14 }}
+	complete_national_focus = DEJ_alt1
 	every_country = {{
 		limit = {{ NOT = {{ tag = ROOT }} }}
 		news_event = {{ id = DEJ_collapse.2 days = 1 }}
@@ -1098,15 +1090,9 @@ on_actions = {
 					NOT = { has_country_flag = DEJ_won_dejvonian_war }
 					NOT = { has_country_flag = DEJ_lost_nsp_war }
 				}
-				# pokój od razu, żeby nie było konferencji pokojowej
-				if = {
-					limit = { country_exists = NSP }
-					NSP = { white_peace = { tag = DEJ } }
-				}
-				if = {
-					limit = { country_exists = NSE has_war_with = NSE }
-					NSE = { white_peace = { tag = DEJ } }
-				}
+				# pokój od razu ze wszystkimi i Olecko wraca do DEJ, bez dni okupacji (autor 2026-10-27)
+				every_enemy_country = { white_peace = { tag = DEJ } }
+				every_owned_state = { set_state_controller_to = DEJ }
 				country_event = { id = DEJ_collapse.1 }
 			}
 		}
@@ -1166,21 +1152,21 @@ on_actions = {
 				add_timed_idea = { idea = DEJ_r_second_wind days = 150 }
 				country_event = { id = DEJ_nsp.4 }
 			}
-			# wyłączone 2026-10-27 (autor): rozpad dopiero po pełnej kapitulacji, nie po stracie Olecka
-			#if = {
-			#	limit = {
-			#		has_war_with = NSP
-			#		NOT = { has_country_flag = DEJ_won_dejvonian_war }
-			#		NOT = { has_country_flag = DEJ_lost_nsp_war }
-			#		1083 = {
-			#			OR = {
-			#				is_controlled_by = NSP
-			#				is_controlled_by = NSE
-			#			}
-			#		}
-			#	}
-			#	country_event = { id = DEJ_collapse.1 }
-			#}
+			# Olecko w rękach wroga = rozpad
+			if = {
+				limit = {
+					has_war_with = NSP
+					NOT = { has_country_flag = DEJ_won_dejvonian_war }
+					NOT = { has_country_flag = DEJ_lost_nsp_war }
+					1083 = {
+						OR = {
+							is_controlled_by = NSP
+							is_controlled_by = NSE
+						}
+					}
+				}
+				country_event = { id = DEJ_collapse.1 }
+			}
 			# Rospuda: jednorazowy zryw strony, która przegrywa
 			if = {
 				limit = {

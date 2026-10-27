@@ -144,16 +144,6 @@ ideas = {
 			}
 		}
 
-		DEJ_r_nsp_occupation = {
-			picture = generic_disjointed_gov
-			allowed_civil_war = { always = yes }
-			modifier = {
-				political_power_factor = -1
-				research_speed_factor = -0.5
-				production_speed_buildings_factor = -0.5
-			}
-		}
-
 		DEJ_r_revanche = {
 			picture = generic_army_war_college
 			allowed_civil_war = { always = yes }

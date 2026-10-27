@@ -108,28 +108,6 @@ news_event = {
 }
 
 country_event = {
-	id = DEJ_collapse.3
-	title = DEJ_collapse.3.t
-	desc = DEJ_collapse.3.d
-	picture = GFX_report_event_dead_soldiers
-	is_triggered_only = yes
-	immediate = {
-		if = {
-			limit = { country_exists = NSP is_subject_of = NSP }
-			NSP = { end_puppet = DEJ }
-		}
-		remove_ideas = DEJ_r_nsp_occupation
-		complete_national_focus = DEJ_alt1
-	}
-	option = {
-		name = DEJ_collapse.3.a
-		ai_chance = {
-			base = 10
-		}
-	}
-}
-
-country_event = {
 	id = DEJ_verse.1
 	title = DEJ_verse.1.t
 	desc = DEJ_verse.1.d

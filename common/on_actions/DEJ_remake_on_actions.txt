@@ -19,15 +19,9 @@ on_actions = {
 					NOT = { has_country_flag = DEJ_won_dejvonian_war }
 					NOT = { has_country_flag = DEJ_lost_nsp_war }
 				}
-				# pokój od razu, żeby nie było konferencji pokojowej
-				if = {
-					limit = { country_exists = NSP }
-					NSP = { white_peace = { tag = DEJ } }
-				}
-				if = {
-					limit = { country_exists = NSE has_war_with = NSE }
-					NSE = { white_peace = { tag = DEJ } }
-				}
+				# pokój od razu ze wszystkimi i Olecko wraca do DEJ, bez dni okupacji (autor 2026-10-27)
+				every_enemy_country = { white_peace = { tag = DEJ } }
+				every_owned_state = { set_state_controller_to = DEJ }
 				country_event = { id = DEJ_collapse.1 }
 			}
 		}
@@ -107,21 +101,21 @@ on_actions = {
 				add_timed_idea = { idea = DEJ_r_second_wind days = 150 }
 				country_event = { id = DEJ_nsp.4 }
 			}
-			# wyłączone 2026-10-27 (autor): rozpad dopiero po pełnej kapitulacji, nie po stracie Olecka
-			#if = {
-			#	limit = {
-			#		has_war_with = NSP
-			#		NOT = { has_country_flag = DEJ_won_dejvonian_war }
-			#		NOT = { has_country_flag = DEJ_lost_nsp_war }
-			#		1083 = {
-			#			OR = {
-			#				is_controlled_by = NSP
-			#				is_controlled_by = NSE
-			#			}
-			#		}
-			#	}
-			#	country_event = { id = DEJ_collapse.1 }
-			#}
+			# Olecko w rękach wroga = rozpad
+			if = {
+				limit = {
+					has_war_with = NSP
+					NOT = { has_country_flag = DEJ_won_dejvonian_war }
+					NOT = { has_country_flag = DEJ_lost_nsp_war }
+					1083 = {
+						OR = {
+							is_controlled_by = NSP
+							is_controlled_by = NSE
+						}
+					}
+				}
+				country_event = { id = DEJ_collapse.1 }
+			}
 			# Rospuda: jednorazowy zryw strony, która przegrywa
 			if = {
 				limit = {
