@@ -13722,6 +13722,10 @@ spriteTypes = {
         name = "GFX_focus_DEJ_second_time_the_charm"
         texturefile = "gfx/interface/goals/focus_DEJ_second_time_the_charm.dds"
     }
+	SpriteType = {
+        name = "GFX_focus_DEJ_prawda_megacorp"
+        texturefile = "gfx/interface/goals/focus_DEJ_prawda_megacorp.dds"
+    }
 
 
 

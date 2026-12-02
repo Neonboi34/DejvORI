@@ -2231,7 +2231,7 @@ add_resource = {
 
 						focus = {
 		id = DEJ_focus_93
-		icon = GFX_focus_PRC_urbanization
+		icon = GFX_focus_DEJ_prawda_megacorp
 		prerequisite = { focus = DEJ_focus_85 }
 		prerequisite = { focus = DEJ_focus_89 }
 		mutually_exclusive = { focus = DEJ_focus_92 }
