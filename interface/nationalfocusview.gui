@@ -499,13 +499,13 @@ guiTypes = {
 		
 		iconType = {
 			name = "continuous_glow"
-			position = { x = 17 y = -40 }
+			position = { x = 17 y = -28 }
 			quadTextureSprite = "GFX_ongoing_focus_goal"
 		}
 		
 		iconType = {
 			name = "highlight_glow"
-			position = { x = 17 y = -40 }
+			position = { x = 17 y = -28 }
 			quadTextureSprite = "GFX_highlight_focus_goal"
 		}
 		
@@ -517,7 +517,7 @@ guiTypes = {
 		
 		buttonType = {
 			name = "symbol"
-			position = { x = 5 y = -44 }
+			position = { x = 5 y = -32 } # mod: ikona nachodzi na pasek z nazwa (gra: -44), poswiaty i overlay tez +12
 			quadTextureSprite = "GFX_goal_unknown"
 			centerposition = yes
 			Orientation = CENTER
@@ -525,7 +525,7 @@ guiTypes = {
 
 		iconType = {
 		    name = "overlay"
-		    position = { x = -9 y = -28 }
+		    position = { x = -9 y = -16 }
 		    alwaystransparent = yes
 		}
 		
